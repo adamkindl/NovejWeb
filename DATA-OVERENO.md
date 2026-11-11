@@ -23,20 +23,27 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 - **Česká strana:** daňová rezidence, hlášení pojišťovně, formulář A1 / potvrzení o sociálním pojištění, vyplacení daně v ČR. Nezkoumáno.
 - **Náklady:** ubytování, strava, doprava. Nezkoumáno (ceny se liší regionálně a zaměstnavatel často ubytování nabízí).
 
-## Agentury – nalezeno vyhledáváním, čeká na kontrolu proti primárnímu zdroji
+## Agentury – ověřeno v plném znění zákonů (11. 11. 2026)
 
-Použito v článku `src/content/articles/jak-poznat-neduveryhodnou-agenturu.md` (má `status: review`, na webu se zobrazuje s upozorněním „Pracovní verze"). Nalezeno 11. 11. 2026 webovým vyhledáváním; plné znění zákonů se z vývojového prostředí nepodařilo otevřít. Než článek přepnete na `status: verified`, přečtěte primární zdroj a doplňte datum.
+Použito v článku `src/content/articles/jak-poznat-neduveryhodnou-agenturu.md`.
 
-| Tvrzení | Kde to ověřit |
+| Tvrzení | Zdroj (přečteno v plném znění) |
 |---|---|
-| ČR: při zprostředkování zaměstnání za úhradu nelze úhradu požadovat od fyzické osoby, které je zaměstnání zprostředkováváno | zákon č. 435/2004 Sb., § 58 (e-Sbírka nebo zakonyprolidi.cz); nalezeno na https://www.podnikatel.cz/zakony/zakon-c-435-2004-sb-o-zamestnanosti/f2610214/ |
-| ČR: zákaz neobejde ani poplatek formálně účtovaný za jiné služby (NSS, kulturně výměnný program) | https://sbirka.nssoud.cz/cz/zamestnanost-zprostredkovani-zamestnani-uhrada-za-zprostredkovani-zamestnani-kulturne-vymenny-program.p4092.html |
-| CH: pronájem pracovníků (Personalverleih) ze zahraničí do Švýcarska není dovolen | AVG (SR 823.11) čl. 12 odst. 2 na fedlex.admin.ch; pokyny SECO: https://www.arbeit.swiss/dam/secoalv/en/dokumente/publikationen/arbeitsvermittlung-personalverleih/weisungen-avg/pav_weisungen_avg_d.pdf.download.pdf/pav_weisungen_avg_d.pdf |
-| CH: agentury potřebují povolení (kanton, pro zahraničí navíc SECO); SECO vede s kantony veřejný seznam povolených agentur | https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih |
+| ČR: zaměstnání zprostředkovávají krajské pobočky Úřadu práce a osoby s povolením („agentury práce") | zákon č. 435/2004 Sb., § 14 odst. 3, znění účinné 1. 7. 2026 – 31. 12. 2026: https://www.zakonyprolidi.cz/cs/2004-435 |
+| ČR: „Při zprostředkování zaměstnání za úhradu nemůže být od fyzické osoby, které je zaměstnání zprostředkováváno, požadována úhrada." | tamtéž, § 58 odst. 2 |
+| ČR: při zprostředkování za úhradu jsou zakázány i srážky ze mzdy ve prospěch agentury práce nebo uživatele | tamtéž, § 58 odst. 3 |
+| ČR: povolení ke zprostředkování zaměstnání vydává ministerstvo (MPSV) | tamtéž, § 60 odst. 1 |
+| CH: kdo pravidelně a za úplatu zprostředkovává práci, potřebuje povolení kantonálního úřadu práce; pro zprostředkování do zahraničí nebo ze zahraničí navíc povolení SECO | AVG (SR 823.11) čl. 2 odst. 1 a 3, stav k 1. 1. 2026: https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de |
+| CH: zprostředkovatel smí od uchazeče chtít zápisné a provizi; provizi uchazeč dluží, až když zprostředkování vedlo k uzavření pracovní smlouvy | AVG čl. 9 odst. 1 a 2 |
+| CH: „Der Personalverleih vom Ausland in die Schweiz ist nicht gestattet." | AVG čl. 12 odst. 2 |
+| CH: zápisné nejvýš 45 CHF, jen jednou za zakázku (tuzemské i zahraniční zprostředkování) | GebV-AVG (SR 823.113) čl. 2 odst. 1, stav k 1. 1. 2014 (poslední konsolidované znění): https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de |
+| CH: provize nejvýš 5 % z první hrubé roční mzdy; DPH lze přičíst nad strop | GebV-AVG čl. 3 odst. 1 a čl. 3a |
+| CH: SECO vede s kantony elektronický seznam agentur s povolením (VZAVG) | https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih |
 
 Ještě chybí:
-- **Nejvyšší poplatky švýcarských agentur uchazečům** (Einschreibegebühr, Vermittlungsprovision). Neoficiální zdroj uvádí max. 45 CHF a 5 % hrubé roční mzdy, ale bez data. Ověřit v GebV-AVG (SR 823.113) na fedlex.admin.ch. Do článku čísla nedávat, dokud nejsou ověřená.
-- **Přesný odkaz na seznam povolených agentur SECO** a **na český seznam agentur práce** (MPSV / Úřad práce), včetně toho, kdo povolení v ČR vydává.
+- **Odkaz na český seznam agentur práce.** Web MPSV se přestěhoval na `mpsv.gov.cz` (nejspíš https://mpsv.gov.cz/agentury-prace), stránku se z vývojového prostředí nepodařilo otevřít.
+- **Rozsudek NSS o obcházení zákazu úhrady** (poplatek formálně za jiné služby, kulturně výměnný program). Nalezen jen vyhledáváním, ne přečten: https://sbirka.nssoud.cz/cz/zamestnanost-zprostredkovani-zamestnani-uhrada-za-zprostredkovani-zamestnani-kulturne-vymenny-program.p4092.html. Do článku dát až po přečtení.
+- **Jak se strop 5 % „z první hrubé roční mzdy" počítá u smlouvy kratší než rok.** Vyhláška to neřeší, článek to proto nevykládá.
 
 ## Důležité upozornění k tarifům
 Pro rok 2027 se mění tarify srážkové daně (např. nové tarify v Ticinu), takže před spuštěním webu v roce 2027 hodnoty znovu zkontrolovat.

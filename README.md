@@ -38,7 +38,6 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 ## Co zbývá doplnit
 
 - [ ] Ověřit a doplnit do `src/data/calculator.ts`: srážková daň podle kantonů, zdravotní pojištění, BVG, NBU
-- [ ] Článek „Jak poznat nedůvěryhodnou agenturu": zkontrolovat právní body proti plnému znění zákonů (viz `DATA-OVERENO.md`) a přepnout na `status: verified`
 - [ ] Další články (cíl 5–8)
 - [ ] Napojit formulář (viz výše)
 - [ ] Doplnit skutečný příběh a fotku v sekci „O nás"
