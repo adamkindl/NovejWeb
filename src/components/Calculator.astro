@@ -38,29 +38,25 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         {months.map((m) => <option value={m} selected={m === 3}>{m}</option>)}
       </select>
     </label>
-    <label class="field">
-      <span>Výsledek zobrazit v</span>
-      <select id="c-currency">
-        <option value="CHF" selected>CHF (franky)</option>
-        <option value="EUR">EUR (eura)</option>
-        <option value="CZK">CZK (koruny)</option>
-      </select>
-    </label>
-    <label class="field" id="rate-wrap" hidden>
-      <span id="l-rate">Kurz: 1 CHF =</span>
-      <span class="input"><input id="c-rate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-rate" /><i id="rate-cur">CZK</i></span>
-    </label>
-    <p class="hint wide-hint" id="h-rate" hidden>
-      Mzdu a náklady zadáváš vždy v CHF, výsledek přepočítáme tvým kurzem. Aktuální kurz najdeš u své banky nebo v
-      <a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/" target="_blank" rel="noopener">kurzovním lístku ČNB</a>.
-    </p>
   </div>
 
   <div class="result">
-    <p class="result-label" id="r-label">Zbyde ti po odečtení cesty</p>
+    <div class="result-head">
+      <p class="result-label" id="r-label">Zbyde ti po odečtení cesty</p>
+      <fieldset class="cur" aria-label="Měna výsledku">
+        <label><input type="radio" name="currency" value="CHF" checked /><span>CHF</span></label>
+        <label><input type="radio" name="currency" value="EUR" /><span>EUR</span></label>
+        <label><input type="radio" name="currency" value="CZK" /><span>CZK</span></label>
+      </fieldset>
+    </div>
     <!-- Číslo se při změně plynule přepočítá; čtečkám obrazovky jde jen výsledná hodnota níže. -->
     <p class="result-big" id="r-big" aria-hidden="true">— CHF</p>
     <p class="sr-only" id="r-sr" aria-live="polite"></p>
+    <div class="rate" id="rate-wrap" hidden>
+      <label for="c-rate">Kurz 1 CHF =</label>
+      <span class="rate-input"><input id="c-rate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-rate" /><i id="rate-cur">CZK</i></span>
+      <p id="h-rate">Mzdu a náklady zadáváš v CHF. Kurz najdeš v <a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/" target="_blank" rel="noopener">lístku ČNB</a> nebo u své banky.</p>
+    </div>
     <p class="result-state" id="r-state">Zadej hrubou mzdu a uvidíš výsledek.</p>
 
     <div class="split" id="r-split" hidden>
@@ -273,11 +269,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const ownHousing = (form.elements.namedItem('housing') as RadioNodeList).value === 'own';
 
     // Měna zobrazení: bez zadaného kurzu zůstáváme u CHF.
-    const currency = $<HTMLSelectElement>('c-currency').value;
+    const currency = (form.elements.namedItem('currency') as RadioNodeList).value;
     const rate = read('c-rate');
     const converting = currency !== 'CHF';
     $('rate-wrap').hidden = !converting;
-    $('h-rate').hidden = !converting;
     $('rate-cur').textContent = currency;
     const rateMissing = converting && (rate === null || rate <= 0);
     displayCode = converting && !rateMissing ? currency : 'CHF';
@@ -533,8 +528,21 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .seg input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
   .seg input:focus-visible + span { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
 
-  .wide-hint { grid-column: 1 / -1; margin: 0; }
-  .field[hidden], .wide-hint[hidden] { display: none; }
+  .result-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .cur { border: 0; margin: 0; padding: 2px; display: flex; background: rgba(255, 255, 255, .12); border-radius: 99px; flex: none; }
+  .cur label { position: relative; }
+  .cur input { position: absolute; opacity: 0; inset: 0; }
+  .cur span { display: grid; place-items: center; min-width: 46px; min-height: 32px; padding: 0 .65rem; border-radius: 99px; font-size: .8rem; font-weight: 700; color: #cfdbe8; cursor: pointer; transition: background .2s, color .2s; }
+  .cur input:checked + span { background: #fff; color: var(--navy); }
+  .cur input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .rate { margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; font-size: .85rem; color: #cfdbe8; }
+  .rate[hidden] { display: none; }
+  .rate-input { position: relative; display: block; }
+  .rate-input input { width: 7.5rem; min-height: 38px; padding: .3rem 2.6rem .3rem .65rem; font: inherit; font-size: .95rem; font-weight: 700; color: var(--navy); background: #fff; border: 0; border-radius: 8px; }
+  .rate-input input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .rate-input i { position: absolute; right: .65rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); pointer-events: none; }
+  .rate p { flex-basis: 100%; margin: 0; font-size: .8rem; }
+  .rate a { color: var(--accent); }
 
   .disclaimer { font-size: .8rem; color: var(--muted); margin: 1rem 0 0; }
 </style>
