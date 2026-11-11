@@ -3,6 +3,7 @@
 // (příkaz `npm run checklist:pdf`). Obsah je v `src/data/checklist.ts`.
 import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
 import { checklist, checklistSources } from '../data/checklist';
 import { VERIFIED_ON, VALID_FOR_YEAR } from '../data/calculator';
 
@@ -30,10 +31,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
     <main class="sheet">
       <header class="top">
         <span class="brand">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="#0f2a43"></rect>
-            <path d="M6 23 13 11l4 6 3-4 6 10z" fill="#f4a259"></path>
-          </svg>
+          <Logo />
           Waywya
         </span>
         <span class="stamp">Ověřeno k {verifiedDate} · čísla platí pro rok {VALID_FOR_YEAR}</span>
@@ -93,7 +91,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
 
   .top { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 6mm; }
   .brand { display: flex; align-items: center; gap: .45rem; font-family: var(--font-display); font-weight: 800; font-size: 13pt; color: var(--navy); letter-spacing: -0.02em; }
-  .brand svg { width: 6.5mm; height: 6.5mm; }
+  .brand :global(svg) { width: 6.5mm; height: 6.5mm; }
   .stamp { font-size: 8pt; font-weight: 700; color: var(--accent-text); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 99px; padding: .2rem .7rem; }
 
   h1 { font-size: 23pt; margin: 0 0 1.5mm; max-width: 16ch; }
