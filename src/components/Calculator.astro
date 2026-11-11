@@ -113,7 +113,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       </fieldset>
       <div class="tiles">
         <label class="tile" style="--i:0">
-          <span class="tile-label" id="l-housing">Ubytování</span>
+          <span class="tile-label">Ubytování</span>
           <span class="tile-value"><input id="c-housing" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
           <small>za měsíc</small>
         </label>
@@ -314,7 +314,6 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const manualTax = read('c-tax');
     const nbu = read('c-nbu');
     const health = read('c-health');
-    const ownHousing = (form.elements.namedItem('housing') as RadioNodeList).value === 'own';
 
     // Měna zobrazení: bez zadaného kurzu zůstáváme u CHF.
     const currency = (form.elements.namedItem('currency') as RadioNodeList).value;
@@ -338,7 +337,6 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     displayCode = converting && !rateMissing ? currency : 'CHF';
     factor = converting && !rateMissing ? (rate as number) : 1;
 
-    $('l-housing').textContent = ownHousing ? 'Nájem' : 'Ubytování';
 
     // Srážková daň: vlastní sazba má přednost, jinak tarif A0 vybraného kantonu.
     const cantonCode = $<HTMLSelectElement>('c-canton').value;
