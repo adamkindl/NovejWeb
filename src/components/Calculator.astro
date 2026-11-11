@@ -55,7 +55,11 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     <div class="rate" id="rate-wrap" hidden>
       <label for="c-rate">Kurz 1 CHF =</label>
       <span class="rate-input"><input id="c-rate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-rate" /><i id="rate-cur">CZK</i></span>
-      <p id="h-rate">Mzdu a náklady zadáváš v CHF. Kurz najdeš v <a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/" target="_blank" rel="noopener">lístku ČNB</a> nebo u své banky.</p>
+      <p id="h-rate">
+        <span id="h-rate-auto" hidden></span>
+        <span id="h-rate-manual" hidden>Kurz se nepodařilo načíst, zadej ho ručně. Najdeš ho v <a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/" target="_blank" rel="noopener">lístku ČNB</a> nebo u své banky.</span>
+        Mzdu a náklady zadáváš v CHF.
+      </p>
     </div>
     <p class="result-state" id="r-state">Zadej hrubou mzdu a uvidíš výsledek.</p>
 
@@ -163,7 +167,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   </details>
 
   <p class="disclaimer">
-    Orientační odhad, ne právní ani daňové poradenství. Sazby a tarify platí pro rok {VALID_FOR_YEAR}, ověřeno k {fmtDate(VERIFIED_ON)}. Přepočet na jinou měnu je jen orientační, podle kurzu, který zadáš.
+    Orientační odhad, ne právní ani daňové poradenství. Sazby a tarify platí pro rok {VALID_FOR_YEAR}, ověřeno k {fmtDate(VERIFIED_ON)}. Přepočet na jinou měnu je jen orientační. Používáme referenční kurz Evropské centrální banky z posledního pracovního dne, který můžeš přepsat.
     <a href="#zdroje">Odkud čísla bereme</a>
   </p>
 </form>
@@ -193,6 +197,31 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   };
 
   const nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
+  // Kurz CHF → EUR/CZK: referenční kurzy ECB přes api.frankfurter.dev, stahují se až když si
+  // člověk vybere jinou měnu než CHF. Když se nepovede, jde kurz zadat ručně.
+  interface Rates { date: string; EUR: number; CZK: number }
+  let rates: Rates | null | undefined; // undefined = ještě nestaženo, null = nepovedlo se
+  let rateLoading = false;
+  let rateEdited = false; // člověk kurz sám přepsal, nepřepisujeme mu ho
+
+  async function loadRates() {
+    if (rates || rateLoading) return;
+    rateLoading = true;
+    try {
+      const res = await fetch('https://api.frankfurter.dev/v2/rates?base=CHF&quotes=EUR,CZK');
+      if (!res.ok) throw new Error(String(res.status));
+      const rows = (await res.json()) as { date: string; quote: string; rate: number }[];
+      const eur = rows.find((r) => r.quote === 'EUR')?.rate;
+      const czk = rows.find((r) => r.quote === 'CZK')?.rate;
+      if (!eur || !czk || !(eur > 0) || !(czk > 0)) throw new Error('bad data');
+      rates = { date: rows[0].date, EUR: eur, CZK: czk };
+    } catch {
+      rates = null;
+    }
+    rateLoading = false;
+    update();
+  }
+
   // Počítá se vždy v CHF. Při zobrazení v jiné měně se částky vynásobí kurzem zadaným uživatelem.
   let displayCode = 'CHF';
   let factor = 1;
@@ -270,10 +299,22 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
     // Měna zobrazení: bez zadaného kurzu zůstáváme u CHF.
     const currency = (form.elements.namedItem('currency') as RadioNodeList).value;
-    const rate = read('c-rate');
     const converting = currency !== 'CHF';
+    if (converting && rates === undefined) loadRates();
+    if (converting && rates && !rateEdited) {
+      $<HTMLInputElement>('c-rate').value = String(rates[currency as 'EUR' | 'CZK']);
+    }
+    const rate = read('c-rate');
     $('rate-wrap').hidden = !converting;
     $('rate-cur').textContent = currency;
+    const showAuto = converting && !!rates;
+    $('h-rate-auto').hidden = !showAuto;
+    $('h-rate-manual').hidden = !(converting && rates === null);
+    if (rates) {
+      const date = new Date(rates.date).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+      $('h-rate-auto').textContent = rateEdited ? 'Počítáš s vlastním kurzem.' : `Kurz ECB z ${date}, můžeš ho přepsat.`;
+    }
+
     const rateMissing = converting && (rate === null || rate <= 0);
     displayCode = converting && !rateMissing ? currency : 'CHF';
     factor = converting && !rateMissing ? (rate as number) : 1;
@@ -360,7 +401,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     updateSplit(r.grossTotal, r.grossTotal - r.netTotal, r.costsTotal + r.travel, r.leftAfterTravel);
     const stateText = tax === null
       ? 'Neúplný odhad: chybí srážková daň. Vyber kanton.'
-      : rateMissing ? `Zadej kurz CHF → ${currency}, do té doby ukazujeme franky.` : '';
+      : rateMissing
+        ? (rates === undefined ? 'Načítám kurz, do té doby ukazujeme franky.' : `Zadej kurz CHF → ${currency}, do té doby ukazujeme franky.`)
+        : '';
     $('r-state').textContent = stateText;
     $('r-state').hidden = stateText === '';
 
@@ -406,6 +449,15 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $<HTMLDetailsElement>('more').open = true;
     const target = read('c-nbu') === null ? 'c-nbu' : 'c-health';
     $<HTMLInputElement>(target).focus();
+  });
+
+  // Změna měny = nový kurz; ruční úprava kurzu má přednost před staženým.
+  $('c-rate').addEventListener('input', () => { rateEdited = true; });
+  form.addEventListener('change', (e) => {
+    if ((e.target as HTMLInputElement).name === 'currency') {
+      rateEdited = false;
+      $<HTMLInputElement>('c-rate').value = '';
+    }
   });
 
   form.addEventListener('input', update);
