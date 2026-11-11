@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Calculator from '../components/Calculator.astro';
 import { verifiedItems, unverifiedItems, facts, VERIFIED_ON } from '../data/calculator';
+import { checklist } from '../data/checklist';
 
 const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION;
 const verifiedDate = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${unit}`;
+const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'}`;
 ---
 
 <Base>
@@ -65,8 +67,8 @@ const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${un
           <p>Srážky ze mzdy, povolení, pojištění a jak poznat nedůvěryhodnou agenturu.</p>
         </article>
         <article class="card">
-          <h3>Checklist <span class="badge soon">připravujeme</span></h3>
-          <p>Co zařídit před odjezdem a po příjezdu. PDF ti pošleme e-mailem.</p>
+          <h3><a href="#checklist">Checklist</a> <span class="badge">hotovo</span></h3>
+          <p>Co zkontrolovat od podpisu smlouvy po první výplatu. PDF za e-mail.</p>
         </article>
         <article class="card">
           <h3>Průvodce <span class="badge soon">připravujeme</span></h3>
@@ -171,19 +173,33 @@ const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${un
 
   <!-- 6. E-mail výměnou za PDF checklist -->
   <section class="cta" id="checklist" aria-labelledby="checklist-title">
-    <div class="wrap">
-      <h2 id="checklist-title">Checklist před odjezdem</h2>
-      <p class="lead">Nech nám e-mail a pošleme ti PDF checklist, jakmile bude hotový.</p>
+    <div class="wrap cta-grid">
+      <div>
+      <h2 id="checklist-title">Checklist před sezónou</h2>
+      <p class="lead">Nech nám e-mail a dostaneš PDF, které si vytiskneš a odškrtáš. Od podpisu smlouvy po první výplatu.</p>
       <form class="signup" action={signupAction || undefined} method="post">
         <label class="sr-only" for="signup-email">Tvůj e-mail</label>
         <input id="signup-email" type="email" name="email" placeholder="tvuj@email.cz" autocomplete="email" required />
-        <button class="btn" type="submit" disabled={!signupAction}>Poslat checklist</button>
+        <button class="btn" type="submit" disabled={!signupAction}>Chci checklist</button>
         <label class="consent">
           <input type="checkbox" name="consent" value="yes" required />
           <span>Souhlasím se zpracováním e-mailu, abyste mi mohli poslat checklist a novinky z Waywya. Odhlásit se můžu kdykoli. <a href="/zasady-zpracovani-osobnich-udaju">Zásady zpracování osobních údajů</a></span>
         </label>
         {!signupAction && <p class="form-note">Formulář zatím není napojený. Doplň PUBLIC_SIGNUP_ACTION v souboru .env.</p>}
       </form>
+      </div>
+      <div class="cta-preview" aria-label="Co v checklistu najdeš">
+        <p class="cta-preview-title">Co v něm je</p>
+        <ol>
+          {checklist.map((section) => (
+            <li>
+              <strong>{section.title}</strong>
+              <span>{points(section.items.length)}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="cta-preview-note">Ověřeno k {verifiedDate}, se zdroji.</p>
+      </div>
     </div>
   </section>
 </Base>

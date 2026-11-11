@@ -1,0 +1,19 @@
+---
+// Děkovací stránka po přihlášení k odběru. V e-mailové službě (MailerLite / Brevo)
+// nastav přesměrování po potvrzení e-mailu sem. Viz README.
+import Base from '../layouts/Base.astro';
+import { CHECKLIST_PDF_PATH } from '../data/checklist';
+---
+
+<Base title="Díky – Waywya" description="Tady je tvůj checklist před sezónou ve Švýcarsku." noindex>
+  <section class="page">
+    <div class="wrap">
+      <p class="eyebrow">Hotovo</p>
+      <h1>Díky, tady je tvůj checklist</h1>
+      <p class="lead">Stáhni si ho, vytiskni a odškrtávej. Od podpisu smlouvy po první výplatu.</p>
+      <p><a class="btn" href={CHECKLIST_PDF_PATH} download>Stáhnout PDF</a></p>
+      <p>Až přidáme něco nového, dáme ti vědět e-mailem. Odhlásit se můžeš kdykoli.</p>
+      <p>Mezitím si můžeš <a href="/#kalkulacka">spočítat, kolik ti zbyde</a>, nebo si přečíst <a href="/clanky">články</a>.</p>
+    </div>
+  </section>
+</Base>

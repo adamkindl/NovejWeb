@@ -1,0 +1,4 @@
+# Hlavičky pro Cloudflare Pages a Netlify.
+# PDF checklist je odměna za e-mail, nemá se objevovat ve vyhledávačích.
+/checklist-waywya.pdf
+  X-Robots-Tag: noindex

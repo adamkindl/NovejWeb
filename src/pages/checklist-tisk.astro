@@ -1,0 +1,132 @@
+---
+// Tisková podoba checklistu. Z téhle stránky vzniká `public/checklist-waywya.pdf`
+// (příkaz `npm run checklist:pdf`). Obsah je v `src/data/checklist.ts`.
+import '@fontsource-variable/bricolage-grotesque';
+import '../styles/global.css';
+import { checklist, checklistSources } from '../data/checklist';
+import { VERIFIED_ON, VALID_FOR_YEAR } from '../data/calculator';
+
+const verifiedDate = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+// Adresa webu se v PDF ukáže, až bude `site` doplněné v astro.config.mjs.
+const site = Astro.site ? Astro.site.host.replace(/^www\./, '') : null;
+const host = (url: string) => new URL(url).host.replace(/^www\./, '');
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Checklist před sezónou ve Švýcarsku – Waywya</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="/">← Zpět na web</a>
+      <button class="btn" type="button" onclick="window.print()">Vytisknout nebo uložit jako PDF</button>
+    </div>
+
+    <main class="sheet">
+      <header class="top">
+        <span class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#0f2a43"></rect>
+            <path d="M6 23 13 11l4 6 3-4 6 10z" fill="#f4a259"></path>
+          </svg>
+          Waywya
+        </span>
+        <span class="stamp">Ověřeno k {verifiedDate} · čísla platí pro rok {VALID_FOR_YEAR}</span>
+      </header>
+
+      <h1>Checklist před sezónou ve Švýcarsku</h1>
+      <p class="lead">Odškrtni si, co máš hotové. Od podpisu smlouvy po první výplatu.</p>
+
+      {checklist.map((section, i) => (
+        <section class:list={['block', { unverified: section.unverified }]}>
+          <h2><span class="n" aria-hidden="true">{i + 1}</span>{section.title}</h2>
+          {section.intro && <p class="intro">{section.intro}</p>}
+          <ul>
+            {section.items.map((item) => (
+              <li>
+                <span class="box" aria-hidden="true"></span>
+                <span>
+                  <strong>{item.text}</strong>
+                  {item.note && <small>{item.note}</small>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <footer class="foot">
+        <p class="refs">
+          <strong>Zdroje:</strong>{' '}
+          {checklistSources.map((s, i) => (
+            <>{i > 0 && ' · '}<a href={s.url}>{s.label}</a> ({host(s.url)})</>
+          ))}
+        </p>
+        <p>
+          Orientační přehled, ne právní ani daňové poradenství. Waywya není agentura a nebere provize.
+          {site && <> Kalkulačka a články: <strong>{site}</strong></>}
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  @page { size: A4; margin: 13mm 15mm; }
+
+  body { background: var(--bg-alt); }
+  .toolbar {
+    max-width: 210mm; margin: 0 auto; padding: 1rem 1.25rem;
+    display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between;
+  }
+  .toolbar a { font-weight: 600; }
+  .sheet {
+    max-width: 210mm; margin: 0 auto 3rem; background: #fff; padding: clamp(1.25rem, 5vw, 15mm);
+    box-shadow: 0 18px 40px -24px rgba(15, 42, 67, .35);
+    font-size: 10.5pt; line-height: 1.4;
+  }
+
+  .top { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 6mm; }
+  .brand { display: flex; align-items: center; gap: .45rem; font-family: var(--font-display); font-weight: 800; font-size: 13pt; color: var(--navy); letter-spacing: -0.02em; }
+  .brand svg { width: 6.5mm; height: 6.5mm; }
+  .stamp { font-size: 8pt; font-weight: 700; color: var(--accent-text); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 99px; padding: .2rem .7rem; }
+
+  h1 { font-size: 23pt; margin: 0 0 1.5mm; max-width: 16ch; }
+  .lead { font-size: 10.5pt; margin: 0 0 5mm; max-width: none; }
+
+  /* global.css dává každé <section> velké odsazení; tady ho nechceme. */
+  .block { margin-top: 5mm; padding: 0; break-inside: avoid; }
+  h2 { font-size: 13pt; margin: 0 0 1.5mm; display: flex; align-items: center; gap: .5rem; break-after: avoid; }
+  .n {
+    display: inline-grid; place-items: center; width: 6mm; height: 6mm; border-radius: 50%;
+    background: var(--navy); color: #fff; font-size: 9pt; font-weight: 800; letter-spacing: 0; flex: none;
+  }
+  .intro { margin: 0 0 1.5mm; color: var(--muted); font-size: 9pt; break-after: avoid; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 3mm; padding: 2mm 0; border-top: 1px solid var(--line); break-inside: avoid; }
+  li:first-child { border-top: 0; }
+  .box { flex: none; width: 4.4mm; height: 4.4mm; margin-top: .3mm; border: 1.4pt solid var(--navy); border-radius: 1mm; background: #fff; }
+  li strong { display: block; color: var(--navy); font-weight: 650; }
+  li small { display: block; color: var(--muted); font-size: 9pt; line-height: 1.35; margin-top: .3mm; }
+
+  .unverified { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 3mm; padding: 3.5mm 4mm 2mm; margin-top: 6mm; }
+  .unverified .n { background: var(--accent-dark); }
+  .unverified li { border-top-color: var(--warn-line); }
+  .unverified .intro, .unverified li small { color: #4d3206; }
+
+  .foot { margin-top: 5mm; padding-top: 3mm; border-top: 1px solid var(--line); font-size: 7.4pt; line-height: 1.45; color: var(--muted); break-inside: avoid; }
+  .foot p { margin: 0 0 1.5mm; }
+  .foot a { color: inherit; }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>

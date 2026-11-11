@@ -5,11 +5,14 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Stránka se nemá objevit ve vyhledávačích (např. děkovací stránka). */
+  noindex?: boolean;
 }
 
 const {
   title = 'Waywya – sezónní práce ve Švýcarsku bez agentury',
   description = 'Spočítej si, kolik ti ze sezóny ve Švýcarsku zbyde. Ověřené informace se zdroji, kontakty a papírování srozumitelně. Nejsme agentura, nebereme provize.',
+  noindex = false,
 } = Astro.props;
 const year = new Date().getFullYear();
 ---
@@ -21,6 +24,7 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

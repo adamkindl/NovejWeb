@@ -19,6 +19,7 @@ Potřebuješ Node.js 18.20+ (doporučeno 20 nebo novější).
 - `src/components/Calculator.astro` – kalkulačka „kolik ti zbyde" (počítá v prohlížeči)
 - `src/content/articles/` – články v Markdownu (nový soubor = nový článek na `/clanky/...`); v hlavičce zdroje, datum ověření a `status` (`verified` / `review` = zobrazí se jako pracovní verze)
 - `src/pages/zasady-zpracovani-osobnich-udaju.astro` – zásady zpracování osobních údajů (pracovní verze)
+- `src/data/checklist.ts` – obsah PDF checklistu; `src/pages/checklist-tisk.astro` – jeho tisková podoba; `src/pages/dekujeme.astro` – stránka se stažením
 - `src/data/calculator.ts` – sazby a limity kalkulačky se zdrojem a datem; neověřené položky mají `TODO: ověřit`
 - `src/lib/calc.ts` – samotný výpočet
 - `scripts/build-withholding-tax.mjs` – převod tarifů srážkové daně z ESTV do `public/data/qst/`
@@ -31,6 +32,14 @@ Potřebuješ Node.js 18.20+ (doporučeno 20 nebo novější).
 1. Založte účet u MailerLite, Brevo nebo Buttondown a vytvořte formulář.
 2. Zkopírujte `.env.example` jako `.env` a do `PUBLIC_SIGNUP_ACTION` vložte „form action" URL.
 3. Pole se jmenují `email` a `consent`. Pokud služba chce jiné názvy, upravte je v `index.astro`.
+4. Ve službě nastavte přesměrování po přihlášení (po potvrzení e-mailu) na `https://<vaše-doména>/dekujeme`. Tam si člověk checklist stáhne.
+5. Do uvítacího e-mailu dejte odkaz na `https://<vaše-doména>/checklist-waywya.pdf`.
+
+## PDF checklist
+
+- Obsah je v `src/data/checklist.ts`. Platí stejné pravidlo jako všude: jen ověřená fakta, zbytek do sekce „Na co se ještě zeptat".
+- Tisková podoba je stránka `/checklist-tisk`, hotové PDF je `public/checklist-waywya.pdf`.
+- Po změně obsahu PDF přegenerujte: `npm run checklist:pdf` (potřebuje Playwright, návod je v `scripts/build-checklist-pdf.mjs`). Jde to i ručně: otevřít `/checklist-tisk` a dát Tisk → Uložit jako PDF.
 
 ## Tarify srážkové daně
 
@@ -52,5 +61,5 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 - [ ] Napojit formulář (viz výše)
 - [ ] Doplnit skutečný příběh a fotku v sekci „O nás"
 - [ ] Zásady zpracování osobních údajů: doplnit správce, kontakt, e-mailovou službu a hosting; nechat zkontrolovat
-- [ ] PDF checklist (`public/`) a odeslání po přihlášení
+- [ ] V e-mailové službě nastavit přesměrování na `/dekujeme` a uvítací e-mail s odkazem na PDF
 - [ ] Doplnit `site` v `astro.config.mjs`
