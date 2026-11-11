@@ -113,9 +113,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       </fieldset>
       <div class="tiles">
         <label class="tile" style="--i:0">
-          <span class="tile-label">Ubytování</span>
+          <span class="tile-label" id="l-housing">Ubytování</span>
           <span class="tile-value"><input id="c-housing" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
-          <small id="l-housing">srážka za měsíc</small>
+          <small>za měsíc</small>
         </label>
         <label class="tile" style="--i:1">
           <span class="tile-label">Jídlo</span>
@@ -338,7 +338,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     displayCode = converting && !rateMissing ? currency : 'CHF';
     factor = converting && !rateMissing ? (rate as number) : 1;
 
-    $('l-housing').textContent = ownHousing ? 'nájem za měsíc' : 'srážka za měsíc';
+    $('l-housing').textContent = ownHousing ? 'Nájem' : 'Ubytování';
 
     // Srážková daň: vlastní sazba má přednost, jinak tarif A0 vybraného kantonu.
     const cantonCode = $<HTMLSelectElement>('c-canton').value;
@@ -504,7 +504,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     border: 1px solid var(--line);
     border-radius: 22px;
     padding: 1.1rem;
-    box-shadow: 0 18px 40px -24px rgba(15, 42, 67, 0.35);
+    box-shadow: 0 0 0 1px rgba(15, 42, 67, .04), 0 2px 4px rgba(15, 42, 67, .05), 0 12px 24px -8px rgba(15, 42, 67, .12), 0 40px 70px -30px rgba(15, 42, 67, .35);
     scroll-margin-top: 1rem;
   }
   @media (min-width: 600px) { .calc { padding: 1.75rem; } }
@@ -520,6 +520,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     font-style: normal; font-size: .85rem; font-weight: 700; color: var(--muted); pointer-events: none;
   }
   input[type='text'], select {
+    box-shadow: inset 0 1px 2px rgba(15, 42, 67, .08);
     width: 100%; min-height: 46px; padding: .55rem .8rem; font: inherit; font-size: 1rem;
     color: var(--text); background: #fff; border: 1.5px solid var(--field-line); border-radius: 10px;
   }
@@ -529,7 +530,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .main .wide input::placeholder { font-size: 1rem; font-weight: 400; color: #6b7682; }
 
   .result {
-    margin-top: .9rem; background: var(--navy); color: #fff; border-radius: 16px; padding: 1rem 1.1rem;
+    margin-top: .9rem; color: #fff; border-radius: 18px; padding: 1rem 1.1rem;
+    background: radial-gradient(120% 90% at 100% 0%, #1d4670 0%, rgba(29, 70, 112, 0) 55%), var(--navy);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 4px rgba(15, 42, 67, .15), 0 18px 30px -14px rgba(15, 42, 67, .65);
   }
   .result-label { margin: 0; font-size: .85rem; color: #cfdbe8; font-weight: 600; }
   .result-big {
@@ -585,7 +588,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .rozpis .breakdown { margin-top: .4rem; padding-top: 0; border-top: 0; }
 
   .more { margin-top: .9rem; border: 1.5px solid var(--line); border-radius: 18px; padding: 0 1rem; transition: border-color .2s; }
-  .more[open] { padding-bottom: 1rem; border-color: var(--navy); }
+  .more[open] { padding-bottom: 1rem; border-color: var(--navy); box-shadow: 0 14px 30px -18px rgba(15, 42, 67, .35); }
   .more > summary { cursor: pointer; padding: .85rem 0; min-height: 44px; list-style: none; position: relative; padding-right: 1.6rem; }
   .more > summary::-webkit-details-marker { display: none; }
   .more > summary::after { content: ''; position: absolute; right: .2rem; top: 1.25rem; width: .55rem; height: .55rem; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .25s; }
@@ -605,7 +608,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     transition: background .3s, color .3s, transform .2s;
   }
   .tile:focus-within { outline: 3px solid var(--navy-2); outline-offset: 2px; }
-  .tile.filled { background: var(--navy); color: #fff; }
+  .tile { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(15, 42, 67, .08), 0 6px 12px -8px rgba(15, 42, 67, .2); }
+  .tile.filled { background: var(--navy); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 4px rgba(15, 42, 67, .2), 0 14px 22px -10px rgba(15, 42, 67, .65); }
   .tile-label { font-size: .82rem; font-weight: 650; line-height: 1.25; }
   .tile-value { display: flex; align-items: baseline; gap: .3rem; margin-top: auto; padding-top: .35rem; }
   .tile input[type='text'] {
@@ -614,6 +618,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     color: inherit; font-variant-numeric: tabular-nums;
   }
   .tile input[type='text']:focus-visible { outline: none; }
+  .tile input[type='text'] { box-shadow: none; }
   .tile input::placeholder { color: #9aa2ab; }
   .tile-value i { font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); transition: color .3s; }
   .tile small { font-size: .74rem; line-height: 1.3; color: var(--muted); transition: color .3s; }
@@ -632,7 +637,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     background: var(--bg-alt); font-size: .85rem; font-weight: 700; color: var(--navy-2); cursor: pointer;
     transition: background .25s, color .25s;
   }
-  .seg input:checked + span { background: var(--navy); color: #fff; }
+  .seg input:checked + span { background: var(--navy); color: #fff; box-shadow: 0 6px 12px -6px rgba(15, 42, 67, .6); }
   .seg input:focus-visible + span { outline: 3px solid var(--navy-2); outline-offset: 2px; }
 
   .switch { display: flex; align-items: center; gap: .6rem; margin-top: .8rem; font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 32px; cursor: pointer; }
@@ -673,7 +678,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .cur label { position: relative; }
   .cur input { position: absolute; opacity: 0; inset: 0; }
   .cur span { display: grid; place-items: center; min-width: 46px; min-height: 32px; padding: 0 .65rem; border-radius: 99px; font-size: .8rem; font-weight: 700; color: #cfdbe8; cursor: pointer; transition: background .2s, color .2s; }
-  .cur input:checked + span { background: #fff; color: var(--navy); }
+  .cur input:checked + span { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
   .cur input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
   .rate { margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; font-size: .85rem; color: #cfdbe8; }
   .rate[hidden] { display: none; }
