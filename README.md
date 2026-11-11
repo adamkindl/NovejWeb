@@ -17,6 +17,8 @@ Potřebuješ Node.js 18.20+ (doporučeno 20 nebo novější).
 - `PLAN.md` – zadání a plán projektu, `DATA-OVERENO.md` – ověřená data se zdroji
 - `src/pages/index.astro` – úvodní stránka (nový soubor v `src/pages/` = nová stránka)
 - `src/components/Calculator.astro` – kalkulačka „kolik ti zbyde" (počítá v prohlížeči)
+- `src/content/articles/` – články v Markdownu (nový soubor = nový článek na `/clanky/...`); v hlavičce zdroje, datum ověření a `status` (`verified` / `review` = zobrazí se jako pracovní verze)
+- `src/pages/zasady-zpracovani-osobnich-udaju.astro` – zásady zpracování osobních údajů (pracovní verze)
 - `src/data/calculator.ts` – sazby a limity kalkulačky se zdrojem a datem; neověřené položky mají `TODO: ověřit`
 - `src/lib/calc.ts` – samotný výpočet
 - `src/layouts/Base.astro` – společná hlavička, patička a SEO
@@ -36,9 +38,10 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 ## Co zbývá doplnit
 
 - [ ] Ověřit a doplnit do `src/data/calculator.ts`: srážková daň podle kantonů, zdravotní pojištění, BVG, NBU
-- [ ] Napsat stránku „Jak poznat nedůvěryhodnou agenturu" (zatím jen zástupná)
+- [ ] Článek „Jak poznat nedůvěryhodnou agenturu": zkontrolovat právní body proti plnému znění zákonů (viz `DATA-OVERENO.md`) a přepnout na `status: verified`
+- [ ] Další články (cíl 5–8)
 - [ ] Napojit formulář (viz výše)
 - [ ] Doplnit skutečný příběh a fotku v sekci „O nás"
-- [ ] Stránka se zásadami zpracování osobních údajů (GDPR) a odkaz z formuláře
+- [ ] Zásady zpracování osobních údajů: doplnit správce, kontakt, e-mailovou službu a hosting; nechat zkontrolovat
 - [ ] PDF checklist (`public/`) a odeslání po přihlášení
 - [ ] Doplnit `site` v `astro.config.mjs`

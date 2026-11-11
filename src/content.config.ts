@@ -1,0 +1,24 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+// Články. Pravidlo z PLAN.md platí i tady: každé tvrzení má zdroj a datum ověření.
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** Pořadí v přehledu (menší = výš). */
+    order: z.number().default(100),
+    /** Datum, ke kterému jsme obsah ověřili (ISO). */
+    verifiedOn: z.string(),
+    /**
+     * 'verified' = vše doloženo zdroji z DATA-OVERENO.md.
+     * 'review'   = pracovní verze, část tvrzení ještě čeká na kontrolu proti primárnímu zdroji;
+     *              článek se zobrazí s upozorněním.
+     */
+    status: z.enum(['verified', 'review']).default('verified'),
+    sources: z.array(z.object({ label: z.string(), url: z.string().url() })),
+  }),
+});
+
+export const collections = { articles };

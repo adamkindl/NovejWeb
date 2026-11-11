@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Články – Waywya"
+  description="Krátké články o sezónní práci ve Švýcarsku. U každého zdroje a datum ověření."
+>
+  <section class="page">
+    <div class="wrap">
+      <p class="eyebrow">Články</p>
+      <h1>Co je dobré vědět předem</h1>
+      <p class="lead">Krátce a česky. U každého článku najdeš zdroje a datum, kdy jsme ho ověřili.</p>
+      <ul class="article-list">
+        {articles.map((a) => (
+          <li>
+            <a href={`/clanky/${a.id}`}>
+              <h2>{a.data.title}</h2>
+              <p>{a.data.description}</p>
+              {a.data.status === 'review' && <span class="badge soon">pracovní verze</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

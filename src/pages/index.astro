@@ -61,6 +61,10 @@ const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${un
           <p>Odhad, kolik ti po srážkách a nákladech zbyde za celý pobyt.</p>
         </article>
         <article class="card">
+          <h3><a href="/clanky">Články</a> <span class="badge">hotovo</span></h3>
+          <p>Srážky ze mzdy, povolení, pojištění a jak poznat nedůvěryhodnou agenturu.</p>
+        </article>
+        <article class="card">
           <h3>Checklist <span class="badge soon">připravujeme</span></h3>
           <p>Co zařídit před odjezdem a po příjezdu. PDF ti pošleme e-mailem.</p>
         </article>
@@ -146,7 +150,7 @@ const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${un
           <h3>Jak poznat nedůvěryhodnou agenturu</h3>
           <p>Na co si dát pozor, než někomu pošleš peníze nebo doklady.</p>
         </div>
-        <a class="btn" href="/jak-poznat-neduveryhodnou-agenturu">Přečíst</a>
+        <a class="btn" href="/clanky/jak-poznat-neduveryhodnou-agenturu">Přečíst</a>
       </div>
     </div>
   </section>
@@ -176,8 +180,7 @@ const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${un
         <button class="btn" type="submit" disabled={!signupAction}>Poslat checklist</button>
         <label class="consent">
           <input type="checkbox" name="consent" value="yes" required />
-          <!-- TODO: doplnit odkaz na stránku se zásadami zpracování osobních údajů, až bude existovat -->
-          <span>Souhlasím se zpracováním e-mailu, abyste mi mohli poslat checklist a novinky z Waywya. Odhlásit se můžu kdykoli.</span>
+          <span>Souhlasím se zpracováním e-mailu, abyste mi mohli poslat checklist a novinky z Waywya. Odhlásit se můžu kdykoli. <a href="/zasady-zpracovani-osobnich-udaju">Zásady zpracování osobních údajů</a></span>
         </label>
         {!signupAction && <p class="form-note">Formulář zatím není napojený. Doplň PUBLIC_SIGNUP_ACTION v souboru .env.</p>}
       </form>

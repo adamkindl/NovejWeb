@@ -23,5 +23,20 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 - **Česká strana:** daňová rezidence, hlášení pojišťovně, formulář A1 / potvrzení o sociálním pojištění, vyplacení daně v ČR. Nezkoumáno.
 - **Náklady:** ubytování, strava, doprava. Nezkoumáno (ceny se liší regionálně a zaměstnavatel často ubytování nabízí).
 
+## Agentury – nalezeno vyhledáváním, čeká na kontrolu proti primárnímu zdroji
+
+Použito v článku `src/content/articles/jak-poznat-neduveryhodnou-agenturu.md` (má `status: review`, na webu se zobrazuje s upozorněním „Pracovní verze"). Nalezeno 11. 11. 2026 webovým vyhledáváním; plné znění zákonů se z vývojového prostředí nepodařilo otevřít. Než článek přepnete na `status: verified`, přečtěte primární zdroj a doplňte datum.
+
+| Tvrzení | Kde to ověřit |
+|---|---|
+| ČR: při zprostředkování zaměstnání za úhradu nelze úhradu požadovat od fyzické osoby, které je zaměstnání zprostředkováváno | zákon č. 435/2004 Sb., § 58 (e-Sbírka nebo zakonyprolidi.cz); nalezeno na https://www.podnikatel.cz/zakony/zakon-c-435-2004-sb-o-zamestnanosti/f2610214/ |
+| ČR: zákaz neobejde ani poplatek formálně účtovaný za jiné služby (NSS, kulturně výměnný program) | https://sbirka.nssoud.cz/cz/zamestnanost-zprostredkovani-zamestnani-uhrada-za-zprostredkovani-zamestnani-kulturne-vymenny-program.p4092.html |
+| CH: pronájem pracovníků (Personalverleih) ze zahraničí do Švýcarska není dovolen | AVG (SR 823.11) čl. 12 odst. 2 na fedlex.admin.ch; pokyny SECO: https://www.arbeit.swiss/dam/secoalv/en/dokumente/publikationen/arbeitsvermittlung-personalverleih/weisungen-avg/pav_weisungen_avg_d.pdf.download.pdf/pav_weisungen_avg_d.pdf |
+| CH: agentury potřebují povolení (kanton, pro zahraničí navíc SECO); SECO vede s kantony veřejný seznam povolených agentur | https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih |
+
+Ještě chybí:
+- **Nejvyšší poplatky švýcarských agentur uchazečům** (Einschreibegebühr, Vermittlungsprovision). Neoficiální zdroj uvádí max. 45 CHF a 5 % hrubé roční mzdy, ale bez data. Ověřit v GebV-AVG (SR 823.113) na fedlex.admin.ch. Do článku čísla nedávat, dokud nejsou ověřená.
+- **Přesný odkaz na seznam povolených agentur SECO** a **na český seznam agentur práce** (MPSV / Úřad práce), včetně toho, kdo povolení v ČR vydává.
+
 ## Důležité upozornění k tarifům
 Pro rok 2027 se mění tarify srážkové daně (např. nové tarify v Ticinu), takže před spuštěním webu v roce 2027 hodnoty znovu zkontrolovat.
