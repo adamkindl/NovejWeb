@@ -64,6 +64,6 @@ Pravidla:
 
 ## Otevřené otázky
 - Přesná adresa domény (doplnit do `astro.config.mjs`)
-- Barva a logo (zatím provizorní navy + oranžová)
+- Barva a logo (tmavě modrá, tmavě šedá a bílá)
 - Skutečný příběh, jména a fotka pro „O nás"
 - Ověřené sazby pro kalkulačku
