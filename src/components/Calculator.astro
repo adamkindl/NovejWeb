@@ -1,0 +1,292 @@
+---
+import {
+  ahvIvEo,
+  alv,
+  alvCeiling,
+  nbu,
+  withholdingTax,
+  healthInsurance,
+  bvg,
+  cantons,
+  VERIFIED_ON,
+  VALID_FOR_YEAR,
+} from '../data/calculator';
+
+const fmtPct = (n: number) => n.toLocaleString('cs-CZ') + ' %';
+const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+const months = Array.from({ length: 12 }, (_, i) => i + 1);
+---
+
+<form class="calc" id="kalkulacka" aria-labelledby="calc-title" novalidate>
+  <h2 id="calc-title" class="calc-title">Kolik ti zbyde</h2>
+
+  <div class="fields main">
+    <label class="field wide">
+      <span>Hrubá mzda za měsíc</span>
+      <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" /><i>CHF</i></span>
+    </label>
+    <label class="field">
+      <span>Kanton</span>
+      <select id="c-canton">
+        <option value="">Vyber</option>
+        {cantons.map((c) => <option value={c.code}>{c.name}</option>)}
+      </select>
+    </label>
+    <label class="field">
+      <span>Počet měsíců</span>
+      <select id="c-months">
+        {months.map((m) => <option value={m} selected={m === 3}>{m}</option>)}
+      </select>
+    </label>
+  </div>
+
+  <div class="result" aria-live="polite">
+    <p class="result-label" id="r-label">Zbyde ti po odečtení cesty</p>
+    <p class="result-big" id="r-big">— CHF</p>
+    <p class="result-state" id="r-state">Zadej hrubou mzdu a uvidíš výsledek.</p>
+    <dl class="breakdown" id="r-breakdown" hidden>
+      <div><dt>Hrubá mzda za pobyt</dt><dd id="r-gross"></dd></div>
+      <div><dt>AHV/IV/EO ({fmtPct(ahvIvEo.value!)}) <span class="ok">ověřeno</span></dt><dd id="r-ahv"></dd></div>
+      <div><dt>ALV ({fmtPct(alv.value!)}) <span class="ok">ověřeno</span></dt><dd id="r-alv"></dd></div>
+      <div><dt>NBU <span id="r-nbu-pct"></span></dt><dd id="r-nbu"></dd></div>
+      <div><dt>Srážková daň <span id="r-tax-pct"></span></dt><dd id="r-tax"></dd></div>
+      <div class="sum"><dt>Čistý příjem (odhad)</dt><dd id="r-net"></dd></div>
+      <div><dt>Náklady na místě</dt><dd id="r-costs"></dd></div>
+      <div class="sum"><dt>Zbyde ti</dt><dd id="r-left"></dd></div>
+      <div><dt>Cesta tam a zpět</dt><dd id="r-travel"></dd></div>
+    </dl>
+  </div>
+
+  <ul class="warnings" id="r-warnings" aria-label="Na co si dát pozor"></ul>
+
+  <details class="more" open>
+    <summary>Srážky ze mzdy</summary>
+    <div class="fields">
+      <label class="field">
+        <span>Srážková daň</span>
+        <span class="input"><input id="c-tax" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-tax" /><i>%</i></span>
+      </label>
+      <label class="field">
+        <span>NBU (úraz mimo práci)</span>
+        <span class="input"><input id="c-nbu" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-nbu" /><i>%</i></span>
+      </label>
+    </div>
+    <p class="hint" id="h-tax">
+      <strong>Srážková daň:</strong> {withholdingTax.note}
+      {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label}</a>)}
+    </p>
+    <p class="hint" id="h-nbu"><strong>NBU:</strong> {nbu.note}</p>
+  </details>
+
+  <details class="more" open>
+    <summary>Náklady</summary>
+    <fieldset class="seg">
+      <legend>Ubytování</legend>
+      <label><input type="radio" name="housing" value="employer" checked /><span>Zajišťuje zaměstnavatel</span></label>
+      <label><input type="radio" name="housing" value="own" /><span>Vlastní</span></label>
+    </fieldset>
+    <div class="fields">
+      <label class="field">
+        <span id="l-housing">Srážka za ubytování / měsíc</span>
+        <span class="input"><input id="c-housing" type="text" inputmode="decimal" autocomplete="off" /><i>CHF</i></span>
+      </label>
+      <label class="field">
+        <span>Jídlo / měsíc</span>
+        <span class="input"><input id="c-food" type="text" inputmode="decimal" autocomplete="off" /><i>CHF</i></span>
+      </label>
+      <label class="field">
+        <span>Doprava na místě / měsíc</span>
+        <span class="input"><input id="c-transport" type="text" inputmode="decimal" autocomplete="off" /><i>CHF</i></span>
+      </label>
+      <label class="field">
+        <span>Zdravotní pojištění / měsíc</span>
+        <span class="input"><input id="c-health" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-health" /><i>CHF</i></span>
+      </label>
+      <label class="field wide">
+        <span>Cesta tam a zpět (jednorázově)</span>
+        <span class="input"><input id="c-travel" type="text" inputmode="decimal" autocomplete="off" /><i>CHF</i></span>
+      </label>
+    </div>
+    <p class="hint" id="h-health"><strong>Zdravotní pojištění:</strong> {healthInsurance.note}</p>
+    <p class="hint">Ceny ubytování, jídla a dopravy se liší podle regionu. Typické částky zatím ověřené nemáme, proto zadej vlastní.</p>
+  </details>
+
+  <p class="disclaimer">
+    Orientační odhad, ne právní ani daňové poradenství. Sazby AHV/IV/EO a ALV platí pro rok {VALID_FOR_YEAR}
+    a jsou ověřené k {fmtDate(VERIFIED_ON)}. ALV se počítá z části mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.
+    <a href="#zdroje">Odkud čísla bereme</a>
+  </p>
+</form>
+
+<script>
+  import { calculate } from '../lib/calc';
+  import { withholdingTaxA0ByCanton, bvg, PERMIT_FREE_MONTHS } from '../data/calculator';
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('kalkulacka');
+
+  /** Prázdné pole = null (nezadáno), jinak nezáporné číslo. Bere čárku i tečku. */
+  const read = (id: string): number | null => {
+    const raw = $<HTMLInputElement>(id).value.replace(/\s/g, '').replace(',', '.');
+    if (raw === '') return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  };
+
+  const nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
+  const chf = (n: number) => `${nf.format(Math.round(n))} CHF`;
+  const minus = (n: number) => (Math.round(n) === 0 ? chf(0) : `− ${chf(n)}`);
+  const pct = (n: number) => `(${n.toLocaleString('cs-CZ')} %)`;
+
+  function update() {
+    const gross = read('c-gross');
+    const months = Number($<HTMLSelectElement>('c-months').value);
+    const tax = read('c-tax');
+    const nbu = read('c-nbu');
+    const health = read('c-health');
+    const ownHousing = (form.elements.namedItem('housing') as RadioNodeList).value === 'own';
+
+    $('l-housing').textContent = ownHousing ? 'Nájem / měsíc' : 'Srážka za ubytování / měsíc';
+
+    const warnings: string[] = [];
+    if (tax === null) warnings.push('Srážková daň není započítaná. Doplň sazbu podle tarifu svého kantonu, jinak výsledek vychází vyšší, než bude.');
+    if (nbu === null) warnings.push('NBU není započítané. Sazbu najdeš ve smlouvě nebo na výplatní pásce.');
+    if (health === null) warnings.push('Zdravotní pojištění není započítané. Jestli při krátkém pobytu stačí české pojištění, ještě ověřujeme.');
+    warnings.push(`${bvg.label}: ${bvg.note}`);
+    if (months > PERMIT_FREE_MONTHS) warnings.push(`Na práci delší než ${PERMIT_FREE_MONTHS} měsíce potřebuješ povolení L.`);
+
+    const list = $('r-warnings');
+    list.replaceChildren(
+      ...warnings.map((w) => {
+        const li = document.createElement('li');
+        li.textContent = w;
+        return li;
+      }),
+    );
+
+    const breakdown = $('r-breakdown');
+    if (gross === null || gross === 0) {
+      $('r-big').textContent = '— CHF';
+      $('r-state').textContent = 'Zadej hrubou mzdu a uvidíš výsledek.';
+      $('r-state').hidden = false;
+      breakdown.hidden = true;
+      return;
+    }
+
+    const r = calculate({
+      gross,
+      months,
+      taxPct: tax ?? 0,
+      nbuPct: nbu ?? 0,
+      housing: read('c-housing') ?? 0,
+      food: read('c-food') ?? 0,
+      transport: read('c-transport') ?? 0,
+      health: health ?? 0,
+      travel: read('c-travel') ?? 0,
+    });
+
+    const sign = r.leftAfterTravel < 0 ? '− ' : '';
+    $('r-big').textContent = sign + chf(Math.abs(r.leftAfterTravel));
+    $('r-state').textContent = tax === null ? 'Neúplný odhad: chybí srážková daň.' : '';
+    $('r-state').hidden = tax !== null;
+
+    $('r-gross').textContent = chf(r.grossTotal);
+    $('r-ahv').textContent = minus(r.ahvIvEo);
+    $('r-alv').textContent = minus(r.alv);
+    $('r-nbu-pct').textContent = nbu === null ? '(nezadáno)' : pct(nbu);
+    $('r-nbu').textContent = nbu === null ? '?' : minus(r.nbu);
+    $('r-tax-pct').textContent = tax === null ? '(nezadáno)' : pct(tax);
+    $('r-tax').textContent = tax === null ? '?' : minus(r.tax);
+    $('r-net').textContent = chf(r.netTotal);
+    $('r-costs').textContent = minus(r.costsTotal);
+    $('r-left').textContent = chf(r.left);
+    $('r-travel').textContent = minus(r.travel);
+    breakdown.hidden = false;
+  }
+
+  // Až budou v konfiguraci ověřené sazby pro kantony, předvyplní se po výběru kantonu.
+  $('c-canton').addEventListener('change', (e) => {
+    const rate = withholdingTaxA0ByCanton[(e.target as HTMLSelectElement).value];
+    if (rate != null) $<HTMLInputElement>('c-tax').value = rate.toLocaleString('cs-CZ');
+  });
+
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>
+
+<style>
+  .calc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 1.1rem;
+    box-shadow: 0 18px 40px -24px rgba(15, 42, 67, 0.35);
+    scroll-margin-top: 1rem;
+  }
+  @media (min-width: 600px) { .calc { padding: 1.75rem; } }
+  .calc-title { font-size: 1.3rem; margin-bottom: .8rem; }
+
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .field { display: grid; gap: .25rem; align-content: start; min-width: 0; }
+  .field.wide { grid-column: 1 / -1; }
+  .field > span:first-child { font-size: .85rem; font-weight: 600; color: var(--navy); }
+  .input { position: relative; display: block; }
+  .input i {
+    position: absolute; right: .8rem; top: 50%; transform: translateY(-50%);
+    font-style: normal; font-size: .85rem; font-weight: 700; color: var(--muted); pointer-events: none;
+  }
+  input[type='text'], select {
+    width: 100%; min-height: 46px; padding: .55rem .8rem; font: inherit; font-size: 1rem;
+    color: var(--text); background: #fff; border: 1.5px solid #b9b3a5; border-radius: 10px;
+  }
+  .input input { padding-right: 3.1rem; }
+  input[type='text']:focus-visible, select:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 1px; border-color: var(--navy); }
+  .main .wide input { font-size: 1.25rem; font-weight: 700; min-height: 54px; }
+  .main .wide input::placeholder { font-size: 1rem; font-weight: 400; color: #6b7682; }
+
+  .result {
+    margin-top: .9rem; background: var(--navy); color: #fff; border-radius: 16px; padding: 1rem 1.1rem;
+  }
+  .result-label { margin: 0; font-size: .85rem; color: #cfdbe8; font-weight: 600; }
+  .result-big {
+    margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em;
+    font-size: clamp(2.2rem, 9vw, 3.2rem); line-height: 1.1; color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .result-state { margin: .2rem 0 0; font-size: .9rem; color: #fff; }
+  .breakdown { margin: .9rem 0 0; padding-top: .7rem; border-top: 1px solid rgba(255, 255, 255, .2); font-size: .92rem; }
+  .breakdown div { display: flex; justify-content: space-between; gap: 1rem; padding: .18rem 0; }
+  .breakdown dt { color: #cfdbe8; }
+  .breakdown dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .breakdown .sum { font-weight: 700; border-top: 1px solid rgba(255, 255, 255, .2); margin-top: .3rem; padding-top: .45rem; }
+  .breakdown .sum dt { color: #fff; }
+  .ok { font-size: .7rem; font-weight: 700; background: rgba(255, 255, 255, .16); border-radius: 99px; padding: .05rem .45rem; margin-left: .2rem; white-space: nowrap; }
+
+  .warnings {
+    list-style: none; margin: .9rem 0 0; padding: .8rem 1rem; background: var(--warn-bg);
+    border: 1px solid var(--warn-line); border-radius: 12px; font-size: .88rem; color: #4d3206;
+    display: grid; gap: .45rem;
+  }
+  .warnings :global(li) { padding-left: 1.3rem; position: relative; }
+  .warnings :global(li)::before { content: '!'; position: absolute; left: 0; top: .15em; width: 1rem; height: 1rem; line-height: 1rem; text-align: center; border-radius: 50%; background: var(--accent-dark); color: #fff; font-weight: 800; font-size: .7rem; }
+
+  .more { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+  .more summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--navy); margin-bottom: .7rem; }
+  .hint { font-size: .84rem; color: var(--muted); margin: .7rem 0 0; }
+  .hint a { margin-left: .25rem; }
+
+  .seg { border: 0; padding: 0; margin: 0 0 .7rem; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .seg legend { font-size: .85rem; font-weight: 600; color: var(--navy); padding: 0; margin-bottom: .25rem; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; }
+  .seg span {
+    display: grid; place-items: center; text-align: center; min-height: 46px; padding: .4rem .6rem;
+    border: 1.5px solid #b9b3a5; border-radius: 10px; font-size: .92rem; font-weight: 600; cursor: pointer;
+  }
+  .seg input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .seg input:focus-visible + span { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+
+  .disclaimer { font-size: .8rem; color: var(--muted); margin: 1rem 0 0; }
+</style>

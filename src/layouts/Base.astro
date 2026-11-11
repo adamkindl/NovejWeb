@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Waywya – sezónní práce ve Švýcarsku bez agentury',
+  description = 'Spočítej si, kolik ti ze sezóny ve Švýcarsku zbyde. Ověřené informace se zdroji, kontakty a papírování srozumitelně. Nejsme agentura, nebereme provize.',
+} = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#obsah">Přeskočit na obsah</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Waywya – úvodní stránka">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#0f2a43"></rect>
+            <path d="M6 23 13 11l4 6 3-4 6 10z" fill="#f4a259"></path>
+          </svg>
+          Waywya
+        </a>
+        <nav aria-label="Hlavní navigace">
+          <a href="/#kalkulacka">Kalkulačka</a>
+          <a class="hide-sm" href="/#zdroje">Zdroje</a>
+          <a class="hide-sm" href="/#o-nas">O nás</a>
+          <a href="/#checklist">Checklist</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="obsah">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {year} Waywya. Nejsme agentura a nebereme provize.</span>
+        <span>Informace jsou orientační, nejde o právní ani daňové poradenství.</span>
+      </div>
+    </footer>
+  </body>
+</html>
