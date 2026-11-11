@@ -67,5 +67,35 @@ const year = new Date().getFullYear();
         <span>Informace jsou orientační, nejde o právní ani daňové poradenství.</span>
       </div>
     </footer>
+
+    <script is:inline>
+      // Jemné nabíhání bloků při scrollování. Bez JavaScriptu nebo s vypnutými
+      // animacemi v systému je všechno vidět hned (třídu reveal-on přidává jen tenhle skript).
+      (() => {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const targets = document.querySelectorAll(
+          '.grid > *, .sources > *, .callout, .about > *, .cta-grid > *, .article-list > li',
+        );
+        if (!targets.length) return;
+        document.documentElement.classList.add('reveal-on');
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        targets.forEach((el) => {
+          // Sousední bloky nabíhají těsně po sobě.
+          const index = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+          el.style.setProperty('--i', String(Math.min(index, 4)));
+          el.setAttribute('data-reveal', '');
+          observer.observe(el);
+        });
+      })();
+    </script>
   </body>
 </html>

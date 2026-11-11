@@ -213,3 +213,37 @@ p { margin: 0 0 1rem; }
 .article-list p { color: var(--muted); margin: 0; }
 .article-list .badge { margin: .6rem 0 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; flex-basis: 100%; }
+
+/* ---------- Animace ---------- */
+
+/* Logo se při načtení stránky nakreslí. */
+.site-header .logo svg path {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: logo-draw .9s .25s cubic-bezier(.6, 0, .2, 1) forwards;
+}
+@keyframes logo-draw { to { stroke-dashoffset: 0; } }
+
+/* Bloky nabíhají při scrollování (viz skript v Base.astro). */
+.reveal-on [data-reveal] {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Drobné reakce na dotyk a najetí myší. */
+.btn { transition: background-color .15s ease, transform .15s ease; }
+.btn:active:not([disabled]) { transform: scale(.97); }
+.article-list a { transition: border-color .15s ease, transform .2s ease; }
+.article-list a:hover { transform: translateY(-2px); }
+
+/* Kdo má v systému vypnuté animace, nedostane žádnou. Při tisku taky ne. */
+@media (prefers-reduced-motion: reduce) {
+  .site-header .logo svg path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .btn, .article-list a { transition: none; }
+  .btn:active:not([disabled]), .article-list a:hover { transform: none; }
+}
+@media print {
+  .reveal-on [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .site-header .logo svg path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+}

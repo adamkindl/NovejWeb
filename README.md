@@ -41,6 +41,12 @@ Potřebuješ Node.js 18.20+ (doporučeno 20 nebo novější).
 - Tisková podoba je stránka `/checklist-tisk`, hotové PDF je `public/checklist-waywya.pdf`.
 - Po změně obsahu PDF přegenerujte: `npm run checklist:pdf` (potřebuje Playwright, návod je v `scripts/build-checklist-pdf.mjs`). Jde to i ručně: otevřít `/checklist-tisk` a dát Tisk → Uložit jako PDF.
 
+## Animace
+
+- Kalkulačka: výsledek se plynule přepočítá a pruh „Kam jde hrubá mzda" mění šířky dílů (`src/components/Calculator.astro`).
+- Bloky na stránkách nabíhají při scrollování a logo se při načtení nakreslí (`src/layouts/Base.astro` a konec `src/styles/global.css`).
+- Kdo má v systému vypnuté animace, nedostane žádnou. Bez JavaScriptu je obsah vidět normálně.
+
 ## Tarify srážkové daně
 
 Kalkulačka počítá srážkovou daň z oficiálních tarifů ESTV (tarif A0). Soubory pro kantony jsou v `public/data/qst/<rok>/`. Tarify se mění každý rok. Aktualizace:

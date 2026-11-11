@@ -40,10 +40,27 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     </label>
   </div>
 
-  <div class="result" aria-live="polite">
+  <div class="result">
     <p class="result-label" id="r-label">Zbyde ti po odečtení cesty</p>
-    <p class="result-big" id="r-big">— CHF</p>
+    <!-- Číslo se při změně plynule přepočítá; čtečkám obrazovky jde jen výsledná hodnota níže. -->
+    <p class="result-big" id="r-big" aria-hidden="true">— CHF</p>
+    <p class="sr-only" id="r-sr" aria-live="polite"></p>
     <p class="result-state" id="r-state">Zadej hrubou mzdu a uvidíš výsledek.</p>
+
+    <div class="split" id="r-split" hidden>
+      <p class="split-title">Kam jde hrubá mzda</p>
+      <div class="split-bar" id="s-bar" role="img" aria-label="">
+        <span class="part part-ded" id="s-ded"></span>
+        <span class="part part-cost" id="s-cost"></span>
+        <span class="part part-left" id="s-left"></span>
+      </div>
+      <ul class="split-legend">
+        <li><i class="sw part-ded" aria-hidden="true"></i><span>Srážky ze mzdy</span><b id="l-ded"></b></li>
+        <li><i class="sw part-cost" aria-hidden="true"></i><span>Náklady a cesta</span><b id="l-cost"></b></li>
+        <li><i class="sw part-left" aria-hidden="true"></i><span>Zbyde ti</span><b id="l-left"></b></li>
+      </ul>
+    </div>
+
     <dl class="breakdown" id="r-breakdown" hidden>
       <div><dt>Hrubá mzda za pobyt</dt><dd id="r-gross"></dd></div>
       <div><dt>AHV/IV/EO ({fmtPct(ahvIvEo.value!)}) <span class="ok">ověřeno</span></dt><dd id="r-ahv"></dd></div>
@@ -151,6 +168,66 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   const chf = (n: number) => `${nf.format(Math.round(n))} CHF`;
   const minus = (n: number) => (Math.round(n) === 0 ? chf(0) : `− ${chf(n)}`);
   const pct = (n: number) => `(${n.toLocaleString('cs-CZ')} %)`;
+  const signed = (n: number) => (Math.round(n) < 0 ? '− ' : '') + chf(Math.abs(n));
+
+  // ---------- Animace ----------
+  // Kdo má v systému vypnuté animace, dostane hodnoty hned.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const big = $('r-big');
+  let shown = 0;
+  let frame = 0;
+
+  /** Plynule „dopočítá" velké číslo z aktuální hodnoty na novou. */
+  function animateBig(target: number) {
+    cancelAnimationFrame(frame);
+    if (reduceMotion.matches) {
+      shown = target;
+      big.textContent = signed(shown);
+      return;
+    }
+    const from = shown;
+    const start = performance.now();
+    const duration = 450;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      shown = from + (target - from) * eased;
+      big.textContent = signed(shown);
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  /** Pruh „kam jde hrubá mzda": šířky dílů se mění plynule přes CSS. */
+  function updateSplit(gross: number, deductions: number, costs: number, left: number) {
+    // Když náklady přesáhnou čistý příjem, nezbyde nic a díl nákladů zabere zbytek pruhu.
+    const parts: [string, string, string, number, number][] = [
+      ['s-ded', 'l-ded', 'Srážky ze mzdy', deductions, deductions],
+      ['s-cost', 'l-cost', 'Náklady a cesta', costs, Math.min(costs, gross - deductions)],
+      ['s-left', 'l-left', 'Zbyde ti', left, Math.max(left, 0)],
+    ];
+    // Podíly v celých procentech, které dají dohromady 100 (zbytek po zaokrouhlení dolů
+    // dostanou díly s největší desetinnou částí). Při záporném výsledku podíly neukazujeme.
+    const exact = parts.map((part) => (part[3] / gross) * 100);
+    const shares = exact.map(Math.floor);
+    const order = exact.map((value, i) => [value - Math.floor(value), i]).sort((a, b) => b[0] - a[0]);
+    const missing = 100 - shares.reduce((a, b) => a + b, 0);
+    for (let k = 0; k < missing && k < order.length; k++) shares[order[k][1]]++;
+    const showShares = left >= 0;
+
+    const names: string[] = [];
+    for (const [i, [segId, labelId, name, amount, width]] of parts.entries()) {
+      const seg = $(segId);
+      const text = showShares ? `${chf(amount)} · ${shares[i]} %` : signed(amount);
+      seg.hidden = width <= 0;
+      seg.style.flexGrow = String(width / gross);
+      seg.title = `${name}: ${text}`;
+      $(labelId).textContent = text;
+      names.push(`${name} ${text}`);
+    }
+    $('s-bar').setAttribute('aria-label', `Kam jde hrubá mzda: ${names.join(', ')}.`);
+    $('r-split').hidden = false;
+  }
 
   function update() {
     const gross = read('c-gross');
@@ -207,9 +284,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
     const breakdown = $('r-breakdown');
     if (gross === null || gross === 0) {
-      $('r-big').textContent = '— CHF';
+      cancelAnimationFrame(frame);
+      shown = 0;
+      big.textContent = '— CHF';
+      $('r-sr').textContent = '';
       $('r-state').textContent = 'Zadej hrubou mzdu a uvidíš výsledek.';
       $('r-state').hidden = false;
+      $('r-split').hidden = true;
       breakdown.hidden = true;
       return;
     }
@@ -227,8 +308,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       travel: read('c-travel') ?? 0,
     });
 
-    const sign = r.leftAfterTravel < 0 ? '− ' : '';
-    $('r-big').textContent = sign + chf(Math.abs(r.leftAfterTravel));
+    animateBig(r.leftAfterTravel);
+    $('r-sr').textContent = `Zbyde ti po odečtení cesty ${signed(r.leftAfterTravel)}.`;
+    updateSplit(r.grossTotal, r.grossTotal - r.netTotal, r.costsTotal + r.travel, r.leftAfterTravel);
     $('r-state').textContent = tax === null ? 'Neúplný odhad: chybí srážková daň. Vyber kanton.' : '';
     $('r-state').hidden = tax !== null;
 
@@ -311,9 +393,29 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .result-big {
     margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em;
     font-size: clamp(2.2rem, 9vw, 3.2rem); line-height: 1.1; color: var(--accent);
-    font-variant-numeric: tabular-nums;
   }
   .result-state { margin: .2rem 0 0; font-size: .9rem; color: #fff; }
+  /* Pruh „kam jde hrubá mzda". Barvy dílů jsou ověřené na rozlišitelnost i při poruchách barvocitu. */
+  .split { margin-top: .9rem; padding-top: .8rem; border-top: 1px solid rgba(255, 255, 255, .2); }
+  .split[hidden] { display: none; }
+  .split-title { margin: 0 0 .5rem; font-size: .85rem; font-weight: 600; color: #cfdbe8; }
+  .split-bar { display: flex; gap: 2px; height: 8px; transform-origin: left center; animation: split-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+  .part { flex: 0 1 0%; min-width: 0; border-radius: 99px; transition: flex-grow .5s cubic-bezier(.2, .7, .2, 1); }
+  .part[hidden] { display: none; }
+  .part-ded { background: #4a86d8; }
+  .part-cost { background: #27ab84; }
+  .part-left { background: #d27c28; }
+  .split-legend { list-style: none; margin: .6rem 0 0; padding: 0; font-size: .92rem; }
+  .split-legend li { display: flex; align-items: center; gap: .5rem; padding: .18rem 0; }
+  .split-legend span { flex: 1; color: #cfdbe8; }
+  .split-legend b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sw { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+  @keyframes split-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .split-bar { animation: none; }
+    .part { transition: none; }
+  }
+
   .breakdown { margin: .9rem 0 0; padding-top: .7rem; border-top: 1px solid rgba(255, 255, 255, .2); font-size: .92rem; }
   .breakdown div { display: flex; justify-content: space-between; gap: 1rem; padding: .18rem 0; }
   .breakdown dt { color: #cfdbe8; }
