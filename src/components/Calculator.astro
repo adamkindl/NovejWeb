@@ -119,12 +119,14 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         </label>
         <label class="tile" style="--i:1">
           <span class="tile-label">Jídlo</span>
-          <span class="tile-value"><input id="c-food" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF/měs.</i></span>
+          <span class="tile-value"><input id="c-food" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
+          <small>za měsíc</small>
           
         </label>
         <label class="tile" style="--i:2">
           <span class="tile-label">Doprava na místě</span>
-          <span class="tile-value"><input id="c-transport" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF/měs.</i></span>
+          <span class="tile-value"><input id="c-transport" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
+          <small>za měsíc</small>
           
         </label>
         <label class="tile" style="--i:3">
@@ -140,7 +142,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <div class="tiles">
         <label class="tile" style="--i:0">
           <span class="tile-label">Zdravotní pojištění</span>
-          <span class="tile-value"><input id="c-health" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="h-health" /><i>CHF/měs.</i></span>
+          <span class="tile-value"><input id="c-health" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="h-health" /><i>CHF</i></span>
+          <small>za měsíc</small>
           
         </label>
         <label class="tile" style="--i:1">
