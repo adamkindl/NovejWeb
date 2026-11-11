@@ -18,7 +18,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 ---
 
 <form class="calc" id="kalkulacka" aria-labelledby="calc-title" novalidate>
-  <h2 id="calc-title" class="calc-title">Kolik ti zbyde</h2>
+  <h2 id="calc-title" class="sr-only">Kalkulačka: kolik ti zbyde</h2>
 
   <div class="fields main">
     <label class="field wide">
@@ -42,7 +42,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   <div class="result">
     <div class="result-head">
-      <p class="result-label" id="r-label">Zbyde ti po odečtení cesty</p>
+      <p class="result-label" id="r-label">Zbyde ti</p>
       <fieldset class="cur" aria-label="Měna výsledku">
         <label><input type="radio" name="currency" value="CHF" checked /><span>CHF</span></label>
         <label><input type="radio" name="currency" value="EUR" /><span>EUR</span></label>
@@ -57,14 +57,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <span class="rate-input"><input id="c-rate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-rate" /><i id="rate-cur">CZK</i></span>
       <p id="h-rate">
         <span id="h-rate-auto" hidden></span>
-        <span id="h-rate-manual" hidden>Kurz se nepodařilo načíst, zadej ho ručně. Najdeš ho v <a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/" target="_blank" rel="noopener">lístku ČNB</a> nebo u své banky.</span>
-        Mzdu a náklady zadáváš v CHF.
+        <span id="h-rate-manual" hidden>Kurz se nenačetl, zadej ho ručně (<a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/" target="_blank" rel="noopener">ČNB</a>).</span>
+        Částky zadávej v CHF.
       </p>
     </div>
     <p class="result-state" id="r-state">Zadej hrubou mzdu a uvidíš výsledek.</p>
 
     <div class="split" id="r-split" hidden>
-      <p class="split-title">Kam jde hrubá mzda</p>
       <div class="split-bar" id="s-bar" role="img" aria-label="">
         <span class="part part-ded" id="s-ded"></span>
         <span class="part part-cost" id="s-cost"></span>
@@ -103,7 +102,6 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   <details class="more" id="more">
     <summary>
       <span class="sum-main">Upřesnit výpočet <b class="count" id="more-count" hidden></b></span>
-      <small>náklady, NBU, zdravotní pojištění</small>
     </summary>
 
     <div class="group">
@@ -121,13 +119,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         </label>
         <label class="tile" style="--i:1">
           <span class="tile-label">Jídlo</span>
-          <span class="tile-value"><input id="c-food" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
-          <small>za měsíc</small>
+          <span class="tile-value"><input id="c-food" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF/měs.</i></span>
+          
         </label>
         <label class="tile" style="--i:2">
           <span class="tile-label">Doprava na místě</span>
-          <span class="tile-value"><input id="c-transport" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
-          <small>za měsíc</small>
+          <span class="tile-value"><input id="c-transport" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF/měs.</i></span>
+          
         </label>
         <label class="tile" style="--i:3">
           <span class="tile-label">Cesta tam a zpět</span>
@@ -142,20 +140,20 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <div class="tiles">
         <label class="tile" style="--i:0">
           <span class="tile-label">Zdravotní pojištění</span>
-          <span class="tile-value"><input id="c-health" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="h-health" /><i>CHF</i></span>
-          <small>za měsíc</small>
+          <span class="tile-value"><input id="c-health" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="h-health" /><i>CHF/měs.</i></span>
+          
         </label>
         <label class="tile" style="--i:1">
           <span class="tile-label">NBU</span>
           <span class="tile-value"><input id="c-nbu" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="h-nbu" /><i>%</i></span>
-          <small>úraz mimo práci, z hrubé mzdy</small>
+          <small>úraz mimo práci</small>
         </label>
       </div>
       <label class="switch" id="church-wrap" hidden>
         <input type="checkbox" id="c-church" />
         <span>Počítat tarif s církevní daní</span>
       </label>
-      <p class="hint" id="h-tax"><span id="tax-info">Vyber kanton a spočítáme srážkovou daň podle oficiálního tarifu.</span></p>
+      <p class="hint" id="h-tax"><span id="tax-info">Srážkovou daň spočítáme podle kantonu.</span></p>
       <details class="adv">
         <summary>Mám vlastní sazbu srážkové daně</summary>
         <label class="field">
@@ -173,7 +171,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   </details>
 
   <details class="notes">
-    <summary>Poznámky ke zdrojům a k tomu, co nepočítáme</summary>
+    <summary>Poznámky a zdroje</summary>
     <p><strong>Srážková daň:</strong> {withholdingTax.note}
       {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label}</a>)}
     </p>
@@ -185,8 +183,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   </details>
 
   <p class="disclaimer">
-    Orientační odhad, ne právní ani daňové poradenství. Sazby a tarify platí pro rok {VALID_FOR_YEAR}, ověřeno k {fmtDate(VERIFIED_ON)}. Přepočet na jinou měnu je jen orientační. Používáme referenční kurz Evropské centrální banky z posledního pracovního dne, který můžeš přepsat.
-    <a href="#zdroje">Odkud čísla bereme</a>
+    Orientační odhad, ne poradenství. Sazby platí pro rok {VALID_FOR_YEAR}, ověřeno k {fmtDate(VERIFIED_ON)}.
+    <a href="#zdroje">Zdroje</a>
   </p>
 </form>
 
@@ -330,7 +328,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('h-rate-manual').hidden = !(converting && rates === null);
     if (rates) {
       const date = new Date(rates.date).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
-      $('h-rate-auto').textContent = rateEdited ? 'Počítáš s vlastním kurzem.' : `Kurz ECB z ${date}, můžeš ho přepsat.`;
+      $('h-rate-auto').textContent = rateEdited ? 'Vlastní kurz.' : `Kurz ECB z ${date}.`;
     }
 
     const rateMissing = converting && (rate === null || rate <= 0);
@@ -355,14 +353,12 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const taxInput = $<HTMLInputElement>('c-tax');
     taxInput.placeholder = tariffRate !== null ? `${tariffRate.toLocaleString('cs-CZ')} (tarif)` : '';
 
-    let taxInfo = 'Vyber kanton a spočítáme ji podle oficiálního tarifu.';
-    if (manualTax !== null) taxInfo = 'Počítáme s tvou vlastní sazbou. Když pole smažeš, použije se tarif kantonu.';
-    else if (cantonCode && data === undefined) taxInfo = 'Načítám tarif kantonu…';
-    else if (cantonCode && data === null) taxInfo = 'Tarif kantonu se nepodařilo načíst. Zkus to znovu, nebo zadej sazbu ručně.';
+    let taxInfo = 'Srážkovou daň spočítáme podle kantonu.';
+    if (manualTax !== null) taxInfo = 'Počítáš s vlastní sazbou.';
+    else if (cantonCode && data === undefined) taxInfo = 'Načítám tarif…';
+    else if (cantonCode && data === null) taxInfo = 'Tarif se nenačetl. Zkus to znovu nebo zadej sazbu ručně.';
     else if (tariff) {
-      const church = tariffCode === 'A0Y' ? 's církevní daní' : 'bez církevní daně';
-      const only = hasBoth ? '' : ` Kanton má pro A0 jen tarif ${church}.`;
-      taxInfo = `Tarif ${tariffCode} kantonu ${cantonName} pro rok ${withholdingTax.year} (${church}).${only}`;
+      taxInfo = `Tarif ${tariffCode}, ${cantonName} ${withholdingTax.year}.`;
     }
     $('tax-info').textContent = taxInfo;
 
@@ -384,11 +380,11 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     if (nbu === null) missing.push('NBU');
     if (health === null) missing.push('zdravotní pojištění');
     missing.push('BVG');
-    $('r-missing-text').textContent = `Nezapočítáno: ${missing.join(', ')}.`;
+    $('r-missing-text').textContent = `Chybí: ${missing.join(', ')}.`;
     $('open-more').hidden = nbu !== null && health !== null;
 
     const warnings: string[] = [];
-    if (months > PERMIT_FREE_MONTHS) warnings.push(`Na práci delší než ${PERMIT_FREE_MONTHS} měsíce potřebuješ povolení L.`);
+    if (months > PERMIT_FREE_MONTHS) warnings.push(`Nad ${PERMIT_FREE_MONTHS} měsíce potřebuješ povolení L.`);
     const list = $('r-warnings');
     list.hidden = warnings.length === 0;
     list.replaceChildren(
@@ -433,9 +429,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('more-live').hidden = false;
     updateSplit(r.grossTotal, r.grossTotal - r.netTotal, r.costsTotal + r.travel, r.leftAfterTravel);
     const stateText = tax === null
-      ? 'Neúplný odhad: chybí srážková daň. Vyber kanton.'
+      ? 'Vyber kanton, ať se spočítá srážková daň.'
       : rateMissing
-        ? (rates === undefined ? 'Načítám kurz, do té doby ukazujeme franky.' : `Zadej kurz CHF → ${currency}, do té doby ukazujeme franky.`)
+        ? (rates === undefined ? 'Načítám kurz…' : `Zadej kurz CHF → ${currency}.`)
         : '';
     $('r-state').textContent = stateText;
     $('r-state').hidden = stateText === '';
