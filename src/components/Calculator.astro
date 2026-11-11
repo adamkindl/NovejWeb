@@ -38,6 +38,22 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         {months.map((m) => <option value={m} selected={m === 3}>{m}</option>)}
       </select>
     </label>
+    <label class="field">
+      <span>Výsledek zobrazit v</span>
+      <select id="c-currency">
+        <option value="CHF" selected>CHF (franky)</option>
+        <option value="EUR">EUR (eura)</option>
+        <option value="CZK">CZK (koruny)</option>
+      </select>
+    </label>
+    <label class="field" id="rate-wrap" hidden>
+      <span id="l-rate">Kurz: 1 CHF =</span>
+      <span class="input"><input id="c-rate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-rate" /><i id="rate-cur">CZK</i></span>
+    </label>
+    <p class="hint wide-hint" id="h-rate" hidden>
+      Mzdu a náklady zadáváš vždy v CHF, výsledek přepočítáme tvým kurzem. Aktuální kurz najdeš u své banky nebo v
+      <a href="https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/" target="_blank" rel="noopener">kurzovním lístku ČNB</a>.
+    </p>
   </div>
 
   <div class="result">
@@ -151,7 +167,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   </details>
 
   <p class="disclaimer">
-    Orientační odhad, ne právní ani daňové poradenství. Sazby a tarify platí pro rok {VALID_FOR_YEAR}, ověřeno k {fmtDate(VERIFIED_ON)}.
+    Orientační odhad, ne právní ani daňové poradenství. Sazby a tarify platí pro rok {VALID_FOR_YEAR}, ověřeno k {fmtDate(VERIFIED_ON)}. Přepočet na jinou měnu je jen orientační, podle kurzu, který zadáš.
     <a href="#zdroje">Odkud čísla bereme</a>
   </p>
 </form>
@@ -181,10 +197,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   };
 
   const nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
-  const chf = (n: number) => `${nf.format(Math.round(n))} CHF`;
-  const minus = (n: number) => (Math.round(n) === 0 ? chf(0) : `− ${chf(n)}`);
+  // Počítá se vždy v CHF. Při zobrazení v jiné měně se částky vynásobí kurzem zadaným uživatelem.
+  let displayCode = 'CHF';
+  let factor = 1;
+  const money = (n: number) => `${nf.format(Math.round(n * factor))} ${displayCode}`;
+  const minus = (n: number) => (Math.round(n * factor) === 0 ? money(0) : `− ${money(n)}`);
   const pct = (n: number) => `(${n.toLocaleString('cs-CZ')} %)`;
-  const signed = (n: number) => (Math.round(n) < 0 ? '− ' : '') + chf(Math.abs(n));
+  const signed = (n: number) => (Math.round(n * factor) < 0 ? '− ' : '') + money(Math.abs(n));
 
   // ---------- Animace ----------
   // Kdo má v systému vypnuté animace, dostane hodnoty hned.
@@ -234,7 +253,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const names: string[] = [];
     for (const [i, [segId, labelId, name, amount, width]] of parts.entries()) {
       const seg = $(segId);
-      const text = showShares ? `${chf(amount)} · ${shares[i]} %` : signed(amount);
+      const text = showShares ? `${money(amount)} · ${shares[i]} %` : signed(amount);
       seg.hidden = width <= 0;
       seg.style.flexGrow = String(width / gross);
       seg.title = `${name}: ${text}`;
@@ -252,6 +271,17 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const nbu = read('c-nbu');
     const health = read('c-health');
     const ownHousing = (form.elements.namedItem('housing') as RadioNodeList).value === 'own';
+
+    // Měna zobrazení: bez zadaného kurzu zůstáváme u CHF.
+    const currency = $<HTMLSelectElement>('c-currency').value;
+    const rate = read('c-rate');
+    const converting = currency !== 'CHF';
+    $('rate-wrap').hidden = !converting;
+    $('h-rate').hidden = !converting;
+    $('rate-cur').textContent = currency;
+    const rateMissing = converting && (rate === null || rate <= 0);
+    displayCode = converting && !rateMissing ? currency : 'CHF';
+    factor = converting && !rateMissing ? (rate as number) : 1;
 
     $('l-housing').textContent = ownHousing ? 'Nájem / měsíc' : 'Srážka za ubytování / měsíc';
 
@@ -333,19 +363,22 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     animateBig(r.leftAfterTravel);
     $('r-sr').textContent = `Zbyde ti po odečtení cesty ${signed(r.leftAfterTravel)}.`;
     updateSplit(r.grossTotal, r.grossTotal - r.netTotal, r.costsTotal + r.travel, r.leftAfterTravel);
-    $('r-state').textContent = tax === null ? 'Neúplný odhad: chybí srážková daň. Vyber kanton.' : '';
-    $('r-state').hidden = tax !== null;
+    const stateText = tax === null
+      ? 'Neúplný odhad: chybí srážková daň. Vyber kanton.'
+      : rateMissing ? `Zadej kurz CHF → ${currency}, do té doby ukazujeme franky.` : '';
+    $('r-state').textContent = stateText;
+    $('r-state').hidden = stateText === '';
 
-    $('r-gross').textContent = chf(r.grossTotal);
+    $('r-gross').textContent = money(r.grossTotal);
     $('r-ahv').textContent = minus(r.ahvIvEo);
     $('r-alv').textContent = minus(r.alv);
     $('r-nbu-pct').textContent = nbu === null ? '(nezadáno)' : pct(nbu);
     $('r-nbu').textContent = nbu === null ? '?' : minus(r.nbu);
     $('r-tax-pct').textContent = tax === null ? '(nezadáno)' : manualTax === null ? `(${tax.toLocaleString('cs-CZ')} %, tarif ${tariffCode})` : pct(tax);
     $('r-tax').textContent = tax === null ? '?' : minus(r.tax);
-    $('r-net').textContent = chf(r.netTotal);
+    $('r-net').textContent = money(r.netTotal);
     $('r-costs').textContent = minus(r.costsTotal);
-    $('r-left').textContent = chf(r.left);
+    $('r-left').textContent = money(r.left);
     $('r-travel').textContent = minus(r.travel);
     $('r-missing').hidden = false;
     breakdown.hidden = false;
@@ -499,6 +532,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
   .seg input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
   .seg input:focus-visible + span { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+
+  .wide-hint { grid-column: 1 / -1; margin: 0; }
+  .field[hidden], .wide-hint[hidden] { display: none; }
 
   .disclaimer { font-size: .8rem; color: var(--muted); margin: 1rem 0 0; }
 </style>
