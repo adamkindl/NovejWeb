@@ -1,6 +1,6 @@
 ---
 title: Co se ti strhne z hrubé mzdy
-description: Sociální pojištění, pojištění v nezaměstnanosti a úraz mimo práci. Které srážky známe přesně a které ještě ověřujeme.
+description: Sociální pojištění, pojištění v nezaměstnanosti, úraz mimo práci a srážková daň. Které srážky známe přesně a které ještě ověřujeme.
 order: 1
 verifiedOn: "2026-11-11"
 sources:
@@ -8,6 +8,8 @@ sources:
     url: https://sozialversicherungen.admin.ch/de/d/6877/download
   - label: ahv-iv.ch – Merkblatt 2.08 (ALV)
     url: https://www.ahv-iv.ch/p/2.08.d
+  - label: ESTV – tarify srážkové daně 2026
+    url: https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme
   - label: Beobachter – úrazové pojištění
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
@@ -32,11 +34,18 @@ Ve smlouvě máš hrubou mzdu. Na účet ti přijde míň. Tady je, co z ní zam
 - **Úraz v práci (BU)** platí zaměstnavatel. Ze mzdy se ti neodečítá.
 - **Úraz mimo práci (NBU)** se ti ze mzdy strhává. Povinné je, pokud u jednoho zaměstnavatele pracuješ průměrně aspoň 8 hodin týdně. Kolik to dělá, závisí na odvětví a pojišťovně zaměstnavatele. Sazbu najdeš ve smlouvě nebo na výplatní pásce.
 
+## Srážková daň
+
+Srážková daň (*Quellensteuer*) se ti strhává rovnou z výplaty. Sazba závisí na **kantonu** a na **výši měsíční hrubé mzdy**. Záleží taky na rodinné situaci. Pro svobodného bez dětí platí tarif A0.
+
+**Příklad:** v kantonu Curych je v roce 2026 při hrubé mzdě 4 500 CHF měsíčně sazba tarifu A0 bez církevní daně 4,87 %. To je asi 219 CHF měsíčně.
+
+Sazby pro všech 26 kantonů bereme přímo z tarifních souborů federální daňové správy (ESTV). [Kalkulačka](/#kalkulacka) ti po výběru kantonu spočítá daň sama.
+
 ## Co ještě ověřujeme
 
 Tyhle položky se tě můžou týkat taky, ale přesná čísla zatím nemáme z oficiálních zdrojů. Proto je tu neuvádíme.
 
-- **Srážková daň (Quellensteuer).** Sazba závisí na kantonu, výši mzdy, rodinném stavu a dětech.
 - **Penzijní pojištění (BVG).** Jestli a kdy se u krátkých pobytů strhává, ověřujeme.
 - **Zdravotní pojištění.** Kdo pracuje ve Švýcarsku, podléhá obecně švýcarskému povinnému pojištění. Jak je to u krátkých pobytů a kolik stojí, ověřujeme.
 

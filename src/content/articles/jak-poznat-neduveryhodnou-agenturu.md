@@ -10,6 +10,8 @@ sources:
     url: https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de
   - label: Švýcarská vyhláška o poplatcích (GebV-AVG, SR 823.113) – čl. 2 a 3
     url: https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de
+  - label: MPSV – agentury práce a jejich vyhledávání
+    url: https://mpsv.gov.cz/agentury-prace
   - label: SECO – soukromé zprostředkování práce a seznam agentur s povolením
     url: https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih
   - label: SEM – Meldeverfahren, časté otázky
@@ -43,7 +45,7 @@ Smlouvu máš mít přímo se švýcarským zaměstnavatelem, nebo se švýcarsk
 
 **Ve Švýcarsku** potřebuje agentura povolení kantonu, ve kterém sídlí. Když zprostředkovává práci přes hranice, potřebuje navíc povolení od SECO (Státní sekretariát pro hospodářství). SECO vede s kantony [veřejný seznam agentur s povolením](https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih#Verzeichnis-VZAVG). Než agentuře cokoli pošleš, najdi si ji tam.
 
-**V Česku** smí práci zprostředkovávat jen agentura práce s povolením. Vydává ho Ministerstvo práce a sociálních věcí. Zeptej se agentury na číslo povolení.
+**V Česku** smí práci zprostředkovávat jen agentura práce s povolením. Vydává ho Ministerstvo práce a sociálních věcí. Na jeho webu je [vyhledávání agentur práce](https://mpsv.gov.cz/hledani-agentur-prace), které mají oprávnění zprostředkovat práci v Česku, případně práci pro české občany v zahraničí.
 
 ## 4. Nikdo tě nenahlásil úřadům
 
@@ -57,7 +59,3 @@ Tohle nejsou paragrafy, jen zdravý rozum:
 - Máš písemnou smlouvu? Je v ní hrubá mzda, pracovní doba a srážky za ubytování a stravu?
 - Neposílej peníze předem ani originály dokladů.
 - [Spočítej si](/#kalkulacka), kolik ti po srážkách a nákladech zbyde.
-
-## Co ještě doplníme
-
-- Odkaz na oficiální český seznam agentur práce, kde si povolení ověříš sám.

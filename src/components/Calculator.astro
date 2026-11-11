@@ -71,8 +71,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         <span class="input"><input id="c-nbu" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-nbu" /><i>%</i></span>
       </label>
     </div>
+    <label class="check" id="church-wrap" hidden>
+      <input type="checkbox" id="c-church" />
+      <span>Počítat tarif s církevní daní</span>
+    </label>
     <p class="hint" id="h-tax">
-      <strong>Srážková daň:</strong> {withholdingTax.note}
+      <strong>Srážková daň:</strong> <span id="tax-info">Vyber kanton a spočítáme ji podle oficiálního tarifu.</span>
+      {withholdingTax.note}
       {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label}</a>)}
     </p>
     <p class="hint" id="h-nbu"><strong>NBU:</strong> {nbu.note}</p>
@@ -112,15 +117,24 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   </details>
 
   <p class="disclaimer">
-    Orientační odhad, ne právní ani daňové poradenství. Sazby AHV/IV/EO a ALV platí pro rok {VALID_FOR_YEAR}
-    a jsou ověřené k {fmtDate(VERIFIED_ON)}. ALV se počítá z části mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.
+    Orientační odhad, ne právní ani daňové poradenství. Sazby AHV/IV/EO a ALV a tarify srážkové daně platí pro rok {VALID_FOR_YEAR}
+    a jsou ověřené k {fmtDate(VERIFIED_ON)}. Počítáme s celými odpracovanými měsíci. ALV se počítá z části mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.
     <a href="#zdroje">Odkud čísla bereme</a>
   </p>
 </form>
 
 <script>
   import { calculate } from '../lib/calc';
-  import { withholdingTaxA0ByCanton, bvg, PERMIT_FREE_MONTHS } from '../data/calculator';
+  import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS } from '../data/calculator';
+  import type { WithholdingTariff } from '../data/calculator';
+
+  interface CantonTariffs {
+    canton: string;
+    tariffs: Record<string, WithholdingTariff>;
+  }
+  /** Načtené tarify podle kódu kantonu; `null` = soubor se nepodařilo načíst. */
+  const tariffCache = new Map<string, CantonTariffs | null>();
+  let loadingCanton = '';
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const form = $<HTMLFormElement>('kalkulacka');
@@ -141,15 +155,42 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   function update() {
     const gross = read('c-gross');
     const months = Number($<HTMLSelectElement>('c-months').value);
-    const tax = read('c-tax');
+    const manualTax = read('c-tax');
     const nbu = read('c-nbu');
     const health = read('c-health');
     const ownHousing = (form.elements.namedItem('housing') as RadioNodeList).value === 'own';
 
     $('l-housing').textContent = ownHousing ? 'Nájem / měsíc' : 'Srážka za ubytování / měsíc';
 
+    // Srážková daň: vlastní sazba má přednost, jinak tarif A0 vybraného kantonu.
+    const cantonCode = $<HTMLSelectElement>('c-canton').value;
+    const cantonName = cantons.find((c) => c.code === cantonCode)?.name ?? '';
+    const data = cantonCode ? tariffCache.get(cantonCode) : undefined;
+    const churchBox = $<HTMLInputElement>('c-church');
+    const hasBoth = !!data && 'A0N' in data.tariffs && 'A0Y' in data.tariffs;
+    $('church-wrap').hidden = !hasBoth;
+    const tariffCode = data ? (hasBoth ? (churchBox.checked ? 'A0Y' : 'A0N') : Object.keys(data.tariffs)[0]) : '';
+    const tariff = data ? data.tariffs[tariffCode] : undefined;
+    const tariffRate = tariff && gross ? withholdingRate(tariff, gross) : null;
+
+    const tax = manualTax ?? tariffRate;
+    const taxMin = manualTax === null && tariff ? tariff.min : 0;
+    const taxInput = $<HTMLInputElement>('c-tax');
+    taxInput.placeholder = tariffRate !== null ? `${tariffRate.toLocaleString('cs-CZ')} (tarif)` : '';
+
+    let taxInfo = 'Vyber kanton a spočítáme ji podle oficiálního tarifu.';
+    if (manualTax !== null) taxInfo = 'Počítáme s tvou vlastní sazbou. Když pole smažeš, použije se tarif kantonu.';
+    else if (cantonCode && data === undefined) taxInfo = 'Načítám tarif kantonu…';
+    else if (cantonCode && data === null) taxInfo = 'Tarif kantonu se nepodařilo načíst. Zkus to znovu, nebo zadej sazbu ručně.';
+    else if (tariff) {
+      const church = tariffCode === 'A0Y' ? 's církevní daní' : 'bez církevní daně';
+      const only = hasBoth ? '' : ` Kanton má pro A0 jen tarif ${church}.`;
+      taxInfo = `Tarif ${tariffCode} kantonu ${cantonName} pro rok ${withholdingTax.year} (${church}).${only}`;
+    }
+    $('tax-info').textContent = taxInfo;
+
     const warnings: string[] = [];
-    if (tax === null) warnings.push('Srážková daň není započítaná. Doplň sazbu podle tarifu svého kantonu, jinak výsledek vychází vyšší, než bude.');
+    if (tax === null) warnings.push('Srážková daň není započítaná. Vyber kanton, jinak výsledek vychází vyšší, než bude.');
     if (nbu === null) warnings.push('NBU není započítané. Sazbu najdeš ve smlouvě nebo na výplatní pásce.');
     if (health === null) warnings.push('Zdravotní pojištění není započítané. Jestli při krátkém pobytu stačí české pojištění, ještě ověřujeme.');
     warnings.push(`${bvg.label}: ${bvg.note}`);
@@ -177,6 +218,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       gross,
       months,
       taxPct: tax ?? 0,
+      taxMin,
       nbuPct: nbu ?? 0,
       housing: read('c-housing') ?? 0,
       food: read('c-food') ?? 0,
@@ -187,7 +229,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
     const sign = r.leftAfterTravel < 0 ? '− ' : '';
     $('r-big').textContent = sign + chf(Math.abs(r.leftAfterTravel));
-    $('r-state').textContent = tax === null ? 'Neúplný odhad: chybí srážková daň.' : '';
+    $('r-state').textContent = tax === null ? 'Neúplný odhad: chybí srážková daň. Vyber kanton.' : '';
     $('r-state').hidden = tax !== null;
 
     $('r-gross').textContent = chf(r.grossTotal);
@@ -195,7 +237,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-alv').textContent = minus(r.alv);
     $('r-nbu-pct').textContent = nbu === null ? '(nezadáno)' : pct(nbu);
     $('r-nbu').textContent = nbu === null ? '?' : minus(r.nbu);
-    $('r-tax-pct').textContent = tax === null ? '(nezadáno)' : pct(tax);
+    $('r-tax-pct').textContent = tax === null ? '(nezadáno)' : manualTax === null ? `(${tax.toLocaleString('cs-CZ')} %, tarif ${tariffCode})` : pct(tax);
     $('r-tax').textContent = tax === null ? '?' : minus(r.tax);
     $('r-net').textContent = chf(r.netTotal);
     $('r-costs').textContent = minus(r.costsTotal);
@@ -204,10 +246,26 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     breakdown.hidden = false;
   }
 
-  // Až budou v konfiguraci ověřené sazby pro kantony, předvyplní se po výběru kantonu.
+  // Tarif kantonu se stahuje až po výběru kantonu (každý soubor má pár desítek kB).
+  async function loadTariff(code: string) {
+    if (!code || tariffCache.has(code) || loadingCanton === code) return;
+    loadingCanton = code;
+    try {
+      const res = await fetch(`${withholdingTax.dataPath}/${code.toLowerCase()}.json`);
+      if (!res.ok) throw new Error(String(res.status));
+      tariffCache.set(code, (await res.json()) as CantonTariffs);
+    } catch {
+      tariffCache.set(code, null);
+    }
+    loadingCanton = '';
+    update();
+  }
+
   $('c-canton').addEventListener('change', (e) => {
-    const rate = withholdingTaxA0ByCanton[(e.target as HTMLSelectElement).value];
-    if (rate != null) $<HTMLInputElement>('c-tax').value = rate.toLocaleString('cs-CZ');
+    const code = (e.target as HTMLSelectElement).value;
+    // Po neúspěšném načtení to při dalším výběru zkusíme znovu.
+    if (tariffCache.get(code) === null) tariffCache.delete(code);
+    loadTariff(code);
   });
 
   form.addEventListener('input', update);
@@ -275,6 +333,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .more { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .9rem; }
   .more summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--navy); margin-bottom: .7rem; }
   .hint { font-size: .84rem; color: var(--muted); margin: .7rem 0 0; }
+  .check { display: flex; gap: .5rem; align-items: center; margin-top: .7rem; font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 32px; }
+  .check[hidden] { display: none; }
+  .check input { width: 1.1rem; height: 1.1rem; accent-color: var(--navy); }
   .hint a { margin-left: .25rem; }
 
   .seg { border: 0; padding: 0; margin: 0 0 .7rem; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }

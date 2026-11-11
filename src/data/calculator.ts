@@ -5,6 +5,8 @@
 // má `value: null`, `verified: false` a poznámku `TODO: ověřit`;
 // kalkulačka u toho zobrazí upozornění a nechá uživatele zadat vlastní hodnotu.
 
+import withholdingTaxMeta from './withholdingTaxMeta.json';
+
 export interface Source {
   label: string;
   url: string;
@@ -24,7 +26,7 @@ export interface ConfigItem {
   note: string;
 }
 
-/** Datum, ke kterému tým hodnoty naposledy ověřil. */
+/** Datum, ke kterému jsou hodnoty naposledy ověřené. */
 export const VERIFIED_ON = '2026-11-11';
 /** Rok, pro který sazby platí. Pro 2027 se mění tarify srážkové daně – znovu zkontrolovat. */
 export const VALID_FOR_YEAR = 2026;
@@ -90,16 +92,48 @@ export const nbu: ConfigItem = {
   note: 'Povinné od průměrně 8 hodin týdně u jednoho zaměstnavatele a strhává se ze mzdy. Výše se liší podle zaměstnavatele – najdeš ji ve smlouvě nebo na výplatní pásce.',
 };
 
-export const withholdingTax: ConfigItem = {
+// ---------- Srážková daň: oficiální tarify ESTV ----------
+
+/**
+ * Sazby srážkové daně bereme z oficiálních tarifních souborů ESTV (tarif A0 = svobodný, bez dětí).
+ * Soubory pro jednotlivé kantony jsou v `public/data/qst/<rok>/` a generuje je
+ * `scripts/build-withholding-tax.mjs`. Pro rok 2027 se tarify mění – stáhnout nové soubory a skript pustit znovu.
+ */
+export const withholdingTax = {
   id: 'quellensteuer',
   label: 'Srážková daň (Quellensteuer)',
-  value: null, // TODO: ověřit – sazby jsou kantonální, viz `withholdingTaxA0ByCanton`
-  unit: '%',
-  verified: false,
-  verifiedOn: null,
-  sources: [{ label: 'ESTV – Quellensteuer, tarify kantonů', url: 'https://www.estv.admin.ch/de/quellensteuer' }],
-  note: 'Sazba závisí na kantonu, výši mzdy, rodinném stavu a dětech (tarif A0 = svobodný bez dětí). Ověřené tabulky zatím nemáme – zadej sazbu z tarifu svého kantonu.',
+  year: withholdingTaxMeta.year,
+  /** Datum, kdy jsme soubory stáhli z webu ESTV. */
+  downloadedOn: '2026-11-11',
+  dataPath: `/data/qst/${withholdingTaxMeta.year}`,
+  cantons: withholdingTaxMeta.cantons as Record<string, { fileDate: string; validFrom: string; tariffs: string[] }>,
+  sources: [
+    {
+      label: `ESTV – tarify srážkové daně ${withholdingTaxMeta.year} (soubory pro mzdové systémy)`,
+      url: 'https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme',
+    },
+  ] as Source[],
+  note: 'Sazba závisí na kantonu a výši měsíční hrubé mzdy. Počítáme tarif A0 (svobodný, bez dětí). Máš-li jinou rodinnou situaci, zadej vlastní sazbu.',
 };
+
+/** Jeden tarif z JSON souboru kantonu: `bands` = [mzda od (CHF/měsíc), sazba v %]. */
+export interface WithholdingTariff {
+  min: number;
+  bands: [number, number][];
+}
+
+/** Sazba pro danou hrubou měsíční mzdu: poslední pásmo, které začíná nejvýš na této mzdě. */
+export function withholdingRate(tariff: WithholdingTariff, gross: number): number {
+  let lo = 0;
+  let hi = tariff.bands.length - 1;
+  if (gross < tariff.bands[0][0]) return tariff.bands[0][1];
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (tariff.bands[mid][0] <= gross) lo = mid;
+    else hi = mid - 1;
+  }
+  return tariff.bands[lo][1];
+}
 
 export const healthInsurance: ConfigItem = {
   id: 'kvg',
@@ -131,7 +165,7 @@ export const bvg: ConfigItem = {
 
 /** Položky, které se zobrazují v sekci „Odkud čísla bereme". */
 export const verifiedItems: ConfigItem[] = [ahvIvEo, alv, alvCeiling];
-export const unverifiedItems: ConfigItem[] = [withholdingTax, nbu, healthInsurance, bvg];
+export const unverifiedItems: ConfigItem[] = [nbu, healthInsurance, bvg];
 
 // ---------- Pravidla pro povolení (ověřeno, bez čísel do výpočtu) ----------
 
@@ -147,6 +181,13 @@ export interface Fact {
 }
 
 export const facts: Fact[] = [
+  {
+    id: 'quellensteuer',
+    title: `Srážková daň ${withholdingTaxMeta.year}`,
+    text: 'Tarif A0 (svobodný, bez dětí) pro všech 26 kantonů, přímo z tarifních souborů federální daňové správy.',
+    verifiedOn: VERIFIED_ON,
+    sources: withholdingTax.sources,
+  },
   {
     id: 'meldeverfahren',
     title: 'Práce do 3 měsíců v roce',
@@ -221,11 +262,3 @@ export const cantons: Canton[] = [
   { code: 'ZG', name: 'Zug' },
   { code: 'ZH', name: 'Curych (Zürich)' },
 ];
-
-/**
- * Sazba srážkové daně v % pro tarif A0 podle kantonu.
- * TODO: ověřit – doplnit z tarifních tabulek kantonů (ESTV). Sazba se navíc mění
- * s výší mzdy, takže sem nakonec přijde tabulka pásem, ne jedno číslo.
- * Dokud tu hodnota pro kanton není, zadává sazbu uživatel ručně.
- */
-export const withholdingTaxA0ByCanton: Record<string, number | null> = {};

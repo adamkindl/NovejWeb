@@ -4,8 +4,10 @@ export interface CalcInput {
   /** Hrubá měsíční mzda v CHF. */
   gross: number;
   months: number;
-  /** Srážková daň v % z hrubé mzdy (zadává uživatel, dokud nejsou ověřené tarify). */
+  /** Srážková daň v % z hrubé měsíční mzdy (z tarifu kantonu, nebo zadaná uživatelem). */
   taxPct: number;
+  /** Minimální srážková daň v CHF za měsíc, pokud ji tarif kantonu má. */
+  taxMin?: number;
   /** NBU v % z hrubé mzdy (zadává uživatel). */
   nbuPct: number;
   /** Měsíční náklady v CHF. */
@@ -40,7 +42,8 @@ export function calculate(i: CalcInput): CalcResult {
   const alvBase = Math.min(i.gross, alvCeiling.value! / 12);
   const alvTotal = pct(alvBase, alv.value!) * i.months;
   const nbu = pct(i.gross, i.nbuPct) * i.months;
-  const tax = pct(i.gross, i.taxPct) * i.months;
+  // Pravidlo z dokumentace ESTV: když mzda × sazba vyjde pod minimální daň, platí minimální daň.
+  const tax = Math.max(pct(i.gross, i.taxPct), i.taxMin ?? 0) * i.months;
 
   const netTotal = grossTotal - ahv - alvTotal - nbu - tax;
   const costsTotal = (i.housing + i.food + i.transport + i.health) * i.months;

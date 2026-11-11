@@ -16,12 +16,21 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 
 ## Neověřeno (nutné doplnit)
 
-- **Srážková daň (Quellensteuer):** sazby jsou kantonální a závisí na výši mzdy, rodinném stavu a dětech (tarif A0 = svobodný bez dětí). Přesná čísla je potřeba vzít z tarifních tabulek daného kantonu, souhrn tarifů je u ESTV: https://www.estv.admin.ch/de/quellensteuer. Kalkulačka by měla začít s volbou kantonu a tarifu A0.
 - **Zdravotní pojištění při pobytu do 3 měsíců:** zdroj uvádí, že cizinci zaměstnaní nejvýše 3 měsíce podléhají povinnému pojištění, pokud nemají rovnocenné krytí pro léčbu ve Švýcarsku. Zda stačí evropský průkaz pojištěnce (EHIC) a české pojištění, není z nalezených zdrojů jasné. Ověřit u společné instituce KVG (https://www.kvg.org) nebo u kantonálního úřadu, než se to uvede jako fakt. Cena pojištění (měsíční pojistné) také chybí.
 - **Důchodové pojištění (BVG):** vstupní práh 22 680 CHF ročně se objevil jen v neoficiálních zdrojích; jak se to týká krátkých pobytů, ověřit.
 - **Výše NBU:** není pevná, závisí na zaměstnavateli (odhady 0,5–1,5 % jsou z neoficiálních zdrojů). Do kalkulačky dát jako zadatelné pole.
 - **Česká strana:** daňová rezidence, hlášení pojišťovně, formulář A1 / potvrzení o sociálním pojištění, vyplacení daně v ČR. Nezkoumáno.
 - **Náklady:** ubytování, strava, doprava. Nezkoumáno (ceny se liší regionálně a zaměstnavatel často ubytování nabízí).
+
+## Srážková daň (Quellensteuer) – ověřeno, oficiální tarify ESTV 2026
+
+- **Zdroj:** tarifní soubory pro mzdové systémy, „Schweiz 2026 TXT" (`tar2026txt.zip`, vydáno 4. 3. 2026), staženo 11. 11. 2026 z https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme
+- **Formát:** dokument ESTV „Aufbau und Recordformate der Quellensteuer-Tarife ab 2025 (Löhne)". Tarify jsou vždy pro měsíční příjem. Pravidlo: daň = mzda × sazba; když vyjde pod minimální daň kantonu, platí minimální daň.
+- **Co je na webu:** tarif A0 (svobodný, bez dětí) pro všech 26 kantonů, varianta bez církevní daně (A0N) a s církevní daní (A0Y). Kantony GE, NE, TI, VD a VS mají jen A0N, kanton JU jen A0Y.
+- **Kde:** `public/data/qst/2026/<kanton>.json`, generuje `scripts/build-withholding-tax.mjs`. Data vydání souboru každého kantonu jsou v `src/data/withholdingTaxMeta.json`.
+- **Kontrola:** 9 náhodných případů (ZH, LU, JU, GE, VS, GR, BE, TI) porovnáno s řádky surových souborů, kalkulačka vychází stejně.
+- **Co kalkulačka neřeší:** jiné tarify než A0 (ženatí, děti), neúplné měsíce, 13. plat a jiné jednorázové příjmy. Uživatel může zadat vlastní sazbu.
+- **Neověřeno:** jestli se do základu daně počítá ubytování a strava od zaměstnavatele a jak přesně kantony zaokrouhlují.
 
 ## Agentury – ověřeno v plném znění zákonů (11. 11. 2026)
 
@@ -38,10 +47,10 @@ Použito v článku `src/content/articles/jak-poznat-neduveryhodnou-agenturu.md`
 | CH: „Der Personalverleih vom Ausland in die Schweiz ist nicht gestattet." | AVG čl. 12 odst. 2 |
 | CH: zápisné nejvýš 45 CHF, jen jednou za zakázku (tuzemské i zahraniční zprostředkování) | GebV-AVG (SR 823.113) čl. 2 odst. 1, stav k 1. 1. 2014 (poslední konsolidované znění): https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de |
 | CH: provize nejvýš 5 % z první hrubé roční mzdy; DPH lze přičíst nad strop | GebV-AVG čl. 3 odst. 1 a čl. 3a |
+| ČR: MPSV má na webu „Hledání agentur práce, které mají oprávnění zprostředkovat zaměstnání v ČR, případně zaměstnání pro české občany v zahraničí" | https://mpsv.gov.cz/agentury-prace → https://mpsv.gov.cz/hledani-agentur-prace |
 | CH: SECO vede s kantony elektronický seznam agentur s povolením (VZAVG) | https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih |
 
 Ještě chybí:
-- **Odkaz na český seznam agentur práce.** Web MPSV se přestěhoval na `mpsv.gov.cz` (nejspíš https://mpsv.gov.cz/agentury-prace), stránku se z vývojového prostředí nepodařilo otevřít.
 - **Rozsudek NSS o obcházení zákazu úhrady** (poplatek formálně za jiné služby, kulturně výměnný program). Nalezen jen vyhledáváním, ne přečten: https://sbirka.nssoud.cz/cz/zamestnanost-zprostredkovani-zamestnani-uhrada-za-zprostredkovani-zamestnani-kulturne-vymenny-program.p4092.html. Do článku dát až po přečtení.
 - **Jak se strop 5 % „z první hrubé roční mzdy" počítá u smlouvy kratší než rok.** Vyhláška to neřeší, článek to proto nevykládá.
 

@@ -1,0 +1,207 @@
+{
+  "year": 2026,
+  "cantons": {
+    "AG": {
+      "fileDate": "2026-03-04",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "AI": {
+      "fileDate": "2025-12-09",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "AR": {
+      "fileDate": "2025-12-02",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "BE": {
+      "fileDate": "2025-11-27",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "BL": {
+      "fileDate": "2025-11-20",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "BS": {
+      "fileDate": "2025-12-04",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "FR": {
+      "fileDate": "2025-11-18",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "GE": {
+      "fileDate": "2025-10-25",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N"
+      ]
+    },
+    "GL": {
+      "fileDate": "2025-12-04",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "GR": {
+      "fileDate": "2025-12-10",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "JU": {
+      "fileDate": "2025-11-17",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0Y"
+      ]
+    },
+    "LU": {
+      "fileDate": "2025-11-26",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "NE": {
+      "fileDate": "2025-12-12",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N"
+      ]
+    },
+    "NW": {
+      "fileDate": "2025-12-09",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "OW": {
+      "fileDate": "2025-12-05",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "SG": {
+      "fileDate": "2025-12-10",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "SH": {
+      "fileDate": "2025-12-05",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "SO": {
+      "fileDate": "2025-11-27",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "SZ": {
+      "fileDate": "2025-12-19",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "TG": {
+      "fileDate": "2025-12-05",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "TI": {
+      "fileDate": "2025-11-26",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N"
+      ]
+    },
+    "UR": {
+      "fileDate": "2025-11-20",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "VD": {
+      "fileDate": "2025-10-16",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N"
+      ]
+    },
+    "VS": {
+      "fileDate": "2025-11-25",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N"
+      ]
+    },
+    "ZG": {
+      "fileDate": "2025-12-02",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    },
+    "ZH": {
+      "fileDate": "2025-12-08",
+      "validFrom": "2026-01-01",
+      "tariffs": [
+        "A0N",
+        "A0Y"
+      ]
+    }
+  }
+}
