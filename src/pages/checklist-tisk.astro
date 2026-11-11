@@ -92,7 +92,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
   .top { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 6mm; }
   .brand { display: flex; align-items: center; gap: .45rem; font-family: var(--font-display); font-weight: 800; font-size: 13pt; color: var(--navy); letter-spacing: -0.02em; }
   .brand :global(svg) { width: 6.5mm; height: 6.5mm; }
-  .stamp { font-size: 8pt; font-weight: 700; color: var(--accent-text); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 99px; padding: .2rem .7rem; }
+  .stamp { font-size: 8pt; font-weight: 700; color: var(--navy-2); background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 99px; padding: .2rem .7rem; }
 
   h1 { font-size: 23pt; margin: 0 0 1.5mm; max-width: 16ch; }
   .lead { font-size: 10.5pt; margin: 0 0 5mm; max-width: none; }
@@ -112,10 +112,10 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
   li strong { display: block; color: var(--navy); font-weight: 650; }
   li small { display: block; color: var(--muted); font-size: 9pt; line-height: 1.35; margin-top: .3mm; }
 
-  .unverified { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 3mm; padding: 3.5mm 4mm 2mm; margin-top: 6mm; }
-  .unverified .n { background: var(--accent-dark); }
-  .unverified li { border-top-color: var(--warn-line); }
-  .unverified .intro, .unverified li small { color: #4d3206; }
+  .unverified { background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 3mm; padding: 3.5mm 4mm 2mm; margin-top: 6mm; }
+  .unverified .n { background: #3a424a; }
+  .unverified li { border-top-color: var(--note-line); }
+  .unverified .intro, .unverified li small { color: var(--gray-dark); }
 
   .foot { margin-top: 5mm; padding-top: 3mm; border-top: 1px solid var(--line); font-size: 7.4pt; line-height: 1.45; color: var(--muted); break-inside: avoid; }
   .foot p { margin: 0 0 1.5mm; }
