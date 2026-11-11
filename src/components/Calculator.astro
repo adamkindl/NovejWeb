@@ -107,71 +107,51 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     </summary>
 
     <div class="group">
-      <h3>Náklady na místě</h3>
+      <h3>Náklady</h3>
       <fieldset class="seg">
-        <legend class="sr-only">Ubytování</legend>
-        <label><input type="radio" name="housing" value="employer" checked /><span>Ubytování od zaměstnavatele</span></label>
-        <label><input type="radio" name="housing" value="own" /><span>Vlastní ubytování</span></label>
+        <legend>Kdo zajišťuje ubytování?</legend>
+        <label><input type="radio" name="housing" value="employer" checked /><span>Zaměstnavatel</span></label>
+        <label><input type="radio" name="housing" value="own" /><span>Já</span></label>
       </fieldset>
-      <div class="line" style="--i:1">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
-        <div class="line-text"><label for="c-housing"><span id="l-housing">Srážka za ubytování</span></label><small>CHF za měsíc</small></div>
-        <div class="stepper">
-          <button type="button" class="step" data-target="c-housing" data-dir="-1" aria-label="Méně: Srážka za ubytování">−</button>
-          <input id="c-housing" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-step="50" />
-          <button type="button" class="step" data-target="c-housing" data-dir="1" aria-label="Více: Srážka za ubytování">+</button>
-        </div>
-      </div>
-      <div class="line" style="--i:2">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"/><path d="M17 21V3c-2.5 1.5-3.5 4-3.5 7 0 1.6.9 2.5 3.5 2.5"/></svg></span>
-        <div class="line-text"><label for="c-food"><span>Jídlo</span></label><small>CHF za měsíc</small></div>
-        <div class="stepper">
-          <button type="button" class="step" data-target="c-food" data-dir="-1" aria-label="Méně: Jídlo">−</button>
-          <input id="c-food" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-step="50" />
-          <button type="button" class="step" data-target="c-food" data-dir="1" aria-label="Více: Jídlo">+</button>
-        </div>
-      </div>
-      <div class="line" style="--i:3">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg></span>
-        <div class="line-text"><label for="c-transport"><span>Doprava na místě</span></label><small>CHF za měsíc</small></div>
-        <div class="stepper">
-          <button type="button" class="step" data-target="c-transport" data-dir="-1" aria-label="Méně: Doprava na místě">−</button>
-          <input id="c-transport" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-step="10" />
-          <button type="button" class="step" data-target="c-transport" data-dir="1" aria-label="Více: Doprava na místě">+</button>
-        </div>
-      </div>
-      <div class="line" style="--i:4">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14l8-2-5-7h3l8 6 5-2c1-.4 2 .6 1.4 1.5-.3.5-.8.8-1.4 1l-5 1.5-2 5.5h-2l.5-5.5-4 1-1.5 2H4l1-3.5z"/></svg></span>
-        <div class="line-text"><label for="c-travel"><span>Cesta tam a zpět</span></label><small>CHF jednorázově</small></div>
-        <div class="stepper">
-          <button type="button" class="step" data-target="c-travel" data-dir="-1" aria-label="Méně: Cesta tam a zpět">−</button>
-          <input id="c-travel" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-step="50" />
-          <button type="button" class="step" data-target="c-travel" data-dir="1" aria-label="Více: Cesta tam a zpět">+</button>
-        </div>
+      <div class="tiles">
+        <label class="tile" style="--i:0">
+          <span class="tile-label">Ubytování</span>
+          <span class="tile-value"><input id="c-housing" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
+          <small id="l-housing">srážka za měsíc</small>
+        </label>
+        <label class="tile" style="--i:1">
+          <span class="tile-label">Jídlo</span>
+          <span class="tile-value"><input id="c-food" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
+          <small>za měsíc</small>
+        </label>
+        <label class="tile" style="--i:2">
+          <span class="tile-label">Doprava na místě</span>
+          <span class="tile-value"><input id="c-transport" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
+          <small>za měsíc</small>
+        </label>
+        <label class="tile" style="--i:3">
+          <span class="tile-label">Cesta tam a zpět</span>
+          <span class="tile-value"><input id="c-travel" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><i>CHF</i></span>
+          <small>jednorázově</small>
+        </label>
       </div>
     </div>
 
     <div class="group">
-      <h3>Pojištění a srážky</h3>
-      <div class="line" style="--i:1">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
-        <div class="line-text"><label for="c-health"><span>Zdravotní pojištění</span></label><small>CHF za měsíc</small></div>
-        <div class="stepper">
-          <button type="button" class="step" data-target="c-health" data-dir="-1" aria-label="Méně: Zdravotní pojištění">−</button>
-          <input id="c-health" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-step="10" aria-describedby="h-health" />
-          <button type="button" class="step" data-target="c-health" data-dir="1" aria-label="Více: Zdravotní pojištění">+</button>
-        </div>
+      <h3>Pojištění</h3>
+      <div class="tiles">
+        <label class="tile" style="--i:0">
+          <span class="tile-label">Zdravotní pojištění</span>
+          <span class="tile-value"><input id="c-health" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="h-health" /><i>CHF</i></span>
+          <small>za měsíc</small>
+        </label>
+        <label class="tile" style="--i:1">
+          <span class="tile-label">NBU</span>
+          <span class="tile-value"><input id="c-nbu" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="h-nbu" /><i>%</i></span>
+          <small>úraz mimo práci, z hrubé mzdy</small>
+        </label>
       </div>
-      <div class="line" style="--i:2">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <div class="line-text"><label for="c-nbu"><span>NBU (úraz mimo práci)</span></label><small>% z hrubé mzdy</small></div>
-        <div class="stepper">
-          <button type="button" class="step" data-target="c-nbu" data-dir="-1" aria-label="Méně: NBU (úraz mimo práci)">−</button>
-          <input id="c-nbu" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-step="0,1" aria-describedby="h-nbu" />
-          <button type="button" class="step" data-target="c-nbu" data-dir="1" aria-label="Více: NBU (úraz mimo práci)">+</button>
-        </div>
-      </div>
-      <label class="check" id="church-wrap" hidden>
+      <label class="switch" id="church-wrap" hidden>
         <input type="checkbox" id="c-church" />
         <span>Počítat tarif s církevní daní</span>
       </label>
@@ -183,6 +163,12 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
           <span class="input"><input id="c-tax" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-tax" /><i>%</i></span>
         </label>
       </details>
+    </div>
+
+    <!-- Výsledek je vidět i při vyplňování; čtečkám ho hlásí #r-sr nahoře. -->
+    <div class="live" id="more-live" aria-hidden="true" hidden>
+      <span>Zbyde ti</span>
+      <b id="more-live-val"></b>
     </div>
   </details>
 
@@ -351,7 +337,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     displayCode = converting && !rateMissing ? currency : 'CHF';
     factor = converting && !rateMissing ? (rate as number) : 1;
 
-    $('l-housing').textContent = ownHousing ? 'Nájem' : 'Srážka za ubytování';
+    $('l-housing').textContent = ownHousing ? 'nájem za měsíc' : 'srážka za měsíc';
 
     // Srážková daň: vlastní sazba má přednost, jinak tarif A0 vybraného kantonu.
     const cantonCode = $<HTMLSelectElement>('c-canton').value;
@@ -380,13 +366,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     }
     $('tax-info').textContent = taxInfo;
 
-    // Řádky s vyplněnou hodnotou se rozsvítí a v hlavičce je vidět, kolik jich je.
+    // Dlaždice s vyplněnou hodnotou se přebarví a v hlavičce je vidět, kolik jich je.
     const lineIds = ['c-housing', 'c-food', 'c-transport', 'c-travel', 'c-health', 'c-nbu'];
     let filledCount = 0;
     for (const id of lineIds) {
       const filled = read(id) !== null && read(id) !== 0;
       if (filled) filledCount++;
-      $(id).closest('.line')?.classList.toggle('filled', filled);
+      $(id).closest('.tile')?.classList.toggle('filled', filled);
     }
     const count = $('more-count');
     count.hidden = filledCount === 0;
@@ -423,6 +409,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       $('r-state').hidden = false;
       $('r-split').hidden = true;
       $('r-missing').hidden = true;
+      $('more-live').hidden = true;
       breakdown.hidden = true;
       return;
     }
@@ -442,6 +429,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
     animateBig(r.leftAfterTravel);
     $('r-sr').textContent = `Zbyde ti po odečtení cesty ${signed(r.leftAfterTravel)}.`;
+    $('more-live-val').textContent = signed(r.leftAfterTravel);
+    $('more-live').hidden = false;
     updateSplit(r.grossTotal, r.grossTotal - r.netTotal, r.costsTotal + r.travel, r.leftAfterTravel);
     const stateText = tax === null
       ? 'Neúplný odhad: chybí srážková daň. Vyber kanton.'
@@ -486,17 +475,6 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     // Po neúspěšném načtení to při dalším výběru zkusíme znovu.
     if (tariffCache.get(code) === null) tariffCache.delete(code);
     loadTariff(code);
-  });
-
-  // Tlačítka − / + u položek nákladů.
-  form.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button.step');
-    if (!btn) return;
-    const input = $<HTMLInputElement>(btn.dataset.target as string);
-    const step = Number((input.dataset.step ?? '1').replace(',', '.'));
-    const next = Math.max(0, Math.round(((read(input.id) ?? 0) + Number(btn.dataset.dir) * step) * 100) / 100);
-    input.value = String(next).replace('.', ',');
-    input.dispatchEvent(new Event('input', { bubbles: true }));
   });
 
   // „Doplnit" otevře upřesnění a skočí na první chybějící pole.
@@ -607,7 +585,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .rozpis summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: #cfdbe8; padding: .35rem 0; }
   .rozpis .breakdown { margin-top: .4rem; padding-top: 0; border-top: 0; }
 
-  .more { margin-top: .9rem; border: 1.5px solid var(--line); border-radius: 14px; padding: 0 1rem; transition: border-color .2s; }
+  .more { margin-top: .9rem; border: 1.5px solid var(--line); border-radius: 18px; padding: 0 1rem; transition: border-color .2s; }
   .more[open] { padding-bottom: 1rem; border-color: var(--navy); }
   .more > summary { cursor: pointer; padding: .85rem 0; min-height: 44px; list-style: none; position: relative; padding-right: 1.6rem; }
   .more > summary::-webkit-details-marker { display: none; }
@@ -617,52 +595,74 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .more > summary small { display: block; font-size: .82rem; color: var(--muted); margin-top: .1rem; }
   .count { font-family: var(--font-body); font-size: .72rem; font-weight: 700; background: var(--navy); color: #fff; border-radius: 99px; padding: .1rem .55rem; }
   .count[hidden] { display: none; }
-  .group + .group { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--line); }
-  .group h3 { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; font-family: inherit; font-weight: 700; }
+  .group + .group { margin-top: 1.3rem; }
+  .group h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 750; letter-spacing: -0.01em; color: var(--navy); margin: 0 0 .6rem; }
 
-  .line { display: flex; align-items: center; gap: .7rem; padding: .5rem 0; }
-  .line-text { flex: 1; min-width: 0; }
-  .line-text label { font-weight: 600; font-size: .9rem; color: var(--navy); display: block; line-height: 1.25; }
-  .line-text small { display: block; font-size: .76rem; line-height: 1.3; color: var(--muted); }
-  .ico { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--note-bg); color: var(--navy-2); transition: background .25s, color .25s, transform .25s; }
-  .ico svg { width: 20px; height: 20px; }
-  .line.filled .ico { background: var(--navy); color: #fff; transform: scale(1.06); }
-  .stepper { flex: none; display: flex; align-items: center; border: 1.5px solid var(--field-line); border-radius: 99px; background: #fff; transition: border-color .2s, box-shadow .2s; }
-  .stepper:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(23, 57, 90, .25); }
-  .stepper input[type='text'] { width: 3.3rem; min-height: 38px; padding: 0; border: 0; border-radius: 0; background: transparent; text-align: center; font-weight: 700; font-size: 1rem; }
-  .stepper input[type='text']:focus-visible { outline: none; }
-  .stepper input::placeholder { color: #8a929b; font-weight: 400; }
-  .step { width: 38px; height: 38px; flex: none; border: 0; background: none; font: inherit; font-size: 1.3rem; font-weight: 600; line-height: 1; color: var(--navy); border-radius: 50%; cursor: pointer; transition: background .15s, transform .1s; }
-  .step:hover { background: var(--note-bg); }
-  .step:active { transform: scale(.88); }
-  .step:focus-visible { outline: 3px solid var(--navy-2); outline-offset: -2px; }
-
-  .more[open] .line { animation: line-in .35s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
-  @keyframes line-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    .more[open] .line { animation: none; }
-    .ico, .step, .stepper, .more, .more > summary::after { transition: none; }
+  /* Dlaždice: velké číslo, které se po vyplnění přebarví do tmavě modré. */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+  .tile {
+    display: flex; flex-direction: column; min-width: 0; padding: .7rem .85rem .65rem; border-radius: 16px;
+    background: var(--bg-alt); color: var(--navy); cursor: text;
+    transition: background .3s, color .3s, transform .2s;
   }
+  .tile:focus-within { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+  .tile.filled { background: var(--navy); color: #fff; }
+  .tile-label { font-size: .82rem; font-weight: 650; line-height: 1.25; }
+  .tile-value { display: flex; align-items: baseline; gap: .3rem; margin-top: auto; padding-top: .35rem; }
+  .tile input[type='text'] {
+    flex: 1; width: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+    font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+    color: inherit; font-variant-numeric: tabular-nums;
+  }
+  .tile input[type='text']:focus-visible { outline: none; }
+  .tile input::placeholder { color: #9aa2ab; }
+  .tile-value i { font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); transition: color .3s; }
+  .tile small { font-size: .74rem; line-height: 1.3; color: var(--muted); transition: color .3s; }
+  .tile.filled .tile-value i, .tile.filled small { color: #cfdbe8; }
+  @media (hover: hover) { .tile:hover { transform: translateY(-1px); } }
 
-  .adv { margin-top: .6rem; }
-  .adv summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--navy-2); padding: .3rem 0; min-height: 32px; text-decoration: underline; text-underline-offset: 2px; }
-  .adv[open] summary { margin-bottom: .5rem; }
-  .hint { font-size: .84rem; color: var(--muted); margin: .6rem 0 0; }
-  .check { display: flex; gap: .5rem; align-items: center; margin-top: .5rem; font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 32px; }
-  .check[hidden] { display: none; }
-  .check input { width: 1.1rem; height: 1.1rem; accent-color: var(--navy); }
-  .hint a { margin-left: .25rem; }
+  .more[open] .tile { animation: tile-in .4s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 50ms); }
+  @keyframes tile-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
 
-  .seg { border: 0; padding: 0; margin: 0 0 .4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--note-bg); border-radius: 99px; padding: 3px; }
+  .seg { border: 0; padding: 0; margin: 0 0 .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; }
+  .seg legend { float: left; padding: 0; margin-right: auto; font-size: .88rem; font-weight: 600; color: var(--navy); }
   .seg label { position: relative; }
   .seg input { position: absolute; opacity: 0; inset: 0; }
   .seg span {
-    display: grid; place-items: center; text-align: center; min-height: 40px; padding: .3rem .5rem;
-    border-radius: 99px; font-size: .82rem; font-weight: 700; color: var(--navy-2); cursor: pointer;
+    display: grid; place-items: center; min-height: 36px; padding: 0 .9rem; border-radius: 99px;
+    background: var(--bg-alt); font-size: .85rem; font-weight: 700; color: var(--navy-2); cursor: pointer;
     transition: background .25s, color .25s;
   }
   .seg input:checked + span { background: var(--navy); color: #fff; }
   .seg input:focus-visible + span { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+
+  .switch { display: flex; align-items: center; gap: .6rem; margin-top: .8rem; font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 32px; cursor: pointer; }
+  .switch[hidden] { display: none; }
+  .switch input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0; border-radius: 99px; background: #b4bcc5; cursor: pointer; transition: background .25s; }
+  .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+  .switch input:checked { background: var(--navy); }
+  .switch input:checked::after { transform: translateX(18px); }
+  .switch input:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+
+  .hint { font-size: .84rem; color: var(--muted); margin: .7rem 0 0; }
+  .hint a { margin-left: .25rem; }
+  .adv { margin-top: .4rem; }
+  .adv summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--navy-2); padding: .3rem 0; min-height: 32px; text-decoration: underline; text-underline-offset: 2px; }
+  .adv[open] summary { margin-bottom: .5rem; }
+
+  .live {
+    position: sticky; bottom: .6rem; z-index: 2; margin-top: 1.1rem; padding: .7rem 1rem; border-radius: 14px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    background: var(--navy); color: #fff; box-shadow: 0 10px 24px -12px rgba(15, 42, 67, .6);
+  }
+  .live[hidden] { display: none; }
+  .live span { font-size: .85rem; font-weight: 600; color: #cfdbe8; }
+  .live b { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .more[open] .tile { animation: none; }
+    .tile, .tile-value i, .tile small, .seg span, .switch input, .switch input::after, .more, .more > summary::after { transition: none; }
+  }
 
   .notes { margin-top: .8rem; font-size: .84rem; color: var(--muted); }
   .notes summary { cursor: pointer; padding: .4rem 0; font-weight: 600; }
