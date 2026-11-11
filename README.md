@@ -1,4 +1,4 @@
-# Waywya
+# Wayvya
 
 Web pro Čechy, kteří chtějí pracovat sezónně ve Švýcarsku. Postaveno na [Astro](https://astro.build).
 
@@ -33,12 +33,12 @@ Potřebuješ Node.js 18.20+ (doporučeno 20 nebo novější).
 2. Zkopírujte `.env.example` jako `.env` a do `PUBLIC_SIGNUP_ACTION` vložte „form action" URL.
 3. Pole se jmenují `email` a `consent`. Pokud služba chce jiné názvy, upravte je v `index.astro`.
 4. Ve službě nastavte přesměrování po přihlášení (po potvrzení e-mailu) na `https://<vaše-doména>/dekujeme`. Tam si člověk checklist stáhne.
-5. Do uvítacího e-mailu dejte odkaz na `https://<vaše-doména>/checklist-waywya.pdf`.
+5. Do uvítacího e-mailu dejte odkaz na `https://<vaše-doména>/checklist-wayvya.pdf`.
 
 ## PDF checklist
 
 - Obsah je v `src/data/checklist.ts`. Platí stejné pravidlo jako všude: jen ověřená fakta, zbytek do sekce „Na co se ještě zeptat".
-- Tisková podoba je stránka `/checklist-tisk`, hotové PDF je `public/checklist-waywya.pdf`.
+- Tisková podoba je stránka `/checklist-tisk`, hotové PDF je `public/checklist-wayvya.pdf`.
 - Po změně obsahu PDF přegenerujte: `npm run checklist:pdf` (potřebuje Playwright, návod je v `scripts/build-checklist-pdf.mjs`). Jde to i ručně: otevřít `/checklist-tisk` a dát Tisk → Uložit jako PDF.
 
 ## Animace

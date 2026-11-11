@@ -1,5 +1,5 @@
 ---
-// Tisková podoba checklistu. Z téhle stránky vzniká `public/checklist-waywya.pdf`
+// Tisková podoba checklistu. Z téhle stránky vzniká `public/checklist-wayvya.pdf`
 // (příkaz `npm run checklist:pdf`). Obsah je v `src/data/checklist.ts`.
 import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
@@ -19,7 +19,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Checklist před sezónou ve Švýcarsku – Waywya</title>
+    <title>Checklist před sezónou ve Švýcarsku – Wayvya</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -32,7 +32,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
       <header class="top">
         <span class="brand">
           <Logo />
-          Waywya
+          Wayvya
         </span>
         <span class="stamp">Ověřeno k {verifiedDate} · čísla platí pro rok {VALID_FOR_YEAR}</span>
       </header>
@@ -66,7 +66,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
           ))}
         </p>
         <p>
-          Orientační přehled, ne právní ani daňové poradenství. Waywya není agentura a nebere provize.
+          Orientační přehled, ne právní ani daňové poradenství. Wayvya není agentura a nebere provize.
           {site && <> Kalkulačka a články: <strong>{site}</strong></>}
         </p>
       </footer>

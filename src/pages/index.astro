@@ -191,7 +191,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
         <button class="btn" type="submit" disabled={!signupAction}>Chci checklist</button>
         <label class="consent">
           <input type="checkbox" name="consent" value="yes" required />
-          <span>Souhlasím se zpracováním e-mailu, abyste mi mohli poslat checklist a novinky z Waywya. Odhlásit se můžu kdykoli. <a href="/zasady-zpracovani-osobnich-udaju">Zásady zpracování osobních údajů</a></span>
+          <span>Souhlasím se zpracováním e-mailu, abyste mi mohli poslat checklist a novinky z Wayvya. Odhlásit se můžu kdykoli. <a href="/zasady-zpracovani-osobnich-udaju">Zásady zpracování osobních údajů</a></span>
         </label>
         {!signupAction && <p class="form-note">Formulář zatím není napojený. Doplň PUBLIC_SIGNUP_ACTION v souboru .env.</p>}
       </form>

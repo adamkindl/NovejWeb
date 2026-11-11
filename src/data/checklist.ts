@@ -1,5 +1,5 @@
 // Obsah PDF checklistu. Z tohohle souboru se skládá tisková stránka `/checklist-tisk`
-// a z ní `public/checklist-waywya.pdf` (příkaz `npm run checklist:pdf`).
+// a z ní `public/checklist-wayvya.pdf` (příkaz `npm run checklist:pdf`).
 //
 // Pravidlo z PLAN.md platí i tady: žádné vymyšlené číslo ani právní tvrzení.
 // Fakta jsou doložená v DATA-OVERENO.md. Co ověřené není, patří do sekce `unverified: true`
@@ -54,7 +54,7 @@ export const checklist: ChecklistSection[] = [
       { text: 'Nikomu jsem neposlal peníze předem ani originály dokladů.' },
       {
         text: 'Spočítal jsem si, kolik mi zbyde.',
-        note: 'Kalkulačka na webu Waywya odečte srážky i náklady za celý pobyt.',
+        note: 'Kalkulačka na webu Wayvya odečte srážky i náklady za celý pobyt.',
       },
     ],
   },
@@ -146,4 +146,4 @@ export const checklistSources: Source[] = [
 ];
 
 /** Cesta k PDF v `public/`. */
-export const CHECKLIST_PDF_PATH = '/checklist-waywya.pdf';
+export const CHECKLIST_PDF_PATH = '/checklist-wayvya.pdf';

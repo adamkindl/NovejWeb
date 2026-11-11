@@ -1,9 +1,9 @@
-# Waywya – plán projektu
+# Wayvya – plán projektu
 
 Pro Claude Code: tento soubor je zadání a plán. Čti ho před každou větší změnou. Piš česky, kód a názvy souborů anglicky.
 
 ## Co stavíme
-Web **Waywya** pro Čechy, kteří chtějí sezónně pracovat ve Švýcarsku (později další země). Tři kamarádi, kteří to sami hledali. Nejsme agentura, neberou se provize.
+Web **Wayvya** pro Čechy, kteří chtějí sezónně pracovat ve Švýcarsku (později další země). Tři kamarádi, kteří to sami hledali. Nejsme agentura, neberou se provize.
 
 Problémy, které řešíme:
 1. Nedůvěra k agenturám

@@ -1,4 +1,4 @@
-// Vygeneruje public/checklist-waywya.pdf z tiskové stránky /checklist-tisk.
+// Vygeneruje public/checklist-wayvya.pdf z tiskové stránky /checklist-tisk.
 //
 // Použití: npm run checklist:pdf
 //
@@ -10,7 +10,7 @@
 import { createRequire } from 'node:module';
 import { build, preview } from 'astro';
 
-const OUT = 'public/checklist-waywya.pdf';
+const OUT = 'public/checklist-wayvya.pdf';
 const PORT = 4399;
 
 let chromium;
