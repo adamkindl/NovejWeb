@@ -120,7 +120,9 @@ p { margin: 0 0 1rem; }
   /* Fotka hory (public/hero-bg.webp, nezrcadlená, hora vpravo) se záložní barvou, ať při načítání neprobliká bílá.
      Světlý závoj přes ni drží čitelnost tmavě modrého textu. */
   background-color: #dde3ee;
+  /* Nejdřív WebP pro starší prohlížeče; kdo umí AVIF (menší při stejné kvalitě), dostane ten. */
   background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), url(/hero-bg.webp);
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), image-set(url(/hero-bg.avif) type("image/avif"), url(/hero-bg.webp) type("image/webp"));
   background-position: 0 0, center;
   background-size: auto, cover;
   background-repeat: no-repeat;
@@ -131,6 +133,7 @@ p { margin: 0 0 1rem; }
 @media (max-width: 700px) {
   .hero-fx .hero-bg {
     background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), url(/hero-bg-m.webp);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), image-set(url(/hero-bg-m.avif) type("image/avif"), url(/hero-bg-m.webp) type("image/webp"));
     background-position: 0 0, 78% center;
   }
 }
