@@ -253,6 +253,10 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     let unlockTimer = 0;
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const atTop = () => window.scrollY <= 2;
+    // Jakmile člověk pracuje s kalkulačkou (otevřené upřesnění, kurzor v poli), scroll se nezamyká:
+    // animace proběhne souběžně a stránka jede hned.
+    const more = document.getElementById('more') as HTMLDetailsElement | null;
+    const busy = () => !!more?.open || calc.contains(document.activeElement);
 
     const animateTo = (to: 0 | 1, lock: boolean) => {
       if (reduce.matches || goal === to) return;
@@ -277,7 +281,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     window.addEventListener('wheel', (e) => {
       if (reduce.matches) return;
       if (locked) e.preventDefault();
-      else if (atTop() && goal === 0 && e.deltaY > 0) { e.preventDefault(); animateTo(1, true); }
+      else if (atTop() && goal === 0 && e.deltaY > 0) { if (busy()) animateTo(1, false); else { e.preventDefault(); animateTo(1, true); } }
       else if (atTop() && goal === 1 && e.deltaY < 0) animateTo(0, true);
     }, { passive: false });
 
@@ -287,7 +291,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       if (reduce.matches) return;
       const moved = touchY - e.touches[0].clientY; // kladné = tah prstem nahoru = scroll dolů
       if (locked) { if (e.cancelable) e.preventDefault(); }
-      else if (atTop() && goal === 0 && moved > 8) { if (e.cancelable) e.preventDefault(); animateTo(1, true); }
+      else if (atTop() && goal === 0 && moved > 8) { if (busy()) animateTo(1, false); else { if (e.cancelable) e.preventDefault(); animateTo(1, true); } }
       else if (atTop() && goal === 1 && moved < -8) animateTo(0, true);
     }, { passive: false });
 
@@ -299,7 +303,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       const up = e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home' || (e.key === ' ' && e.shiftKey);
       if (typing) return;
       if (locked && (down || up)) e.preventDefault();
-      else if (atTop() && goal === 0 && down) { e.preventDefault(); animateTo(1, true); }
+      else if (atTop() && goal === 0 && down) { if (busy()) animateTo(1, false); else { e.preventDefault(); animateTo(1, true); } }
       else if (atTop() && goal === 1 && up) animateTo(0, true);
     });
 
@@ -309,6 +313,9 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       if (!atTop() && goal === 0) animateTo(1, false);
       else if (window.scrollY <= 0 && goal === 1) animateTo(0, false);
     }, { passive: true });
+
+    // Otevření „Upřesnit výpočet" pozadí rovnou sevře, aby se dalo hned scrollovat po kalkulačce.
+    more?.addEventListener('toggle', () => { if (more.open) animateTo(1, false); });
 
     const redraw = () => apply(current);
     window.addEventListener('resize', redraw);

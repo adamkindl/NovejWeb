@@ -118,13 +118,21 @@ p { margin: 0 0 1rem; }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
   /* Tmavý přechod zleva drží čitelnost textu, pod ním je kresba hor (scripts/build-hero-bg.mjs). */
-  background: linear-gradient(90deg, rgba(8, 26, 45, .82) 0%, rgba(8, 26, 45, .45) 45%, rgba(8, 26, 45, 0) 75%), url(/hero-alps.svg) center bottom / cover no-repeat, #0f2a43;
+  background: linear-gradient(90deg, rgba(4, 11, 20, .72) 0%, rgba(4, 11, 20, .5) 45%, rgba(4, 11, 20, .15) 75%), url(/hero-alps.svg) 38% center / cover no-repeat, #07121f;
   will-change: clip-path;
 }
 .hero-fx .hero-grid { position: relative; z-index: 1; }
 .hero-fx .site-header { position: relative; z-index: 2; }
 .hero-fx .site-header .logo, .hero-fx .site-header nav a { color: #fff; }
 .hero-fx .site-header :focus-visible, .hero-fx .hero-copy :focus-visible { outline-color: #fff; }
+/* Mlha, která se pomalu převaluje přes hory. */
+.hero-fx .hero-bg::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -25%; width: 150%;
+  background: url(/hero-fog.svg) center / 100% 100% no-repeat; opacity: .9;
+  animation: fog-drift 70s ease-in-out infinite alternate; will-change: transform;
+}
+@keyframes fog-drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+@media (prefers-reduced-motion: reduce) { .hero-fx .hero-bg::after { animation: none; } }
 /* Text se přebarvuje přesně na hraně pozadí: --ex / --ey nastavuje skript v index.astro. */
 .hero-fx .hero-copy :is(.eyebrow, h1, .lead), .hero-fx .hero-points li {
   --dark: var(--navy); --light: #fff;
