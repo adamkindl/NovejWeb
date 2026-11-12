@@ -107,6 +107,7 @@ const fog = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FW} ${H}" pr
   `<g mask="url(#cols)"><g mask="url(#rows)"><rect y="200" width="${FW}" height="620" filter="url(#fog)" opacity=".55"/></g></g>` +
   `</svg>\n`;
 
-writeFileSync(new URL('../public/hero-alps.svg', import.meta.url), scene);
+// Krajinu teď nahrazuje fotka public/hero-bg.webp; kresba se už nezapisuje (zůstává tu pro případ návratu).
+void scene;
 writeFileSync(new URL('../public/hero-fog.svg', import.meta.url), fog);
-console.log(`Hotovo: hero-alps.svg (${(scene.length / 1024).toFixed(1)} kB), hero-fog.svg (${(fog.length / 1024).toFixed(1)} kB)`);
+console.log(`Hotovo: hero-fog.svg (${(fog.length / 1024).toFixed(1)} kB)`);
