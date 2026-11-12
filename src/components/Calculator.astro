@@ -181,6 +181,18 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
           <small>úraz mimo práci</small>
         </label>
       </div>
+      <label class="switch" for="c-hauto">
+        <input type="checkbox" id="c-hauto" checked />
+        <span>Dopočítat průměrem kantonu</span>
+      </label>
+      <div class="hauto" id="hauto">
+        <fieldset class="seg">
+          <legend>Kolik ti je let?</legend>
+          <label><input type="radio" name="age" value="young" /><span>19–25</span></label>
+          <label><input type="radio" name="age" value="adult" checked /><span>26+</span></label>
+        </fieldset>
+        <p class="hint" id="hauto-info"></p>
+      </div>
       <label class="switch" id="church-wrap" hidden>
         <input type="checkbox" id="c-church" />
         <span>Počítat tarif s církevní daní</span>
@@ -207,7 +219,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     <ul>
       <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj kanton a mzdu. Jiná situace: zadej vlastní sazbu. {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">ESTV</a>)}</li>
       <li id="h-nbu"><b>NBU</b> je povinné od 8 hodin týdně. Sazbu najdeš ve smlouvě nebo na výplatní pásce.</li>
-      <li id="h-health"><b>Zdravotní pojištění</b> zadej podle toho, co budeš platit. Pravidla pro pobyty do 3 měsíců ještě ověřujeme.</li>
+      <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého kantonu, svou částku můžeš přepsat. Máš-li rovnocenné soukromé pojištění, dopočet vypni. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
       <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
       <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
     </ul>
@@ -221,7 +233,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
 <script>
   import { calculate } from '../lib/calc';
-  import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS } from '../data/calculator';
+  import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS, healthPremium } from '../data/calculator';
   import type { WithholdingTariff } from '../data/calculator';
 
   interface CantonTariffs {
@@ -234,6 +246,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   const extras: Extra[] = [];
   const tariffCache = new Map<string, CantonTariffs | null>();
   let loadingCanton = '';
+  /** Uživatel přepsal zdravotní pojištění vlastní částkou; průměr kantonu ho pak nepřepisuje. */
+  let healthEdited = false;
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const form = $<HTMLFormElement>('kalkulacka');
@@ -340,6 +354,25 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
 
   function update() {
+    // Zdravotní pojištění je povinné i při práci do 3 měsíců (BAG), proto se ve výchozím stavu počítá
+    // průměrná prémie vybraného kantonu. Vlastní částka má přednost, přepínač dopočet vypne.
+    const hautoOn = $<HTMLInputElement>('c-hauto').checked;
+    $('hauto').hidden = !hautoOn;
+    let autoPremium: number | undefined;
+    if (hautoOn) {
+      const age = (form.elements.namedItem('age') as RadioNodeList).value as 'young' | 'adult';
+      const pickedCanton = $<HTMLSelectElement>('c-canton').value;
+      const premium = pickedCanton ? healthPremium(withholdingTax.year, age, pickedCanton) : undefined;
+      if (!healthEdited) {
+        $<HTMLInputElement>('c-health').value = premium !== undefined ? String(premium).replace('.', ',') : '';
+        autoPremium = premium;
+      }
+      $('hauto-info').textContent = healthEdited
+        ? 'Počítáš s vlastní částkou. Smaž ji a vrátí se průměr kantonu.'
+        : premium === undefined
+          ? 'Vyber kanton a doplníme průměrnou prémii.'
+          : `Průměr kantonu pro rok ${withholdingTax.year} podle BAG (franšíza 300). Tvoje cena závisí na pojišťovně.`;
+    }
     const baseGross = read('c-gross');
     // 13. plat: poměrná část = 1/12 mzdy navíc za každý odpracovaný měsíc.
     const has13 = $<HTMLInputElement>('c-13').checked;
@@ -424,7 +457,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     if (nbu === null) missing.push('NBU');
     if (health === null) missing.push('zdravotní pojištění');
     missing.push('BVG');
-    $('r-missing-text').textContent = `Chybí: ${missing.join(', ')}.`;
+    const included = autoPremium !== undefined ? `Včetně zdravotního pojištění ${money(autoPremium)}/měs. (průměr kantonu). ` : '';
+    $('r-missing-text').textContent = `${included}Chybí: ${missing.join(', ')}.`;
     $('open-more').hidden = nbu !== null && health !== null;
 
     const warnings: string[] = [];
@@ -497,6 +531,14 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-missing').hidden = false;
     breakdown.hidden = false;
   }
+
+  $('c-health').addEventListener('input', () => {
+    healthEdited = $<HTMLInputElement>('c-health').value.trim() !== '';
+  });
+  $('c-hauto').addEventListener('change', () => {
+    // Vypnutí dopočtu smaže jen automaticky doplněnou částku, vlastní nechá.
+    if (!$<HTMLInputElement>('c-hauto').checked && !healthEdited) $<HTMLInputElement>('c-health').value = '';
+  });
 
   // Tarif kantonu se stahuje až po výběru kantonu (každý soubor má pár desítek kB).
   async function loadTariff(code: string) {
@@ -804,6 +846,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   .switch { display: flex; align-items: center; gap: .6rem; margin-top: .8rem; font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 32px; cursor: pointer; }
   .switch[hidden] { display: none; }
+  .hauto { margin-top: .6rem; }
+  .hauto[hidden] { display: none; }
+  .hauto .seg { margin-bottom: 0; }
+  .hauto .hint { margin-top: .4rem; }
   .wide-switch { grid-column: 1 / -1; margin-top: -.15rem; }
   .hint.wide-hint { grid-column: 1 / -1; margin: -.3rem 0 0; }
   .hint.wide-hint[hidden] { display: none; }

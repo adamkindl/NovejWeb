@@ -112,8 +112,8 @@ export const checklist: ChecklistSection[] = [
     unverified: true,
     items: [
       {
-        text: 'Zdravotní pojištění.',
-        note: 'Zeptej se zaměstnavatele a své české pojišťovny, jak budeš ve Švýcarsku pojištěný a co máš před odjezdem nahlásit.',
+        text: 'Zdravotní pojištění: jak ho budeš mít.',
+        note: 'Podle BAG je švýcarské pojištění povinné od začátku práce, i do 3 měsíců. Výjimka je jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku. Zeptej se zaměstnavatele, kdo ho zařídí, a svého kantonu, jak se žádá o osvobození.',
       },
       {
         text: 'Daně a sociální pojištění v Česku.',
