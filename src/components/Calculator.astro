@@ -45,11 +45,6 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <span>Hrubá mzda za měsíc</span>
       <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" /><i>CHF</i></span>
     </label>
-    <label class="switch wide-switch" for="c-13">
-      <input type="checkbox" id="c-13" aria-describedby="h-13" />
-      <span>Smlouva zahrnuje 13. plat</span>
-    </label>
-    <p class="hint wide-hint" id="h-13" hidden>Počítáme 1/12 mzdy navíc za každý měsíc. Jak se vyplácí, najdeš ve smlouvě.</p>
     <label class="field">
       <span>Kanton</span>
       <select id="c-canton">
@@ -97,7 +92,6 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <ul class="split-legend">
         <li><i class="sw part-ded" aria-hidden="true"></i><span>Srážky ze mzdy</span><b id="l-ded"></b></li>
         <li><i class="sw part-cost" aria-hidden="true"></i><span>Náklady a cesta</span><b id="l-cost"></b></li>
-        <li><i class="sw part-left" aria-hidden="true"></i><span>Zbyde ti</span><b id="l-left"></b></li>
       </ul>
     </div>
 
@@ -128,6 +122,14 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     <summary>
       <span class="sum-main">Upřesnit výpočet <b class="count" id="more-count" hidden></b></span>
     </summary>
+
+    <div class="group">
+      <label class="switch first-switch" for="c-13">
+        <input type="checkbox" id="c-13" aria-describedby="h-13" />
+        <span>Smlouva zahrnuje 13. plat</span>
+      </label>
+      <p class="hint" id="h-13" hidden>Počítáme 1/12 mzdy navíc za každý měsíc. Jak se vyplácí, najdeš ve smlouvě.</p>
+    </div>
 
     <div class="group">
       <h3>Náklady</h3>
@@ -213,15 +215,15 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         </fieldset>
         <p class="hint" id="hauto-info">Vyber kanton a doplníme průměrnou prémii.</p>
       </div>
-      <label class="switch" id="church-wrap" hidden>
-        <input type="checkbox" id="c-church" />
-        <span>Počítat tarif s církevní daní</span>
-      </label>
-      <p class="hint" id="h-tax"><span id="tax-info">Srážkovou daň spočítáme podle kantonu.</span></p>
       <details class="adv">
-        <summary>Mám vlastní sazbu srážkové daně</summary>
+        <summary>Srážková daň: pokročilé</summary>
+        <p class="hint" id="h-tax"><span id="tax-info">Srážkovou daň spočítáme podle kantonu.</span></p>
+        <label class="switch" id="church-wrap" hidden>
+          <input type="checkbox" id="c-church" />
+          <span>Počítat tarif s církevní daní</span>
+        </label>
         <label class="field">
-          <span>Srážková daň (přepíše tarif)</span>
+          <span>Vlastní sazba (přepíše tarif)</span>
           <span class="input"><input id="c-tax" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-tax" /><i>%</i></span>
         </label>
       </details>
@@ -235,20 +237,16 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   </details>
 
   <details class="notes">
-    <summary>Co počítáme a co ne</summary>
+    <summary>Orientační odhad pro rok {VALID_FOR_YEAR}, ne poradenství. <u>Co počítáme a co ne</u></summary>
     <ul>
       <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj kanton a mzdu. Jiná situace: zadej vlastní sazbu. {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">ESTV</a>)}</li>
       <li id="h-nbu"><b>NBU</b> je povinné od 8 hodin týdně. Sazbu najdeš ve smlouvě nebo na výplatní pásce.</li>
       <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého kantonu, svou částku můžeš přepsat. Máš-li rovnocenné soukromé pojištění, dopočet vypni. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
       <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
       <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
+      <li>Sazby jsou ověřené k {fmtDate(VERIFIED_ON)}. <a href="#zdroje">Odkud čísla bereme</a></li>
     </ul>
   </details>
-
-  <p class="disclaimer">
-    Orientační odhad, ne poradenství. Sazby platí pro rok {VALID_FOR_YEAR}, ověřeno k {fmtDate(VERIFIED_ON)}.
-    <a href="#zdroje">Zdroje</a>
-  </p>
 </form>
 
 <script>
@@ -369,7 +367,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       seg.hidden = width <= 0;
       seg.style.flexGrow = String(width / gross);
       seg.title = `${name}: ${text}`;
-      $(labelId).textContent = text;
+      const label = document.getElementById(labelId); // „Zbyde ti“ v legendě není, číslo je nahoře
+      if (label) label.textContent = text;
       names.push(`${name} ${text}`);
     }
     $('s-bar').setAttribute('aria-label', `Kam jde hrubá mzda: ${names.join(', ')}.`);
@@ -481,7 +480,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     if (nbu === null) missing.push('NBU');
     if (health === null) missing.push('zdravotní pojištění');
     missing.push('BVG');
-    const included = autoPremium !== undefined ? `Včetně zdravotního pojištění ${money(autoPremium)}/měs. (průměr kantonu). ` : '';
+    const included = autoPremium !== undefined ? `Včetně pojištění ${money(autoPremium)}/měs. ` : '';
     $('r-missing-text').textContent = `${included}Chybí: ${missing.join(', ')}.`;
     $('open-more').hidden = nbu !== null && health !== null;
 
@@ -533,7 +532,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('more-live').hidden = false;
     updateSplit(r.grossTotal, r.grossTotal - r.netTotal, r.costsTotal + r.travel, r.leftAfterTravel);
     const stateText = tax === null
-      ? 'Vyber kanton, ať se spočítá srážková daň.'
+      ? (cantonCode && data === null ? 'Tarif kantonu se nenačetl. Zkus kanton vybrat znovu.' : 'Vyber kanton, ať se spočítá srážková daň.')
       : rateMissing
         ? (rates === undefined ? 'Načítám kurz…' : `Zadej kurz CHF → ${currency}.`)
         : '';
@@ -882,9 +881,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .hauto[hidden] { display: none; }
   .hauto .seg { margin-bottom: 0; }
   .hauto .hint { margin-top: .4rem; }
-  .wide-switch { grid-column: 1 / -1; margin-top: -.15rem; }
-  .hint.wide-hint { grid-column: 1 / -1; margin: -.3rem 0 0; }
-  .hint.wide-hint[hidden] { display: none; }
+  .first-switch { margin-top: 0; }
+  .hint[hidden] { display: none; }
   .switch input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0; border-radius: 99px; background: #9aa4af; cursor: pointer; transition: background .25s; }
   .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
   .switch input:checked { background: var(--navy); }
@@ -932,7 +930,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   .hint { font-size: .84rem; color: var(--muted); margin: .7rem 0 0; }
   .hint a { margin-left: .25rem; }
-  .adv { margin-top: .4rem; }
+  .adv { margin-top: .6rem; }
+  .adv .hint { margin-top: 0; }
+  .adv .field { margin-top: .6rem; max-width: 14rem; }
   .adv summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--navy-2); padding: .3rem 0; min-height: 32px; text-decoration: underline; text-underline-offset: 2px; }
   .adv[open] summary { margin-bottom: .5rem; }
 
@@ -951,7 +951,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
 
   .notes { margin-top: .8rem; font-size: .84rem; color: var(--muted); }
-  .notes summary { cursor: pointer; padding: .4rem 0; font-weight: 600; }
+  .notes summary { cursor: pointer; padding: .4rem 0; list-style: none; font-size: .8rem; line-height: 1.5; }
+  .notes summary::-webkit-details-marker { display: none; }
+  .notes summary u { font-weight: 700; color: var(--navy); text-underline-offset: 2px; white-space: nowrap; }
   .notes ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .45rem; }
   .notes li { padding-left: 1rem; position: relative; line-height: 1.45; }
   .notes li::before { content: ''; position: absolute; left: 0; top: .6em; width: .35rem; height: .35rem; border-radius: 50%; background: var(--navy-2); }
@@ -974,5 +976,4 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .rate p { flex-basis: 100%; margin: 0; font-size: .8rem; }
   .rate a { color: #fff; }
 
-  .disclaimer { font-size: .8rem; color: var(--muted); margin: 1rem 0 0; }
 </style>
