@@ -17,6 +17,9 @@ export interface CalcInput {
   health: number;
   /** Jednorázově: cesta tam a zpět v CHF. */
   travel: number;
+  /** Vlastní náklady přidané uživatelem: součet měsíčních a součet jednorázových, v CHF. */
+  extraMonthly?: number;
+  extraOnce?: number;
 }
 
 export interface CalcResult {
@@ -46,7 +49,7 @@ export function calculate(i: CalcInput): CalcResult {
   const tax = Math.max(pct(i.gross, i.taxPct), i.taxMin ?? 0) * i.months;
 
   const netTotal = grossTotal - ahv - alvTotal - nbu - tax;
-  const costsTotal = (i.housing + i.food + i.transport + i.health) * i.months;
+  const costsTotal = (i.housing + i.food + i.transport + i.health + (i.extraMonthly ?? 0)) * i.months + (i.extraOnce ?? 0);
   const left = netTotal - costsTotal;
 
   return {

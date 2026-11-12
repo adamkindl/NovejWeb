@@ -140,6 +140,20 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
           <small>jednorázově</small>
         </label>
       </div>
+
+      <div class="extras" id="extras"></div>
+      <button type="button" class="add-extra" id="add-extra">+ Přidat vlastní náklad</button>
+      <template id="extra-tpl">
+        <div class="extra">
+          <input class="ex-name" type="text" autocomplete="off" maxlength="40" placeholder="Např. fitko" aria-label="Název nákladu" />
+          <button type="button" class="ex-remove" aria-label="Odebrat náklad">×</button>
+          <span class="ex-amount"><input class="ex-value" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Částka v CHF" /><i>CHF</i></span>
+          <select class="ex-period" aria-label="Jak často">
+            <option value="month">za měsíc</option>
+            <option value="once">jednorázově</option>
+          </select>
+        </div>
+      </template>
     </div>
 
     <div class="group">
@@ -381,9 +395,21 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       if (filled) filledCount++;
       $(id).closest('.tile')?.classList.toggle('filled', filled);
     }
+    // Vlastní náklady: měsíční se násobí počtem měsíců, jednorázové se přičtou.
+    let extraMonthly = 0;
+    let extraOnce = 0;
+    const extraRows = document.querySelectorAll<HTMLElement>('#extras .extra');
+    extraRows.forEach((row) => {
+      const raw = row.querySelector<HTMLInputElement>('.ex-value')!.value.replace(/\s/g, '').replace(',', '.');
+      const value = Number(raw);
+      if (raw === '' || !Number.isFinite(value) || value <= 0) return;
+      filledCount++;
+      if (row.querySelector<HTMLSelectElement>('.ex-period')!.value === 'once') extraOnce += value;
+      else extraMonthly += value;
+    });
     const count = $('more-count');
     count.hidden = filledCount === 0;
-    count.textContent = `${filledCount} z ${lineIds.length}`;
+    count.textContent = `${filledCount} z ${lineIds.length + extraRows.length}`;
 
     // Co ve výpočtu chybí: jedna krátká řádka. Podrobnosti jsou v poznámkách pod kalkulačkou.
     const missing: string[] = [];
@@ -432,6 +458,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       transport: read('c-transport') ?? 0,
       health: health ?? 0,
       travel: read('c-travel') ?? 0,
+      extraMonthly,
+      extraOnce,
     });
 
     animateBig(r.leftAfterTravel);
@@ -483,6 +511,28 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     // Po neúspěšném načtení to při dalším výběru zkusíme znovu.
     if (tariffCache.get(code) === null) tariffCache.delete(code);
     loadTariff(code);
+  });
+
+  // Vlastní náklady: libovolný název a částka (např. fitko 200 CHF za měsíc).
+  const extras = $('extras');
+  const MAX_EXTRAS = 8;
+  const addButton = $<HTMLButtonElement>('add-extra');
+  addButton.addEventListener('click', () => {
+    if (extras.children.length >= MAX_EXTRAS) return;
+    const tpl = $<HTMLTemplateElement>('extra-tpl');
+    const row = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    extras.append(row);
+    addButton.hidden = extras.children.length >= MAX_EXTRAS;
+    row.querySelector<HTMLInputElement>('.ex-name')!.focus();
+    update();
+  });
+  extras.addEventListener('click', (e) => {
+    const remove = (e.target as HTMLElement).closest('.ex-remove');
+    if (!remove) return;
+    remove.closest('.extra')!.remove();
+    addButton.hidden = false;
+    addButton.focus();
+    update();
   });
 
   // „Doplnit" otevře upřesnění a skočí na první chybějící pole.
@@ -659,6 +709,30 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .switch input:checked { background: var(--navy); }
   .switch input:checked::after { transform: translateX(18px); }
   .switch input:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+
+  .extras { display: grid; gap: .5rem; margin-top: .55rem; }
+  .extras:empty { display: none; }
+  .extra {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: .45rem; padding: .6rem; border-radius: 16px; background: var(--bg-alt);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(15, 42, 67, .08);
+    animation: tile-in .35s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .ex-name { grid-column: 1 / 3; }
+  .ex-remove { grid-column: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: var(--navy); font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 1px 2px rgba(15, 42, 67, .15); transition: background .15s, color .15s; }
+  .ex-remove:hover { background: var(--navy); color: #fff; }
+  .ex-remove:focus-visible, .add-extra:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+  .ex-amount { position: relative; display: block; min-width: 0; }
+  .ex-amount i { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); pointer-events: none; }
+  .extra input[type='text'], .extra select { min-height: 40px; font-size: .95rem; border-radius: 99px; padding-left: .9rem; }
+  .ex-amount input { padding-right: 3rem; font-weight: 700; }
+  .ex-period { grid-column: 2 / 4; }
+  .add-extra {
+    margin-top: .6rem; width: 100%; min-height: 44px; border: 1.5px dashed var(--field-line); border-radius: 99px; background: transparent;
+    font: inherit; font-size: .9rem; font-weight: 700; color: var(--navy); cursor: pointer; transition: background .2s, border-color .2s;
+  }
+  .add-extra:hover { background: var(--bg-alt); border-color: var(--navy); }
+  .add-extra[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .extra { animation: none; } .ex-remove, .add-extra { transition: none; } }
 
   .hint { font-size: .84rem; color: var(--muted); margin: .7rem 0 0; }
   .hint a { margin-left: .25rem; }
