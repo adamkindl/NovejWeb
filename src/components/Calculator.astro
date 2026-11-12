@@ -698,7 +698,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
   .result-label { margin: 0; font-size: .85rem; color: #cfdbe8; font-weight: 600; }
   .result-big {
-    margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em;
+    margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em;
     font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.1; color: #fff;
   }
   .result-state { margin: .2rem 0 0; font-size: .9rem; color: #fff; }
@@ -760,7 +760,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .count { font-family: var(--font-body); font-size: .72rem; font-weight: 700; background: var(--navy); color: #fff; border-radius: 99px; padding: .1rem .55rem; }
   .count[hidden] { display: none; }
   .group + .group { margin-top: 1.3rem; }
-  .group h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; color: var(--navy); margin: 0 0 .6rem; }
+  .group h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 750; letter-spacing: -0.01em; color: var(--navy); margin: 0 0 .6rem; }
 
   /* Dlaždice: velké číslo, které se po vyplnění přebarví do tmavě modré. */
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
@@ -776,7 +776,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .tile-value { display: flex; align-items: baseline; gap: .3rem; margin-top: auto; padding-top: .35rem; }
   .tile input[type='text'] {
     flex: 1; width: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
-    font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
+    font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
     color: inherit; font-variant-numeric: tabular-nums;
   }
   .tile input[type='text']:focus-visible { outline: none; }
@@ -838,7 +838,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   /* Potvrzený náklad vypadá jako ostatní dlaždice. */
   .extra-tile { position: relative; }
   .extra-tile .tile-label { padding-right: 1.6rem; overflow-wrap: anywhere; }
-  .tile-num { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .tile-num { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .et-edit { position: absolute; inset: 0; border: 0; background: transparent; border-radius: 16px; cursor: pointer; }
   .et-edit:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
   .et-remove { position: absolute; top: .45rem; right: .45rem; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; z-index: 1; transition: background .15s; }
@@ -865,7 +865,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
   .live[hidden] { display: none; }
   .live span { font-size: .85rem; font-weight: 600; color: #cfdbe8; }
-  .live b { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .live b { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   @media (prefers-reduced-motion: reduce) {
     .more[open] .tile { animation: none; }
