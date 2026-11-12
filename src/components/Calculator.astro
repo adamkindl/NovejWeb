@@ -16,8 +16,9 @@ import {
 import { calculate } from '../lib/calc';
 import valaisTariff from '../../public/data/qst/2026/vs.json';
 
-// Výchozí hodnoty, ať kalkulačka hned po otevření ukazuje výsledek: 4 000 CHF hrubého, Valais, 3 měsíce.
-// Počáteční číslo počítá stejná funkce jako kalkulačka z oficiálního tarifu A0 kantonu Valais (bez NBU a zdravotního pojištění).
+// Ukázková částka v prázdné kalkulačce (4 000 CHF hrubého, Valais, 3 měsíce), ať nepůsobí, že nefunguje.
+// Počítá ji stejná funkce jako kalkulačka z oficiálního tarifu A0 kantonu Valais (bez NBU a zdravotního pojištění).
+// Jakmile uživatel cokoli zadá, ukázka zmizí a počítá se jeho zadání.
 const DEFAULT_GROSS = 4000;
 const DEFAULT_CANTON = 'VS';
 const DEFAULT_MONTHS = 3;
@@ -41,7 +42,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   <div class="fields main">
     <label class="field wide">
       <span>Hrubá mzda za měsíc</span>
-      <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" value={String(DEFAULT_GROSS)} /><i>CHF</i></span>
+      <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" /><i>CHF</i></span>
     </label>
     <label class="switch wide-switch" for="c-13">
       <input type="checkbox" id="c-13" aria-describedby="h-13" />
@@ -52,7 +53,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <span>Kanton</span>
       <select id="c-canton">
         <option value="">Vyber</option>
-        {cantons.map((c) => <option value={c.code} selected={c.code === DEFAULT_CANTON}>{c.name}</option>)}
+        {cantons.map((c) => <option value={c.code}>{c.name}</option>)}
       </select>
     </label>
     <label class="field">
@@ -358,7 +359,19 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-split').hidden = false;
   }
 
+  /** Dokud nic nezadal, ukazuje se jen ukázková částka. Jakmile uživatel začne psát nebo vybírat, zmizí. */
+  let demoMode = true;
+  const endDemo = () => { demoMode = false; };
+  form.addEventListener('input', endDemo, true);
+  form.addEventListener('change', endDemo, true);
+
   function update() {
+    if (demoMode) {
+      big.textContent = `${nf.format(Number(big.dataset.initial ?? 0))} CHF`;
+      for (const id of ['r-split', 'r-breakdown', 'r-missing', 'r-warnings', 'more-live', 'r-state']) $(id).hidden = true;
+      $('r-sr').textContent = '';
+      return;
+    }
     const baseGross = read('c-gross');
     // 13. plat: poměrná část = 1/12 mzdy navíc za každý odpracovaný měsíc.
     const has13 = $<HTMLInputElement>('c-13').checked;
@@ -659,10 +672,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   form.addEventListener('submit', (e) => e.preventDefault());
-  // Předvyplněný kanton: nejdřív se stáhne jeho tarif (vykreslí se po načtení), jinak se počítá hned.
-  const startCanton = $<HTMLSelectElement>('c-canton').value;
-  if (startCanton) loadTariff(startCanton);
-  else update();
+  update();
 </script>
 
 <style>
