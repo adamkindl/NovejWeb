@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Calculator from '../components/Calculator.astro';
 import { verifiedItems, unverifiedItems, facts, VERIFIED_ON } from '../data/calculator';
 import { checklist } from '../data/checklist';
+import { DEFAULT_SIGNUP_ACTION } from '../data/signup';
 
-const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION;
+const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || DEFAULT_SIGNUP_ACTION;
 const verifiedDate = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${unit}`;
 const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'}`;
@@ -192,10 +193,14 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       <p class="lead">Nech nám e-mail a dostaneš PDF, které si vytiskneš a odškrtáš. Od podpisu smlouvy po první výplatu.</p>
       <form class="signup" action={signupAction || undefined} method="post">
         <label class="sr-only" for="signup-email">Tvůj e-mail</label>
-        <input id="signup-email" type="email" name="email" placeholder="tvuj@email.cz" autocomplete="email" required />
+        <input id="signup-email" type="email" name="EMAIL" placeholder="tvuj@email.cz" autocomplete="email" required />
+        <!-- Pole, která Brevo ke svému formuláři vyžaduje: skrytá past na roboty a typ odeslání. -->
+        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
+        <input type="hidden" name="locale" value="cs" />
+        <input type="hidden" name="html_type" value="simple" />
         <button class="btn" type="submit" disabled={!signupAction}>Chci checklist</button>
         <label class="consent">
-          <input type="checkbox" name="consent" value="yes" required />
+          <input type="checkbox" required />
           <span>Souhlasím se zpracováním e-mailu, abyste mi mohli poslat checklist a novinky z Wayvya. Odhlásit se můžu kdykoli. <a href="/zasady-zpracovani-osobnich-udaju">Zásady zpracování osobních údajů</a></span>
         </label>
         {!signupAction && <p class="form-note">Formulář zatím není napojený. Doplň PUBLIC_SIGNUP_ACTION v souboru .env.</p>}

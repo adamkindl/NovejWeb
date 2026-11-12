@@ -32,6 +32,7 @@ Potřebuješ Node.js 18.20+ (doporučeno 20 nebo novější).
 1. Založte účet u MailerLite, Brevo nebo Buttondown a vytvořte formulář.
 2. Zkopírujte `.env.example` jako `.env` a do `PUBLIC_SIGNUP_ACTION` vložte „form action" URL.
 3. Pole se jmenují `email` a `consent`. Pokud služba chce jiné názvy, upravte je v `index.astro`.
+3b. Adresa formuláře je v `src/data/signup.ts` (veřejná „embed“ adresa z Brevo → Marketing → Forms → Share). Jiný formulář nebo službu lze nastavit proměnnou `PUBLIC_SIGNUP_ACTION`.
 4. Ve službě (Brevo, double opt-in) nastavte dvě přesměrování: po odeslání formuláře na `https://<vaše-doména>/zkontroluj-email` a po kliknutí na potvrzovací odkaz na `https://<vaše-doména>/dekujeme`. Tam si člověk checklist stáhne.
 5. Do uvítacího e-mailu dejte odkaz na `https://<vaše-doména>/checklist-wayvya.pdf`.
 
