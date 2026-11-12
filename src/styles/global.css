@@ -97,7 +97,7 @@ p { margin: 0 0 1rem; }
 .hero h1 { max-width: none; font-weight: 800; font-size: calc(((min(100vw, 1120px) - 88px) * 0.0572 + 1.5px) * 0.9); letter-spacing: -0.03em; line-height: 1.06; white-space: nowrap; width: max-content; }
 .hero .lead { margin-bottom: 0; }
 .hero-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: none; gap: .6rem; }
-.hero-points li { display: flex; gap: .6rem; align-items: baseline; font-weight: 600; color: var(--navy); }
+.hero-points li { display: flex; gap: .6rem; align-items: baseline; font-family: "DM Sans Variable", var(--font-body); font-weight: 600; font-size: 1.05rem; color: var(--navy); }
 .hero-points li::before { content: ""; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--navy); }
 @media (max-width: 899px) {
   .hero .eyebrow { display: none; }
