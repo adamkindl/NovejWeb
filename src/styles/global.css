@@ -68,6 +68,12 @@ p { margin: 0 0 1rem; }
 .site-header nav { display: flex; gap: 1.25rem; }
 .site-header nav a { color: var(--text); text-decoration: none; font-size: .95rem; font-weight: 600; }
 .site-header nav a:hover { text-decoration: underline; }
+.site-header nav a.nav-cta, .hero-fx .site-header nav a.nav-cta, .hero-fx.hero-light .site-header nav a.nav-cta {
+  background: var(--navy); color: #fff; padding: .4rem .95rem; border-radius: 99px; font-weight: 700;
+  box-shadow: 0 6px 12px -6px rgba(15, 42, 67, .6);
+}
+.site-header nav a.nav-cta:hover { background: var(--navy-2); text-decoration: none; }
+.site-header nav { align-items: center; }
 @media (max-width: 560px) { .site-header nav a.hide-sm { display: none; } }
 
 /* Buttons */
@@ -129,6 +135,21 @@ p { margin: 0 0 1rem; }
   will-change: clip-path;
 }
 .hero-fx .hero-grid { position: relative; z-index: 1; }
+.calc-col { min-width: 0; }
+/* Viditelné tlačítko pod kalkulačkou: vede na e-mailový formulář, odkud si člověk PDF vyžádá. */
+.calc-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .5rem;
+  max-width: 32rem; min-height: 48px; margin: .7rem auto 0; padding: .5rem 1.2rem; border-radius: 99px;
+  background: rgba(255, 255, 255, .88); border: 1.5px solid var(--navy); color: var(--navy);
+  font-weight: 700; text-decoration: none; text-align: center;
+  box-shadow: 0 1px 2px rgba(15, 42, 67, .1), 0 10px 20px -12px rgba(15, 42, 67, .45);
+  transition: background .2s, color .2s, transform .15s;
+}
+.calc-cta span { font-weight: 500; font-size: .9em; opacity: .8; }
+.calc-cta:hover { background: var(--navy); color: #fff; }
+.calc-cta:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+@media (min-width: 900px) { .calc-cta { margin-left: 0; } }
+@media print { .calc-cta { display: none; } }
 /* Telefon: menší fotka (1080 px), vrchol hory zůstává vidět a světlý závoj jde svisle, protože text je přes celou šířku. */
 @media (max-width: 700px) {
   .hero-fx .hero-bg {
