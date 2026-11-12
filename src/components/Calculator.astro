@@ -16,20 +16,18 @@ import {
 import { calculate } from '../lib/calc';
 import valaisTariff from '../../public/data/qst/2026/vs.json';
 
-// Výchozí hodnoty, ať kalkulačka hned po otevření ukazuje výsledek: 4 000 CHF hrubého, Valais, 3 měsíce.
-// Počáteční číslo počítá stejná funkce jako kalkulačka z oficiálního tarifu A0 kantonu Valais (bez NBU a zdravotního pojištění).
-const DEFAULT_GROSS = 4000;
-const DEFAULT_CANTON = 'VS';
-const DEFAULT_MONTHS = 3;
+// Příklad v prázdném výsledku: počítá ho stejná funkce jako kalkulačka, z oficiálního tarifu A0 kantonu Valais.
+// Bez NBU a zdravotního pojištění (ty zadává uživatel), proto je v textu napsáno, co v čistém je.
+const EXAMPLE_GROSS = 4000;
 const valaisA0 = (valaisTariff as { tariffs: { A0N: { min: number; bands: [number, number][] } } }).tariffs.A0N;
-const defaultLeft = calculate({
-  gross: DEFAULT_GROSS,
-  months: DEFAULT_MONTHS,
-  taxPct: withholdingRate(valaisA0, DEFAULT_GROSS),
+const exampleNet = calculate({
+  gross: EXAMPLE_GROSS,
+  months: 1,
+  taxPct: withholdingRate(valaisA0, EXAMPLE_GROSS),
   taxMin: valaisA0.min,
   nbuPct: 0, housing: 0, food: 0, transport: 0, health: 0, travel: 0,
-}).leftAfterTravel;
-const defaultText = `${Math.round(defaultLeft).toLocaleString('cs-CZ')} CHF`;
+}).netTotal;
+const exampleText = Math.round(exampleNet).toLocaleString('cs-CZ');
 const fmtPct = (n: number) => n.toLocaleString('cs-CZ') + ' %';
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const months = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -41,7 +39,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   <div class="fields main">
     <label class="field wide">
       <span>Hrubá mzda za měsíc</span>
-      <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" value={String(DEFAULT_GROSS)} /><i>CHF</i></span>
+      <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" /><i>CHF</i></span>
     </label>
     <label class="switch wide-switch" for="c-13">
       <input type="checkbox" id="c-13" aria-describedby="h-13" />
@@ -52,13 +50,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <span>Kanton</span>
       <select id="c-canton">
         <option value="">Vyber</option>
-        {cantons.map((c) => <option value={c.code} selected={c.code === DEFAULT_CANTON}>{c.name}</option>)}
+        {cantons.map((c) => <option value={c.code}>{c.name}</option>)}
       </select>
     </label>
     <label class="field">
       <span>Počet měsíců</span>
       <select id="c-months">
-        {months.map((m) => <option value={m} selected={m === DEFAULT_MONTHS}>{m}</option>)}
+        {months.map((m) => <option value={m} selected={m === 3}>{m}</option>)}
       </select>
     </label>
   </div>
@@ -73,7 +71,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       </fieldset>
     </div>
     <!-- Číslo se při změně plynule přepočítá; čtečkám obrazovky jde jen výsledná hodnota níže. -->
-    <p class="result-big" id="r-big" aria-hidden="true" data-initial={Math.round(defaultLeft)}>{defaultText}</p>
+    <p class="result-big" id="r-big" aria-hidden="true" hidden>— CHF</p>
+    <p class="result-example" id="r-example">Např. 4&nbsp;000 CHF hrubého měsíčně ve Valais = zhruba <b>{exampleText} CHF</b> čistého (po AHV, ALV a srážkové dani)</p>
     <p class="sr-only" id="r-sr" aria-live="polite"></p>
     <div class="rate" id="rate-wrap" hidden>
       <label for="c-rate">Kurz 1 CHF =</label>
@@ -84,7 +83,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         Částky zadávej v CHF.
       </p>
     </div>
-    <p class="result-state" id="r-state" hidden></p>
+    <p class="result-state" id="r-state">Zadej hrubou mzdu a uvidíš výsledek.</p>
 
     <div class="split" id="r-split" hidden>
       <div class="split-bar" id="s-bar" role="img" aria-label="">
@@ -302,8 +301,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   // Kdo má v systému vypnuté animace, dostane hodnoty hned.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const big = $('r-big');
-  // Začíná na číslu, které je už vykreslené v HTML, ať se po načtení nic nepřepočítává od nuly.
-  let shown = Number(big.dataset.initial ?? 0);
+  let shown = 0;
   let frame = 0;
 
   /** Plynule „dopočítá" velké číslo z aktuální hodnoty na novou. */
@@ -463,6 +461,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       cancelAnimationFrame(frame);
       shown = 0;
       big.textContent = '— CHF';
+      big.hidden = true;
+      $('r-example').hidden = false;
       $('r-sr').textContent = '';
       $('r-state').textContent = 'Zadej hrubou mzdu a uvidíš výsledek.';
       $('r-state').hidden = false;
@@ -488,6 +488,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       extraOnce,
     });
 
+    big.hidden = false;
+    $('r-example').hidden = true;
     animateBig(r.leftAfterTravel);
     $('r-sr').textContent = `Zbyde ti po odečtení cesty ${signed(r.leftAfterTravel)}.`;
     $('more-live-val').textContent = signed(r.leftAfterTravel);
@@ -659,10 +661,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   form.addEventListener('submit', (e) => e.preventDefault());
-  // Předvyplněný kanton: nejdřív se stáhne jeho tarif (vykreslí se po načtení), jinak se počítá hned.
-  const startCanton = $<HTMLSelectElement>('c-canton').value;
-  if (startCanton) loadTariff(startCanton);
-  else update();
+  update();
 </script>
 
 <style>
@@ -913,4 +912,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   .disclaimer { font-size: .8rem; color: var(--muted); margin: 1rem 0 0; }
   .disclaimer a { font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+  .result-example { margin: .4rem 0 0; font-size: .92rem; line-height: 1.45; color: #dce6f0; }
+  .result-example b { color: #fff; font-weight: 700; white-space: nowrap; }
+  .result-example[hidden], .result-big[hidden] { display: none; }
 </style>
