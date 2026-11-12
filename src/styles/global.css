@@ -105,6 +105,20 @@ p { margin: 0 0 1rem; }
 /* Úvodní sekce s efektem (jen když běží JavaScript, třída hero-fx na <html>). */
 .hero-bg { display: none; }
 .hero-fx .hero { position: relative; background: none; }
+/* Dokud animace nedoběhne, stránka se neposouvá: sekce je přilepená a scrolluje se jen „dráha" obalu. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Dráha je prázdný blok za sekcí (ne padding: přilepený prvek se drží jen uvnitř obsahu obalu). */
+  .hero-fx .hero-pin::after { content: ""; display: block; height: 60vh; }
+  .hero-fx .hero { position: sticky; top: 60px; }
+  /* Hlavička zůstává nahoře; jakmile pod ní pozadí zmizí, přepne se na světlou. */
+  html.hero-fx .site-header { position: sticky; top: 0; z-index: 5; transition: background-color .25s ease, box-shadow .25s ease; }
+  .hero-fx .site-header .logo, .hero-fx .site-header nav a { transition: color .25s ease; }
+  .hero-fx.hero-light .site-header { background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line), 0 8px 20px -14px rgba(15, 42, 67, .35); }
+  .hero-fx.hero-light .site-header .logo { color: var(--navy); }
+  .hero-fx.hero-light .site-header nav a { color: var(--text); }
+  .hero-fx.hero-light .site-header :focus-visible { outline-color: var(--navy-2); }
+}
+@media print { .hero-fx .hero-pin::after { display: none; } .hero-fx .hero { position: relative; } }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
   background: radial-gradient(900px 500px at 80% 0%, #2a5f93 0%, rgba(42, 95, 147, 0) 70%), linear-gradient(180deg, #0f2a43 0%, #153554 60%, #1a4268 100%);

@@ -12,6 +12,8 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
 
 <Base heroFx>
   <!-- 1. Hero s kalkulačkou -->
+  <!-- Obal drží úvodní sekci na místě, dokud nedoběhne animace pozadí (viz global.css, .hero-pin). -->
+  <div class="hero-pin">
   <section class="hero">
     <!-- Pozadí přes celou šířku; při scrollování se stáhne do karty za kalkulačkou (skript dole). -->
     <div class="hero-bg" aria-hidden="true">
@@ -34,6 +36,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       <Calculator />
     </div>
   </section>
+  </div>
 
   <!-- 2. Tři přínosy -->
   <section class="alt" aria-labelledby="prinosy-title">
@@ -225,6 +228,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
   // s vypnutými animacemi tmavé pozadí bez pohybu.
   const root = document.documentElement;
   const hero = document.querySelector<HTMLElement>('.hero');
+  const pin = document.querySelector<HTMLElement>('.hero-pin');
   const bg = hero?.querySelector<HTMLElement>('.hero-bg');
   const calc = document.getElementById('kalkulacka');
   if (root.classList.contains('hero-fx') && hero && bg && calc) {
@@ -234,7 +238,9 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
 
     const frame = () => {
       queued = false;
-      const raw = reduce.matches ? 0 : Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.55)));
+      // Dráha animace = o kolik je obal vyšší než sekce; po tu dobu sekce stojí na místě.
+      const travel = pin ? pin.offsetHeight - hero.offsetHeight : 0;
+      const raw = reduce.matches || travel <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / travel));
       const p = raw * raw * (3 - 2 * raw); // plynulý rozjezd i dojezd
       const b = bg.getBoundingClientRect();
       const c = calc.getBoundingClientRect();
@@ -243,6 +249,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       const top = Math.max(0, c.top - b.top - pad) * p;
       const right = Math.max(0, b.right - c.right - pad) * p;
       const bottom = Math.max(0, b.bottom - c.bottom - pad) * p;
+      root.classList.toggle('hero-light', top > 14);
       bg.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${36 * p}px)`;
       // Hrana pozadí vůči každému textu: vlevo/nad ní je text tmavý, jinak světlý.
       for (const el of texts) {
