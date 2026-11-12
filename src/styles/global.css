@@ -117,11 +117,23 @@ p { margin: 0 0 1rem; }
 }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
-  /* Světlý závoj zleva drží čitelnost tmavého textu, pod ním je fotka hory (public/hero-bg.webp, zrcadlově otočená). */
-  background: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), url(/hero-bg.webp) 30% center / cover no-repeat, #dfe5ec;
+  /* Fotka hory (public/hero-bg.webp, nezrcadlená, hora vpravo) se záložní barvou, ať při načítání neprobliká bílá.
+     Světlý závoj přes ni drží čitelnost tmavě modrého textu. */
+  background-color: #dde3ee;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), url(/hero-bg.webp);
+  background-position: 0 0, center;
+  background-size: auto, cover;
+  background-repeat: no-repeat;
   will-change: clip-path;
 }
 .hero-fx .hero-grid { position: relative; z-index: 1; }
+/* Telefon: menší fotka (1080 px), vrchol hory zůstává vidět a světlý závoj jde svisle, protože text je přes celou šířku. */
+@media (max-width: 700px) {
+  .hero-fx .hero-bg {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), url(/hero-bg-m.webp);
+    background-position: 0 0, 78% center;
+  }
+}
 .hero-fx .site-header { position: relative; z-index: 2; }
 /* Mlha, která se pomalu převaluje přes hory. */
 .hero-fx .hero-bg::after {
