@@ -208,10 +208,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj kanton a mzdu. Jiná situace: zadej vlastní sazbu. {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">ESTV</a>)}</li>
       <li id="h-nbu"><b>NBU</b> je povinné od 8 hodin týdně. Sazbu najdeš ve smlouvě nebo na výplatní pásce.</li>
       <li id="h-health"><b>Zdravotní pojištění</b> zadej podle toho, co budeš platit. Pravidla pro pobyty do 3 měsíců ještě ověřujeme.</li>
-      <li><b>BVG</b> (penzijní pojištění) zatím nepočítáme.</li>
       <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
       <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
-      <li>Ceny ubytování, jídla a dopravy se liší podle regionu, proto je zadej sám.</li>
     </ul>
   </details>
 
