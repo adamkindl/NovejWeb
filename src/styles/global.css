@@ -102,6 +102,35 @@ p { margin: 0 0 1rem; }
   .hero-points { display: grid; }
 }
 
+/* Úvodní sekce s efektem (jen když běží JavaScript, třída hero-fx na <html>). */
+.hero-bg { display: none; }
+.hero-fx .hero { position: relative; background: none; }
+.hero-fx .hero-bg {
+  display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
+  background: radial-gradient(900px 500px at 80% 0%, #2a5f93 0%, rgba(42, 95, 147, 0) 70%), linear-gradient(180deg, #0f2a43 0%, #153554 60%, #1a4268 100%);
+  will-change: clip-path;
+}
+.hero-fx .hero-bg svg { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: min(38%, 320px); }
+.hero-fx .hero-grid { position: relative; z-index: 1; }
+.hero-fx .site-header { position: relative; z-index: 2; }
+.hero-fx .site-header .logo, .hero-fx .site-header nav a { color: #fff; }
+.hero-fx .site-header :focus-visible, .hero-fx .hero-copy :focus-visible { outline-color: #fff; }
+/* Text se přebarvuje přesně na hraně pozadí: --ex / --ey nastavuje skript v index.astro. */
+.hero-fx .hero-copy :is(.eyebrow, h1, .lead), .hero-fx .hero-points li {
+  --dark: var(--navy); --light: #fff;
+  background-image: linear-gradient(90deg, var(--dark) 0, var(--dark) var(--ex, -1px), var(--light) var(--ex, -1px));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-fx .hero-copy .lead { --dark: var(--muted); --light: #d6e0ea; }
+.hero-fx .hero-copy .eyebrow { --dark: var(--navy-2); --light: #d6e0ea; }
+.hero-fx .hero-points li::before { content: "•"; width: auto; height: auto; background: none; border-radius: 0; }
+@media (max-width: 899px) {
+  .hero-fx .hero-copy :is(.eyebrow, h1, .lead), .hero-fx .hero-points li {
+    background-image: linear-gradient(180deg, var(--dark) 0, var(--dark) var(--ey, -1px), var(--light) var(--ey, -1px));
+  }
+}
+@media print { .hero-fx .hero-bg { display: none; } .hero-fx .hero-copy :is(.eyebrow, h1, .lead), .hero-fx .hero-points li { background: none; color: var(--navy); } }
+
 /* Cards */
 .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 2rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 1px 2px rgba(15, 42, 67, .05), 0 10px 22px -14px rgba(15, 42, 67, .22); transition: box-shadow .25s ease, transform .25s ease; }

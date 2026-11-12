@@ -10,9 +10,16 @@ const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${un
 const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'}`;
 ---
 
-<Base>
+<Base heroFx>
   <!-- 1. Hero s kalkulačkou -->
   <section class="hero">
+    <!-- Pozadí přes celou šířku; při scrollování se stáhne do karty za kalkulačkou (skript dole). -->
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 320V200l120-70 100 60 120-100 130 90 90-60 140 90 120-110 120 70 120-90 140 110 100-50 140 70v110z" fill="#2c6397" />
+        <path d="M0 320v-60l160-70 140 60 130-80 170 100 160-70 140 80 180-90 160 80 200-50v100z" fill="#0b2138" />
+      </svg>
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Sezónní práce ve Švýcarsku</p>
@@ -211,3 +218,48 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     </div>
   </section>
 </Base>
+
+<script>
+  // Efekt úvodní sekce: tmavé pozadí přes celou šířku se při scrollování stáhne do zaoblené karty
+  // za kalkulačkou a text se přebarví přesně na hraně pozadí. Bez JavaScriptu zůstává světlá verze,
+  // s vypnutými animacemi tmavé pozadí bez pohybu.
+  const root = document.documentElement;
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const bg = hero?.querySelector<HTMLElement>('.hero-bg');
+  const calc = document.getElementById('kalkulacka');
+  if (root.classList.contains('hero-fx') && hero && bg && calc) {
+    const texts = [...hero.querySelectorAll<HTMLElement>('.hero-copy .eyebrow, .hero-copy h1, .hero-copy .lead, .hero-points li')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let queued = false;
+
+    const frame = () => {
+      queued = false;
+      const raw = reduce.matches ? 0 : Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.55)));
+      const p = raw * raw * (3 - 2 * raw); // plynulý rozjezd i dojezd
+      const b = bg.getBoundingClientRect();
+      const c = calc.getBoundingClientRect();
+      const pad = window.innerWidth < 600 ? 8 : 22;
+      const left = Math.max(0, c.left - b.left - pad) * p;
+      const top = Math.max(0, c.top - b.top - pad) * p;
+      const right = Math.max(0, b.right - c.right - pad) * p;
+      const bottom = Math.max(0, b.bottom - c.bottom - pad) * p;
+      bg.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${36 * p}px)`;
+      // Hrana pozadí vůči každému textu: vlevo/nad ní je text tmavý, jinak světlý.
+      for (const el of texts) {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--ex', `${b.left + left - r.left}px`);
+        el.style.setProperty('--ey', `${b.top + top - r.top}px`);
+      }
+    };
+    const request = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(frame);
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    new ResizeObserver(request).observe(calc);
+    reduce.addEventListener('change', request);
+    frame();
+  }
+</script>

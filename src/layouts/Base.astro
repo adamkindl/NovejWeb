@@ -8,12 +8,15 @@ interface Props {
   description?: string;
   /** Stránka se nemá objevit ve vyhledávačích (např. děkovací stránka). */
   noindex?: boolean;
+  /** Úvodní stránka: tmavé pozadí přes celou šířku, které se při scrollování stáhne do karty za kalkulačkou. */
+  heroFx?: boolean;
 }
 
 const {
   title = 'Wayvya – sezónní práce ve Švýcarsku bez agentury',
   description = 'Spočítej si, kolik ti ze sezóny ve Švýcarsku zbyde. Ověřené informace se zdroji, kontakty a papírování srozumitelně. Nejsme agentura, nebereme provize.',
   noindex = false,
+  heroFx = false,
 } = Astro.props;
 const year = new Date().getFullYear();
 ---
@@ -32,6 +35,7 @@ const year = new Date().getFullYear();
     <meta property="og:locale" content="cs_CZ" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {heroFx && <script is:inline>document.documentElement.classList.add("hero-fx");</script>}
   </head>
   <body>
     <a class="skip" href="#obsah">Přeskočit na obsah</a>
