@@ -2,7 +2,7 @@
 title: Co se ti strhne z hrubé mzdy
 description: Sociální pojištění, pojištění v nezaměstnanosti, úraz mimo práci a srážková daň. Které srážky známe přesně a které ještě ověřujeme.
 order: 1
-verifiedOn: "2026-11-12"
+verifiedOn: "2026-11-11"
 sources:
   - label: Federální sociální pojištění – sazby k 1. 1. 2026
     url: https://sozialversicherungen.admin.ch/de/d/6877/download
@@ -10,10 +10,6 @@ sources:
     url: https://www.ahv-iv.ch/p/2.08.d
   - label: ESTV – tarify srážkové daně 2026
     url: https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme
-  - label: BAG – zdravotní pojištění při krátké práci
-    url: https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz
-  - label: BAG – průměrné prémie podle kantonů
-    url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
   - label: Beobachter – úrazové pojištění
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
@@ -51,6 +47,6 @@ Sazby pro všech 26 kantonů bereme přímo z tarifních souborů federální da
 Tyhle položky se tě můžou týkat taky, ale přesná čísla zatím nemáme z oficiálních zdrojů. Proto je tu neuvádíme.
 
 - **Penzijní pojištění (BVG).** Jestli a kdy se u krátkých pobytů strhává, ověřujeme.
-- **Zdravotní pojištění.** Podle BAG musíš mít švýcarské zdravotní pojištění i při práci do 3 měsíců, a to od začátku práce. Výjimka platí jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku, o osvobození rozhoduje kanton. Cena závisí na kantonu, pojišťovně a franšíze. V kalkulačce si můžeš nechat dopočítat průměrnou prémii svého kantonu, a pokud znáš svou, zadej ji.
+- **Zdravotní pojištění.** Kdo pracuje ve Švýcarsku, podléhá obecně švýcarskému povinnému pojištění. Jak je to u krátkých pobytů a kolik stojí, ověřujeme.
 
 Všechno dohromady si můžeš [spočítat v kalkulačce](/#kalkulacka). Co ještě neznáme, tam zadáš sám.

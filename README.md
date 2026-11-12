@@ -61,8 +61,7 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 
 ## Co zbývá doplnit
 
-- [ ] Ověřit a doplnit do `src/data/calculator.ts`: BVG, NBU
-- [ ] Každý podzim: nové prémie BAG (`node scripts/build-health-premiums.mjs`, postup v záhlaví skriptu)
+- [ ] Ověřit a doplnit do `src/data/calculator.ts`: zdravotní pojištění, BVG, NBU
 - [ ] Před rokem 2027 aktualizovat tarify srážkové daně (viz níže)
 - [ ] Další články (cíl 5–8)
 - [ ] Napojit formulář (viz výše)
