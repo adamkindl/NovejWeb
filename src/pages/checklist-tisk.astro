@@ -1,7 +1,7 @@
 ---
 // Tisková podoba checklistu. Z téhle stránky vzniká `public/checklist-wayvya.pdf`
 // (příkaz `npm run checklist:pdf`). Obsah je v `src/data/checklist.ts`.
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/hanken-grotesk';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { checklist, checklistSources } from '../data/checklist';
@@ -90,7 +90,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
   }
 
   .top { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 6mm; }
-  .brand { display: flex; align-items: center; gap: .45rem; font-family: var(--font-display); font-weight: 800; font-size: 13pt; color: var(--navy); letter-spacing: -0.02em; }
+  .brand { display: flex; align-items: center; gap: .45rem; font-family: var(--font-display); font-weight: 700; font-size: 13pt; color: var(--navy); letter-spacing: -0.02em; }
   .brand :global(svg) { width: 6.5mm; height: 6.5mm; }
   .stamp { font-size: 8pt; font-weight: 700; color: var(--navy-2); background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 99px; padding: .2rem .7rem; }
 

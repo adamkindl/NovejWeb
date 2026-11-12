@@ -15,7 +15,7 @@
   --note-line: #c5cfdb;
   --radius: 16px;
   --max: 1120px;
-  --font-display: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -39,9 +39,9 @@ a:hover { color: var(--navy); }
 section { padding: 4.5rem 0; }
 @media (max-width: 700px) { section { padding: 3rem 0; } }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; color: var(--navy); margin: 0 0 .75rem; }
-h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); letter-spacing: -0.02em; word-spacing: .06em; font-weight: 800; }
-h2 { font-size: clamp(1.7rem, 3.8vw, 2.6rem); letter-spacing: -0.015em; word-spacing: .05em; font-weight: 750; }
-h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); letter-spacing: -0.025em; font-weight: 600; }
+h2 { font-size: clamp(1.7rem, 3.8vw, 2.6rem); letter-spacing: -0.02em; font-weight: 600; }
+h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; font-weight: 600; }
 p { margin: 0 0 1rem; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 56ch; }
 .eyebrow {
@@ -62,7 +62,7 @@ p { margin: 0 0 1rem; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .logo {
   color: var(--navy); text-decoration: none; font-family: var(--font-display);
-  font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em;
+  font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em;
   display: flex; align-items: center; gap: .5rem;
 }
 .logo svg { width: 26px; height: 26px; }
@@ -92,7 +92,7 @@ p { margin: 0 0 1rem; }
 /* Hero */
 .hero { padding: 1.25rem 0 4rem; background: radial-gradient(900px 420px at 88% -5%, #e3eaf2 0%, rgba(227, 234, 242, 0) 70%), linear-gradient(#fff, #f6f8fa); }
 .hero-grid { display: grid; gap: 1.5rem; }
-.hero h1 { max-width: 14ch; }
+.hero h1 { max-width: none; font-weight: 500; font-size: clamp(2rem, 3.9vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.06; }
 .hero .lead { margin-bottom: 0; }
 .hero-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: none; gap: .6rem; }
 .hero-points li { display: flex; gap: .6rem; align-items: baseline; font-weight: 600; color: var(--navy); }
@@ -193,7 +193,7 @@ p { margin: 0 0 1rem; }
 @media (hover: hover) { .card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15, 42, 67, .06), 0 18px 32px -14px rgba(15, 42, 67, .3); } }
 .card p { color: var(--muted); margin: 0; }
 .card .num {
-  font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1;
+  font-family: var(--font-display); font-weight: 700; font-size: 2.4rem; line-height: 1;
   color: var(--navy-2); margin-bottom: .9rem; display: block;
 }
 .alt { background: var(--bg-alt); }
@@ -211,7 +211,7 @@ p { margin: 0 0 1rem; }
 .source-list li { padding: .9rem 0; border-top: 1px solid var(--line); }
 .source-list li:first-child { border-top: 0; padding-top: 0; }
 .source-list .row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
-.source-list .val { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--navy); white-space: nowrap; }
+.source-list .val { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--navy); white-space: nowrap; }
 .source-list .name { font-weight: 600; color: var(--navy); }
 .source-list small { display: block; color: var(--muted); font-size: .85rem; margin-top: .2rem; }
 .card h3 + .source-list { margin-top: 1rem; }
@@ -245,7 +245,7 @@ p { margin: 0 0 1rem; }
 .cta-grid { display: grid; gap: 2rem; }
 @media (min-width: 900px) { .cta-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 3.5rem; align-items: center; } }
 .cta-preview { background: #fff; color: var(--text); border-radius: var(--radius); padding: 1.4rem 1.5rem; box-shadow: 0 4px 8px rgba(0, 0, 0, .12), 0 28px 50px -22px rgba(0, 0, 0, .6); }
-.cta-preview-title { font-family: var(--font-display); font-weight: 750; font-size: 1.15rem; color: var(--navy); margin: 0 0 .6rem; }
+.cta-preview-title { font-family: var(--font-display); font-weight: 650; font-size: 1.15rem; color: var(--navy); margin: 0 0 .6rem; }
 .cta-preview ol { list-style: none; margin: 0; padding: 0; counter-reset: step; }
 .cta-preview li {
   counter-increment: step; display: flex; align-items: baseline; gap: .7rem;
