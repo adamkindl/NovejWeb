@@ -39,9 +39,9 @@ a:hover { color: var(--navy); }
 section { padding: 4.5rem 0; }
 @media (max-width: 700px) { section { padding: 3rem 0; } }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; color: var(--navy); margin: 0 0 .75rem; }
-h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); letter-spacing: -0.025em; font-weight: 600; }
-h2 { font-size: clamp(1.7rem, 3.8vw, 2.6rem); letter-spacing: -0.02em; font-weight: 600; }
-h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; font-weight: 600; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); letter-spacing: -0.025em; font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 3.8vw, 2.6rem); letter-spacing: -0.02em; font-weight: 700; }
+h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; font-weight: 700; }
 p { margin: 0 0 1rem; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 56ch; }
 .eyebrow {
@@ -92,7 +92,7 @@ p { margin: 0 0 1rem; }
 /* Hero */
 .hero { padding: 1.25rem 0 4rem; background: radial-gradient(900px 420px at 88% -5%, #e3eaf2 0%, rgba(227, 234, 242, 0) 70%), linear-gradient(#fff, #f6f8fa); }
 .hero-grid { display: grid; gap: 1.5rem; }
-.hero h1 { max-width: none; font-weight: 500; font-size: clamp(2rem, 3.9vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.06; }
+.hero h1 { max-width: none; font-weight: 700; font-size: clamp(2rem, 3.9vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.06; }
 .hero .lead { margin-bottom: 0; }
 .hero-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: none; gap: .6rem; }
 .hero-points li { display: flex; gap: .6rem; align-items: baseline; font-weight: 600; color: var(--navy); }
