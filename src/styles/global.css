@@ -92,14 +92,16 @@ p { margin: 0 0 1rem; }
 /* Hero */
 .hero { padding: 1.25rem 0 4rem; background: radial-gradient(900px 420px at 88% -5%, #e3eaf2 0%, rgba(227, 234, 242, 0) 70%), linear-gradient(#fff, #f6f8fa); }
 .hero-grid { display: grid; gap: 1.5rem; }
-.hero h1 { max-width: none; font-weight: 700; font-size: clamp(2rem, 3.9vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.06; }
+/* Velikost nadpisu se řídí šířkou levého sloupce, aby se první řádek („Kolik ti ze sezóny“) přesně vešel:
+   šířka řádku je zhruba 7,28× velikost písma, sloupec má 5/11 šířky obsahu. */
+.hero h1 { max-width: none; font-weight: 700; font-size: calc((min(100vw, 1120px) - 88px) * 0.0624 + 1.65px); letter-spacing: -0.03em; line-height: 1.06; white-space: nowrap; width: max-content; }
 .hero .lead { margin-bottom: 0; }
 .hero-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: none; gap: .6rem; }
 .hero-points li { display: flex; gap: .6rem; align-items: baseline; font-weight: 600; color: var(--navy); }
 .hero-points li::before { content: ""; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--navy); }
 @media (max-width: 899px) {
   .hero .eyebrow { display: none; }
-  .hero h1 { font-size: 1.9rem; margin-bottom: .4rem; max-width: none; }
+  .hero h1 { font-size: min(4rem, calc((100vw - 40px) / 8)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
   .hero .lead { font-size: 1rem; }
 }
 @media (min-width: 900px) {
