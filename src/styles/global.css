@@ -117,30 +117,29 @@ p { margin: 0 0 1rem; }
 }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
-  /* Tmavý přechod zleva drží čitelnost textu, pod ním je kresba hor (scripts/build-hero-bg.mjs). */
-  background: linear-gradient(90deg, rgba(4, 11, 20, .72) 0%, rgba(4, 11, 20, .5) 45%, rgba(4, 11, 20, .15) 75%), url(/hero-alps.svg) 38% center / cover no-repeat, #07121f;
+  /* Světlý závoj zleva drží čitelnost tmavého textu, pod ním je kresba hor (scripts/build-hero-bg.mjs). */
+  background: linear-gradient(90deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .28) 40%, rgba(255, 255, 255, 0) 68%), url(/hero-alps.svg) center bottom / cover no-repeat, #b9e3ea;
   will-change: clip-path;
 }
 .hero-fx .hero-grid { position: relative; z-index: 1; }
 .hero-fx .site-header { position: relative; z-index: 2; }
-.hero-fx .site-header .logo, .hero-fx .site-header nav a { color: #fff; }
-.hero-fx .site-header :focus-visible, .hero-fx .hero-copy :focus-visible { outline-color: #fff; }
 /* Mlha, která se pomalu převaluje přes hory. */
 .hero-fx .hero-bg::after {
   content: ""; position: absolute; top: 0; bottom: 0; left: -25%; width: 150%;
-  background: url(/hero-fog.svg) center / 100% 100% no-repeat; opacity: .9;
+  background: url(/hero-fog.svg) center / 100% 100% no-repeat; opacity: .55;
   animation: fog-drift 70s ease-in-out infinite alternate; will-change: transform;
 }
 @keyframes fog-drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
 @media (prefers-reduced-motion: reduce) { .hero-fx .hero-bg::after { animation: none; } }
 /* Text se přebarvuje přesně na hraně pozadí: --ex / --ey nastavuje skript v index.astro. */
 .hero-fx .hero-copy :is(.eyebrow, h1, .lead), .hero-fx .hero-points li {
-  --dark: var(--navy); --light: #fff;
+  /* Pozadí je světlé, takže text zůstává tmavý na pozadí i mimo něj. */
+  --dark: var(--navy); --light: var(--navy);
   background-image: linear-gradient(90deg, var(--dark) 0, var(--dark) var(--ex, -1px), var(--light) var(--ex, -1px));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-fx .hero-copy .lead { --dark: var(--muted); --light: #d6e0ea; }
-.hero-fx .hero-copy .eyebrow { --dark: var(--navy-2); --light: #d6e0ea; }
+.hero-fx .hero-copy .lead { --dark: var(--muted); --light: #2c3f52; }
+.hero-fx .hero-copy .eyebrow { --dark: var(--navy-2); --light: var(--navy-2); }
 .hero-fx .hero-points li::before { content: "•"; width: auto; height: auto; background: none; border-radius: 0; }
 @media (max-width: 899px) {
   .hero-fx .hero-copy :is(.eyebrow, h1, .lead), .hero-fx .hero-points li {
