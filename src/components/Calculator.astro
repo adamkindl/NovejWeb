@@ -203,16 +203,16 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   </details>
 
   <details class="notes">
-    <summary>Poznámky a zdroje</summary>
-    <p><strong>Srážková daň:</strong> {withholdingTax.note}
-      {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label}</a>)}
-    </p>
-    <p id="h-nbu"><strong>NBU:</strong> {nbu.note}</p>
-    <p id="h-health"><strong>Zdravotní pojištění:</strong> {healthInsurance.note}</p>
-    <p><strong>{bvg.label}:</strong> {bvg.note}</p>
-    <p>Ceny ubytování, jídla a dopravy se liší podle regionu. Typické částky zatím ověřené nemáme, proto zadej vlastní.</p>
-    <p><strong>13. plat:</strong> je to naše zjednodušení. Mzdu za měsíc navýšíme o 1/12 (13/12 celkem), jako by se 13. plat vyplácel poměrně po částech za každý měsíc, a z navýšené mzdy počítáme odvody i srážkovou daň. Skutečné vyplácení závisí na smlouvě.</p>
-    <p>Počítáme s celými odpracovanými měsíci. ALV se počítá z části mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</p>
+    <summary>Co počítáme a co ne</summary>
+    <ul>
+      <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj kanton a mzdu. Jiná situace: zadej vlastní sazbu. {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">ESTV</a>)}</li>
+      <li id="h-nbu"><b>NBU</b> je povinné od 8 hodin týdně. Sazbu najdeš ve smlouvě nebo na výplatní pásce.</li>
+      <li id="h-health"><b>Zdravotní pojištění</b> zadej podle toho, co budeš platit. Pravidla pro pobyty do 3 měsíců ještě ověřujeme.</li>
+      <li><b>BVG</b> (penzijní pojištění) zatím nepočítáme.</li>
+      <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
+      <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
+      <li>Ceny ubytování, jídla a dopravy se liší podle regionu, proto je zadej sám.</li>
+    </ul>
   </details>
 
   <p class="disclaimer">
@@ -859,7 +859,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   .notes { margin-top: .8rem; font-size: .84rem; color: var(--muted); }
   .notes summary { cursor: pointer; padding: .4rem 0; font-weight: 600; }
-  .notes p { margin: .5rem 0 0; }
+  .notes ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .45rem; }
+  .notes li { padding-left: 1rem; position: relative; line-height: 1.45; }
+  .notes li::before { content: ''; position: absolute; left: 0; top: .6em; width: .35rem; height: .35rem; border-radius: 50%; background: var(--navy-2); }
+  .notes b { color: var(--navy); }
   .notes a { margin-left: .25rem; }
 
   .result-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
