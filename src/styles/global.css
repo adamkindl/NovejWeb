@@ -108,8 +108,8 @@ p { margin: 0 0 1rem; }
 /* Dokud animace nedoběhne, stránka se neposouvá: sekce je přilepená a scrolluje se jen „dráha" obalu. */
 @media (prefers-reduced-motion: no-preference) {
   /* Dráha je prázdný blok za sekcí (ne padding: přilepený prvek se drží jen uvnitř obsahu obalu). */
-  .hero-fx .hero-pin::after { content: ""; display: block; height: 60vh; }
-  .hero-fx .hero { position: sticky; top: 60px; }
+  .hero-fx .hero-pin::after { content: ""; display: block; height: 45vh; }
+  .hero-fx .hero { position: sticky; top: 60px; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
   /* Hlavička zůstává nahoře; jakmile pod ní pozadí zmizí, přepne se na světlou. */
   html.hero-fx .site-header { position: sticky; top: 0; z-index: 5; transition: background-color .25s ease, box-shadow .25s ease; }
   .hero-fx .site-header .logo, .hero-fx .site-header nav a { transition: color .25s ease; }
@@ -121,10 +121,10 @@ p { margin: 0 0 1rem; }
 @media print { .hero-fx .hero-pin::after { display: none; } .hero-fx .hero { position: relative; } }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
-  background: radial-gradient(900px 500px at 80% 0%, #2a5f93 0%, rgba(42, 95, 147, 0) 70%), linear-gradient(180deg, #0f2a43 0%, #153554 60%, #1a4268 100%);
+  /* Tmavý přechod zleva drží čitelnost textu, pod ním je kresba hor (scripts/build-hero-bg.mjs). */
+  background: linear-gradient(90deg, rgba(8, 26, 45, .82) 0%, rgba(8, 26, 45, .45) 45%, rgba(8, 26, 45, 0) 75%), url(/hero-alps.svg) center bottom / cover no-repeat, #0f2a43;
   will-change: clip-path;
 }
-.hero-fx .hero-bg svg { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: min(38%, 320px); }
 .hero-fx .hero-grid { position: relative; z-index: 1; }
 .hero-fx .site-header { position: relative; z-index: 2; }
 .hero-fx .site-header .logo, .hero-fx .site-header nav a { color: #fff; }

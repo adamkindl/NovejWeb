@@ -16,12 +16,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
   <div class="hero-pin">
   <section class="hero">
     <!-- Pozadí přes celou šířku; při scrollování se stáhne do karty za kalkulačkou (skript dole). -->
-    <div class="hero-bg" aria-hidden="true">
-      <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
-        <path d="M0 320V200l120-70 100 60 120-100 130 90 90-60 140 90 120-110 120 70 120-90 140 110 100-50 140 70v110z" fill="#2c6397" />
-        <path d="M0 320v-60l160-70 140 60 130-80 170 100 160-70 140 80 180-90 160 80 200-50v100z" fill="#0b2138" />
-      </svg>
-    </div>
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Sezónní práce ve Švýcarsku</p>
@@ -234,14 +229,13 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
   if (root.classList.contains('hero-fx') && hero && bg && calc) {
     const texts = [...hero.querySelectorAll<HTMLElement>('.hero-copy .eyebrow, .hero-copy h1, .hero-copy .lead, .hero-points li')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let queued = false;
+    let current = 0; // zobrazený stav animace (0 = pozadí přes celou šířku, 1 = karta)
+    let lastY = window.scrollY;
+    let goingUp = false;
+    let running = false;
+    const smooth = (x: number) => x * x * (3 - 2 * x);
 
-    const frame = () => {
-      queued = false;
-      // Dráha animace = o kolik je obal vyšší než sekce; po tu dobu sekce stojí na místě.
-      const travel = pin ? pin.offsetHeight - hero.offsetHeight : 0;
-      const raw = reduce.matches || travel <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / travel));
-      const p = raw * raw * (3 - 2 * raw); // plynulý rozjezd i dojezd
+    const apply = (p: number) => {
       const b = bg.getBoundingClientRect();
       const c = calc.getBoundingClientRect();
       const pad = window.innerWidth < 600 ? 8 : 22;
@@ -258,15 +252,37 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
         el.style.setProperty('--ey', `${b.top + top - r.top}px`);
       }
     };
+
+    /** Cílový stav podle polohy scrollu. Cestou nahoru se pozadí rozbaluje dřív, ať návrat netrvá. */
+    const target = () => {
+      const travel = pin ? pin.offsetHeight - hero.offsetHeight : 0;
+      if (reduce.matches || travel <= 0) return 0;
+      const raw = Math.min(1, Math.max(0, window.scrollY / travel));
+      return smooth(goingUp ? Math.pow(raw, 2.4) : raw);
+    };
+
+    // Animace dojíždí plynule za scrollem (setrvačnost), místo aby skákala po krocích kolečka.
+    const tick = () => {
+      const goal = target();
+      const diff = goal - current;
+      current = Math.abs(diff) < 0.0015 || reduce.matches ? goal : current + diff * 0.16;
+      apply(current);
+      if (current !== goal) requestAnimationFrame(tick);
+      else running = false;
+    };
     const request = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(frame);
+      const y = window.scrollY;
+      if (y !== lastY) goingUp = y < lastY;
+      lastY = y;
+      if (running) return;
+      running = true;
+      requestAnimationFrame(tick);
     };
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
     new ResizeObserver(request).observe(calc);
     reduce.addEventListener('change', request);
-    frame();
+    current = target();
+    apply(current);
   }
 </script>
