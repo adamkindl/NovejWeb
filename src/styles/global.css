@@ -86,20 +86,20 @@ p { margin: 0 0 1rem; }
 .hero { padding: 1.25rem 0 4rem; background: radial-gradient(900px 420px at 88% -5%, #e3eaf2 0%, rgba(227, 234, 242, 0) 70%), linear-gradient(#fff, #f6f8fa); }
 .hero-grid { display: grid; gap: 1.5rem; }
 .hero h1 { max-width: 14ch; }
-.hero .lead { margin-bottom: 0; }
-.hero-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: none; gap: .6rem; }
+.hero .lead { margin-bottom: 0; color: var(--navy); font-weight: 500; }
+.hero-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; }
 .hero-points li { display: flex; gap: .6rem; align-items: baseline; font-weight: 600; color: var(--navy); }
 .hero-points li::before { content: ""; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--navy); }
 @media (max-width: 899px) {
   .hero .eyebrow { display: none; }
   .hero h1 { font-size: 1.9rem; margin-bottom: .4rem; max-width: none; }
   .hero .lead { font-size: 1rem; }
+  .hero-points { margin-top: .8rem; gap: .3rem; font-size: .92rem; }
 }
 @media (min-width: 900px) {
   .hero { padding: 3rem 0 5rem; }
   .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: start; }
   .hero-copy { padding-top: 2rem; position: sticky; top: 1rem; }
-  .hero-points { display: grid; }
 }
 
 /* Úvodní sekce s efektem (jen když běží JavaScript, třída hero-fx na <html>). */
@@ -118,10 +118,18 @@ p { margin: 0 0 1rem; }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
   /* Světlý závoj zleva drží čitelnost tmavého textu, pod ním je fotka hory (public/hero-bg.webp, zrcadlově otočená). */
-  background: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), url(/hero-bg.webp) 30% center / cover no-repeat, #dfe5ec;
+  background: linear-gradient(90deg, rgba(222, 232, 244, .76) 0%, rgba(222, 232, 244, .55) 38%, rgba(222, 232, 244, 0) 66%), url(/hero-bg.webp) 30% center / cover no-repeat, #dfe5ec;
   will-change: clip-path;
 }
 .hero-fx .hero-grid { position: relative; z-index: 1; }
+/* Menší obrázek a svislý modrý překryv pro telefon (text je přes celou šířku). */
+@media (max-width: 700px) {
+  .hero-fx .hero-bg { background: linear-gradient(180deg, rgba(222, 232, 244, .8) 0%, rgba(222, 232, 244, .62) 50%, rgba(222, 232, 244, .4) 100%), url(/hero-bg-m.webp) 30% center / cover no-repeat, #dfe5ec; }
+}
+.calc-col { min-width: 0; }
+.calc-hint { margin: .7rem auto 0; max-width: 32rem; font-size: .88rem; font-weight: 600; color: var(--navy); }
+.calc-hint a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 900px) { .calc-hint { margin-left: 0; } }
 .hero-fx .site-header { position: relative; z-index: 2; }
 /* Mlha, která se pomalu převaluje přes hory. */
 .hero-fx .hero-bg::after {
@@ -138,7 +146,7 @@ p { margin: 0 0 1rem; }
   background-image: linear-gradient(90deg, var(--dark) 0, var(--dark) var(--ex, -1px), var(--light) var(--ex, -1px));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-fx .hero-copy .lead { --dark: var(--muted); --light: #2c3f52; }
+.hero-fx .hero-copy .lead { --dark: var(--navy); --light: var(--navy); }
 .hero-fx .hero-copy .eyebrow { --dark: var(--navy-2); --light: var(--navy-2); }
 .hero-fx .hero-points li::before { content: "•"; width: auto; height: auto; background: none; border-radius: 0; }
 @media (max-width: 899px) {

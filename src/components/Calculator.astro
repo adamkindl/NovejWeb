@@ -8,10 +8,26 @@ import {
   healthInsurance,
   bvg,
   cantons,
+  withholdingRate,
   VERIFIED_ON,
   VALID_FOR_YEAR,
 } from '../data/calculator';
 
+import { calculate } from '../lib/calc';
+import valaisTariff from '../../public/data/qst/2026/vs.json';
+
+// Příklad v prázdném výsledku: počítá ho stejná funkce jako kalkulačka, z oficiálního tarifu A0 kantonu Valais.
+// Bez NBU a zdravotního pojištění (ty zadává uživatel), proto je v textu napsáno, co v čistém je.
+const EXAMPLE_GROSS = 4000;
+const valaisA0 = (valaisTariff as { tariffs: { A0N: { min: number; bands: [number, number][] } } }).tariffs.A0N;
+const exampleNet = calculate({
+  gross: EXAMPLE_GROSS,
+  months: 1,
+  taxPct: withholdingRate(valaisA0, EXAMPLE_GROSS),
+  taxMin: valaisA0.min,
+  nbuPct: 0, housing: 0, food: 0, transport: 0, health: 0, travel: 0,
+}).netTotal;
+const exampleText = Math.round(exampleNet).toLocaleString('cs-CZ');
 const fmtPct = (n: number) => n.toLocaleString('cs-CZ') + ' %';
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const months = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -55,7 +71,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       </fieldset>
     </div>
     <!-- Číslo se při změně plynule přepočítá; čtečkám obrazovky jde jen výsledná hodnota níže. -->
-    <p class="result-big" id="r-big" aria-hidden="true">— CHF</p>
+    <p class="result-big" id="r-big" aria-hidden="true" hidden>— CHF</p>
+    <p class="result-example" id="r-example">Např. 4&nbsp;000 CHF hrubého měsíčně ve Valais = zhruba <b>{exampleText} CHF</b> čistého (po AHV, ALV a srážkové dani)</p>
     <p class="sr-only" id="r-sr" aria-live="polite"></p>
     <div class="rate" id="rate-wrap" hidden>
       <label for="c-rate">Kurz 1 CHF =</label>
@@ -444,6 +461,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       cancelAnimationFrame(frame);
       shown = 0;
       big.textContent = '— CHF';
+      big.hidden = true;
+      $('r-example').hidden = false;
       $('r-sr').textContent = '';
       $('r-state').textContent = 'Zadej hrubou mzdu a uvidíš výsledek.';
       $('r-state').hidden = false;
@@ -469,6 +488,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       extraOnce,
     });
 
+    big.hidden = false;
+    $('r-example').hidden = true;
     animateBig(r.leftAfterTravel);
     $('r-sr').textContent = `Zbyde ti po odečtení cesty ${signed(r.leftAfterTravel)}.`;
     $('more-live-val').textContent = signed(r.leftAfterTravel);
@@ -890,4 +911,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .rate a { color: #fff; }
 
   .disclaimer { font-size: .8rem; color: var(--muted); margin: 1rem 0 0; }
+  .disclaimer a { font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+  .result-example { margin: .4rem 0 0; font-size: .92rem; line-height: 1.45; color: #dce6f0; }
+  .result-example b { color: #fff; font-weight: 700; white-space: nowrap; }
+  .result-example[hidden], .result-big[hidden] { display: none; }
 </style>
