@@ -6,6 +6,7 @@ import {
   nbu,
   withholdingTax,
   healthInsurance,
+  HEALTH_VERIFIED_ON,
   bvg,
   cantons,
   VERIFIED_ON,
@@ -181,6 +182,18 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
           <small>úraz mimo práci</small>
         </label>
       </div>
+      <label class="switch" for="c-hauto">
+        <input type="checkbox" id="c-hauto" />
+        <span>Dopočítat zdravotní pojištění podle kantonu</span>
+      </label>
+      <div class="hauto" id="hauto" hidden>
+        <fieldset class="seg">
+          <legend>Kolik ti je let?</legend>
+          <label><input type="radio" name="age" value="young" /><span>19–25</span></label>
+          <label><input type="radio" name="age" value="adult" checked /><span>26+</span></label>
+        </fieldset>
+        <p class="hint" id="hauto-info"></p>
+      </div>
       <label class="switch" id="church-wrap" hidden>
         <input type="checkbox" id="c-church" />
         <span>Počítat tarif s církevní daní</span>
@@ -208,7 +221,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label}</a>)}
     </p>
     <p id="h-nbu"><strong>NBU:</strong> {nbu.note}</p>
-    <p id="h-health"><strong>Zdravotní pojištění:</strong> {healthInsurance.note}</p>
+    <p id="h-health"><strong>Zdravotní pojištění:</strong> {healthInsurance.note} Prémie: průměr všech pojišťoven v kantonu pro franšízu 300 s úrazem, ověřeno k {fmtDate(HEALTH_VERIFIED_ON)}.
+      {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label}</a>)}
+    </p>
     <p><strong>{bvg.label}:</strong> {bvg.note}</p>
     <p>Ceny ubytování, jídla a dopravy se liší podle regionu. Typické částky zatím ověřené nemáme, proto zadej vlastní.</p>
     <p><strong>13. plat:</strong> je to naše zjednodušení. Mzdu za měsíc navýšíme o 1/12 (13/12 celkem), jako by se 13. plat vyplácel poměrně po částech za každý měsíc, a z navýšené mzdy počítáme odvody i srážkovou daň. Skutečné vyplácení závisí na smlouvě.</p>
@@ -223,7 +238,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
 <script>
   import { calculate } from '../lib/calc';
-  import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS } from '../data/calculator';
+  import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS, healthPremium } from '../data/calculator';
   import type { WithholdingTariff } from '../data/calculator';
 
   interface CantonTariffs {
@@ -342,6 +357,21 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
 
   function update() {
+    // Zdravotní pojištění: volitelně předvyplníme průměrnou prémii kantonu (BAG). Ruční zásah má přednost.
+    const hautoOn = $<HTMLInputElement>('c-hauto').checked;
+    $('hauto').hidden = !hautoOn;
+    if (hautoOn) {
+      const age = (form.elements.namedItem('age') as RadioNodeList).value as 'young' | 'adult';
+      const pickedCanton = $<HTMLSelectElement>('c-canton').value;
+      const premium = pickedCanton ? healthPremium(withholdingTax.year, age, pickedCanton) : undefined;
+      if (premium !== undefined && !healthEdited) $<HTMLInputElement>('c-health').value = String(premium).replace('.', ',');
+      const pickedName = cantons.find((c) => c.code === pickedCanton)?.name ?? '';
+      $('hauto-info').textContent = healthEdited
+        ? 'Počítáš s vlastní částkou. Smaž ji a vrátí se průměr.'
+        : premium === undefined
+          ? 'Vyber kanton.'
+          : `Průměr kantonu ${pickedName} pro rok ${withholdingTax.year}: ${premium.toLocaleString('cs-CZ', { minimumFractionDigits: 1 })} CHF za měsíc (BAG, franšíza 300 s úrazem). Skutečná cena závisí na pojišťovně.`;
+    }
     const baseGross = read('c-gross');
     // 13. plat: poměrná část = 1/12 mzdy navíc za každý odpracovaný měsíc.
     const has13 = $<HTMLInputElement>('c-13').checked;
@@ -499,6 +529,17 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-missing').hidden = false;
     breakdown.hidden = false;
   }
+
+  // Ruční úprava pojištění zastaví automatické předvyplňování; prázdné pole ho zase povolí.
+  let healthEdited = false;
+  $('c-health').addEventListener('input', () => {
+    healthEdited = $<HTMLInputElement>('c-health').value.trim() !== '';
+  });
+  $('c-hauto').addEventListener('change', () => {
+    const on = $<HTMLInputElement>('c-hauto').checked;
+    if (on && read('c-health') === null) healthEdited = false;
+    if (!on && !healthEdited) $<HTMLInputElement>('c-health').value = '';
+  });
 
   // Tarif kantonu se stahuje až po výběru kantonu (každý soubor má pár desítek kB).
   async function loadTariff(code: string) {
