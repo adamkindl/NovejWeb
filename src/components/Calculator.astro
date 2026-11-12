@@ -25,6 +25,11 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <span>Hrubá mzda za měsíc</span>
       <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" /><i>CHF</i></span>
     </label>
+    <label class="switch wide-switch" for="c-13">
+      <input type="checkbox" id="c-13" aria-describedby="h-13" />
+      <span>Smlouva zahrnuje 13. plat</span>
+    </label>
+    <p class="hint wide-hint" id="h-13" hidden>Počítáme 1/12 mzdy navíc za každý měsíc. Jak se vyplácí, najdeš ve smlouvě.</p>
     <label class="field">
       <span>Kanton</span>
       <select id="c-canton">
@@ -79,7 +84,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     <details class="rozpis" id="r-breakdown" hidden>
       <summary>Rozpis výpočtu</summary>
       <dl class="breakdown">
-        <div><dt>Hrubá mzda za pobyt</dt><dd id="r-gross"></dd></div>
+        <div><dt id="r-gross-label">Hrubá mzda za pobyt</dt><dd id="r-gross"></dd></div>
         <div><dt>AHV/IV/EO ({fmtPct(ahvIvEo.value!)}) <span class="ok">ověřeno</span></dt><dd id="r-ahv"></dd></div>
         <div><dt>ALV ({fmtPct(alv.value!)}) <span class="ok">ověřeno</span></dt><dd id="r-alv"></dd></div>
         <div><dt>NBU <span id="r-nbu-pct"></span></dt><dd id="r-nbu"></dd></div>
@@ -182,6 +187,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     <p id="h-health"><strong>Zdravotní pojištění:</strong> {healthInsurance.note}</p>
     <p><strong>{bvg.label}:</strong> {bvg.note}</p>
     <p>Ceny ubytování, jídla a dopravy se liší podle regionu. Typické částky zatím ověřené nemáme, proto zadej vlastní.</p>
+    <p><strong>13. plat:</strong> je to naše zjednodušení. Mzdu za měsíc navýšíme o 1/12 (13/12 celkem), jako by se 13. plat vyplácel poměrně po částech za každý měsíc, a z navýšené mzdy počítáme odvody i srážkovou daň. Skutečné vyplácení závisí na smlouvě.</p>
     <p>Počítáme s celými odpracovanými měsíci. ALV se počítá z části mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</p>
   </details>
 
@@ -309,7 +315,11 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
 
   function update() {
-    const gross = read('c-gross');
+    const baseGross = read('c-gross');
+    // 13. plat: poměrná část = 1/12 mzdy navíc za každý odpracovaný měsíc.
+    const has13 = $<HTMLInputElement>('c-13').checked;
+    $('h-13').hidden = !has13;
+    const gross = baseGross !== null && has13 ? (baseGross * 13) / 12 : baseGross;
     const months = Number($<HTMLSelectElement>('c-months').value);
     const manualTax = read('c-tax');
     const nbu = read('c-nbu');
@@ -437,6 +447,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-state').textContent = stateText;
     $('r-state').hidden = stateText === '';
 
+    $('r-gross-label').textContent = has13 ? 'Hrubá mzda za pobyt (vč. 13. platu)' : 'Hrubá mzda za pobyt';
     $('r-gross').textContent = money(r.grossTotal);
     $('r-ahv').textContent = minus(r.ahvIvEo);
     $('r-alv').textContent = minus(r.alv);
@@ -640,6 +651,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   .switch { display: flex; align-items: center; gap: .6rem; margin-top: .8rem; font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 32px; cursor: pointer; }
   .switch[hidden] { display: none; }
+  .wide-switch { grid-column: 1 / -1; margin-top: -.15rem; }
+  .hint.wide-hint { grid-column: 1 / -1; margin: -.3rem 0 0; }
+  .hint.wide-hint[hidden] { display: none; }
   .switch input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0; border-radius: 99px; background: #b4bcc5; cursor: pointer; transition: background .25s; }
   .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
   .switch input:checked { background: var(--navy); }
