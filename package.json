@@ -10,7 +10,7 @@
     "checklist:pdf": "node scripts/build-checklist-pdf.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
     "astro": "^5.0.0"
   }
 }
