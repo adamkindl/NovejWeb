@@ -1,0 +1,17 @@
+---
+// Stránka po odeslání formuláře: člověk má potvrdit e-mail odkazem, který mu pošle Brevo (double opt-in).
+// V Brevo ji nastav jako „Confirmation page after submitting the form". Viz README.
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Zkontroluj e-mail – Wayvya" description="Potvrď e-mail a dostaneš checklist." noindex>
+  <section class="page">
+    <div class="wrap">
+      <p class="eyebrow">Ještě jeden krok</p>
+      <h1>Zkontroluj si e-mail</h1>
+      <p class="lead">Poslali jsme ti zprávu s odkazem. Klikni na něj a checklist se ti zobrazí ke stažení.</p>
+      <p>Zprávu nevidíš? Podívej se do složky Spam nebo Promoce. Přijít může do pár minut.</p>
+      <p>Mezitím si můžeš <a href="/#kalkulacka">spočítat, kolik ti zbyde</a>.</p>
+    </div>
+  </section>
+</Base>
