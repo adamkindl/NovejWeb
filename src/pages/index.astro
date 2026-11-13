@@ -5,7 +5,7 @@ import Examples from '../components/Examples.astro';
 import Payslip from '../components/Payslip.astro';
 import Traps from '../components/Traps.astro';
 import Principles from '../components/Principles.astro';
-import { VERIFIED_ON } from '../data/calculator';
+import { VERIFIED_ON, VALID_FOR_YEAR } from '../data/calculator';
 import { checklist } from '../data/checklist';
 import { DEFAULT_SIGNUP_ACTION } from '../data/signup';
 
@@ -21,14 +21,19 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Sezónní práce ve Švýcarsku</p>
-        <h1>Kolik ti ze sezóny<br />opravdu zbyde?</h1>
+        <p class="hero-badge"><span class="dot" aria-hidden="true"></span>Sezónní práce ve Švýcarsku · sazby {VALID_FOR_YEAR}</p>
+        <h1>Kolik ti ze sezóny<br /><span class="hl">opravdu</span> zbyde?</h1>
         <p class="lead">Spočítej si to z ověřených sazeb, ještě než podepíšeš smlouvu.</p>
         <ul class="hero-points">
           <li>Žádná registrace, stačí vyplnit tři údaje.</li>
           <li>Nejsme agentura, nebereme provize.</li>
           <li>Počítá i ubytování, jídlo a cestu, ne jen daně.</li>
         </ul>
+        <p class="hero-sources">
+          <span class="hs-label">Čísla z úřadů</span>
+          <span class="chip">ESTV</span><span class="chip">BAG</span><span class="chip">AHV/IV</span>
+          <a href="/zdroje">ověřeno {verifiedDate} <span aria-hidden="true">→</span></a>
+        </p>
       </div>
       <div class="calc-col">
         <Calculator />

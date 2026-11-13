@@ -1,6 +1,6 @@
 :root {
-  --navy: #0f2a43;
-  --navy-2: #17395a;
+  --navy: #121a24;
+  --navy-2: #24384d;
   /* Paleta: tmavě modrá, tmavě šedá a bílá. */
   --gray-dark: #262b31;
   --gray-footer: #23282e;
@@ -75,14 +75,13 @@ p { margin: 0 0 1rem; }
 .site-header nav a { color: var(--text); text-decoration: none; font-size: .95rem; font-weight: 600; }
 .site-header nav a:hover { text-decoration: underline; }
 .site-header nav a.nav-cta, .hero-fx .site-header nav a.nav-cta, .hero-fx.hero-light .site-header nav a.nav-cta {
-  /* Stejná grafitově černá jako tlačítko „Stáhnout PDF checklist“ pod kalkulačkou. */
-  background: radial-gradient(120% 140% at 100% 0%, #454c56 0%, rgba(69, 76, 86, 0) 60%), #1c2026;
+  background: radial-gradient(120% 140% at 100% 0%, #313d4c 0%, rgba(49, 61, 76, 0) 60%), var(--navy);
   color: #fff; padding: .4rem .95rem; border-radius: 99px; font-weight: 700;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 6px 12px -6px rgba(0, 0, 0, .6);
   transition: background-color .2s, box-shadow .2s, transform .15s;
 }
 .site-header nav a.nav-cta:hover, .hero-fx .site-header nav a.nav-cta:hover, .hero-fx.hero-light .site-header nav a.nav-cta:hover {
-  background: radial-gradient(120% 140% at 100% 0%, #565e69 0%, rgba(86, 94, 105, 0) 60%), #272c33;
+  background: radial-gradient(120% 140% at 100% 0%, #445264 0%, rgba(68, 82, 100, 0) 60%), #1f2a37;
   color: #fff; text-decoration: none; transform: translateY(-1px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 8px 14px -6px rgba(0, 0, 0, .65);
 }
@@ -114,10 +113,33 @@ p { margin: 0 0 1rem; }
 .hero h1 { max-width: none; font-weight: 800; font-size: calc(((min(100cqw, 1120px) - 88px) * 0.0572 + 1.5px) * 0.9); letter-spacing: -0.03em; line-height: 1.06; white-space: nowrap; width: max-content; }
 .hero .lead { margin-bottom: 0; color: #263849; }
 .hero-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: none; gap: .6rem; }
-.hero-points li { display: flex; gap: .6rem; align-items: baseline; font-weight: 600; font-size: 1rem; color: var(--navy); }
-.hero-points li::before { content: ""; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--navy); }
+.hero-points li { display: flex; gap: .7rem; align-items: center; font-weight: 600; font-size: 1rem; color: var(--navy); }
+/* Fajfka v kroužku místo tečky. */
+.hero-points li::before {
+  content: ""; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+  background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 78% no-repeat;
+}
+/* Štítek nad nadpisem: lehce průhledné sklo jako kalkulačka, s tečkou, která jemně pulzuje. */
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.1rem; padding: .38rem .85rem .38rem .7rem; border-radius: 99px;
+  background: rgba(255, 255, 255, .58); border: 1px solid rgba(255, 255, 255, .85);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 1px 2px rgba(18, 26, 36, .08), 0 8px 18px -10px rgba(18, 26, 36, .3);
+  font-size: .82rem; font-weight: 650; color: var(--navy);
+}
+.hero-badge .dot { position: relative; width: .5rem; height: .5rem; border-radius: 50%; background: #3f76b5; flex: none; }
+.hero-badge .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #3f76b5; opacity: 0; animation: dot-pulse 2.4s ease-out infinite; }
+@keyframes dot-pulse { 0% { transform: scale(.5); opacity: .7; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+/* Zvýraznění slova „opravdu“: podtržení fixou ve světle modré. */
+.hero h1 .hl { background: linear-gradient(transparent 64%, rgba(104, 150, 204, .42) 64%, rgba(104, 150, 204, .42) 92%, transparent 92%); padding: 0 .06em; margin: 0 -.06em; border-radius: 2px; }
+/* Řádek se zdroji pod odrážkami. */
+.hero-sources { display: none; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 1.8rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(18, 26, 36, .16); font-size: .84rem; color: #263849; }
+.hero-sources .hs-label { font-weight: 600; margin-right: .2rem; }
+.hero-sources .chip { font-weight: 800; font-size: .74rem; letter-spacing: .06em; padding: .16rem .5rem; border-radius: 6px; border: 1.5px solid rgba(18, 26, 36, .55); color: var(--navy); background: rgba(255, 255, 255, .4); }
+.hero-sources a { margin-left: .35rem; font-weight: 700; color: var(--navy); text-underline-offset: 3px; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .hero-badge .dot::after { animation: none; } }
 @media (max-width: 899px) {
-  .hero .eyebrow { display: none; }
+  .hero-badge { display: none; }
   .hero h1 { font-size: min(3.6rem, calc((100cqw - 40px) / 9.3)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
   .hero .lead { font-size: 1rem; }
 }
@@ -126,6 +148,7 @@ p { margin: 0 0 1rem; }
   .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: start; }
   .hero-copy { padding-top: 2rem; position: sticky; top: 1rem; }
   .hero-points { display: grid; }
+  .hero-sources { display: flex; }
 }
 
 /* Úvodní sekce s efektem (jen když běží JavaScript, třída hero-fx na <html>). */
@@ -161,8 +184,8 @@ p { margin: 0 0 1rem; }
 .calc-cta {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .5rem;
   max-width: 32rem; min-height: 48px; margin: calc(22px + 1.1rem) auto 0; padding: .5rem 1.2rem; border-radius: 99px;
-  /* Grafitově černé tlačítko s jemným světlejším odleskem v pravém rohu. */
-  background: radial-gradient(120% 140% at 100% 0%, #454c56 0%, rgba(69, 76, 86, 0) 60%), #1c2026;
+  /* Stejná tmavá jako karta „Zbyde ti“ a nadpisy: na webu je jen jedna tmavá barva (--navy). */
+  background: radial-gradient(120% 140% at 100% 0%, #313d4c 0%, rgba(49, 61, 76, 0) 60%), var(--navy);
   border: 0; color: #fff;
   font-weight: 700; text-decoration: none; text-align: center;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 8px rgba(0, 0, 0, .22), 0 20px 34px -12px rgba(0, 0, 0, .7);
@@ -177,7 +200,7 @@ p { margin: 0 0 1rem; }
 @media (hover: hover) {
   .calc-cta:hover {
     transform: translateY(-3px);
-    background: radial-gradient(120% 140% at 100% 0%, #565e69 0%, rgba(86, 94, 105, 0) 60%), #272c33;
+    background: radial-gradient(120% 140% at 100% 0%, #445264 0%, rgba(68, 82, 100, 0) 60%), #1f2a37;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 6px 10px rgba(0, 0, 0, .24), 0 24px 38px -12px rgba(0, 0, 0, .75);
   }
   .calc-cta:hover .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
@@ -185,7 +208,7 @@ p { margin: 0 0 1rem; }
 .calc-cta:active { transform: translateY(0) scale(.985); transition-duration: .08s; }
 .calc-cta:focus-visible .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .calc-cta, .calc-cta-arrow { transition: none; } .calc-cta:hover { transform: none; } }
-.calc-cta:focus-visible { outline: 3px solid #1c2026; outline-offset: 2px; }
+.calc-cta:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 @media (min-width: 900px) { .calc-cta { margin-left: 0; } }
 @media (max-width: 700px) { .calc-cta { margin-top: calc(8px + 1.1rem); } }
 @media print { .calc-cta { display: none; } }
@@ -217,7 +240,6 @@ p { margin: 0 0 1rem; }
 @media (prefers-reduced-motion: reduce) { .hero-fx .hero-bg::after { animation: none; } }
 /* Text v úvodu má obyčejnou plnou barvu (dřív se „vykrajoval“ přechodem, což Safari kreslilo s dvojitým obrysem). */
 .hero-fx .hero-copy .lead { color: #263849; }
-.hero-fx .hero-points li::before { content: "•"; width: auto; height: auto; background: none; border-radius: 0; }
 @media print { .hero-fx .hero-bg { display: none; } }
 
 /* Cards */
@@ -262,7 +284,7 @@ p { margin: 0 0 1rem; }
 .quote { border-left: 4px solid var(--navy); padding-left: 1.25rem; color: var(--navy); font-size: 1.15rem; margin: 0; }
 
 /* Signup */
-.cta { background: radial-gradient(900px 420px at 15% 0%, #1b4469 0%, rgba(27, 68, 105, 0) 65%), var(--navy); color: #fff; }
+.cta { background: radial-gradient(900px 420px at 15% 0%, #2a3848 0%, rgba(42, 56, 72, 0) 65%), var(--navy); color: #fff; }
 .cta h2 { color: #fff; }
 .cta .lead { color: #cfdbe8; }
 .cta :focus-visible { outline-color: #fff; }
@@ -279,7 +301,7 @@ p { margin: 0 0 1rem; }
   border: 1.5px solid #cfdbe8; border-radius: 4px; background: transparent; cursor: pointer;
 }
 .consent input[type="checkbox"]:checked {
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%230f2a43' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23121a24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
   border-color: #fff;
 }
 .consent input[type="checkbox"]:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
