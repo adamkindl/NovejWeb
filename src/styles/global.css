@@ -78,7 +78,7 @@ p { margin: 0 0 1rem; }
 @media (max-width: 560px) { .site-header nav a.hide-sm { display: none; } }
 /* Na užším tabletu (zúžená lišta) se Zdroje a O nás schovají, ať se nabídka nezalamuje. */
 @media (max-width: 720px) { .site-header nav a.hide-md { display: none; } }
-@media (max-width: 899px) { .hero-fx .site-header nav a.hide-md { display: none; } }
+@media (max-width: 899px) { .site-header nav a.hide-md { display: none; } }
 .site-header nav a { white-space: nowrap; }
 
 /* Buttons */
@@ -168,20 +168,14 @@ p { margin: 0 0 1rem; }
   }
 }
 .hero-fx .site-header { position: relative; z-index: 2; }
-/* Textové stránky (články, zásady, seznam článků): obsah je široký 720 px a začíná na levé čáře,
-   takže nabídka v liště končí na pravém okraji sloupce s textem, ne na okraji celé stránky. */
-@media (min-width: 761px) {
-  body:has(.page:not(.page-center)) .site-header nav { margin-right: max(0px, calc(min(100vw - 2.5rem, 1120px - 2.5rem) - 720px)); }
-}
-
-/* Úvodní stránka: horní lišta se zarovná s kalkulačkou (kalkulačka se nehýbe, posouvá se text v liště).
+/* Horní lišta je na každé stránce stejná a zarovnaná jako na úvodní stránce s kalkulačkou (ta se nehýbe, posouvá se text v liště).
    Počítač: pravý okraj nabídky = pravý okraj kalkulačky (je užší než její sloupec, max 32 rem).
    Tablet pod 900 px: logo, nabídka, nadpis i kalkulačka sdílejí jeden sloupec široký jako kalkulačka. */
 @media (min-width: 900px) {
-  .hero-fx .site-header nav { margin-right: max(0px, calc((min(100vw, 1120px) - 88px) * 0.5454 - 32rem)); }
+  .site-header nav { margin-right: max(0px, calc((min(100vw, 1120px) - 88px) * 0.5454 - 32rem)); }
 }
 @media (max-width: 899px) {
-  .hero-fx .site-header .wrap, .hero-fx .hero-grid { max-width: calc(32rem + 2.5rem); }
+  .site-header .wrap, .hero-fx .hero-grid { max-width: calc(32rem + 2.5rem); }
 }
 /* Mlha, která se pomalu převaluje přes hory. */
 .hero-fx .hero-bg::after {
