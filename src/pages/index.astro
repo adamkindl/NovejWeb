@@ -323,12 +323,34 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     }, { passive: true });
 
     // Otevření „Upřesnit výpočet" pozadí rovnou sevře, aby se dalo hned scrollovat po kalkulačce.
+    // Vlastní plynulý návrat nahoru: delší než posun prohlížeče, s měkkým rozjezdem i dojezdem.
+    // Pozadí se začne rozbalovat dřív, než stránka dojede, ať na sebe pohyby navazují. Přeruší ho kolečko, dotyk i klávesa.
+    let topFrame = 0;
+    const cancelTopScroll = () => cancelAnimationFrame(topFrame);
+    for (const type of ['wheel', 'touchstart', 'keydown'] as const) window.addEventListener(type, cancelTopScroll, { passive: true });
+    const scrollToTop = () => {
+      const from = window.scrollY;
+      if (reduce.matches || from <= 0) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+      const duration = Math.min(1500, 650 + from * 0.9);
+      const start = performance.now();
+      let released = false;
+      cancelAnimationFrame(topFrame);
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.scrollTo({ top: from * (1 - eased), behavior: 'instant' });
+        if (!released && t > 0.7) { released = true; animateTo(0, false); }
+        if (t < 1) topFrame = requestAnimationFrame(step);
+      };
+      topFrame = requestAnimationFrame(step);
+    };
+
     // Zavření vrátí pozadí přes celou šířku. Je-li stránka odscrollovaná, plynule ji vrátí úplně nahoru
     // a pozadí se rozbalí samo, jakmile je nahoře (viz posluchač scrollu výše).
     more?.addEventListener('toggle', () => {
       if (more.open) animateTo(1, false);
       else if (atTop()) animateTo(0, false);
-      else window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+      else scrollToTop();
     });
 
     const redraw = () => apply(current);
