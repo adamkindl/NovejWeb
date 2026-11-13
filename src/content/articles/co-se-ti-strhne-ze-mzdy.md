@@ -12,7 +12,7 @@ sources:
     url: https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme
   - label: BAG – zdravotní pojištění při krátké práci
     url: https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz
-  - label: BAG – průměrné prémie podle kantonů
+  - label: BAG – průměrné prémie podle regionů
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
   - label: Beobachter – úrazové pojištění
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
@@ -40,17 +40,17 @@ Ve smlouvě máš hrubou mzdu. Na účet ti přijde míň. Tady je, co z ní zam
 
 ## Srážková daň
 
-Srážková daň (*Quellensteuer*) se ti strhává rovnou z výplaty. Sazba závisí na **kantonu** a na **výši měsíční hrubé mzdy**. Záleží taky na rodinné situaci. Pro svobodného bez dětí platí tarif A0.
+Srážková daň (*Quellensteuer*) se ti strhává rovnou z výplaty. Sazba závisí na **regionu** a na **výši měsíční hrubé mzdy**. Záleží taky na rodinné situaci. Pro svobodného bez dětí platí tarif A0.
 
-**Příklad:** v kantonu Curych je v roce 2026 při hrubé mzdě 4 500 CHF měsíčně sazba tarifu A0 bez církevní daně 4,87 %. To je asi 219 CHF měsíčně.
+**Příklad:** v regionu Curych je v roce 2026 při hrubé mzdě 4 500 CHF měsíčně sazba tarifu A0 bez církevní daně 4,87 %. To je asi 219 CHF měsíčně.
 
-Sazby pro všech 26 kantonů bereme přímo z tarifních souborů federální daňové správy (ESTV). [Kalkulačka](/#kalkulacka) ti po výběru kantonu spočítá daň sama.
+Sazby pro všech 26 regionů bereme přímo z tarifních souborů federální daňové správy (ESTV). [Kalkulačka](/#kalkulacka) ti po výběru regionu spočítá daň sama.
 
 ## Co ještě ověřujeme
 
 Tyhle položky se tě můžou týkat taky, ale přesná čísla zatím nemáme z oficiálních zdrojů. Proto je tu neuvádíme.
 
 - **Penzijní pojištění (BVG).** Jestli a kdy se u krátkých pobytů strhává, ověřujeme.
-- **Zdravotní pojištění.** Podle BAG musíš mít švýcarské zdravotní pojištění i při práci do 3 měsíců, a to od začátku práce. Výjimka platí jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku, o osvobození rozhoduje kanton. Cena závisí na kantonu, pojišťovně a franšíze. V kalkulačce si můžeš nechat dopočítat průměrnou prémii svého kantonu, a pokud znáš svou, zadej ji.
+- **Zdravotní pojištění.** Podle BAG musíš mít švýcarské zdravotní pojištění i při práci do 3 měsíců, a to od začátku práce. Výjimka platí jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku, o osvobození rozhoduje region. Cena závisí na regionu, pojišťovně a franšíze. V kalkulačce si můžeš nechat dopočítat průměrnou prémii svého regionu, a pokud znáš svou, zadej ji.
 
 Všechno dohromady si můžeš [spočítat v kalkulačce](/#kalkulacka). Co ještě neznáme, tam zadáš sám.

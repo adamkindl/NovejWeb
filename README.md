@@ -50,7 +50,7 @@ Potřebuješ Node.js 18.20+ (doporučeno 20 nebo novější).
 
 ## Tarify srážkové daně
 
-Kalkulačka počítá srážkovou daň z oficiálních tarifů ESTV (tarif A0). Soubory pro kantony jsou v `public/data/qst/<rok>/`. Tarify se mění každý rok. Aktualizace:
+Kalkulačka počítá srážkovou daň z oficiálních tarifů ESTV (tarif A0). Soubory pro regiony jsou v `public/data/qst/<rok>/`. Tarify se mění každý rok. Aktualizace:
 
 1. Ze stránky [ESTV](https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme) stáhni „Schweiz <rok> TXT" a rozbal.
 2. Spusť `node scripts/build-withholding-tax.mjs <složka se soubory> <rok>`.

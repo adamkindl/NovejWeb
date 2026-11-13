@@ -27,7 +27,7 @@ Inspirace: **Wise** (nástroj hned nahoře, krátké nadpisy o přínosu, důvě
 6. E-mail výměnou za PDF checklist
 
 ## Kalkulačka (jádro webu)
-Vstupy: hrubá měsíční mzda (CHF), kanton, počet měsíců, ubytování (zajištěné zaměstnavatelem / vlastní), doprava, zdravotní pojištění, jídlo.
+Vstupy: hrubá měsíční mzda (CHF), region, počet měsíců, ubytování (zajištěné zaměstnavatelem / vlastní), doprava, zdravotní pojištění, jídlo.
 Výstup: odhad čistého příjmu za celý pobyt, náklady, co zbyde, a po odečtení cesty tam a zpět.
 
 Pravidla:

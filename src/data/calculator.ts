@@ -114,7 +114,7 @@ export const withholdingTax = {
       url: 'https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme',
     },
   ] as Source[],
-  note: 'Sazba závisí na kantonu a výši měsíční hrubé mzdy. Počítáme tarif A0 (svobodný, bez dětí). Máš-li jinou rodinnou situaci, zadej vlastní sazbu.',
+  note: 'Sazba závisí na regionu a výši měsíční hrubé mzdy. Počítáme tarif A0 (svobodný, bez dětí). Máš-li jinou rodinnou situaci, zadej vlastní sazbu.',
 };
 
 /** Jeden tarif z JSON souboru kantonu: `bands` = [mzda od (CHF/měsíc), sazba v %]. */
@@ -142,7 +142,7 @@ export const HEALTH_VERIFIED_ON = '2026-11-12';
 export const healthInsurance: ConfigItem = {
   id: 'kvg',
   label: 'Zdravotní pojištění',
-  value: null, // zadává uživatel, nebo se předvyplní průměrná prémie kantonu (healthPremiums.json)
+  value: null, // zadává uživatel, nebo se předvyplní průměrná prémie regionu (healthPremiums.json)
   unit: 'CHF/měsíc',
   verified: true,
   verifiedOn: HEALTH_VERIFIED_ON,
@@ -152,11 +152,11 @@ export const healthInsurance: ConfigItem = {
       url: 'https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz',
     },
     {
-      label: 'BAG – Prämienvergleich (průměrné prémie podle kantonů)',
+      label: 'BAG – Prämienvergleich (průměrné prémie podle regionů)',
       url: 'https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich',
     },
   ],
-  note: 'Podle BAG musí mít švýcarské zdravotní pojištění i občané EU/EFTA, kteří pracují do 3 měsíců, a to od začátku práce. Výjimka platí jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku, o osvobození rozhoduje kanton. Skutečná cena závisí na pojišťovně, franšíze a modelu, zadej proto částku, kterou budeš platit.',
+  note: 'Podle BAG musí mít švýcarské zdravotní pojištění i občané EU/EFTA, kteří pracují do 3 měsíců, a to od začátku práce. Výjimka platí jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku, o osvobození rozhoduje region. Skutečná cena závisí na pojišťovně, franšíze a modelu, zadej proto částku, kterou budeš platit.',
 };
 
 /** Průměrné měsíční prémie OKP podle kantonu (BAG), generované skriptem scripts/build-health-premiums.mjs. */
@@ -199,14 +199,14 @@ export const facts: Fact[] = [
   {
     id: 'kvg',
     title: 'Zdravotní pojištění',
-    text: 'Švýcarské pojištění je povinné i při práci do 3 měsíců, od začátku práce. Výjimka je jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku. Průměrné prémie kantonů jsou z tabulky BAG.',
+    text: 'Švýcarské pojištění je povinné i při práci do 3 měsíců, od začátku práce. Výjimka je jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku. Průměrné prémie regionů jsou z tabulky BAG.',
     verifiedOn: HEALTH_VERIFIED_ON,
     sources: healthInsurance.sources,
   },
   {
     id: 'quellensteuer',
     title: `Srážková daň ${withholdingTaxMeta.year}`,
-    text: 'Tarif A0 (svobodný, bez dětí) pro všech 26 kantonů, přímo z tarifních souborů federální daňové správy.',
+    text: 'Tarif A0 (svobodný, bez dětí) pro všech 26 regionů, přímo z tarifních souborů federální daňové správy.',
     verifiedOn: VERIFIED_ON,
     sources: withholdingTax.sources,
   },

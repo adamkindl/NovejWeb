@@ -46,7 +46,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" /><i>CHF</i></span>
     </label>
     <label class="field">
-      <span>Kanton</span>
+      <span>Region</span>
       <select id="c-canton">
         <option value="">Vyber</option>
         {cantons.map((c) => <option value={c.code}>{c.name}</option>)}
@@ -205,7 +205,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       </div>
       <label class="switch" for="c-hauto">
         <input type="checkbox" id="c-hauto" checked />
-        <span>Dopočítat průměrem kantonu</span>
+        <span>Dopočítat průměrem regionu</span>
       </label>
       <div class="hauto" id="hauto">
         <fieldset class="seg">
@@ -213,11 +213,11 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
           <label><input type="radio" name="age" value="young" /><span>19–25</span></label>
           <label><input type="radio" name="age" value="adult" checked /><span>26+</span></label>
         </fieldset>
-        <p class="hint" id="hauto-info">Vyber kanton a doplníme průměrnou prémii.</p>
+        <p class="hint" id="hauto-info">Vyber region a doplníme průměrnou prémii.</p>
       </div>
       <details class="adv">
         <summary>Srážková daň: pokročilé</summary>
-        <p class="hint" id="h-tax"><span id="tax-info">Srážkovou daň spočítáme podle kantonu.</span></p>
+        <p class="hint" id="h-tax"><span id="tax-info">Srážkovou daň spočítáme podle regionu.</span></p>
         <label class="switch" id="church-wrap" hidden>
           <input type="checkbox" id="c-church" />
           <span>Počítat tarif s církevní daní</span>
@@ -239,9 +239,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   <details class="notes">
     <summary>Orientační odhad pro rok {VALID_FOR_YEAR}, ne poradenství. <u>Co počítáme a co ne</u></summary>
     <ul>
-      <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj kanton a mzdu. Jiná situace: zadej vlastní sazbu. {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">ESTV</a>)}</li>
+      <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj region a mzdu. Jiná situace: zadej vlastní sazbu. {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">ESTV</a>)}</li>
       <li id="h-nbu"><b>NBU</b> je povinné od 8 hodin týdně. Sazbu najdeš ve smlouvě nebo na výplatní pásce.</li>
-      <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého kantonu, svou částku můžeš přepsat. Máš-li rovnocenné soukromé pojištění, dopočet vypni. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
+      <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého regionu, svou částku můžeš přepsat. Máš-li rovnocenné soukromé pojištění, dopočet vypni. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
       <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
       <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
       <li>Sazby jsou ověřené k {fmtDate(VERIFIED_ON)}. <a href="#zdroje">Odkud čísla bereme</a></li>
@@ -391,10 +391,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         autoPremium = premium;
       }
       $('hauto-info').textContent = healthEdited
-        ? 'Počítáš s vlastní částkou. Smaž ji a vrátí se průměr kantonu.'
+        ? 'Počítáš s vlastní částkou. Smaž ji a vrátí se průměr regionu.'
         : premium === undefined
-          ? 'Vyber kanton a doplníme průměrnou prémii.'
-          : `Průměr kantonu pro rok ${withholdingTax.year} podle BAG (franšíza 300). Tvoje cena závisí na pojišťovně.`;
+          ? 'Vyber region a doplníme průměrnou prémii.'
+          : `Průměr regionu pro rok ${withholdingTax.year} podle BAG (franšíza 300). Tvoje cena závisí na pojišťovně.`;
     }
     const baseGross = read('c-gross');
     // 13. plat: poměrná část = 1/12 mzdy navíc za každý odpracovaný měsíc.
@@ -445,7 +445,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const taxInput = $<HTMLInputElement>('c-tax');
     taxInput.placeholder = tariffRate !== null ? `${tariffRate.toLocaleString('cs-CZ')} (tarif)` : '';
 
-    let taxInfo = 'Srážkovou daň spočítáme podle kantonu.';
+    let taxInfo = 'Srážkovou daň spočítáme podle regionu.';
     if (manualTax !== null) taxInfo = 'Počítáš s vlastní sazbou.';
     else if (cantonCode && data === undefined) taxInfo = 'Načítám tarif…';
     else if (cantonCode && data === null) taxInfo = 'Tarif se nenačetl. Zkus to znovu nebo zadej sazbu ručně.';
@@ -532,7 +532,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('more-live').hidden = false;
     updateSplit(r.grossTotal, r.grossTotal - r.netTotal, r.costsTotal + r.travel, r.leftAfterTravel);
     const stateText = tax === null
-      ? (cantonCode && data === null ? 'Tarif kantonu se nenačetl. Zkus kanton vybrat znovu.' : 'Vyber kanton, ať se spočítá srážková daň.')
+      ? (cantonCode && data === null ? 'Tarif regionu se nenačetl. Zkus region vybrat znovu.' : 'Vyber region, ať se spočítá srážková daň.')
       : rateMissing
         ? (rates === undefined ? 'Načítám kurz…' : `Zadej kurz CHF → ${currency}.`)
         : '';

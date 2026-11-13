@@ -43,7 +43,7 @@ Smlouvu máš mít přímo se švýcarským zaměstnavatelem, nebo se švýcarsk
 
 ## 3. Agentura nemá povolení
 
-**Ve Švýcarsku** potřebuje agentura povolení kantonu, ve kterém sídlí. Když zprostředkovává práci přes hranice, potřebuje navíc povolení od SECO (Státní sekretariát pro hospodářství). SECO vede s kantony [veřejný seznam agentur s povolením](https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih#Verzeichnis-VZAVG). Než agentuře cokoli pošleš, najdi si ji tam.
+**Ve Švýcarsku** potřebuje agentura povolení regionu, ve kterém sídlí. Když zprostředkovává práci přes hranice, potřebuje navíc povolení od SECO (Státní sekretariát pro hospodářství). SECO vede s regiony [veřejný seznam agentur s povolením](https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih#Verzeichnis-VZAVG). Než agentuře cokoli pošleš, najdi si ji tam.
 
 **V Česku** smí práci zprostředkovávat jen agentura práce s povolením. Vydává ho Ministerstvo práce a sociálních věcí. Na jeho webu je [vyhledávání agentur práce](https://mpsv.gov.cz/hledani-agentur-prace), které mají oprávnění zprostředkovat práci v Česku, případně práci pro české občany v zahraničí.
 
