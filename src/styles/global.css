@@ -153,12 +153,25 @@ p { margin: 0 0 1rem; }
   border: 0; color: #fff;
   font-weight: 700; text-decoration: none; text-align: center;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 4px rgba(15, 42, 67, .15), 0 18px 30px -14px rgba(15, 42, 67, .65);
-  transition: filter .2s, transform .15s, box-shadow .25s;
+  transition: transform .2s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, background-color .25s;
 }
 .calc-cta span { font-weight: 600; font-size: .9em; color: #cfdbe8; }
 /* Obecné a:hover přebarvuje odkazy na tmavě modrou; tady musí text zůstat bílý. */
 .calc-cta:hover, .calc-cta:focus-visible { color: #fff; }
-.calc-cta:hover { filter: brightness(1.18); }
+/* Šipka, která se při najetí vysune; ve výchozím stavu nezabírá žádné místo (záporný okraj vyruší mezeru). */
+.calc-cta-arrow { max-width: 0; margin-left: -.5rem; overflow: hidden; opacity: 0; font-weight: 800; transition: max-width .25s ease, margin .25s ease, opacity .2s ease; }
+/* Výrazná odezva na najetí: tlačítko se zvedne, zesvětlí do jasnější modré, dostane modrou záři a vysune se šipka. */
+@media (hover: hover) {
+  .calc-cta:hover {
+    transform: translateY(-3px);
+    background: radial-gradient(120% 140% at 100% 0%, #3b78b8 0%, rgba(59, 120, 184, 0) 60%), #1d4670;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 8px rgba(15, 42, 67, .2), 0 18px 34px -10px rgba(29, 70, 112, .8), 0 0 0 3px rgba(59, 120, 184, .35);
+  }
+  .calc-cta:hover .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
+}
+.calc-cta:active { transform: translateY(0) scale(.985); transition-duration: .08s; }
+.calc-cta:focus-visible .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .calc-cta, .calc-cta-arrow { transition: none; } .calc-cta:hover { transform: none; } }
 .calc-cta:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
 @media (min-width: 900px) { .calc-cta { margin-left: 0; } }
 @media (max-width: 700px) { .calc-cta { margin-top: calc(8px + 1.1rem); } }
