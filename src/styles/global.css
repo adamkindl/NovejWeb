@@ -109,9 +109,9 @@ p { margin: 0 0 1rem; }
 /* Hero */
 .hero { padding: 1.25rem 0 4rem; background: radial-gradient(900px 420px at 88% -5%, #e3eaf2 0%, rgba(227, 234, 242, 0) 70%), linear-gradient(#fff, #f6f8fa); }
 .hero-grid { display: grid; gap: 1.5rem; }
-/* Velikost nadpisu se řídí šířkou levého sloupce (zmenšeno na 90 %), aby se první řádek („Kolik ti ze sezóny“) pohodlně vešel:
-   šířka řádku je zhruba 7,94× velikost písma (Plus Jakarta Sans 800), sloupec má 5/11 šířky obsahu. */
-.hero h1 { max-width: none; font-weight: 800; font-size: calc(((min(100cqw, 1120px) - 88px) * 0.0572 + 1.5px) * 0.9); letter-spacing: -0.025em; line-height: 1.08; white-space: nowrap; width: max-content; }
+/* Velikost nadpisu se řídí šířkou levého sloupce tak, aby delší řádek („ve Švýcarsku?“, asi 7,2× velikost písma)
+   zabral skoro celý sloupec (5/11 šířky obsahu). */
+.hero h1 { max-width: none; font-weight: 800; font-size: calc((min(100cqw, 1120px) - 88px) * 0.0586); letter-spacing: -0.025em; line-height: 1.08; white-space: nowrap; width: max-content; }
 .hero .lead { margin-bottom: 0; color: #263849; }
 .hero-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: none; gap: .6rem; }
 .hero-points li { display: flex; gap: .7rem; align-items: center; font-weight: 600; font-size: 1rem; color: var(--navy); }
@@ -137,7 +137,7 @@ p { margin: 0 0 1rem; }
 @media (max-width: 899px) {
   /* Štítek zůstává i na telefonu: říká, o čem web je, dřív než nadpis. */
   .hero-badge { margin-bottom: .7rem; font-size: .76rem; padding: .3rem .7rem .3rem .6rem; }
-  .hero h1 { font-size: min(3.6rem, calc((100cqw - 40px) / 9.3)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
+  .hero h1 { font-size: min(4.2rem, calc((100cqw - 40px) / 7.5)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
   .hero .lead { font-size: 1rem; }
 }
 @media (min-width: 900px) {
