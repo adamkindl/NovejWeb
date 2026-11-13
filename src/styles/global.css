@@ -156,6 +156,8 @@ p { margin: 0 0 1rem; }
   transition: filter .2s, transform .15s, box-shadow .25s;
 }
 .calc-cta span { font-weight: 600; font-size: .9em; color: #cfdbe8; }
+/* Obecné a:hover přebarvuje odkazy na tmavě modrou; tady musí text zůstat bílý. */
+.calc-cta:hover, .calc-cta:focus-visible { color: #fff; }
 .calc-cta:hover { filter: brightness(1.18); }
 .calc-cta:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
 @media (min-width: 900px) { .calc-cta { margin-left: 0; } }
