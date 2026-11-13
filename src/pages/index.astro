@@ -95,7 +95,6 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
   const bg = hero?.querySelector<HTMLElement>('.hero-bg');
   const calc = document.getElementById('kalkulacka');
   if (root.classList.contains('hero-fx') && hero && bg && calc) {
-    const texts = [...hero.querySelectorAll<HTMLElement>('.hero-copy .eyebrow, .hero-copy h1, .hero-copy .lead, .hero-points li')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0; // zobrazený stav animace (0 = pozadí přes celou šířku, 1 = karta)
 
@@ -109,12 +108,6 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       const bottom = Math.max(0, b.bottom - c.bottom - pad) * p;
       root.classList.toggle('hero-light', top > 14);
       bg.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${36 * p}px)`;
-      // Hrana pozadí vůči každému textu: vlevo/nad ní je text tmavý, jinak světlý.
-      for (const el of texts) {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--ex', `${b.left + left - r.left}px`);
-        el.style.setProperty('--ey', `${b.top + top - r.top}px`);
-      }
     };
 
     // Animace běží sama v čase (ne podle toho, o kolik se scrolluje): první pohyb dolů ji spustí,
