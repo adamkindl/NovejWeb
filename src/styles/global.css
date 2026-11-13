@@ -159,7 +159,12 @@ p { margin: 0 0 1rem; }
   transition: background .25s, color .25s, box-shadow .25s, transform .15s;
 }
 .calc-cta span { font-weight: 600; font-size: .9em; color: #36404a; }
-.calc-cta:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.calc-cta:hover, .calc-cta:focus-visible {
+  background: var(--navy); color: #fff; border-color: var(--navy);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  /* Bez světlého lesku a obrysu, jinak by kolem tmavého tlačítka zůstal bílý proužek. */
+  box-shadow: 0 2px 4px rgba(15, 42, 67, .18), 0 14px 28px -8px rgba(15, 42, 67, .45);
+}
 .calc-cta:hover span { color: #cfdbe8; }
 .calc-cta:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
 @media (min-width: 900px) { .calc-cta { margin-left: 0; } }
