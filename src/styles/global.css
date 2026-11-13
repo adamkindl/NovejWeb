@@ -135,7 +135,8 @@ p { margin: 0 0 1rem; }
 .hero h1 .hl { background: linear-gradient(transparent 64%, rgba(104, 150, 204, .42) 64%, rgba(104, 150, 204, .42) 92%, transparent 92%); padding: 0 .06em; margin: 0 -.06em; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) { .hero-badge .dot::after { animation: none; } }
 @media (max-width: 899px) {
-  .hero-badge { display: none; }
+  /* Štítek zůstává i na telefonu: říká, o čem web je, dřív než nadpis. */
+  .hero-badge { margin-bottom: .7rem; font-size: .76rem; padding: .3rem .7rem .3rem .6rem; }
   .hero h1 { font-size: min(3.6rem, calc((100cqw - 40px) / 9.3)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
   .hero .lead { font-size: 1rem; }
 }
