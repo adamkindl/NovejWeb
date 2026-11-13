@@ -130,9 +130,6 @@ p { margin: 0 0 1rem; }
 @media (max-width: 899px) {
   /* Štítek zůstává i na telefonu: říká, o čem web je, dřív než nadpis. */
   .hero-badge { margin-bottom: .7rem; font-size: .76rem; padding: .3rem .7rem .3rem .6rem; white-space: nowrap; max-width: 100%; }
-}
-@media (max-width: 340px) {
-  .hero-badge { font-size: .68rem; gap: .4rem; padding-right: .5rem; }
   .hero h1 { font-size: min(4.2rem, calc((100cqw - 40px) / 7.5)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
   .hero .lead { font-size: 1rem; }
 }
