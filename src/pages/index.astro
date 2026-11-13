@@ -323,11 +323,12 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     }, { passive: true });
 
     // Otevření „Upřesnit výpočet" pozadí rovnou sevře, aby se dalo hned scrollovat po kalkulačce.
-    // Zavření vrátí pozadí přes celou šířku, pokud je stránka nahoře. Když je odscrollovaná, vrátí se samo,
-    // jakmile se člověk dostane nahoru (viz posluchač scrollu výše).
+    // Zavření vrátí pozadí přes celou šířku. Je-li stránka odscrollovaná, plynule ji vrátí úplně nahoru
+    // a pozadí se rozbalí samo, jakmile je nahoře (viz posluchač scrollu výše).
     more?.addEventListener('toggle', () => {
       if (more.open) animateTo(1, false);
       else if (atTop()) animateTo(0, false);
+      else window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
     });
 
     const redraw = () => apply(current);
