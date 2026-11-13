@@ -158,14 +158,14 @@ p { margin: 0 0 1rem; }
 .calc-cta span { font-weight: 600; font-size: .9em; color: #cfdbe8; }
 /* Obecné a:hover přebarvuje odkazy na tmavě modrou; tady musí text zůstat bílý. */
 .calc-cta:hover, .calc-cta:focus-visible { color: #fff; }
-/* Šipka, která se při najetí vysune; ve výchozím stavu nezabírá žádné místo (záporný okraj vyruší mezeru). */
+/* Šipka dolů, která se při najetí vysune (odkaz sjede dolů na formulář s e-mailem); ve výchozím stavu nezabírá žádné místo (záporný okraj vyruší mezeru). */
 .calc-cta-arrow { max-width: 0; margin-left: -.5rem; overflow: hidden; opacity: 0; font-weight: 800; transition: max-width .25s ease, margin .25s ease, opacity .2s ease; }
-/* Výrazná odezva na najetí: tlačítko se zvedne, zesvětlí do jasnější modré, dostane modrou záři a vysune se šipka. */
+/* Výrazná odezva na najetí: tlačítko se zvedne, zesvětlí v rámci stejné tmavě modré a vysune se šipka. */
 @media (hover: hover) {
   .calc-cta:hover {
     transform: translateY(-3px);
-    background: radial-gradient(120% 140% at 100% 0%, #3b78b8 0%, rgba(59, 120, 184, 0) 60%), #1d4670;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 8px rgba(15, 42, 67, .2), 0 18px 34px -10px rgba(29, 70, 112, .8), 0 0 0 3px rgba(59, 120, 184, .35);
+    background: radial-gradient(120% 140% at 100% 0%, #2d5b8c 0%, rgba(45, 91, 140, 0) 60%), #17395a;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 8px rgba(15, 42, 67, .2), 0 20px 34px -12px rgba(15, 42, 67, .75);
   }
   .calc-cta:hover .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
 }
