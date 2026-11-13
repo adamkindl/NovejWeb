@@ -718,13 +718,15 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
 <style>
   .calc {
-    /* Světle šedé pozadí s jemným leskem v rohu; vstupy a dlaždice jsou bílé, takže vystupují. */
-    --muted: #444c55;
-    --line: #cdd4db;
+    /* Obal kalkulačky je lehce průhledný, ať je vidět pozadí. Pole, výběry, dlaždice a karta s výsledkem
+       zůstávají plné, takže se čtou stejně dobře. Jemné rozostření zklidní pozadí pod textem. */
+    --muted: #36404a;
+    --line: #c4ccd4;
     background:
-      radial-gradient(120% 55% at 0% 0%, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, 0) 65%),
-      linear-gradient(165deg, #edf0f3 0%, #dde2e8 100%);
-    border: 1px solid #c9d0d8;
+      radial-gradient(120% 55% at 0% 0%, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 65%),
+      linear-gradient(165deg, rgba(240, 243, 247, .64) 0%, rgba(222, 228, 235, .56) 100%);
+    -webkit-backdrop-filter: blur(5px) saturate(1.1); backdrop-filter: blur(5px) saturate(1.1);
+    border: 1px solid rgba(255, 255, 255, .7);
     border-radius: 22px;
     transition: box-shadow .3s ease;
     padding: .9rem;
@@ -822,7 +824,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .rozpis summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: #cfdbe8; padding: .35rem 0; }
   .rozpis .breakdown { margin-top: .4rem; padding-top: 0; border-top: 0; }
 
-  .more { margin-top: .9rem; border: 1.5px solid var(--line); background: rgba(255, 255, 255, .55); border-radius: 18px; padding: 0 1rem; transition: border-color .2s; }
+  .more { margin-top: .9rem; border: 1.5px solid var(--line); background: rgba(255, 255, 255, .5); border-radius: 18px; padding: 0 1rem; transition: border-color .2s; }
   .more[open] { padding-bottom: 1rem; border-color: var(--navy); box-shadow: 0 14px 30px -18px rgba(15, 42, 67, .35); }
   .more > summary { cursor: pointer; padding: .85rem 0; min-height: 44px; list-style: none; position: relative; padding-right: 1.6rem; }
   .more > summary::-webkit-details-marker { display: none; }

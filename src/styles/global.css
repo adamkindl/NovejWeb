@@ -168,6 +168,12 @@ p { margin: 0 0 1rem; }
   }
 }
 .hero-fx .site-header { position: relative; z-index: 2; }
+/* Textové stránky (články, zásady, seznam článků): obsah je široký 720 px a začíná na levé čáře,
+   takže nabídka v liště končí na pravém okraji sloupce s textem, ne na okraji celé stránky. */
+@media (min-width: 761px) {
+  body:has(.page:not(.page-center)) .site-header nav { margin-right: max(0px, calc(min(100vw - 2.5rem, 1120px - 2.5rem) - 720px)); }
+}
+
 /* Úvodní stránka: horní lišta se zarovná s kalkulačkou (kalkulačka se nehýbe, posouvá se text v liště).
    Počítač: pravý okraj nabídky = pravý okraj kalkulačky (je užší než její sloupec, max 32 rem).
    Tablet pod 900 px: logo, nabídka, nadpis i kalkulačka sdílejí jeden sloupec široký jako kalkulačka. */
