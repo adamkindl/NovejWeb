@@ -290,7 +290,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       if (reduce.matches) return;
       if (locked) e.preventDefault();
       else if (atTop() && goal === 0 && e.deltaY > 0) { if (busy()) animateTo(1, false); else { e.preventDefault(); animateTo(1, true); } }
-      else if (atTop() && goal === 1 && e.deltaY < 0) animateTo(0, true);
+      else if (atTop() && goal === 1 && e.deltaY < 0 && !more?.open) animateTo(0, true);
     }, { passive: false });
 
     let touchY = 0;
@@ -300,7 +300,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       const moved = touchY - e.touches[0].clientY; // kladné = tah prstem nahoru = scroll dolů
       if (locked) { if (e.cancelable) e.preventDefault(); }
       else if (atTop() && goal === 0 && moved > 8) { if (busy()) animateTo(1, false); else { if (e.cancelable) e.preventDefault(); animateTo(1, true); } }
-      else if (atTop() && goal === 1 && moved < -8) animateTo(0, true);
+      else if (atTop() && goal === 1 && moved < -8 && !more?.open) animateTo(0, true);
     }, { passive: false });
 
     window.addEventListener('keydown', (e) => {
@@ -312,18 +312,23 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       if (typing) return;
       if (locked && (down || up)) e.preventDefault();
       else if (atTop() && goal === 0 && down) { if (busy()) animateTo(1, false); else { e.preventDefault(); animateTo(1, true); } }
-      else if (atTop() && goal === 1 && up) animateTo(0, true);
+      else if (atTop() && goal === 1 && up && !more?.open) animateTo(0, true);
     });
 
     // Posun jinou cestou (posuvník, odkaz na kotvu, návrat nahoru): stav se dorovná sám.
     window.addEventListener('scroll', () => {
       if (reduce.matches || locked) return;
       if (!atTop() && goal === 0) animateTo(1, false);
-      else if (window.scrollY <= 0 && goal === 1) animateTo(0, false);
+      else if (window.scrollY <= 0 && goal === 1 && !more?.open) animateTo(0, false);
     }, { passive: true });
 
     // Otevření „Upřesnit výpočet" pozadí rovnou sevře, aby se dalo hned scrollovat po kalkulačce.
-    more?.addEventListener('toggle', () => { if (more.open) animateTo(1, false); });
+    // Zavření vrátí pozadí přes celou šířku, pokud je stránka nahoře. Když je odscrollovaná, vrátí se samo,
+    // jakmile se člověk dostane nahoru (viz posluchač scrollu výše).
+    more?.addEventListener('toggle', () => {
+      if (more.open) animateTo(1, false);
+      else if (atTop()) animateTo(0, false);
+    });
 
     const redraw = () => apply(current);
     window.addEventListener('resize', redraw);
