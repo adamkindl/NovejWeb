@@ -823,7 +823,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .result-label { margin: 0; font-size: .85rem; color: #cfdbe8; font-weight: 600; }
   .result-big {
     margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em;
-    font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.1; color: #fff;
+    font-size: clamp(1.9rem, 8cqw, 2.5rem); line-height: 1.1; color: #fff;
   }
   .result-state { margin: .2rem 0 0; font-size: .9rem; color: #fff; }
   /* Pruh „kam jde hrubá mzda". Barvy dílů jsou ověřené na rozlišitelnost i při poruchách barvocitu. */
@@ -1006,6 +1006,15 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   .hint { font-size: .84rem; color: var(--muted); margin: .7rem 0 0; }
   .hint a { margin-left: .25rem; }
+  /* Šipka u rozbalovacích položek je vlastní, ne systémová (Safari a Chrome kreslí trojúhelník jinak). */
+  .adv > summary, .rozpis > summary { list-style: none; }
+  .adv > summary::-webkit-details-marker, .rozpis > summary::-webkit-details-marker { display: none; }
+  .adv > summary::before, .rozpis > summary::before {
+    content: ''; display: inline-block; width: .42em; height: .42em; margin: 0 .6em .12em 0;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .2s;
+  }
+  .adv[open] > summary::before, .rozpis[open] > summary::before { transform: rotate(45deg); margin-bottom: .22em; }
+  @media (prefers-reduced-motion: reduce) { .adv > summary::before, .rozpis > summary::before { transition: none; } }
   .adv { margin-top: .6rem; }
   .adv .hint { margin-top: 0; }
   .adv .field { margin-top: .6rem; max-width: 14rem; }
