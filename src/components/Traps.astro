@@ -1,0 +1,67 @@
+---
+// Čtyři věci, které lidi při první sezóně nejčastěji překvapí. Každá je opřená o ověřený článek a odkazuje na něj.
+import healthPremiums from '../data/healthPremiums.json';
+import { PERMIT_FREE_MONTHS, withholdingTax } from '../data/calculator';
+
+const adult = (healthPremiums.years as Record<string, { adult: Record<string, number> }>)[String(withholdingTax.year)].adult;
+const values = Object.values(adult);
+const lo = Math.round(Math.min(...values));
+const hi = Math.round(Math.max(...values));
+
+const traps = [
+  {
+    title: 'Agentura, která chce peníze předem',
+    text: 'Česká agentura po tobě za práci nesmí chtít nic. Ta švýcarská nejvýš 45 CHF zápisné a 5 % z první roční mzdy, a to až po podpisu smlouvy.',
+    href: '/clanky/jak-poznat-neduveryhodnou-agenturu',
+  },
+  {
+    title: 'Zdravotní pojištění, které nečekáš',
+    text: `Je povinné i při práci do ${PERMIT_FREE_MONTHS} měsíců. Průměr regionů je od ${lo} do ${hi} CHF měsíčně (BAG, ${withholdingTax.year}) a na výplatní pásce ho nenajdeš.`,
+    href: '/clanky/co-se-ti-strhne-ze-mzdy',
+  },
+  {
+    title: 'Povolení, které možná potřebuješ',
+    text: `Do ${PERMIT_FREE_MONTHS} měsíců v roce stačí, že tě zaměstnavatel nahlásí. Nad to potřebuješ povolení L.`,
+    href: '/clanky/prace-do-3-mesicu-ohlaseni',
+  },
+  {
+    title: 'Srážky, které mají a nemají být',
+    text: 'Úraz mimo práci (NBU) se strhává tobě. Úraz v práci má platit zaměstnavatel. Zkontroluj si, že máš na pásce to první a to druhé ne.',
+    href: '/clanky/uraz-v-praci-a-mimo-ni',
+  },
+];
+---
+
+<section class="traps" aria-labelledby="traps-title">
+  <div class="wrap">
+    <p class="eyebrow">Než podepíšeš</p>
+    <h2 id="traps-title">Čtyři věci, na kterých se nejčastěji tratí peníze</h2>
+    <ol class="trap-list">
+      {traps.map((t, i) => (
+        <li class="rv">
+          <span class="trap-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+            <a href={t.href}>Číst víc <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .traps { background: #fff; }
+  .traps h2 { max-width: 22ch; }
+  .trap-list { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: 0 4rem; }
+  @media (min-width: 860px) { .trap-list { grid-template-columns: 1fr 1fr; } }
+  .trap-list li { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
+  .trap-n { font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: .95; letter-spacing: -0.04em; color: #c5ccd5; font-variant-numeric: tabular-nums; min-width: 2.6ch; }
+  .trap-list h3 { font-size: 1.25rem; margin: 0 0 .4rem; }
+  .trap-list p { margin: 0 0 .7rem; color: var(--muted); max-width: 46ch; }
+  .trap-list a { font-weight: 700; color: var(--navy); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; }
+  .trap-list a span { transition: transform .2s ease; }
+  .trap-list a:hover span { transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) { .trap-list a span { transition: none; } }
+</style>

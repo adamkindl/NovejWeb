@@ -1,0 +1,100 @@
+---
+// Anotovaná výplatní páska: vlastní zjednodušená ilustrace (ne skutečný dokument) s čísly z ukázky pro Wallis.
+// Procenta jsou z konfigurace kalkulačky, takže se nemůžou rozejít s ověřenými daty.
+import { ahvIvEo, alv, alvCeiling } from '../data/calculator';
+import { EXAMPLES } from '../lib/examples';
+
+const e = EXAMPLES[0];
+const num = (n: number) => n.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
+const net = e.gross - e.ahvPerMonth - e.alvPerMonth - e.taxPerMonth;
+
+const notes = [
+  { t: 'Hrubá mzda', d: 'Částka ze smlouvy. Z ní se počítá všechno ostatní.' },
+  { t: `AHV/IV/EO, ${pct(ahvIvEo.value!)}`, d: 'Důchodové, invalidní a náhrada výdělku. Strhává se z celé hrubé mzdy.' },
+  { t: `ALV, ${pct(alv.value!)}`, d: `Pojištění v nezaměstnanosti, jen z části mzdy do ${alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.` },
+  { t: 'NBU', d: 'Úraz mimo práci. Strhává se zaměstnanci, sazbu určuje zaměstnavatel, najdeš ji na pásce nebo ve smlouvě.' },
+  { t: 'Srážková daň', d: `Daň se strhne rovnou z výplaty. Sazba závisí na regionu a výši mzdy. V ukázce ${e.cantonName}, ${pct(e.taxPct)}.` },
+  { t: 'Ubytování a jídlo', d: 'Zajišťuje-li je zaměstnavatel, kolik ti za ně strhne, je ve smlouvě. Zeptej se před podpisem.' },
+  { t: 'Výplata na účet', d: 'Zdravotní pojištění na pásce nebude. Uzavíráš si ho sám a podle BAG ho musíš mít od začátku práce.' },
+];
+---
+
+<section class="slip-sec alt" aria-labelledby="slip-title">
+  <div class="wrap slip-grid">
+    <div class="slip-head">
+      <p class="eyebrow">Výplatní páska</p>
+      <h2 id="slip-title">Takhle se hrubá mzda mění na výplatu</h2>
+      <p class="lead">Poprvé uvidíš švýcarskou výplatní pásku až po prvním měsíci. Tady je ta naše, zjednodušená, s vysvětlením každé řádky.</p>
+    </div>
+
+    <div class="slip-copy">
+      <ol class="slip-notes">
+        {notes.map((n, i) => (
+          <li class="rv">
+            <span class="pin" aria-hidden="true">{i + 1}</span>
+            <div><strong>{n.t}</strong><span>{n.d}</span></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <figure class="slip-fig rv">
+      <div class="paper" role="img" aria-label="Ilustrace výplatní pásky s číslovanými řádky vysvětlenými vedle">
+        <div class="paper-head">
+          <span>Lohnabrechnung</span>
+          <span>Monat 1</span>
+        </div>
+        <div class="row"><span class="pin" aria-hidden="true">1</span><span class="k">Bruttolohn<small>hrubá mzda</small></span><span class="v">{num(e.gross)}</span></div>
+        <div class="row"><span class="pin" aria-hidden="true">2</span><span class="k">AHV/IV/EO {pct(ahvIvEo.value!)}</span><span class="v neg">−{num(e.ahvPerMonth)}</span></div>
+        <div class="row"><span class="pin" aria-hidden="true">3</span><span class="k">ALV {pct(alv.value!)}</span><span class="v neg">−{num(e.alvPerMonth)}</span></div>
+        <div class="row"><span class="pin" aria-hidden="true">4</span><span class="k">NBU<small>úraz mimo práci</small></span><span class="v dots">−  ···</span></div>
+        <div class="row"><span class="pin" aria-hidden="true">5</span><span class="k">Quellensteuer {pct(e.taxPct)}<small>srážková daň</small></span><span class="v neg">−{num(e.taxPerMonth)}</span></div>
+        <div class="row"><span class="pin" aria-hidden="true">6</span><span class="k">Unterkunft / Verpflegung<small>ubytování, jídlo</small></span><span class="v dots">−  ···</span></div>
+        <div class="row total"><span class="pin" aria-hidden="true">7</span><span class="k">Auszahlung<small>výplata na účet</small></span><span class="v">{num(net)}</span></div>
+      </div>
+      <figcaption>Ilustrace, ne skutečný doklad. Skutečné pásky vypadají u každého zaměstnavatele jinak. V ukázce chybí NBU a ubytování, jejich výši najdeš ve smlouvě.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  /* Telefon: nadpis, pásek, vysvětlivky. Počítač: vlevo nadpis a vysvětlivky, vpravo pásek. */
+  .slip-grid { display: grid; gap: 2rem; align-items: start; grid-template-areas: 'head' 'fig' 'notes'; }
+  .slip-head { grid-area: head; }
+  .slip-fig { grid-area: fig; }
+  .slip-copy { grid-area: notes; }
+  @media (min-width: 900px) {
+    .slip-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 4rem; row-gap: 0; grid-template-areas: 'head fig' 'notes fig'; }
+    .slip-fig { position: sticky; top: 5rem; }
+  }
+  .slip-head h2 { max-width: 18ch; }
+  .slip-notes { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+  .slip-notes li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; }
+  .slip-notes strong { display: block; color: var(--navy); font-size: 1rem; }
+  .slip-notes span:not(.pin) { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .1rem; }
+
+  .pin {
+    display: inline-grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%;
+    background: #1c2026; color: #fff; font-family: var(--font-display); font-size: .78rem; font-weight: 800; line-height: 1;
+  }
+
+  .slip-fig { margin: 0; }
+  .paper {
+    background: #fffef9; border-radius: 6px; padding: 1.3rem 1.3rem .9rem; transform: rotate(-1.2deg);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: #2a2f36;
+    box-shadow: 0 1px 2px rgba(15, 42, 67, .12), 0 20px 40px -18px rgba(15, 42, 67, .35);
+    border: 1px solid #e6e2d4;
+  }
+  .paper-head { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .8rem; margin-bottom: .3rem; border-bottom: 2px solid #2a2f36; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .row { display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; padding: .62rem 0; border-bottom: 1px dashed #cfcab8; font-size: .92rem; }
+  .row .k { min-width: 0; }
+  .row .k small { display: block; font-family: var(--font-body); font-size: .72rem; color: #6a6f78; margin-top: .05rem; }
+  .row .v { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+  .row .neg { color: #8a2d22; }
+  .row .dots { color: #8a8f98; letter-spacing: .1em; }
+  .row.total { border-bottom: 0; border-top: 2px solid #2a2f36; margin-top: .2rem; padding-top: .8rem; font-weight: 800; }
+  .row.total .v { font-size: 1.1rem; }
+  .slip-fig figcaption { margin-top: 1.2rem; font-size: .84rem; color: var(--muted); max-width: 46ch; }
+  @media (prefers-reduced-motion: reduce) { .paper { transform: none; } }
+</style>

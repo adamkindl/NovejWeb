@@ -1,0 +1,54 @@
+---
+// Místo „O nás“: web je anonymní, takže důvěra stojí na tom, jak pracuje, ne na tom, kdo ho dělá.
+import { VERIFIED_ON } from '../data/calculator';
+
+const date = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+const principles = [
+  {
+    title: 'Každé číslo má zdroj',
+    text: `Sazby, tarify i prémie jsou z úřadů (ESTV, BAG, sociální pojištění) a u každého je datum ověření. Naposledy ${date}.`,
+    href: '/zdroje',
+    cta: 'Všechny zdroje',
+  },
+  {
+    title: 'Co nevíme, to napíšeme',
+    text: 'Penzijní pojištění (BVG) zatím neověřujeme a kalkulačka ti to řekne rovnou, místo aby hádala.',
+  },
+  {
+    title: 'Nejsme agentura',
+    text: 'Nebereme od tebe provizi, nezprostředkováváme práci a e-mail od tebe používáme jen na zaslání checklistu a novinek z webu.',
+  },
+];
+---
+
+<section class="principles alt" id="o-nas" aria-labelledby="pr-title">
+  <div class="wrap">
+    <p class="eyebrow">O webu</p>
+    <h2 id="pr-title">Web, který jsme sami hledali, když jsme začínali</h2>
+    <ul class="pr-list">
+      {principles.map((p) => (
+        <li class="rv">
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+          {p.href && <a href={p.href}>{p.cta} <span aria-hidden="true">→</span></a>}
+        </li>
+      ))}
+    </ul>
+    <p class="pr-next">
+      Chystáme nabídky zaměstnavatelů, kalendář náboru, ověřené recenze a průvodce pro ty, kdo chtějí zůstat natrvalo.
+      <a href="#checklist">Nech nám e-mail a ozveme se.</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .principles h2 { max-width: 22ch; }
+  .pr-list { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 1.8rem 3rem; }
+  @media (min-width: 860px) { .pr-list { grid-template-columns: repeat(3, 1fr); } }
+  .pr-list li { border-top: 3px solid var(--navy); padding-top: 1.1rem; }
+  .pr-list h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+  .pr-list p { margin: 0 0 .6rem; color: var(--muted); }
+  .pr-list a { font-weight: 700; color: var(--navy); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; }
+  .pr-next { margin: 2.4rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--muted); max-width: 70ch; }
+  .pr-next a { font-weight: 700; color: var(--navy); }
+</style>

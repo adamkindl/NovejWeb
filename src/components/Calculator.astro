@@ -255,7 +255,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého regionu. V upřesnění můžeš zadat vlastní částku, nebo ho nepočítat, když máš rovnocenné soukromé pojištění. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
       <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
       <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
-      <li>Sazby jsou ověřené k {fmtDate(VERIFIED_ON)}. <a href="#zdroje">Odkud čísla bereme</a></li>
+      <li>Sazby jsou ověřené k {fmtDate(VERIFIED_ON)}. <a href="/zdroje">Odkud čísla bereme</a></li>
     </ul>
   </details>
 </form>
@@ -735,7 +735,34 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const t = e.target as HTMLInputElement;
     if (t.name === 'hmode' && t.value === 'own') $<HTMLInputElement>('c-health').focus();
   });
-  update();
+  // Předvyplnění z odkazu (ukázky na úvodní stránce): ?mzda=4000&region=VS&mesicu=3
+  const validRegions = new Set(cantons.map((c) => c.code));
+  function applyParams(params: URLSearchParams): boolean {
+    const gross = (params.get('mzda') ?? '').trim();
+    const region = (params.get('region') ?? '').toUpperCase();
+    const months = params.get('mesicu') ?? '';
+    const okGross = /^\d{3,6}([.,]\d{1,2})?$/.test(gross);
+    const okRegion = validRegions.has(region);
+    const okMonths = /^(?:[1-9]|1[0-2])$/.test(months);
+    if (!okGross && !okRegion && !okMonths) return false;
+    if (okGross) $<HTMLInputElement>('c-gross').value = gross;
+    if (okMonths) $<HTMLSelectElement>('c-months').value = months;
+    if (okRegion) $<HTMLSelectElement>('c-canton').value = region;
+    demoMode = false;
+    if (okRegion) loadTariff(region);
+    else update();
+    return true;
+  }
+  if (!applyParams(new URLSearchParams(location.search))) update();
+
+  // Odkazy s předvyplněnými údaji na stejné stránce: vyplní kalkulačku a plynule vrátí nahoru, bez načtení stránky.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-calc]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    applyParams(new URLSearchParams(link.dataset.calc));
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  });
 </script>
 
 <style>

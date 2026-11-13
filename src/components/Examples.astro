@@ -1,0 +1,59 @@
+---
+// „Kolik zbyde v praxi“: tři ukázky přímo z kalkulačky. Bez karet, jako řádky s velkým číslem.
+import { EXAMPLES } from '../lib/examples';
+
+const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
+const monthsLabel = (m: number) => (m === 1 ? '1 měsíc' : m < 5 ? `${m} měsíce` : `${m} měsíců`);
+---
+
+<section class="examples" aria-labelledby="ex-title">
+  <div class="wrap">
+    <p class="eyebrow">V praxi</p>
+    <h2 id="ex-title">Kolik zbyde, když se to spočítá doopravdy</h2>
+    <p class="lead">Tři ukázky z kalkulačky. Ve všech je už odečtené sociální pojištění, srážková daň i zdravotní pojištění.</p>
+
+    <ol class="ex-list">
+      {EXAMPLES.map((e) => (
+        <li class="rv">
+          <div class="ex-where">
+            <strong>{e.cantonName}</strong>
+            <span>{monthsLabel(e.months)} · {chf(e.gross)} hrubého měsíčně</span>
+          </div>
+          <div class="ex-calc">
+            <span class="ex-label">Zbyde za celý pobyt</span>
+            <span class="ex-big">{chf(e.left)}</span>
+          </div>
+          <a class="ex-link" href={e.href} data-calc={e.query}>Zkus s vlastními čísly <span aria-hidden="true">→</span></a>
+        </li>
+      ))}
+    </ol>
+
+    <p class="ex-note">
+      Jsou to ukázky výpočtu, ne typické mzdy. Nepočítají ubytování, jídlo ani cestu, ty zadáš v kalkulačce sám.
+      Zdravotní pojištění je průměr regionu podle BAG pro rok 2026.
+    </p>
+  </div>
+</section>
+
+<style>
+  .examples { background: #fff; }
+  .examples h2 { max-width: 20ch; }
+  .ex-list { list-style: none; margin: 2.2rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .ex-list li {
+    display: grid; gap: .9rem 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line);
+    grid-template-columns: 1fr;
+  }
+  .ex-where strong { display: block; font-family: var(--font-display); font-size: 1.3rem; font-weight: 750; letter-spacing: -0.01em; color: var(--navy); }
+  .ex-where span { color: var(--muted); font-size: .95rem; }
+  .ex-calc { display: flex; flex-direction: column; }
+  .ex-label { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .ex-big { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(2.2rem, 7vw, 3.4rem); color: var(--navy); font-variant-numeric: tabular-nums; }
+  .ex-link { font-weight: 700; color: var(--navy); text-underline-offset: 3px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; gap: .4rem; }
+  .ex-link span { transition: transform .2s ease; }
+  .ex-link:hover span { transform: translateX(4px); }
+  .ex-note { margin: 1.4rem 0 0; font-size: .88rem; color: var(--muted); max-width: 62ch; }
+  @media (min-width: 860px) {
+    .ex-list li { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ex-link span { transition: none; } .ex-link:hover span { transform: none; } }
+</style>

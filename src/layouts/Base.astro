@@ -51,7 +51,7 @@ const year = new Date().getFullYear();
         <nav aria-label="Hlavní navigace">
           <a href="/#kalkulacka">Kalkulačka</a>
           <a href="/clanky">Články</a>
-          <a class="hide-sm hide-md" href="/#zdroje">Zdroje</a>
+          <a class="hide-sm hide-md" href="/zdroje">Zdroje</a>
           <a class="hide-sm hide-md" href="/#o-nas">O nás</a>
           <a class="hide-sm nav-cta" href="/#checklist">Checklist PDF</a>
         </nav>
@@ -81,7 +81,7 @@ const year = new Date().getFullYear();
       (() => {
         if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const targets = document.querySelectorAll(
-          '.grid > *, .sources > *, .callout, .about > *, .cta-grid > *, .article-list > li',
+          '.grid > *, .sources > *, .callout, .about > *, .cta-grid > *, .article-list > li, .rv',
         );
         if (!targets.length) return;
         document.documentElement.classList.add('reveal-on');

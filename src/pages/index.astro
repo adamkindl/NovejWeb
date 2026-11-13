@@ -1,13 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import Calculator from '../components/Calculator.astro';
-import { verifiedItems, unverifiedItems, facts, VERIFIED_ON } from '../data/calculator';
+import Examples from '../components/Examples.astro';
+import Payslip from '../components/Payslip.astro';
+import Traps from '../components/Traps.astro';
+import Principles from '../components/Principles.astro';
+import { VERIFIED_ON } from '../data/calculator';
 import { checklist } from '../data/checklist';
 import { DEFAULT_SIGNUP_ACTION } from '../data/signup';
 
 const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || DEFAULT_SIGNUP_ACTION;
 const verifiedDate = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
-const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${unit}`;
 const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'}`;
 ---
 
@@ -34,156 +37,17 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     </div>
   </section>
 
-  <!-- 2. Tři přínosy -->
-  <section class="alt" aria-labelledby="prinosy-title">
-    <div class="wrap">
-      <h2 id="prinosy-title">Víš, do čeho jdeš</h2>
-      <div class="grid">
-        <article class="card">
-          <span class="num" aria-hidden="true">1</span>
-          <h3>Ověřené informace</h3>
-          <p>Každé číslo má zdroj a datum, kdy jsme ho ověřili. Nic si nevymýšlíme.</p>
-        </article>
-        <article class="card">
-          <span class="num" aria-hidden="true">2</span>
-          <h3>Kontakty na jednom místě</h3>
-          <p>Nabídky a kontakty na zaměstnavatele sbíráme ručně, ať je nemusíš lovit po celém internetu.</p>
-        </article>
-        <article class="card">
-          <span class="num" aria-hidden="true">3</span>
-          <h3>Papírování srozumitelně</h3>
-          <p>Smlouva, ohlášení, pojištění, daně a banka. Krok za krokem, česky a bez úředního jazyka.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <!-- 2. Tři ukázky z kalkulačky -->
+  <Examples />
 
-  <!-- 3. Co na webu najdeš -->
-  <section aria-labelledby="obsah-title">
-    <div class="wrap">
-      <h2 id="obsah-title">Co tu najdeš</h2>
-      <p class="lead">Web teprve stavíme. Tady je, co už funguje a co chystáme.</p>
-      <div class="grid">
-        <article class="card">
-          <h3>Kalkulačka <span class="badge">hotovo</span></h3>
-          <p>Odhad, kolik ti po srážkách a nákladech zbyde za celý pobyt.</p>
-        </article>
-        <article class="card">
-          <h3><a href="/clanky">Články</a> <span class="badge">hotovo</span></h3>
-          <p>Srážky ze mzdy, povolení, pojištění a jak poznat nedůvěryhodnou agenturu.</p>
-        </article>
-        <article class="card">
-          <h3><a href="#checklist">Checklist</a> <span class="badge">hotovo</span></h3>
-          <p>Co zkontrolovat od podpisu smlouvy po první výplatu. PDF za e-mail.</p>
-        </article>
-        <article class="card">
-          <h3>Podrobný průvodce (PDF) <span class="badge soon">připravujeme</span></h3>
-          <p>Smlouva, povolení, pojištění, daně, bydlení, banka a jak se vyhnout podvodům.</p>
-        </article>
-        <article class="card">
-          <h3>Nabídky, kalendář náboru a mapa <span class="badge soon">připravujeme</span></h3>
-          <p>Zaměstnavatelé s kontaktem, zdrojem a datem ověření. S filtrem podle oboru a regionu.</p>
-        </article>
-        <article class="card">
-          <h3>AI asistent <span class="badge soon">připravujeme</span></h3>
-          <p>Pomůže ti s životopisem a s e-mailem zaměstnavateli.</p>
-        </article>
-        <article class="card">
-          <h3>Ověřené recenze <span class="badge soon">připravujeme</span></h3>
-          <p>Zkušenosti lidí, kteří u zaměstnavatele opravdu pracovali.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <!-- 3. Anotovaná výplatní páska -->
+  <Payslip />
 
-  <!-- 4. Důvěra: zdroje a datum ověření -->
-  <section class="alt" id="zdroje" aria-labelledby="zdroje-title">
-    <div class="wrap">
-      <h2 id="zdroje-title">Odkud čísla bereme</h2>
-      <p class="lead">Jen z oficiálních zdrojů. Naposledy ověřeno {verifiedDate}.</p>
+  <!-- 4. Čtyři věci, na kterých se tratí peníze -->
+  <Traps />
 
-      <div class="sources">
-        <div class="card">
-          <h3>Ověřeno</h3>
-          <ul class="source-list">
-            {verifiedItems.map((item) => (
-              <li>
-                <div class="row">
-                  <span class="name">{item.label}</span>
-                  <span class="val">{fmtValue(item.value!, item.unit)}</span>
-                </div>
-                <small>
-                  {item.note} Zdroj:{' '}
-                  {item.sources.map((s, i) => (
-                    <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.label}</a></>
-                  ))}
-                </small>
-              </li>
-            ))}
-            {facts.map((fact) => (
-              <li>
-                <span class="name">{fact.title}</span>
-                <small>
-                  {fact.text} Zdroj:{' '}
-                  {fact.sources.map((s, i) => (
-                    <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.label}</a></>
-                  ))}
-                </small>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Ještě ověřujeme</h3>
-          <ul class="source-list">
-            {unverifiedItems.map((item) => (
-              <li>
-                <span class="name">{item.label}</span>
-                <small>
-                  {item.note}
-                  {item.sources.length > 0 && (
-                    <>
-                      {' '}Zatím vycházíme z:{' '}
-                      {item.sources.map((s, i) => (
-                        <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.label}</a></>
-                      ))}
-                    </>
-                  )}
-                </small>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div class="callout">
-        <div>
-          <h3>Jak poznat nedůvěryhodnou agenturu</h3>
-          <p>Na co si dát pozor, než někomu pošleš peníze nebo doklady.</p>
-        </div>
-        <a class="btn" href="/clanky/jak-poznat-neduveryhodnou-agenturu">Přečíst</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Příběh nás tří -->
-  <section id="o-nas" aria-labelledby="o-nas-title">
-    <div class="wrap about">
-      <div>
-        <p class="eyebrow">O nás</p>
-        <h2 id="o-nas-title">Tři kamarádi, kteří chtěli jet po škole pracovat do Švýcarska</h2>
-        <!-- TODO: doplnit skutečný příběh, jména a fotku (viz PLAN.md, Otevřené otázky).
-             Autentičnost je hlavní důvod, proč nám lidé budou věřit. -->
-        <p>
-          Narazili jsme na rozházené informace, těžko dohledatelné kontakty a papírování, kterému nikdo
-          pořádně nerozuměl. Tak jsme se rozhodli, že to, co nám chybělo, uděláme sami.
-        </p>
-        <p>Nejsme agentura a na tobě si nebereme provizi.</p>
-      </div>
-      <blockquote class="quote">„Chceme být web, který jsme sami hledali, když jsme začínali.“</blockquote>
-    </div>
-  </section>
+  <!-- 5. Jak web funguje (místo „O nás“; web je anonymní) -->
+  <Principles />
 
   <!-- 6. E-mail výměnou za PDF checklist -->
   <section class="cta" id="checklist" aria-labelledby="checklist-title">
