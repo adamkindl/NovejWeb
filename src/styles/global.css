@@ -15,7 +15,7 @@
   --note-line: #c5cfdb;
   --radius: 16px;
   --max: 1120px;
-  --font-display: "Bricolage Grotesque Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Písmo je součástí webu (ne systémové), takže texty se zalamují stejně na Macu, ve Windows i na telefonu. */
   --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -43,7 +43,8 @@ a:hover { color: var(--navy); }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
 section { padding: 4.5rem 0; }
 @media (max-width: 700px) { section { padding: 3rem 0; } }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; color: var(--navy); margin: 0 0 .75rem; }
+/* Plus Jakarta Sans má úzké mezery mezi slovy; v nadpisech je mírně rozšiřujeme. */
+h1, h2, h3 { word-spacing: .09em; font-family: var(--font-display); line-height: 1.1; color: var(--navy); margin: 0 0 .75rem; }
 h1 { font-size: clamp(2.1rem, 5.2cqw, 3.9rem); letter-spacing: -0.03em; font-weight: 800; }
 h2 { font-size: clamp(1.7rem, 3.8cqw, 2.6rem); letter-spacing: -0.02em; font-weight: 750; }
 h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; }
@@ -109,8 +110,8 @@ p { margin: 0 0 1rem; }
 .hero { padding: 1.25rem 0 4rem; background: radial-gradient(900px 420px at 88% -5%, #e3eaf2 0%, rgba(227, 234, 242, 0) 70%), linear-gradient(#fff, #f6f8fa); }
 .hero-grid { display: grid; gap: 1.5rem; }
 /* Velikost nadpisu se řídí šířkou levého sloupce (zmenšeno na 90 %), aby se první řádek („Kolik ti ze sezóny“) pohodlně vešel:
-   šířka řádku je zhruba 7,94× velikost písma (Bricolage 800), sloupec má 5/11 šířky obsahu. */
-.hero h1 { max-width: none; font-weight: 800; font-size: calc(((min(100cqw, 1120px) - 88px) * 0.0572 + 1.5px) * 0.9); letter-spacing: -0.03em; line-height: 1.06; white-space: nowrap; width: max-content; }
+   šířka řádku je zhruba 7,94× velikost písma (Plus Jakarta Sans 800), sloupec má 5/11 šířky obsahu. */
+.hero h1 { max-width: none; font-weight: 800; font-size: calc(((min(100cqw, 1120px) - 88px) * 0.0572 + 1.5px) * 0.9); letter-spacing: -0.025em; line-height: 1.08; white-space: nowrap; width: max-content; }
 .hero .lead { margin-bottom: 0; color: #263849; }
 .hero-points { list-style: none; padding: 0; margin: 1.5rem 0 0; display: none; gap: .6rem; }
 .hero-points li { display: flex; gap: .7rem; align-items: center; font-weight: 600; font-size: 1rem; color: var(--navy); }
@@ -132,11 +133,6 @@ p { margin: 0 0 1rem; }
 @keyframes dot-pulse { 0% { transform: scale(.5); opacity: .7; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
 /* Zvýraznění slova „opravdu“: podtržení fixou ve světle modré. */
 .hero h1 .hl { background: linear-gradient(transparent 64%, rgba(104, 150, 204, .42) 64%, rgba(104, 150, 204, .42) 92%, transparent 92%); padding: 0 .06em; margin: 0 -.06em; border-radius: 2px; }
-/* Řádek se zdroji pod odrážkami. */
-.hero-sources { display: none; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 1.8rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(18, 26, 36, .16); font-size: .84rem; color: #263849; }
-.hero-sources .hs-label { font-weight: 600; margin-right: .2rem; }
-.hero-sources .chip { font-weight: 800; font-size: .74rem; letter-spacing: .06em; padding: .16rem .5rem; border-radius: 6px; border: 1.5px solid rgba(18, 26, 36, .55); color: var(--navy); background: rgba(255, 255, 255, .4); }
-.hero-sources a { margin-left: .35rem; font-weight: 700; color: var(--navy); text-underline-offset: 3px; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .hero-badge .dot::after { animation: none; } }
 @media (max-width: 899px) {
   .hero-badge { display: none; }
@@ -148,7 +144,6 @@ p { margin: 0 0 1rem; }
   .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: start; }
   .hero-copy { padding-top: 2rem; position: sticky; top: 1rem; }
   .hero-points { display: grid; }
-  .hero-sources { display: flex; }
 }
 
 /* Úvodní sekce s efektem (jen když běží JavaScript, třída hero-fx na <html>). */
