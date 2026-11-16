@@ -74,4 +74,4 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 
 ## Mapa regionů
 
-Úvodní stránka má interaktivní mapu (`src/components/RegionMap.astro`). Obrysy jsou v `src/data/switzerlandMap.json`, generuje je `scripts/build-switzerland-map.mjs` z balíčku `swiss-maps` (Interactive Things, BSD-3-Clause, data swisstopo; licence je v `licenses/`). Barva regionu = kolik zbyde při 4 000 CHF na 3 měsíce (srážková daň + zdravotní pojištění 26+), počítá se při buildu stejnou funkcí jako kalkulačka. Ročně při aktualizaci tarifů se přepočítá samo.
+Úvodní stránka má interaktivní mapu (`src/components/RegionMap.astro`). Obrysy jsou v `src/data/switzerlandMap.json`, generuje je `scripts/build-switzerland-map.mjs` z balíčku `swiss-maps` (Interactive Things, BSD-3-Clause, data swisstopo; licence je v `licenses/`), bez jezer. Barva regionu = kolik zbyde při 4 000 CHF na 3 měsíce (srážková daň + zdravotní pojištění 26+), počítá se při buildu stejnou funkcí jako kalkulačka. Ročně při aktualizaci tarifů se přepočítá samo.

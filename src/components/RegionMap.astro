@@ -52,7 +52,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
         ))}
       </g>
       <path class="rm-hl" id="rm-hl" d=""></path>
-      <path class="rm-lakes" d={mapData.lakes}></path>
       <g class="rm-labels" aria-hidden="true">
         {regions.filter((r) => r.area > 2600).map((r) => (
           <text x={r.cx} y={r.cy} class={`lab l${r.level}`} text-anchor="middle" dominant-baseline="central">{r.code}</text>
@@ -93,6 +92,11 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
       tip.innerHTML = '';
       const name = document.createElement('strong');
       name.textContent = el.dataset.name ?? '';
+      if (el.dataset.church === '1') {
+        const n = document.createElement('small');
+        n.textContent = ' · tarif jen s církevní daní';
+        name.append(n);
+      }
       const left = document.createElement('span');
       left.className = 'tl';
       left.textContent = `při ${nf.format(Number(fig.dataset.gross ?? 4000))} CHF zbyde ${nf.format(Number(el.dataset.left))} CHF`;
@@ -100,12 +104,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
       more.className = 'tm';
       more.textContent = `daň ${tax.toLocaleString('cs-CZ')} % · pojištění ${nf.format(Number(el.dataset.health))} CHF/měs.`;
       tip.append(name, left, more);
-      if (el.dataset.church === '1') {
-        const n = document.createElement('span');
-        n.className = 'tm';
-        n.textContent = 'tarif jen s církevní daní';
-        tip.append(n);
-      }
     };
     const hide = () => {
       if (selected) show(selected);
@@ -163,7 +161,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rm-r { stroke: #fff; stroke-width: 1.1; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill .18s ease; }
   .l0 { fill: #d3deec; } .l1 { fill: #a9bdd7; } .l2 { fill: #7b97bb; } .l3 { fill: #466589; } .l4 { fill: #1c2c42; }
   .rm-r:hover, .rm-r:focus-visible { filter: brightness(.9); }
-  .rm-lakes { fill: rgba(236, 242, 250, .92); stroke: rgba(255, 255, 255, .9); stroke-width: .8; pointer-events: none; }
   .rm-hl { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
   .rm-r.sel { stroke: var(--navy); stroke-width: 2; }
 
@@ -173,12 +170,14 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 
   /* Popisek je pod mapou na pevném místě, ať nezakrývá regiony a stránka neskáče. */
   .rm-tip {
-    display: flex; flex-direction: column; gap: .05rem; min-height: 3.7rem; padding: .45rem .75rem; border-radius: 14px;
+    display: flex; flex-direction: column; gap: .05rem; height: 5rem; padding: .4rem .75rem; overflow: hidden; justify-content: center; line-height: 1.3; border-radius: 14px;
     background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 10px 24px -14px rgba(18, 26, 36, .45); pointer-events: none;
   }
   .rm-tip[hidden] { display: flex; visibility: hidden; }
-  .rm-tip strong { font-size: .92rem; color: var(--navy); }
+  .rm-tip strong { font-size: .92rem; color: var(--navy); white-space: nowrap; }
+  .rm-tip strong small { font-weight: 500; font-size: .74rem; color: #36404a; }
+  .rm-tip .tl, .rm-tip .tm { white-space: nowrap; }
   .rm-tip .tl { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.015em; word-spacing: .06em; color: var(--navy); }
   .rm-tip .tm { font-size: .76rem; color: #36404a; }
 
