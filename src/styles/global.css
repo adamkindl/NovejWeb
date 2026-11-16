@@ -66,12 +66,11 @@ p { margin: 0 0 1rem; }
 
 /* Header */
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+/* Logo je jen slovo „Wayvya“ v písmu Lexend, žádná ikona. */
 .logo {
-  color: var(--navy); text-decoration: none; font-family: var(--font-display);
-  font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em;
-  display: flex; align-items: center; gap: .5rem;
+  color: var(--navy); text-decoration: none; font-family: "Lexend Variable", var(--font-display);
+  font-weight: 700; font-size: 1.75rem; line-height: 1; letter-spacing: -0.04em; padding: .4rem 0;
 }
-.logo svg { width: 26px; height: 26px; }
 .site-header nav { display: flex; gap: 1.25rem; }
 .site-header nav a { color: var(--text); text-decoration: none; font-size: .95rem; font-weight: 600; }
 .site-header nav a:hover { text-decoration: underline; }
@@ -382,13 +381,6 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 
 /* ---------- Animace ---------- */
 
-/* Logo se při načtení stránky nakreslí. */
-.site-header .logo svg path {
-  stroke-dasharray: 1; stroke-dashoffset: 1;
-  animation: logo-draw .9s .25s cubic-bezier(.6, 0, .2, 1) forwards;
-}
-@keyframes logo-draw { to { stroke-dashoffset: 0; } }
-
 /* Bloky nabíhají při scrollování (viz skript v Base.astro). */
 .reveal-on [data-reveal] {
   opacity: 0; transform: translateY(18px);
@@ -405,12 +397,10 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 
 /* Kdo má v systému vypnuté animace, nedostane žádnou. Při tisku taky ne. */
 @media (prefers-reduced-motion: reduce) {
-  .site-header .logo svg path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
   .btn, .article-list a { transition: none; }
   .btn:active:not([disabled]), .article-list a:hover { transform: none; }
 }
 @media print {
   * { box-shadow: none !important; }
   .reveal-on [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .site-header .logo svg path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
