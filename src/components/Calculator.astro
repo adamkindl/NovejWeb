@@ -274,7 +274,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   /** Potvrzené vlastní náklady (částky v CHF). */
   const extras: Extra[] = [];
   const tariffCache = new Map<string, CantonTariffs | null>();
-  let loadingCanton = '';
+  /** Regiony, jejichž tarif se právě stahuje (víc najednou při rychlém klikání na mapu). */
+  const loadingCantons = new Set<string>();
   /** Vlastní částka zdravotního pojištění, kterou člověk zadal v režimu „Vlastní částka“. */
   let ownHealth = '';
 
@@ -580,8 +581,18 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   // Tarif kantonu se stahuje až po výběru kantonu (každý soubor má pár desítek kB).
   async function loadTariff(code: string) {
-    if (!code || tariffCache.has(code) || loadingCanton === code) return;
-    loadingCanton = code;
+    if (!code) return;
+    // Dřív nepovedené načtení (null) zkusíme znovu, ať region nezůstane „rozbitý“ do konce návštěvy.
+    if (tariffCache.get(code) === null) tariffCache.delete(code);
+    // Tarif už je načtený (region byl vybraný dřív): jen přepočítat. Bez tohohle se po výběru už navštíveného
+    // regionu (např. kliknutím na mapu) změnil jen výběr a číslo zůstalo z předchozího regionu.
+    if (tariffCache.has(code)) {
+      update();
+      return;
+    }
+    // Načítá se už (rychlé klikání): dokončení načtení samo přepočítá.
+    if (loadingCantons.has(code)) return;
+    loadingCantons.add(code);
     try {
       const res = await fetch(`${withholdingTax.dataPath}/${code.toLowerCase()}.json`);
       if (!res.ok) throw new Error(String(res.status));
@@ -589,7 +600,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     } catch {
       tariffCache.set(code, null);
     }
-    loadingCanton = '';
+    loadingCantons.delete(code);
     update();
   }
 
