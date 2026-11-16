@@ -31,7 +31,7 @@ const notes = [
     <div class="slip-copy">
       <ol class="slip-notes">
         {notes.map((n, i) => (
-          <li class="rv">
+          <li class="rv" data-n={i + 1} tabindex="0">
             <span class="pin" aria-hidden="true">{i + 1}</span>
             <div><strong>{n.t}</strong><span>{n.d}</span></div>
           </li>
@@ -45,18 +45,36 @@ const notes = [
           <span>Lohnabrechnung</span>
           <span>Monat 1</span>
         </div>
-        <div class="row"><span class="pin" aria-hidden="true">1</span><span class="k">Bruttolohn<small>hrubá mzda</small></span><span class="v">{num(e.gross)}</span></div>
-        <div class="row"><span class="pin" aria-hidden="true">2</span><span class="k">AHV/IV/EO {pct(ahvIvEo.value!)}</span><span class="v neg">−{num(e.ahvPerMonth)}</span></div>
-        <div class="row"><span class="pin" aria-hidden="true">3</span><span class="k">ALV {pct(alv.value!)}</span><span class="v neg">−{num(e.alvPerMonth)}</span></div>
-        <div class="row"><span class="pin" aria-hidden="true">4</span><span class="k">NBU<small>úraz mimo práci</small></span><span class="v dots">−  ···</span></div>
-        <div class="row"><span class="pin" aria-hidden="true">5</span><span class="k">Quellensteuer {pct(e.taxPct)}<small>srážková daň</small></span><span class="v neg">−{num(e.taxPerMonth)}</span></div>
-        <div class="row"><span class="pin" aria-hidden="true">6</span><span class="k">Unterkunft / Verpflegung<small>ubytování, jídlo</small></span><span class="v dots">−  ···</span></div>
-        <div class="row total"><span class="pin" aria-hidden="true">7</span><span class="k">Auszahlung<small>výplata na účet</small></span><span class="v">{num(net)}</span></div>
+        <div class="row" data-n="1"><span class="pin" aria-hidden="true">1</span><span class="k">Bruttolohn<small>hrubá mzda</small></span><span class="v">{num(e.gross)}</span></div>
+        <div class="row" data-n="2"><span class="pin" aria-hidden="true">2</span><span class="k">AHV/IV/EO {pct(ahvIvEo.value!)}</span><span class="v neg">−{num(e.ahvPerMonth)}</span></div>
+        <div class="row" data-n="3"><span class="pin" aria-hidden="true">3</span><span class="k">ALV {pct(alv.value!)}</span><span class="v neg">−{num(e.alvPerMonth)}</span></div>
+        <div class="row" data-n="4"><span class="pin" aria-hidden="true">4</span><span class="k">NBU<small>úraz mimo práci</small></span><span class="v dots">−  ···</span></div>
+        <div class="row" data-n="5"><span class="pin" aria-hidden="true">5</span><span class="k">Quellensteuer {pct(e.taxPct)}<small>srážková daň</small></span><span class="v neg">−{num(e.taxPerMonth)}</span></div>
+        <div class="row" data-n="6"><span class="pin" aria-hidden="true">6</span><span class="k">Unterkunft / Verpflegung<small>ubytování, jídlo</small></span><span class="v dots">−  ···</span></div>
+        <div class="row total" data-n="7"><span class="pin" aria-hidden="true">7</span><span class="k">Auszahlung<small>výplata na účet</small></span><span class="v">{num(net)}</span></div>
       </div>
       <figcaption>Ilustrace, ne skutečný doklad. Skutečné pásky vypadají u každého zaměstnavatele jinak. V ukázce chybí NBU a ubytování, jejich výši najdeš ve smlouvě.</figcaption>
     </figure>
   </div>
 </section>
+
+<script>
+  // Najetí na vysvětlivku zvýrazní řádek na pásce a naopak (na dotyk a z klávesnice taky).
+  const sec = document.querySelector<HTMLElement>('.slip-sec');
+  if (sec) {
+    const set = (n: string | null) => {
+      sec.querySelectorAll<HTMLElement>('[data-n]').forEach((el) => el.classList.toggle('on', n !== null && el.dataset.n === n));
+      sec.classList.toggle('has-on', n !== null);
+    };
+    sec.querySelectorAll<HTMLElement>('[data-n]').forEach((el) => {
+      el.addEventListener('pointerenter', () => set(el.dataset.n ?? null));
+      el.addEventListener('pointerleave', () => set(null));
+      el.addEventListener('focus', () => set(el.dataset.n ?? null));
+      el.addEventListener('blur', () => set(null));
+      el.addEventListener('click', () => set(el.classList.contains('on') && !el.matches(':hover') ? null : el.dataset.n ?? null));
+    });
+  }
+</script>
 
 <style>
   /* Telefon: nadpis, pásek, vysvětlivky. Počítač: vlevo nadpis a vysvětlivky, vpravo pásek. */
@@ -69,8 +87,20 @@ const notes = [
     .slip-fig { position: sticky; top: 5rem; }
   }
   .slip-head h2 { max-width: 18ch; }
-  .slip-notes { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
-  .slip-notes li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; }
+  .slip-notes { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .1rem; }
+  .slip-notes li {
+    display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; margin: 0 -.8rem; padding: .7rem .8rem;
+    border-radius: 14px; cursor: default; transition: background .2s ease, box-shadow .2s ease, opacity .2s ease;
+  }
+  .slip-notes li:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+  .slip-notes li.on { background: #fff; box-shadow: 0 1px 2px rgba(18, 26, 36, .06), 0 10px 22px -14px rgba(18, 26, 36, .35); }
+  .has-on .slip-notes li:not(.on) { opacity: .55; }
+  .row { transition: background .2s ease, opacity .2s ease; margin: 0 -.6rem; padding-left: .6rem !important; padding-right: .6rem !important; border-radius: 6px; }
+  .row.on { background: #fdf3c4; }
+  .has-on .row:not(.on) { opacity: .5; }
+  .pin { transition: transform .2s ease; }
+  .on > .pin { transform: scale(1.18); }
+  @media (prefers-reduced-motion: reduce) { .slip-notes li, .row, .pin { transition: none; } .on > .pin { transform: none; } }
   .slip-notes strong { display: block; color: var(--navy); font-size: 1rem; }
   .slip-notes span:not(.pin) { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .1rem; }
 
