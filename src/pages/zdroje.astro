@@ -75,6 +75,15 @@ const fmtValue = (v: number, unit: string) => `${v.toLocaleString('cs-CZ')} ${un
         </div>
         <a class="btn" href="/clanky/jak-poznat-neduveryhodnou-agenturu">Přečíst</a>
       </div>
+
+      <p class="map-credit">
+        Mapa regionů na úvodní stránce: obrysy z dat swisstopo ve zpracování Interactive Things
+        (<a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">swiss-maps</a>, licence BSD-3-Clause), zjednodušené.
+      </p>
     </div>
   </section>
 </Base>
+
+<style>
+  .map-credit { margin: 1.6rem 0 0; font-size: .84rem; color: var(--muted); max-width: 70ch; }
+</style>

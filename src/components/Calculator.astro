@@ -755,6 +755,14 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
   if (!applyParams(new URLSearchParams(location.search))) update();
 
+  // Mapa regionů: vybere region a, pokud ještě není zadaná mzda, doplní příkladovou, ať je hned vidět výsledek.
+  document.addEventListener('wayvya:prefill', (e) => {
+    const { region, gross } = (e as CustomEvent<{ region: string; gross: string }>).detail;
+    const params = new URLSearchParams({ region });
+    if (read('c-gross') === null) params.set('mzda', gross);
+    applyParams(params);
+  });
+
   // Odkazy s předvyplněnými údaji na stejné stránce: vyplní kalkulačku a plynule vrátí nahoru, bez načtení stránky.
   document.addEventListener('click', (e) => {
     const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-calc]');

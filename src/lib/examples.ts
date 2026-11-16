@@ -68,3 +68,23 @@ export const EXAMPLES: Example[] = [
   computeExample('ZH', 4500, 3),
   computeExample('GR', 4200, 6),
 ];
+
+/** Kolik zbyde při dané mzdě v každém regionu (srážková daň + zdravotní pojištění 26+; bez ubytování, jídla a cesty). */
+export const MAP_GROSS = 4000;
+export const MAP_MONTHS = 3;
+export function leftByRegion(gross = MAP_GROSS, months = MAP_MONTHS) {
+  const out: Record<string, { left: number; taxPct: number; health: number; churchOnly: boolean }> = {};
+  for (const c of cantons) {
+    const entry = Object.entries(files).find(([path]) => path.endsWith(`/${c.code.toLowerCase()}.json`));
+    const tariffs = entry?.[1].tariffs ?? {};
+    // JU má v ESTV jen tarif s církevní daní (A0Y); ostatní bez ní (A0N).
+    const tariff = tariffs.A0N ?? tariffs.A0Y;
+    if (!tariff) throw new Error(`Chybí tarif pro ${c.code}`);
+    const health = healthPremium(withholdingTax.year, 'adult', c.code);
+    if (health === undefined) throw new Error(`Chybí prémie pro ${c.code}`);
+    const taxPct = withholdingRate(tariff, gross);
+    const r = calculate({ gross, months, taxPct, taxMin: tariff.min, nbuPct: 0, housing: 0, food: 0, transport: 0, travel: 0, health });
+    out[c.code] = { left: Math.round(r.leftAfterTravel), taxPct, health, churchOnly: !tariffs.A0N };
+  }
+  return out;
+}

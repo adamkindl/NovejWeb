@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Calculator from '../components/Calculator.astro';
 import Examples from '../components/Examples.astro';
+import RegionMap from '../components/RegionMap.astro';
 import Payslip from '../components/Payslip.astro';
 import Traps from '../components/Traps.astro';
 import Principles from '../components/Principles.astro';
@@ -24,6 +25,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
         <p class="hero-badge"><span class="dot" aria-hidden="true"></span>Průvodce sezónní prací</p>
         <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
         <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
+        <RegionMap />
       </div>
       <div class="calc-col">
         <Calculator />

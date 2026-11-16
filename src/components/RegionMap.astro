@@ -1,0 +1,192 @@
+---
+// Interaktivní mapa Švýcarska: barva regionu = kolik ti při příkladové mzdě zbyde (tmavší = víc).
+// Klik na region předvyplní kalkulačku. Obrysy jsou z dat swisstopo (viz scripts/build-switzerland-map.mjs).
+import mapData from '../data/switzerlandMap.json';
+import { leftByRegion, MAP_GROSS, MAP_MONTHS } from '../lib/examples';
+import { cantons } from '../data/calculator';
+
+const data = leftByRegion();
+const names = Object.fromEntries(cantons.map((c) => [c.code, c.name]));
+const lefts = Object.values(data).map((d) => d.left);
+const min = Math.min(...lefts);
+const max = Math.max(...lefts);
+// 5 stupňů světlá → tmavá (světlejší = zbyde míň).
+const shade = (v: number) => Math.min(4, Math.floor(((v - min) / (max - min || 1)) * 5));
+const best = Object.entries(data).sort((a, b) => b[1].left - a[1].left)[0];
+const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
+const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
+  code,
+  d: c.d,
+  cx: c.cx,
+  cy: c.cy,
+  area: c.area,
+  name: names[code] ?? code,
+  ...data[code],
+  level: shade(data[code].left),
+}));
+---
+
+<figure class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS}>
+  <figcaption class="rm-head">
+    <span class="rm-title" id="rm-title">Kde ti zbyde nejvíc</span>
+    <span class="rm-sub">Při {chf(MAP_GROSS)} hrubého, {MAP_MONTHS} měsíce. Klikni na region.</span>
+  </figcaption>
+
+  <div class="rm-stage">
+    <svg viewBox={mapData.viewBox} role="group" aria-label="Mapa regionů Švýcarska">
+      <g class="rm-regions">
+        {regions.map((r) => (
+          <path
+            class={`rm-r l${r.level}`}
+            d={r.d}
+            data-code={r.code}
+            data-name={r.name}
+            data-left={r.left}
+            data-tax={r.taxPct}
+            data-health={Math.round(r.health)}
+            data-church={r.churchOnly ? '1' : '0'}
+            tabindex="0"
+            role="button"
+            aria-label={`${r.name}: zbyde ${chf(r.left)}. Předvyplnit kalkulačku.`}
+          ></path>
+        ))}
+      </g>
+      <path class="rm-hl" id="rm-hl" d=""></path>
+      <path class="rm-lakes" d={mapData.lakes}></path>
+      <g class="rm-labels" aria-hidden="true">
+        {regions.filter((r) => r.area > 2600).map((r) => (
+          <text x={r.cx} y={r.cy} class={`lab l${r.level}`} text-anchor="middle" dominant-baseline="central">{r.code}</text>
+        ))}
+      </g>
+    </svg>
+
+  </div>
+
+  <div class="rm-foot">
+    <div class="rm-tip" id="rm-tip" role="status" aria-live="polite" hidden></div>
+    <div class="rm-scale" aria-hidden="true">
+      <span>{chf(min)}</span>
+      <i class="bar"></i>
+      <span>{chf(max)}</span>
+    </div>
+    <p class="rm-note">
+      Nejvíc zbyde v regionu <b>{names[best[0]]}</b>. Počítá daň a zdravotní pojištění.
+    </p>
+  </div>
+</figure>
+
+<script>
+  // Kliknutí na region předvyplní kalkulačku: vybere region a pokud ještě nic nezadal, doplní příkladovou mzdu,
+  // ať je hned vidět výsledek. Už zadanou mzdu nepřepisuje.
+  const fig = document.querySelector<HTMLElement>('.rmap');
+  const tip = document.getElementById('rm-tip');
+  if (fig && tip) {
+    const nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
+    const regions = [...fig.querySelectorAll<SVGPathElement>('.rm-r')];
+    const hl = document.getElementById('rm-hl') as unknown as SVGPathElement;
+    let selected: SVGPathElement | null = null;
+
+    const show = (el: SVGPathElement) => {
+      hl.setAttribute('d', el.getAttribute('d') ?? '');
+      const tax = Number(el.dataset.tax);
+      tip.hidden = false;
+      tip.innerHTML = '';
+      const name = document.createElement('strong');
+      name.textContent = el.dataset.name ?? '';
+      const left = document.createElement('span');
+      left.className = 'tl';
+      left.textContent = `při ${nf.format(Number(fig.dataset.gross ?? 4000))} CHF zbyde ${nf.format(Number(el.dataset.left))} CHF`;
+      const more = document.createElement('span');
+      more.className = 'tm';
+      more.textContent = `daň ${tax.toLocaleString('cs-CZ')} % · pojištění ${nf.format(Number(el.dataset.health))} CHF/měs.`;
+      tip.append(name, left, more);
+      if (el.dataset.church === '1') {
+        const n = document.createElement('span');
+        n.className = 'tm';
+        n.textContent = 'tarif jen s církevní daní';
+        tip.append(n);
+      }
+    };
+    const hide = () => {
+      if (selected) show(selected);
+      else {
+        tip.hidden = true;
+        hl.setAttribute('d', '');
+      }
+    };
+    const pick = (el: SVGPathElement) => {
+      selected?.classList.remove('sel');
+      selected = el;
+      el.classList.add('sel');
+      show(el);
+      document.dispatchEvent(
+        new CustomEvent('wayvya:prefill', { detail: { region: el.dataset.code, gross: fig.dataset.gross ?? '4000' } }),
+      );
+    };
+
+    for (const el of regions) {
+      el.addEventListener('pointerenter', () => show(el));
+      el.addEventListener('pointerleave', hide);
+      el.addEventListener('focus', () => show(el));
+      el.addEventListener('blur', hide);
+      el.addEventListener('click', () => pick(el));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pick(el);
+        }
+      });
+    }
+    // Když člověk vybere region v kalkulačce, mapa to ukáže.
+    document.getElementById('c-canton')?.addEventListener('change', (e) => {
+      const code = (e.target as HTMLSelectElement).value;
+      const el = regions.find((r) => r.dataset.code === code) ?? null;
+      selected?.classList.remove('sel');
+      selected = el;
+      el?.classList.add('sel');
+      if (el) show(el);
+      else hide();
+    });
+  }
+</script>
+
+<style>
+  .rmap { margin: 1.4rem 0 0; max-width: 26rem; display: none; }
+  @media (min-width: 900px) { .rmap { display: block; } }
+  .rm-head { display: flex; flex-direction: column; gap: .05rem; margin-bottom: .4rem; }
+  .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
+  .rm-sub { font-size: .84rem; color: #263849; }
+  .rm-stage { position: relative; }
+  .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 14px 22px rgba(18, 26, 36, .22)); }
+
+  /* Pět stupňů: světlejší = zbyde míň, tmavší = zbyde víc. */
+  .rm-r { stroke: #fff; stroke-width: 1.1; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill .18s ease; }
+  .l0 { fill: #d3deec; } .l1 { fill: #a9bdd7; } .l2 { fill: #7b97bb; } .l3 { fill: #466589; } .l4 { fill: #1c2c42; }
+  .rm-r:hover, .rm-r:focus-visible { filter: brightness(.9); }
+  .rm-lakes { fill: rgba(236, 242, 250, .92); stroke: rgba(255, 255, 255, .9); stroke-width: .8; pointer-events: none; }
+  .rm-hl { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
+  .rm-r.sel { stroke: var(--navy); stroke-width: 2; }
+
+  .lab { font-family: var(--font-body); font-size: 14px; font-weight: 800; letter-spacing: .02em; pointer-events: none; }
+  .lab.l0, .lab.l1 { fill: var(--navy); }
+  .lab.l2, .lab.l3, .lab.l4 { fill: #fff; }
+
+  /* Popisek je pod mapou na pevném místě, ať nezakrývá regiony a stránka neskáče. */
+  .rm-tip {
+    display: flex; flex-direction: column; gap: .05rem; min-height: 3.7rem; padding: .45rem .75rem; border-radius: 14px;
+    background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 10px 24px -14px rgba(18, 26, 36, .45); pointer-events: none;
+  }
+  .rm-tip[hidden] { display: flex; visibility: hidden; }
+  .rm-tip strong { font-size: .92rem; color: var(--navy); }
+  .rm-tip .tl { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.015em; word-spacing: .06em; color: var(--navy); }
+  .rm-tip .tm { font-size: .76rem; color: #36404a; }
+
+  .rm-foot { display: flex; flex-direction: column; gap: .45rem; margin-top: .4rem; }
+  .rm-scale { display: flex; align-items: center; gap: .6rem; font-size: .76rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .rm-scale .bar { flex: 1; height: 8px; border-radius: 99px; max-width: 11rem; background: linear-gradient(90deg, #d3deec, #a9bdd7, #7b97bb, #466589, #1c2c42); }
+  .rm-note { margin: 0; font-size: .78rem; color: #263849; }
+  .rm-note b { color: var(--navy); }
+  @media (prefers-reduced-motion: reduce) { .rm-r { transition: none; } }
+  @media print { .rmap { display: none; } }
+</style>
