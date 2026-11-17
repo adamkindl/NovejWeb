@@ -23,8 +23,10 @@ const principles = [
 
 <section class="principles alt panel" id="o-nas" aria-labelledby="pr-title">
   <div class="wrap">
-    <p class="eyebrow">O webu</p>
-    <h2 id="pr-title">Web, který jsme sami hledali, když jsme začínali</h2>
+    <div class="sec-head">
+      <p class="eyebrow">O webu</p>
+      <h2 id="pr-title">Web, který jsme sami hledali, když jsme začínali</h2>
+    </div>
     <ul class="pr-list">
       {principles.map((p) => (
         <li class="rv">
@@ -42,8 +44,7 @@ const principles = [
 </section>
 
 <style>
-  .principles h2 { max-width: 22ch; }
-  .pr-list { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 1.8rem 3rem; }
+  .pr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8rem 3rem; }
   @media (min-width: 860px) { .pr-list { grid-template-columns: repeat(3, 1fr); } }
   .pr-list li { border-top: 3px solid var(--navy); padding-top: 1.1rem; }
   .pr-list h3 { font-size: 1.25rem; margin-bottom: .5rem; }

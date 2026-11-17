@@ -22,7 +22,7 @@ const notes = [
 
 <section class="slip-sec alt panel" aria-labelledby="slip-title">
   <div class="wrap slip-grid">
-    <div class="slip-head">
+    <div class="slip-head sec-head">
       <p class="eyebrow">Výplatní páska</p>
       <h2 id="slip-title">Takhle se hrubá mzda mění na výplatu</h2>
       <p class="lead">Poprvé uvidíš švýcarskou výplatní pásku až po prvním měsíci. Tady je ta naše, zjednodušená, s vysvětlením každé řádky.</p>
@@ -83,10 +83,9 @@ const notes = [
   .slip-fig { grid-area: fig; }
   .slip-copy { grid-area: notes; }
   @media (min-width: 900px) {
-    .slip-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 4rem; row-gap: 0; grid-template-areas: 'head fig' 'notes fig'; }
+    .slip-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 4rem; row-gap: 0; grid-template-areas: 'head head' 'notes fig'; }
     .slip-fig { position: sticky; top: 5rem; }
   }
-  .slip-head h2 { max-width: 18ch; }
   .slip-notes { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .1rem; }
   .slip-notes li {
     display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; margin: 0 -.8rem; padding: .7rem .8rem;

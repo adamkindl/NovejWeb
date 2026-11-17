@@ -42,8 +42,10 @@ const traps = [
 
 <section class="traps panel" aria-labelledby="traps-title">
   <div class="wrap">
-    <p class="eyebrow">Než podepíšeš</p>
-    <h2 id="traps-title">Čtyři věci, na kterých se nejčastěji tratí peníze</h2>
+    <div class="sec-head">
+      <p class="eyebrow">Než podepíšeš</p>
+      <h2 id="traps-title">Čtyři věci, na kterých se nejčastěji tratí peníze</h2>
+    </div>
     <ol class="trap-list">
       {traps.map((t, i) => (
         <li class="rv">
@@ -65,8 +67,7 @@ const traps = [
   .traps { position: relative; z-index: 0; background: #fff; }
   .traps::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(700px 360px at 6% 8%, rgba(160, 188, 226, .28), transparent 70%), radial-gradient(640px 340px at 96% 80%, rgba(184, 204, 232, .24), transparent 70%); }
-  .traps h2 { max-width: 22ch; }
-  .trap-list { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: 1rem; }
+  .trap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   @media (min-width: 760px) { .trap-list { grid-template-columns: 1fr 1fr; } }
   .trap-list li { display: flex; }
   .trap {
