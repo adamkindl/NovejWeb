@@ -14,7 +14,7 @@ const rows = EXAMPLES.map((e) => {
 });
 ---
 
-<section class="examples" aria-labelledby="ex-title">
+<section class="examples panel" aria-labelledby="ex-title">
   <div class="wrap">
     <div class="ex-head">
       <div>
@@ -70,11 +70,10 @@ const rows = EXAMPLES.map((e) => {
 <style>
   /* Světlá sekce: navazuje na bílou plochu pod kalkulačkou, takže při scrollování nepřijde tvrdý skok do tmavé. */
   /* Sekce se zasouvá do rozplývající se mlhy z úvodu: průhledná (pozadí stránky má stejnou barvu) a nad ní. */
-  .examples { position: relative; z-index: 2; background: transparent; padding-top: 3rem; }
+  .examples { position: relative; z-index: 2; background: #fff; }
   /* Jemná mlžná záře za obsahem, ať pozadí není holé. */
   .examples::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(720px 380px at 92% 45%, rgba(160, 188, 226, .32), transparent 70%), radial-gradient(620px 340px at 4% 72%, rgba(184, 204, 232, .26), transparent 70%); }
-  @media (max-width: 899px) { .examples { padding-top: 4.5rem; background: var(--bg); } }
   .ex-head { display: grid; gap: 1rem 4rem; align-items: end; }
   @media (min-width: 900px) { .ex-head { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
   .examples h2 { margin: 0; max-width: 16ch; }

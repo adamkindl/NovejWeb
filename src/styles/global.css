@@ -395,3 +395,8 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
   * { box-shadow: none !important; }
   .reveal-on [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
+
+/* Sekce jako samostatné zaoblené panely (inspirace Revolut). */
+.panel { margin: 0 clamp(8px, 1.6cqw, 24px) clamp(8px, 1.6cqw, 24px); border-radius: clamp(24px, 3cqw, 40px); overflow: clip; padding: clamp(3.5rem, 7cqw, 6.5rem) 0; }
+.panel:not(.alt):not(.cta) { box-shadow: 0 1px 2px rgba(18, 26, 36, .04), 0 24px 60px -40px rgba(18, 26, 36, .25); }
+.examples.panel { margin-top: clamp(2rem, 6cqw, 5rem); }
