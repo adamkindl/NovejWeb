@@ -151,18 +151,20 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
   .rm-sub { font-size: .84rem; color: #263849; }
   .rm-stage { position: relative; }
+  .rm-stage::before { content: ''; position: absolute; inset: 6% 2% 4% 2%; border-radius: 40%; background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); pointer-events: none; }
+  .rm-stage svg { position: relative; }
   .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 14px 22px rgba(18, 26, 36, .22)); }
 
   /* Pět stupňů: světlejší = zbyde míň, tmavší = zbyde víc. */
-  .rm-r { stroke: #fff; stroke-width: 1.1; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill .18s ease; }
-  .l0 { fill: #d3deec; } .l1 { fill: #a9bdd7; } .l2 { fill: #7b97bb; } .l3 { fill: #466589; } .l4 { fill: #1c2c42; }
+  .rm-r { stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill .18s ease; }
+  .l0 { fill: #aebfd6; } .l1 { fill: #8aa3c4; } .l2 { fill: #62809f; } .l3 { fill: #3c5878; } .l4 { fill: #17263a; }
   .rm-r:hover, .rm-r:focus-visible { filter: brightness(.9); }
   .rm-hl { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
   .rm-r.sel { stroke: var(--navy); stroke-width: 2; }
 
   .lab { font-family: var(--font-body); font-size: 14px; font-weight: 800; letter-spacing: .02em; pointer-events: none; }
-  .lab.l0, .lab.l1 { fill: var(--navy); }
-  .lab.l2, .lab.l3, .lab.l4 { fill: #fff; }
+  .lab.l0 { fill: var(--navy); }
+  .lab.l1, .lab.l2, .lab.l3, .lab.l4 { fill: #fff; }
 
   /* Popisek je pod mapou na pevném místě, ať nezakrývá regiony a stránka neskáče. */
   .rm-tip {
@@ -179,7 +181,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 
   .rm-foot { display: flex; flex-direction: column; gap: .45rem; margin-top: .4rem; }
   .rm-scale { display: flex; align-items: center; gap: .6rem; font-size: .76rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
-  .rm-scale .bar { flex: 1; height: 8px; border-radius: 99px; max-width: 14rem; background: linear-gradient(90deg, #d3deec, #a9bdd7, #7b97bb, #466589, #1c2c42); }
+  .rm-scale .bar { flex: 1; height: 8px; border-radius: 99px; max-width: 14rem; background: linear-gradient(90deg, #aebfd6, #8aa3c4, #62809f, #3c5878, #17263a); }
   @media (prefers-reduced-motion: reduce) { .rm-r { transition: none; } }
   @media print { .rmap { display: none; } }
 </style>
