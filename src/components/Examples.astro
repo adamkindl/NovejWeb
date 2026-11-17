@@ -14,7 +14,7 @@ const rows = EXAMPLES.map((e) => {
 });
 ---
 
-<section class="examples" id="v-praxi" aria-labelledby="ex-title">
+<section class="examples" aria-labelledby="ex-title">
   <div class="wrap">
     <div class="ex-head">
       <div>
@@ -69,7 +69,7 @@ const rows = EXAMPLES.map((e) => {
 
 <style>
   /* Světlá sekce: navazuje na bílou plochu pod kalkulačkou, takže při scrollování nepřijde tvrdý skok do tmavé. */
-  .examples { background: #fff; padding-top: 1rem; scroll-margin-top: 60px; }
+  .examples { background: #fff; padding-top: 1rem; }
   .ex-head { display: grid; gap: 1rem 4rem; align-items: end; }
   @media (min-width: 900px) { .ex-head { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
   .examples h2 { margin: 0; max-width: 16ch; }
