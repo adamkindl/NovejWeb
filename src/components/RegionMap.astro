@@ -12,7 +12,6 @@ const min = Math.min(...lefts);
 const max = Math.max(...lefts);
 // 5 stupňů světlá → tmavá (světlejší = zbyde míň).
 const shade = (v: number) => Math.min(4, Math.floor(((v - min) / (max - min || 1)) * 5));
-const best = Object.entries(data).sort((a, b) => b[1].left - a[1].left)[0];
 const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
 const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   code,
@@ -62,15 +61,12 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   </div>
 
   <div class="rm-foot">
-    <div class="rm-tip" id="rm-tip" role="status" aria-live="polite" hidden></div>
     <div class="rm-scale" aria-hidden="true">
-      <span>{chf(min)}</span>
+      <span>méně</span>
       <i class="bar"></i>
-      <span>{chf(max)}</span>
+      <span>více</span>
     </div>
-    <p class="rm-note">
-      Nejvíc zbyde v regionu <b>{names[best[0]]}</b>. Počítá daň a zdravotní pojištění.
-    </p>
+    <div class="rm-tip" id="rm-tip" role="status" aria-live="polite" hidden></div>
   </div>
 </figure>
 
@@ -183,9 +179,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 
   .rm-foot { display: flex; flex-direction: column; gap: .45rem; margin-top: .4rem; }
   .rm-scale { display: flex; align-items: center; gap: .6rem; font-size: .76rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
-  .rm-scale .bar { flex: 1; height: 8px; border-radius: 99px; max-width: 11rem; background: linear-gradient(90deg, #d3deec, #a9bdd7, #7b97bb, #466589, #1c2c42); }
-  .rm-note { margin: 0; font-size: .78rem; color: #263849; }
-  .rm-note b { color: var(--navy); }
+  .rm-scale .bar { flex: 1; height: 8px; border-radius: 99px; max-width: 14rem; background: linear-gradient(90deg, #d3deec, #a9bdd7, #7b97bb, #466589, #1c2c42); }
   @media (prefers-reduced-motion: reduce) { .rm-r { transition: none; } }
   @media print { .rmap { display: none; } }
 </style>

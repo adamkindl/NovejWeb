@@ -112,30 +112,17 @@ p { margin: 0 0 1rem; }
    zabral skoro celý sloupec (5/11 šířky obsahu). */
 .hero h1 { max-width: none; font-weight: 800; font-size: calc((min(100cqw, 1120px) - 88px) * 0.0586); letter-spacing: -0.025em; line-height: 1.08; white-space: nowrap; width: max-content; }
 .hero .lead { margin-bottom: 0; color: #263849; }
-/* Štítek nad nadpisem: lehce průhledné sklo jako kalkulačka, s tečkou, která jemně pulzuje. */
-.hero-badge {
-  display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.1rem; padding: .38rem .85rem .38rem .7rem; border-radius: 99px;
-  background: rgba(255, 255, 255, .58); border: 1px solid rgba(255, 255, 255, .85);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  box-shadow: 0 1px 2px rgba(18, 26, 36, .08), 0 8px 18px -10px rgba(18, 26, 36, .3);
-  font-size: .82rem; font-weight: 650; color: var(--navy);
-}
-.hero-badge .dot { position: relative; width: .5rem; height: .5rem; border-radius: 50%; background: #3f76b5; flex: none; }
-.hero-badge .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #3f76b5; opacity: 0; animation: dot-pulse 2.4s ease-out infinite; }
-@keyframes dot-pulse { 0% { transform: scale(.5); opacity: .7; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
 /* Zvýraznění slova „opravdu“: podtržení fixou ve světle modré. */
 .hero h1 .hl { background: linear-gradient(transparent 64%, rgba(104, 150, 204, .42) 64%, rgba(104, 150, 204, .42) 92%, transparent 92%); padding: 0 .06em; margin: 0 -.06em; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .hero-badge .dot::after { animation: none; } }
 @media (max-width: 899px) {
-  /* Štítek zůstává i na telefonu: říká, o čem web je, dřív než nadpis. */
-  .hero-badge { margin-bottom: .7rem; font-size: .76rem; padding: .3rem .7rem .3rem .6rem; white-space: nowrap; max-width: 100%; }
   .hero h1 { font-size: min(4.2rem, calc((100cqw - 40px) / 7.5)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
   .hero .lead { font-size: 1rem; }
 }
 @media (min-width: 900px) {
   .hero { padding: 3rem 0 5rem; }
   .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: start; }
-  .hero-copy { padding-top: 2rem; position: sticky; top: 1rem; }
+  /* Text začíná výš, v rovině s horním okrajem kalkulačky. */
+  .hero-copy { padding-top: 0; position: sticky; top: 1rem; }
 }
 
 /* Úvodní sekce s efektem (jen když běží JavaScript, třída hero-fx na <html>). */
