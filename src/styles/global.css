@@ -4,8 +4,9 @@
   /* Paleta: tmavě modrá, tmavě šedá a bílá. */
   --gray-dark: #262b31;
   --gray-footer: #23282e;
-  --bg: #ffffff;
-  --bg-alt: #f1f3f5;
+  /* Chladné odstíny jako mlha na fotce v úvodu: svět stránky pod ním je jemně modrošedý, ne čistě bílý. */
+  --bg: #f5f8fc;
+  --bg-alt: #e9eef6;
   --card: #ffffff;
   --text: #262b31;
   --muted: #565d66;
@@ -143,6 +144,9 @@ p { margin: 0 0 1rem; }
   /* Fotka hory (public/hero-bg.webp, nezrcadlená, hora vpravo) se záložní barvou, ať při načítání neprobliká bílá.
      Světlý závoj přes ni drží čitelnost tmavě modrého textu. */
   background-color: #dde3ee;
+  /* Spodek fotky se plynule rozplyne do pozadí další sekce (bez ostré hrany). Karta po stažení je výš, nezasáhne ji. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
   /* Nejdřív WebP pro starší prohlížeče; kdo umí AVIF (menší při stejné kvalitě), dostane ten. */
   background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), url(/hero-bg.webp);
   background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), image-set(url(/hero-bg.avif) type("image/avif"), url(/hero-bg.webp) type("image/webp"));
