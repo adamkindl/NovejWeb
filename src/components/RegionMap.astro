@@ -66,7 +66,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
       <i class="bar"></i>
       <span>více</span>
     </div>
-    <div class="rm-tip" id="rm-tip" role="status" aria-live="polite" hidden></div>
   </div>
 </figure>
 
@@ -74,42 +73,14 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   // Kliknutí na region předvyplní kalkulačku: vybere region a pokud ještě nic nezadal, doplní příkladovou mzdu,
   // ať je hned vidět výsledek. Už zadanou mzdu nepřepisuje.
   const fig = document.querySelector<HTMLElement>('.rmap');
-  const tip = document.getElementById('rm-tip');
-  if (fig && tip) {
-    const nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
+  if (fig) {
     const regions = [...fig.querySelectorAll<SVGPathElement>('.rm-r')];
     const hl = document.getElementById('rm-hl') as unknown as SVGPathElement;
     let selected: SVGPathElement | null = null;
 
-    const show = (el: SVGPathElement) => {
-      hl.setAttribute('d', el.getAttribute('d') ?? '');
-      const tax = Number(el.dataset.tax);
-      tip.hidden = false;
-      tip.innerHTML = '';
-      const name = document.createElement('strong');
-      name.textContent = el.dataset.name ?? '';
-      if (el.dataset.church === '1') {
-        const n = document.createElement('small');
-        n.textContent = ' · tarif jen s církevní daní';
-        name.append(n);
-      }
-      const left = document.createElement('span');
-      left.className = 'tl';
-      const months = Number(fig.dataset.months ?? 3);
-      const total = Number(el.dataset.left);
-      left.textContent = `Měsíčně ti zbyde ${nf.format(Math.round(total / months))} CHF`;
-      const more = document.createElement('span');
-      more.className = 'tm';
-      more.textContent = `daň ${tax.toLocaleString('cs-CZ')} % · pojištění ${nf.format(Number(el.dataset.health))} CHF/měs.`;
-      tip.append(name, left, more);
-    };
-    const hide = () => {
-      if (selected) show(selected);
-      else {
-        tip.hidden = true;
-        hl.setAttribute('d', '');
-      }
-    };
+    // Najetí zvýrazní obrys regionu; po odjetí zůstane zvýrazněný vybraný region.
+    const show = (el: SVGPathElement) => hl.setAttribute('d', el.getAttribute('d') ?? '');
+    const hide = () => hl.setAttribute('d', selected?.getAttribute('d') ?? '');
     const pick = (el: SVGPathElement) => {
       selected?.classList.remove('sel');
       selected = el;
@@ -167,19 +138,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .lab { font-family: var(--font-body); font-size: 14px; font-weight: 800; letter-spacing: .02em; pointer-events: none; }
   .lab.l0 { fill: var(--navy); }
   .lab.l1, .lab.l2, .lab.l3, .lab.l4 { fill: #fff; }
-
-  /* Popisek je pod mapou na pevném místě, ať nezakrývá regiony a stránka neskáče. */
-  .rm-tip {
-    display: flex; flex-direction: column; gap: .05rem; height: 5rem; padding: .4rem .75rem; overflow: hidden; justify-content: center; line-height: 1.3; border-radius: 14px;
-    background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 10px 24px -14px rgba(18, 26, 36, .45); pointer-events: none;
-  }
-  .rm-tip[hidden] { display: flex; visibility: hidden; }
-  .rm-tip :global(strong) { font-size: .92rem; color: var(--navy); white-space: nowrap; }
-  .rm-tip :global(strong small) { font-weight: 500; font-size: .74rem; color: #36404a; }
-  .rm-tip :global(.tl), .rm-tip :global(.tm) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rm-tip :global(.tl) { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.015em; word-spacing: .06em; color: var(--navy); }
-  .rm-tip :global(.tm) { font-size: .76rem; color: #36404a; }
 
   .rm-foot { display: flex; flex-direction: column; gap: .45rem; margin-top: .4rem; }
   .rm-scale { display: flex; align-items: center; gap: .6rem; font-size: .76rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
