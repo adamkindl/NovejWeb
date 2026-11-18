@@ -148,10 +148,10 @@ p { margin: 0 0 1rem; }
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
   /* Nejdřív WebP pro starší prohlížeče; kdo umí AVIF (menší při stejné kvalitě), dostane ten. */
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), url(/hero-bg.webp);
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), image-set(url(/hero-bg.avif) type("image/avif"), url(/hero-bg.webp) type("image/webp"));
-  background-position: 0 0, center;
-  background-size: auto, cover;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg.webp);
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg.avif) type("image/avif"), url(/hero-bg.webp) type("image/webp"));
+  background-position: 0 0, 0 0, center;
+  background-size: auto, 0 0, cover;
   background-repeat: no-repeat;
   will-change: clip-path;
 }
@@ -193,9 +193,9 @@ p { margin: 0 0 1rem; }
 /* Telefon: menší fotka (1080 px), vrchol hory zůstává vidět a světlý závoj jde svisle, protože text je přes celou šířku. */
 @media (max-width: 700px) {
   .hero-fx .hero-bg {
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), url(/hero-bg-m.webp);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), image-set(url(/hero-bg-m.avif) type("image/avif"), url(/hero-bg-m.webp) type("image/webp"));
-    background-position: 0 0, 78% center;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg-m.webp);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg-m.avif) type("image/avif"), url(/hero-bg-m.webp) type("image/webp"));
+    background-position: 0 0, 0 0, 78% center;
   }
 }
 .hero-fx .site-header { position: relative; z-index: 2; }

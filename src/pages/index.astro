@@ -90,6 +90,28 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0; // zobrazený stav animace (0 = pozadí přes celou šířku, 1 = karta)
 
+    // Fotka hory má pevnou velikost a polohu podle výšky úvodu při načtení. Když se kalkulačka rozbalí
+    // a úvod se prodlouží, hora zůstane na místě (jinak by ji "cover" přeškálovalo a posunulo).
+    const phone = window.matchMedia('(max-width: 700px)');
+    const pinBg = () => {
+      bg.style.backgroundSize = '';
+      bg.style.backgroundPosition = '';
+      const w = bg.clientWidth;
+      const h = bg.clientHeight;
+      const ratio = phone.matches ? 1080 / 608 : 2560 / 1440;
+      const iw = Math.max(w, h * ratio);
+      const ih = iw / ratio;
+      const x = (w - iw) * (phone.matches ? 0.78 : 0.5);
+      const y = (h - ih) / 2;
+      // Spodek fotky přejde do barvy mlhy, ať je pod ní při delší kalkulačce plynulé pozadí, ne hrana.
+      const fade = Math.round(ih * 0.25);
+      bg.style.backgroundSize = `auto, 100% ${fade}px, ${iw}px ${ih}px`;
+      bg.style.backgroundPosition = `0 0, 0 ${y + ih - fade}px, ${x}px ${y}px`;
+    };
+    pinBg();
+    let pinW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth !== pinW) { pinW = window.innerWidth; pinBg(); } });
+
     const apply = (p: number) => {
       const b = bg.getBoundingClientRect();
       const c = calc.getBoundingClientRect();
