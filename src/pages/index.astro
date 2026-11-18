@@ -4,6 +4,7 @@ import Calculator from '../components/Calculator.astro';
 import RegionMap from '../components/RegionMap.astro';
 import Payslip from '../components/Payslip.astro';
 import Assistant from '../components/Assistant.astro';
+import Languages from '../components/Languages.astro';
 import { VERIFIED_ON } from '../data/calculator';
 import { checklist } from '../data/checklist';
 import { DEFAULT_SIGNUP_ACTION } from '../data/signup';
@@ -31,13 +32,16 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     </div>
   </section>
 
-  <!-- 2. Výplatní páska s přepínačem jazyka (DE/FR/IT) -->
+  <!-- 2. Výplatní páska -->
   <Payslip />
 
   <!-- 3. AI asistent (připravujeme) -->
   <Assistant />
 
-  <!-- 4. E-mail výměnou za PDF checklist -->
+  <!-- 4. Jazyky podle regionů -->
+  <Languages />
+
+  <!-- 5. E-mail výměnou za PDF checklist -->
   <section class="cta panel" id="checklist" aria-labelledby="checklist-title">
     <div class="wrap cta-grid">
       <div>
