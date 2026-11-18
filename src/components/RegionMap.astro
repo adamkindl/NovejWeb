@@ -46,7 +46,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
             data-church={r.churchOnly ? '1' : '0'}
             tabindex="0"
             role="button"
-            aria-label={`${r.name}: z ${chf(MAP_GROSS)} měsíčně zbyde ${chf(Math.round(r.left / MAP_MONTHS))}, za ${MAP_MONTHS} měsíce ${chf(r.left)}. Předvyplnit kalkulačku.`}
+            aria-label={`${r.name}: z ${chf(MAP_GROSS)} měsíčně zbyde ${chf(Math.round(r.left / MAP_MONTHS))}. Předvyplnit kalkulačku.`}
           ></path>
         ))}
       </g>
@@ -100,7 +100,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
       left.textContent = `Měsíčně ti zbyde ${nf.format(Math.round(total / months))} CHF`;
       const more = document.createElement('span');
       more.className = 'tm';
-      more.textContent = `za ${months} měsíce ${nf.format(total)} CHF · daň ${tax.toLocaleString('cs-CZ')} % · pojištění ${nf.format(Number(el.dataset.health))}/měs.`;
+      more.textContent = `daň ${tax.toLocaleString('cs-CZ')} % · pojištění ${nf.format(Number(el.dataset.health))} CHF/měs.`;
       tip.append(name, left, more);
     };
     const hide = () => {
