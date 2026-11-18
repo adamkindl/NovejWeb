@@ -126,16 +126,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <span class="sum-main">Upřesnit výpočet <b class="count" id="more-count" hidden></b></span>
     </summary>
 
-    <div class="group">
-      <label class="switch first-switch" for="c-13">
-        <input type="checkbox" id="c-13" aria-describedby="h-13" />
-        <span>Smlouva zahrnuje 13. plat</span>
-      </label>
-      <p class="hint" id="h-13" hidden>Počítáme 1/12 mzdy navíc za každý měsíc. Jak se vyplácí, najdeš ve smlouvě.</p>
+    <div class="tabs" role="tablist" aria-label="Co upřesnit">
+      <button type="button" role="tab" id="tab-cost" aria-controls="tp-cost" aria-selected="true">Náklady</button>
+      <button type="button" role="tab" id="tab-ins" aria-controls="tp-ins" aria-selected="false" tabindex="-1">Pojištění</button>
+      <button type="button" role="tab" id="tab-pay" aria-controls="tp-pay" aria-selected="false" tabindex="-1">Mzda a daň</button>
     </div>
 
-    <div class="group">
-      <h3>Náklady</h3>
+    <div class="tab-panel" id="tp-cost" role="tabpanel" aria-labelledby="tab-cost">
       <fieldset class="seg">
         <legend>Kdo zajišťuje ubytování?</legend>
         <label><input type="radio" name="housing" value="employer" checked /><span>Zaměstnavatel</span></label>
@@ -191,8 +188,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       </template>
     </div>
 
-    <div class="group">
-      <h3>Pojištění</h3>
+    <div class="tab-panel" id="tp-ins" role="tabpanel" aria-labelledby="tab-ins" hidden>
 
       <!-- Zdravotní pojištění: jedna karta, tři způsoby výpočtu. Výchozí je průměr regionu, protože je povinné i do 3 měsíců. -->
       <div class="ins">
@@ -229,8 +225,16 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         <span class="input"><input id="c-nbu" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="h-nbu" /><i>%</i></span>
       </label>
 
-      <details class="adv">
-        <summary>Srážková daň: pokročilé</summary>
+    </div>
+
+    <div class="tab-panel" id="tp-pay" role="tabpanel" aria-labelledby="tab-pay" hidden>
+      <label class="switch first-switch" for="c-13">
+        <input type="checkbox" id="c-13" aria-describedby="h-13" />
+        <span>Smlouva zahrnuje 13. plat</span>
+      </label>
+      <p class="hint" id="h-13" hidden>Počítáme 1/12 mzdy navíc za každý měsíc. Jak se vyplácí, najdeš ve smlouvě.</p>
+      <div class="adv">
+        <p class="adv-title">Srážková daň</p>
         <p class="hint" id="h-tax"><span id="tax-info">Srážkovou daň spočítáme podle regionu.</span></p>
         <label class="switch" id="church-wrap" hidden>
           <input type="checkbox" id="c-church" />
@@ -240,7 +244,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
           <span>Vlastní sazba (přepíše tarif)</span>
           <span class="input"><input id="c-tax" type="text" inputmode="decimal" autocomplete="off" aria-describedby="h-tax" /><i>%</i></span>
         </label>
-      </details>
+      </div>
     </div>
 
     <!-- Výsledek je vidět i při vyplňování; čtečkám ho hlásí #r-sr nahoře. -->
@@ -725,9 +729,37 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     }
   });
 
-  // „Doplnit" otevře upřesnění a skočí na první chybějící pole.
+  // Upřesnění má tři záložky, vidět je vždy jen jedna, ať kalkulačka není nekonečně dlouhá.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#more [role="tab"]')];
+  const showTab = (tab: HTMLButtonElement, focus = false) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')!).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => showTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); showTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  // Rozpis, upřesnění a poznámky: otevřená je vždy jen jedna část, ostatní se zavřou.
+  const panels = [$<HTMLDetailsElement>('r-breakdown'), $<HTMLDetailsElement>('more'), document.querySelector<HTMLDetailsElement>('.calc .notes')].filter(Boolean) as HTMLDetailsElement[];
+  for (const d of panels) {
+    d.addEventListener('toggle', () => {
+      if (d.open) for (const other of panels) if (other !== d && other.open) other.open = false;
+    });
+  }
+
+  // „Doplnit" otevře upřesnění na záložce Pojištění a skočí na první chybějící pole.
   $('open-more').addEventListener('click', () => {
     $<HTMLDetailsElement>('more').open = true;
+    showTab($<HTMLButtonElement>('tab-ins'));
     const hmode = (form.elements.namedItem('hmode') as RadioNodeList).value;
     // Chybí-li NBU, skočí na něj; jinak na to, čím se doplní zdravotní pojištění (region, nebo vlastní částka).
     const target = read('c-nbu') === null ? 'c-nbu' : hmode === 'own' ? 'c-health' : hmode === 'avg' ? 'c-canton' : 'c-nbu';
@@ -1054,7 +1086,14 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
   .adv[open] > summary::before, .rozpis[open] > summary::before { transform: rotate(45deg); margin-bottom: .22em; }
   @media (prefers-reduced-motion: reduce) { .adv > summary::before, .rozpis > summary::before { transition: none; } }
-  .adv { margin-top: .6rem; }
+  .adv { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .adv-title { margin: 0 0 .3rem; font-family: var(--font-display); font-size: 1rem; font-weight: 750; color: var(--navy); }
+  .tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 1rem; background: rgba(18, 26, 36, .06); border-radius: 14px; }
+  .tabs [role='tab'] { flex: 1; font: inherit; font-size: .88rem; font-weight: 700; color: var(--muted); background: none; border: 0; border-radius: 10px; padding: .55rem .4rem; min-height: 40px; cursor: pointer; transition: background .2s, color .2s; }
+  .tabs [role='tab']:hover { color: var(--navy); }
+  .tabs [role='tab'][aria-selected='true'] { background: #fff; color: var(--navy); box-shadow: 0 1px 2px rgba(18, 26, 36, .1), 0 4px 10px -6px rgba(18, 26, 36, .3); }
+  .tabs [role='tab']:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 1px; }
+  .tab-panel[hidden] { display: none; }
   .adv .hint { margin-top: 0; }
   .adv .field { margin-top: .6rem; max-width: 14rem; }
   .adv summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--navy-2); padding: .3rem 0; min-height: 32px; text-decoration: underline; text-underline-offset: 2px; }
