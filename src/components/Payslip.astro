@@ -1,4 +1,5 @@
 ---
+// Kompaktní výplatní páska: řádky jsou tlačítka, vysvětlení se ukáže vlevo.
 // Anotovaná výplatní páska: vlastní zjednodušená ilustrace (ne skutečný dokument) s čísly z ukázky pro Wallis.
 // Procenta jsou z konfigurace kalkulačky, takže se nemůžou rozejít s ověřenými daty.
 import { ahvIvEo, alv, alvCeiling } from '../data/calculator';
@@ -22,86 +23,93 @@ const notes = [
 
 <section class="slip-sec alt panel" aria-labelledby="slip-title">
   <div class="wrap slip-grid">
-    <div class="slip-head sec-head">
+    <div class="slip-copy">
       <p class="eyebrow">Výplatní páska</p>
       <h2 id="slip-title">Takhle se hrubá mzda mění na výplatu</h2>
       <p class="lead">Poprvé uvidíš švýcarskou výplatní pásku až po prvním měsíci. Tady je ta naše, zjednodušená, s vysvětlením každé řádky.</p>
     </div>
 
-    <div class="slip-copy">
-      <ol class="slip-notes">
-        {notes.map((n, i) => (
-          <li class="rv" data-n={i + 1} tabindex="0">
-            <span class="pin" aria-hidden="true">{i + 1}</span>
-            <div><strong>{n.t}</strong><span>{n.d}</span></div>
-          </li>
-        ))}
-      </ol>
+    <div class="slip-ex">
+      <div class="slip-explain" aria-live="polite">
+        <span class="pin ex-n" aria-hidden="true">1</span>
+        <div><strong class="ex-t">{notes[0].t}</strong><span class="ex-d">{notes[0].d}</span></div>
+      </div>
+      <p class="slip-hint">Najeď nebo klepni na řádek pásky.</p>
     </div>
 
-    <figure class="slip-fig rv">
-      <div class="paper" role="img" aria-label="Ilustrace výplatní pásky s číslovanými řádky vysvětlenými vedle">
-        <div class="paper-head">
+    <div class="slip-fig rv">
+      <div class="paper">
+        <div class="paper-head" aria-hidden="true">
           <span>Lohnabrechnung</span>
           <span>Monat 1</span>
         </div>
-        <div class="row" data-n="1"><span class="pin" aria-hidden="true">1</span><span class="k">Bruttolohn<small>hrubá mzda</small></span><span class="v">{num(e.gross)}</span></div>
-        <div class="row" data-n="2"><span class="pin" aria-hidden="true">2</span><span class="k">AHV/IV/EO {pct(ahvIvEo.value!)}</span><span class="v neg">−{num(e.ahvPerMonth)}</span></div>
-        <div class="row" data-n="3"><span class="pin" aria-hidden="true">3</span><span class="k">ALV {pct(alv.value!)}</span><span class="v neg">−{num(e.alvPerMonth)}</span></div>
-        <div class="row" data-n="4"><span class="pin" aria-hidden="true">4</span><span class="k">NBU<small>úraz mimo práci</small></span><span class="v dots">−  ···</span></div>
-        <div class="row" data-n="5"><span class="pin" aria-hidden="true">5</span><span class="k">Quellensteuer {pct(e.taxPct)}<small>srážková daň</small></span><span class="v neg">−{num(e.taxPerMonth)}</span></div>
-        <div class="row" data-n="6"><span class="pin" aria-hidden="true">6</span><span class="k">Unterkunft / Verpflegung<small>ubytování, jídlo</small></span><span class="v dots">−  ···</span></div>
-        <div class="row total" data-n="7"><span class="pin" aria-hidden="true">7</span><span class="k">Auszahlung<small>výplata na účet</small></span><span class="v">{num(net)}</span></div>
+        {[
+          { k: 'Bruttolohn', s: 'hrubá mzda', v: num(e.gross), c: '' },
+          { k: `AHV/IV/EO ${pct(ahvIvEo.value!)}`, s: '', v: `−${num(e.ahvPerMonth)}`, c: 'neg' },
+          { k: `ALV ${pct(alv.value!)}`, s: '', v: `−${num(e.alvPerMonth)}`, c: 'neg' },
+          { k: 'NBU', s: 'úraz mimo práci', v: '−  ···', c: 'dots' },
+          { k: `Quellensteuer ${pct(e.taxPct)}`, s: 'srážková daň', v: `−${num(e.taxPerMonth)}`, c: 'neg' },
+          { k: 'Unterkunft / Verpflegung', s: 'ubytování, jídlo', v: '−  ···', c: 'dots' },
+          { k: 'Auszahlung', s: 'výplata na účet', v: num(net), c: '' },
+        ].map((r, i) => (
+          <button type="button" class:list={['row', { total: i === 6, on: i === 0 }]} data-n={i + 1} data-t={notes[i].t} data-d={notes[i].d} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="pin" aria-hidden="true">{i + 1}</span>
+            <span class="k">{r.k}{r.s && <small>{r.s}</small>}</span>
+            <span class:list={['v', r.c]}>{r.v}</span>
+          </button>
+        ))}
       </div>
-      <figcaption>Ilustrace, ne skutečný doklad. Skutečné pásky vypadají u každého zaměstnavatele jinak. V ukázce chybí NBU a ubytování, jejich výši najdeš ve smlouvě.</figcaption>
-    </figure>
+    </div>
+    <p class="slip-note">Ilustrace, ne skutečný doklad. Skutečné pásky vypadají u každého zaměstnavatele jinak. V ukázce chybí NBU a ubytování, jejich výši najdeš ve smlouvě.</p>
   </div>
 </section>
 
 <script>
-  // Najetí na vysvětlivku zvýrazní řádek na pásce a naopak (na dotyk a z klávesnice taky).
+  // Najetí nebo klepnutí na řádek pásky ukáže jeho vysvětlení vlevo.
   const sec = document.querySelector<HTMLElement>('.slip-sec');
-  if (sec) {
-    const set = (n: string | null) => {
-      sec.querySelectorAll<HTMLElement>('[data-n]').forEach((el) => el.classList.toggle('on', n !== null && el.dataset.n === n));
-      sec.classList.toggle('has-on', n !== null);
+  const box = sec?.querySelector<HTMLElement>('.slip-explain');
+  if (sec && box) {
+    const rows = sec.querySelectorAll<HTMLButtonElement>('.row');
+    const set = (r: HTMLButtonElement) => {
+      rows.forEach((x) => { x.classList.toggle('on', x === r); x.setAttribute('aria-pressed', String(x === r)); });
+      box.querySelector('.ex-n')!.textContent = r.dataset.n ?? '';
+      box.querySelector('.ex-t')!.textContent = r.dataset.t ?? '';
+      box.querySelector('.ex-d')!.textContent = r.dataset.d ?? '';
     };
-    sec.querySelectorAll<HTMLElement>('[data-n]').forEach((el) => {
-      el.addEventListener('pointerenter', () => set(el.dataset.n ?? null));
-      el.addEventListener('pointerleave', () => set(null));
-      el.addEventListener('focus', () => set(el.dataset.n ?? null));
-      el.addEventListener('blur', () => set(null));
-      el.addEventListener('click', () => set(el.classList.contains('on') && !el.matches(':hover') ? null : el.dataset.n ?? null));
+    rows.forEach((r) => {
+      r.addEventListener('pointerenter', () => set(r));
+      r.addEventListener('focus', () => set(r));
+      r.addEventListener('click', () => set(r));
     });
   }
 </script>
 
 <style>
-  /* Telefon: nadpis, pásek, vysvětlivky. Počítač: vlevo nadpis a vysvětlivky, vpravo pásek. */
-  .slip-grid { display: grid; gap: 2rem; align-items: start; grid-template-areas: 'head' 'fig' 'notes'; }
-  .slip-head { grid-area: head; }
+  .slip-sec.panel { padding: clamp(3rem, 5cqw, 4.5rem) 0; }
+  /* Telefon: text, páska, vysvětlení pod ní. Počítač: vlevo text a vysvětlení, vpravo páska. */
+  .slip-grid { display: grid; gap: 1.6rem; grid-template-areas: 'copy' 'fig' 'ex' 'note'; }
+  .slip-copy { grid-area: copy; }
   .slip-fig { grid-area: fig; }
-  .slip-copy { grid-area: notes; }
+  .slip-ex { grid-area: ex; }
+  .slip-note { grid-area: note; margin: 0; font-size: .84rem; color: var(--muted); max-width: 46ch; }
   @media (min-width: 900px) {
-    .slip-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 4rem; row-gap: 0; grid-template-areas: 'head head' 'notes fig'; }
-    .slip-fig { position: sticky; top: 5rem; }
+    .slip-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; row-gap: 0; grid-template-rows: 1fr 1fr auto; grid-template-areas: 'copy fig' 'ex fig' '. note'; }
+    .slip-copy { align-self: end; }
+    .slip-ex { align-self: start; margin-top: 1.6rem; }
+    .slip-fig { align-self: center; }
+    .slip-note { margin-top: 1.2rem; }
   }
-  .slip-notes { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .1rem; }
-  .slip-notes li {
-    display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; margin: 0 -.8rem; padding: .7rem .8rem;
-    border-radius: 14px; cursor: default; transition: background .2s ease, box-shadow .2s ease, opacity .2s ease;
+  .slip-copy h2 { max-width: 16ch; }
+  .slip-copy .lead { max-width: 42ch; }
+
+  .slip-explain {
+    display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; padding: 1rem 1.1rem;
+    min-height: 6.2rem; background: #fff; border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(18, 26, 36, .06), 0 14px 28px -18px rgba(18, 26, 36, .35);
   }
-  .slip-notes li:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
-  .slip-notes li.on { background: #fff; box-shadow: 0 1px 2px rgba(18, 26, 36, .06), 0 10px 22px -14px rgba(18, 26, 36, .35); }
-  .has-on .slip-notes li:not(.on) { opacity: .55; }
-  .row { transition: background .2s ease, opacity .2s ease; margin: 0 -.6rem; padding-left: .6rem !important; padding-right: .6rem !important; border-radius: 6px; }
-  .row.on { background: #fdf3c4; }
-  .has-on .row:not(.on) { opacity: .5; }
-  .pin { transition: transform .2s ease; }
-  .on > .pin { transform: scale(1.18); }
-  @media (prefers-reduced-motion: reduce) { .slip-notes li, .row, .pin { transition: none; } .on > .pin { transform: none; } }
-  .slip-notes strong { display: block; color: var(--navy); font-size: 1rem; }
-  .slip-notes span:not(.pin) { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .1rem; }
+  .slip-explain strong { display: block; color: var(--navy); font-size: 1rem; }
+  .slip-explain .ex-d { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .15rem; }
+  .slip-hint { margin: .7rem 0 0; font-size: .84rem; color: var(--muted); }
 
   .pin {
     display: inline-grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%;
@@ -116,14 +124,22 @@ const notes = [
     border: 1px solid #e6e2d4;
   }
   .paper-head { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .8rem; margin-bottom: .3rem; border-bottom: 2px solid #2a2f36; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  .row { display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; padding: .62rem 0; border-bottom: 1px dashed #cfcab8; font-size: .92rem; }
+  .row {
+    display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; width: calc(100% + 1.2rem); margin: 0 -.6rem;
+    padding: .62rem .6rem; border: 0; border-bottom: 1px dashed #cfcab8; border-radius: 6px; background: none;
+    font: inherit; font-size: .92rem; color: inherit; text-align: left; cursor: pointer; transition: background .2s ease;
+  }
+  .row:hover { background: #f6f1df; }
+  .row.on { background: #fdf3c4; }
+  .row:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 1px; }
+  .row .pin { transition: transform .2s ease; }
+  .row.on .pin { transform: scale(1.18); }
   .row .k { min-width: 0; }
   .row .k small { display: block; font-family: var(--font-body); font-size: .72rem; color: #6a6f78; margin-top: .05rem; }
   .row .v { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
   .row .neg { color: #8a2d22; }
   .row .dots { color: #8a8f98; letter-spacing: .1em; }
-  .row.total { border-bottom: 0; border-top: 2px solid #2a2f36; margin-top: .2rem; padding-top: .8rem; font-weight: 800; }
+  .row.total { border-bottom: 0; border-top: 2px solid #2a2f36; margin-top: .2rem; padding-top: .8rem; font-weight: 800; border-radius: 0 0 6px 6px; }
   .row.total .v { font-size: 1.1rem; }
-  .slip-fig figcaption { margin-top: 1.2rem; font-size: .84rem; color: var(--muted); max-width: 46ch; }
-  @media (prefers-reduced-motion: reduce) { .paper { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .paper { transform: none; } .row, .row .pin { transition: none; } .row.on .pin { transform: none; } }
 </style>
