@@ -1,0 +1,16 @@
+---
+// O webu: jak pracujeme (web je anonymní). Dřív sekce úvodní stránky, teď samostatná stránka.
+import Base from '../layouts/Base.astro';
+import Principles from '../components/Principles.astro';
+---
+
+<Base title="O nás – Wayvya" description="Jak web Wayvya pracuje: každé číslo má zdroj, co nevíme, napíšeme, a nejsme agentura.">
+  <div class="page-panels">
+    <Principles page />
+  </div>
+</Base>
+
+<style>
+  .page-panels { padding-top: clamp(1rem, 3cqw, 2rem); }
+  .page-panels :global(.sec-head h1) { font-size: clamp(2.1rem, 5cqw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; max-width: 18ch; text-wrap: balance; }
+</style>

@@ -1,5 +1,6 @@
 ---
-// Kompaktní výplatní páska: řádky jsou tlačítka, vysvětlení se ukáže vlevo.
+// Kompaktní výplatní páska: řádky jsou tlačítka, vysvětlení se ukáže vlevo. Přepínač mění jazyk pásky
+// (DE/FR/IT podle regionu), česky zůstává malý popisek pod každým výrazem.
 // Anotovaná výplatní páska: vlastní zjednodušená ilustrace (ne skutečný dokument) s čísly z ukázky pro Wallis.
 // Procenta jsou z konfigurace kalkulačky, takže se nemůžou rozejít s ověřenými daty.
 import { ahvIvEo, alv, alvCeiling } from '../data/calculator';
@@ -10,11 +11,23 @@ const num = (n: number) => n.toLocaleString('cs-CZ', { minimumFractionDigits: 2,
 const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const net = e.gross - e.ahvPerMonth - e.alvPerMonth - e.taxPerMonth;
 
+// Výrazy na pásce ve třech jazycích Švýcarska.
+const head = { de: ['Lohnabrechnung', 'Monat 1'], fr: ['Décompte de salaire', 'Mois 1'], it: ['Conteggio salariale', 'Mese 1'] };
+const rows = [
+  { de: 'Bruttolohn', fr: 'Salaire brut', it: 'Salario lordo', s: 'hrubá mzda', v: num(e.gross), c: '' },
+  { de: 'AHV/IV/EO', fr: 'AVS/AI/APG', it: 'AVS/AI/IPG', p: pct(ahvIvEo.value!), s: 'sociální pojištění', v: `−${num(e.ahvPerMonth)}`, c: 'neg' },
+  { de: 'ALV', fr: 'AC', it: 'AD', p: pct(alv.value!), s: 'nezaměstnanost', v: `−${num(e.alvPerMonth)}`, c: 'neg' },
+  { de: 'NBU', fr: 'AANP', it: 'AINP', s: 'úraz mimo práci', v: '−  ···', c: 'dots' },
+  { de: 'Quellensteuer', fr: 'Impôt à la source', it: 'Imposta alla fonte', p: pct(e.taxPct), s: 'srážková daň', v: `−${num(e.taxPerMonth)}`, c: 'neg' },
+  { de: 'Unterkunft / Verpflegung', fr: 'Logement / Repas', it: 'Alloggio / Vitto', s: 'ubytování, jídlo', v: '−  ···', c: 'dots' },
+  { de: 'Auszahlung', fr: 'Montant versé', it: 'Importo versato', s: 'výplata na účet', v: num(net), c: '' },
+];
+
 const notes = [
   { t: 'Hrubá mzda', d: 'Částka ze smlouvy. Z ní se počítá všechno ostatní.' },
-  { t: `AHV/IV/EO, ${pct(ahvIvEo.value!)}`, d: 'Důchodové, invalidní a náhrada výdělku. Strhává se z celé hrubé mzdy.' },
-  { t: `ALV, ${pct(alv.value!)}`, d: `Pojištění v nezaměstnanosti, jen z části mzdy do ${alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.` },
-  { t: 'NBU', d: 'Úraz mimo práci. Strhává se zaměstnanci, sazbu určuje zaměstnavatel, najdeš ji na pásce nebo ve smlouvě.' },
+  { t: `Sociální pojištění, ${pct(ahvIvEo.value!)}`, d: 'Důchodové, invalidní a náhrada výdělku. Strhává se z celé hrubé mzdy.' },
+  { t: `Nezaměstnanost, ${pct(alv.value!)}`, d: `Pojištění v nezaměstnanosti, jen z části mzdy do ${alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.` },
+  { t: 'Úraz mimo práci', d: 'Úraz mimo práci. Strhává se zaměstnanci, sazbu určuje zaměstnavatel, najdeš ji na pásce nebo ve smlouvě.' },
   { t: 'Srážková daň', d: `Daň se strhne rovnou z výplaty. Sazba závisí na regionu a výši mzdy. V ukázce ${e.cantonName}, ${pct(e.taxPct)}.` },
   { t: 'Ubytování a jídlo', d: 'Zajišťuje-li je zaměstnavatel, kolik ti za ně strhne, je ve smlouvě. Zeptej se před podpisem.' },
   { t: 'Výplata na účet', d: 'Zdravotní pojištění na pásce nebude. Uzavíráš si ho sám a podle BAG ho musíš mít od začátku práce.' },
@@ -35,26 +48,26 @@ const notes = [
         <div><strong class="ex-t">{notes[0].t}</strong><span class="ex-d">{notes[0].d}</span></div>
       </div>
       <p class="slip-hint">Najeď nebo klepni na řádek pásky.</p>
+      <div class="slip-lang">
+        <p class="slip-lang-label" id="slip-lang-label">Jazyk pásky podle regionu</p>
+        <div class="seg" role="group" aria-labelledby="slip-lang-label">
+          <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+          <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+          <button type="button" data-lang="it" aria-pressed="false">Italiano</button>
+        </div>
+      </div>
     </div>
 
     <div class="slip-fig rv">
-      <div class="paper">
+      <div class="paper" lang="de">
         <div class="paper-head" aria-hidden="true">
-          <span>Lohnabrechnung</span>
-          <span>Monat 1</span>
+          <span data-de={head.de[0]} data-fr={head.fr[0]} data-it={head.it[0]}>{head.de[0]}</span>
+          <span data-de={head.de[1]} data-fr={head.fr[1]} data-it={head.it[1]}>{head.de[1]}</span>
         </div>
-        {[
-          { k: 'Bruttolohn', s: 'hrubá mzda', v: num(e.gross), c: '' },
-          { k: `AHV/IV/EO ${pct(ahvIvEo.value!)}`, s: '', v: `−${num(e.ahvPerMonth)}`, c: 'neg' },
-          { k: `ALV ${pct(alv.value!)}`, s: '', v: `−${num(e.alvPerMonth)}`, c: 'neg' },
-          { k: 'NBU', s: 'úraz mimo práci', v: '−  ···', c: 'dots' },
-          { k: `Quellensteuer ${pct(e.taxPct)}`, s: 'srážková daň', v: `−${num(e.taxPerMonth)}`, c: 'neg' },
-          { k: 'Unterkunft / Verpflegung', s: 'ubytování, jídlo', v: '−  ···', c: 'dots' },
-          { k: 'Auszahlung', s: 'výplata na účet', v: num(net), c: '' },
-        ].map((r, i) => (
+        {rows.map((r, i) => (
           <button type="button" class:list={['row', { total: i === 6, on: i === 0 }]} data-n={i + 1} data-t={notes[i].t} data-d={notes[i].d} aria-pressed={i === 0 ? 'true' : 'false'}>
             <span class="pin" aria-hidden="true">{i + 1}</span>
-            <span class="k">{r.k}{r.s && <small>{r.s}</small>}</span>
+            <span class="k"><span data-de={r.de} data-fr={r.fr} data-it={r.it}>{r.de}</span>{r.p && ` ${r.p}`}<small>{r.s}</small></span>
             <span class:list={['v', r.c]}>{r.v}</span>
           </button>
         ))}
@@ -76,6 +89,14 @@ const notes = [
       box.querySelector('.ex-t')!.textContent = r.dataset.t ?? '';
       box.querySelector('.ex-d')!.textContent = r.dataset.d ?? '';
     };
+    // Přepínač jazyka: vymění výrazy na pásce, české popisky zůstanou.
+    const langs = sec.querySelectorAll<HTMLButtonElement>('.seg button');
+    langs.forEach((btn) => btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang ?? 'de';
+      langs.forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+      sec.querySelectorAll<HTMLElement>('[data-de]').forEach((el) => { el.textContent = el.dataset[lang] ?? el.textContent; });
+      sec.querySelector('.paper')?.setAttribute('lang', lang);
+    }));
     rows.forEach((r) => {
       r.addEventListener('pointerenter', () => set(r));
       r.addEventListener('focus', () => set(r));
@@ -110,6 +131,13 @@ const notes = [
   .slip-explain strong { display: block; color: var(--navy); font-size: 1rem; }
   .slip-explain .ex-d { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .15rem; }
   .slip-hint { margin: .7rem 0 0; font-size: .84rem; color: var(--muted); }
+  .slip-lang { margin-top: 1.4rem; }
+  .slip-lang-label { margin: 0 0 .45rem; font-size: .84rem; font-weight: 600; color: var(--navy); }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; background: #fff; border-radius: 99px; box-shadow: 0 1px 2px rgba(18, 26, 36, .06); }
+  .seg button { font: inherit; font-size: .88rem; font-weight: 700; color: var(--muted); background: none; border: 0; border-radius: 99px; padding: .5rem 1rem; min-height: 40px; cursor: pointer; transition: background .2s, color .2s; }
+  .seg button:hover { color: var(--navy); }
+  .seg button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+  .seg button:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
 
   .pin {
     display: inline-grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%;

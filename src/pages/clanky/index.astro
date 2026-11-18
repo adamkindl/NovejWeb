@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Traps from '../../components/Traps.astro';
 
 const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -27,4 +28,5 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
       </ul>
     </div>
   </section>
+  <Traps />
 </Base>

@@ -1,0 +1,65 @@
+---
+// AI asistent: zatím jen ohlášení. Nic nepředstíráme: pole je vypnuté a ukázkové otázky nic neodesílají.
+const questions = [
+  'Musím mít švýcarské zdravotní pojištění, když jedu jen na sezónu?',
+  'Co znamená Quellensteuer na mé pásce?',
+  'Potřebuju povolení, když budu pracovat 4 měsíce?',
+];
+---
+
+<section class="assistant panel" aria-labelledby="ai-title">
+  <div class="wrap ai-grid">
+    <div class="ai-copy">
+      <p class="eyebrow">AI asistent <span class="soon">Připravujeme</span></p>
+      <h2 id="ai-title">Zeptej se na cokoli o práci ve Švýcarsku</h2>
+      <p class="lead">Asistent bude odpovídat jen z ověřených zdrojů na tomhle webu a u každé odpovědi ukáže, odkud čerpá. Spustíme ho, až bude odpovídat spolehlivě.</p>
+      <a class="ai-notify" href="#checklist">Dej mi vědět, až ho spustíte <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="ai-mock" aria-hidden="true">
+      <div class="ai-bar"><span class="dot"></span><span>Wayvya asistent</span><em>brzy</em></div>
+      <div class="ai-body">
+        <p class="ai-hello">Na co se chceš zeptat? Třeba:</p>
+        <ul class="ai-q">
+          {questions.map((q) => <li>{q}</li>)}
+        </ul>
+      </div>
+      <div class="ai-input">
+        <span>Napiš otázku…</span>
+        <b>↑</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .assistant { background: #fff; }
+  .assistant.panel { box-shadow: 0 1px 2px rgba(18, 26, 36, .04), 0 24px 60px -40px rgba(18, 26, 36, .25); }
+  .ai-grid { display: grid; gap: 2.4rem; align-items: center; }
+  @media (min-width: 900px) { .ai-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; } }
+  .ai-copy h2 { max-width: 16ch; }
+  .ai-copy .lead { max-width: 42ch; }
+  .soon {
+    display: inline-block; margin-left: .5rem; padding: .15rem .55rem; border-radius: 99px; background: var(--bg-alt);
+    font-size: .7rem; letter-spacing: .06em; color: var(--navy); vertical-align: 1px;
+  }
+  .ai-notify { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .4rem; font-weight: 700; color: var(--navy); text-underline-offset: 3px; }
+
+  /* Náhled okna asistenta: jen ilustrace, nic se v něm nedá dělat. */
+  .ai-mock {
+    border-radius: 22px; background: var(--bg); border: 1px solid #dfe5ee; overflow: hidden;
+    box-shadow: 0 2px 4px rgba(18, 26, 36, .05), 0 30px 60px -36px rgba(18, 26, 36, .45);
+    user-select: none;
+  }
+  .ai-bar { display: flex; align-items: center; gap: .55rem; padding: .85rem 1.1rem; background: #fff; border-bottom: 1px solid #e6ebf2; font-weight: 700; font-size: .92rem; color: var(--navy); }
+  .ai-bar .dot { width: .6rem; height: .6rem; border-radius: 50%; background: #9aa5b1; }
+  .ai-bar em { margin-left: auto; font-style: normal; font-size: .75rem; font-weight: 600; color: var(--muted); }
+  .ai-body { padding: 1.2rem 1.1rem .6rem; }
+  .ai-hello { display: inline-block; margin: 0 0 .9rem; padding: .65rem .9rem; border-radius: 16px 16px 16px 4px; background: #fff; font-size: .92rem; color: var(--navy); box-shadow: 0 1px 2px rgba(18, 26, 36, .06); }
+  .ai-q { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; justify-items: end; }
+  .ai-q li { max-width: 88%; padding: .6rem .9rem; border-radius: 16px 16px 4px 16px; background: var(--navy); color: #fff; font-size: .88rem; line-height: 1.4; opacity: .9; }
+  .ai-q li:nth-child(2) { opacity: .7; }
+  .ai-q li:nth-child(3) { opacity: .5; }
+  .ai-input { display: flex; align-items: center; gap: .6rem; margin: .8rem 1.1rem 1.1rem; padding: .55rem .55rem .55rem 1rem; border-radius: 99px; background: #fff; border: 1px solid #dfe5ee; color: #8a95a3; font-size: .92rem; }
+  .ai-input b { margin-left: auto; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #c7d0db; color: #fff; }
+</style>

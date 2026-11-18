@@ -2,6 +2,9 @@
 // Místo „O nás“: web je anonymní, takže důvěra stojí na tom, jak pracuje, ne na tom, kdo ho dělá.
 import { VERIFIED_ON } from '../data/calculator';
 
+const { page = false } = Astro.props as { page?: boolean };
+const H = page ? 'h1' : 'h2';
+
 const date = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const principles = [
   {
@@ -25,7 +28,7 @@ const principles = [
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">O webu</p>
-      <h2 id="pr-title">Web, který jsme sami hledali, když jsme začínali</h2>
+      <H id="pr-title">Web, který jsme sami hledali, když jsme začínali</H>
     </div>
     <ul class="pr-list">
       {principles.map((p) => (
@@ -38,7 +41,7 @@ const principles = [
     </ul>
     <p class="pr-next">
       Chystáme nabídky zaměstnavatelů, kalendář náboru, ověřené recenze a průvodce pro ty, kdo chtějí zůstat natrvalo.
-      <a href="#checklist">Nech nám e-mail a ozveme se.</a>
+      <a href="/#checklist">Nech nám e-mail a ozveme se.</a>
     </p>
   </div>
 </section>

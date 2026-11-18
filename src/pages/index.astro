@@ -3,8 +3,7 @@ import Base from '../layouts/Base.astro';
 import Calculator from '../components/Calculator.astro';
 import RegionMap from '../components/RegionMap.astro';
 import Payslip from '../components/Payslip.astro';
-import Traps from '../components/Traps.astro';
-import Principles from '../components/Principles.astro';
+import Assistant from '../components/Assistant.astro';
 import { VERIFIED_ON } from '../data/calculator';
 import { checklist } from '../data/checklist';
 import { DEFAULT_SIGNUP_ACTION } from '../data/signup';
@@ -32,16 +31,13 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     </div>
   </section>
 
-  <!-- 2. Anotovaná výplatní páska -->
+  <!-- 2. Výplatní páska s přepínačem jazyka (DE/FR/IT) -->
   <Payslip />
 
-  <!-- 3. Čtyři věci, na kterých se tratí peníze -->
-  <Traps />
+  <!-- 3. AI asistent (připravujeme) -->
+  <Assistant />
 
-  <!-- 4. Jak web funguje (místo „O nás“; web je anonymní) -->
-  <Principles />
-
-  <!-- 5. E-mail výměnou za PDF checklist -->
+  <!-- 4. E-mail výměnou za PDF checklist -->
   <section class="cta panel" id="checklist" aria-labelledby="checklist-title">
     <div class="wrap cta-grid">
       <div>
