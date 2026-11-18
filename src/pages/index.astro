@@ -214,8 +214,11 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
 
     // Zavření vrátí pozadí přes celou šířku. Je-li stránka odscrollovaná, plynule ji vrátí úplně nahoru
     // a pozadí se rozbalí samo, jakmile je nahoře (viz posluchač scrollu výše).
+    // Když se upřesnění zavře jen proto, že se otevřel rozpis nebo poznámky, stránka zůstane, kde je.
+    const otherOpen = () => !!calc.querySelector('details.rozpis[open], details.notes[open]');
     more?.addEventListener('toggle', () => {
       if (more.open) animateTo(1, false);
+      else if (otherOpen()) return;
       else if (atTop()) animateTo(0, false);
       else scrollToTop();
     });

@@ -752,7 +752,14 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   const panels = [$<HTMLDetailsElement>('r-breakdown'), $<HTMLDetailsElement>('more'), document.querySelector<HTMLDetailsElement>('.calc .notes')].filter(Boolean) as HTMLDetailsElement[];
   for (const d of panels) {
     d.addEventListener('toggle', () => {
-      if (d.open) for (const other of panels) if (other !== d && other.open) other.open = false;
+      if (!d.open || !panels.some((o) => o !== d && o.open)) return;
+      // Zavřením jiné části se obsah nad otevřenou může zkrátit; stránku posuneme tak, aby otevřená část
+      // zůstala na stejném místě obrazovky a člověk nepřišel o to, co čte.
+      const summary = d.querySelector('summary')!;
+      const before = summary.getBoundingClientRect().top;
+      for (const other of panels) if (other !== d && other.open) other.open = false;
+      const shift = summary.getBoundingClientRect().top - before;
+      if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
     });
   }
 
