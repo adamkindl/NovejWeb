@@ -99,10 +99,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <summary>Rozpis výpočtu</summary>
       <dl class="breakdown">
         <div><dt id="r-gross-label">Hrubá mzda za pobyt</dt><dd id="r-gross"></dd></div>
-        <div><dt>AHV/IV/EO <small>{fmtPct(ahvIvEo.value!)}</small> <i class="ok" title="Ověřeno" aria-label="ověřeno">✓</i></dt><dd id="r-ahv"></dd></div>
-        <div><dt>ALV <small>{fmtPct(alv.value!)}</small> <i class="ok" title="Ověřeno" aria-label="ověřeno">✓</i></dt><dd id="r-alv"></dd></div>
-        <div><dt>NBU <small id="r-nbu-pct"></small></dt><dd id="r-nbu"></dd></div>
-        <div><dt>Srážková daň <small id="r-tax-pct"></small></dt><dd id="r-tax"></dd></div>
+        <div><dt title={`AHV/IV/EO ${fmtPct(ahvIvEo.value!)}`}>Sociální pojištění <i class="ok" title="Ověřeno" aria-label="ověřeno">✓</i></dt><dd id="r-ahv"></dd></div>
+        <div><dt title={`ALV ${fmtPct(alv.value!)}`}>Nezaměstnanost <i class="ok" title="Ověřeno" aria-label="ověřeno">✓</i></dt><dd id="r-alv"></dd></div>
+        <div id="r-nbu-row"><dt>Úraz mimo práci <small id="r-nbu-pct"></small></dt><dd id="r-nbu"></dd></div>
+        <div><dt id="r-tax-dt">Daň</dt><dd id="r-tax"></dd></div>
         <div class="sum"><dt>Čistý příjem</dt><dd id="r-net"></dd></div>
       </dl>
       <dl class="breakdown">
@@ -382,7 +382,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       seg.style.flexGrow = String(width / gross);
       seg.title = `${name}: ${text}`;
       const label = document.getElementById(labelId); // „Zbyde ti“ v legendě není, číslo je nahoře
-      if (label) label.textContent = text;
+      if (label) label.textContent = money(amount);
       names.push(`${name} ${text}`);
     }
     $('s-bar').setAttribute('aria-label', `Kam jde hrubá mzda: ${names.join(', ')}.`);
@@ -498,7 +498,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     if (nbu === null) missing.push('NBU');
     if (health === null) missing.push('zdravotní pojištění');
     missing.push('BVG');
-    const included = autoPremium !== undefined ? `Včetně pojištění ${money(autoPremium)}/měs. ` : '';
+    const included = autoPremium !== undefined ? `Včetně zdravotního pojištění ${money(autoPremium)}/měs. ` : '';
     $('r-missing-text').textContent = `${included}Chybí: ${missing.join(', ')}.`;
     // Částka v hlavičce karty zdravotního pojištění (v měně výsledku).
     $('hv').textContent = hmode === 'none' ? 'nepočítá se'
@@ -567,8 +567,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-alv').textContent = minus(r.alv);
     $('r-nbu-pct').textContent = nbu === null ? 'nezadáno' : `${nbu.toLocaleString('cs-CZ')} %`;
     $('r-nbu').textContent = nbu === null ? '–' : minus(r.nbu);
-    $('r-tax-pct').textContent = tax === null ? 'nezadáno' : `${tax.toLocaleString('cs-CZ')} %`;
-    $('r-tax-pct').title = tax !== null && manualTax === null ? `Tarif ${tariffCode}` : '';
+    $('r-nbu-row').hidden = nbu === null;
+    $('r-tax-dt').title = tax === null ? '' : `Srážková daň ${tax.toLocaleString('cs-CZ')} %${manualTax === null ? `, tarif ${tariffCode}` : ''}`;
     $('r-tax').textContent = tax === null ? '–' : minus(r.tax);
     $('r-net').textContent = money(r.netTotal);
     $('r-costs').textContent = minus(r.costsTotal);
