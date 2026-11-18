@@ -16,10 +16,10 @@ import {
 import { calculate } from '../lib/calc';
 import valaisTariff from '../../public/data/qst/2026/vs.json';
 
-// Ukázkový výsledek v prázdné kalkulačce, ať je hned vidět, co počítá: 4 000 CHF hrubého, Valais, 3 měsíce.
+// Ukázkový výsledek v prázdné kalkulačce, ať je hned vidět, co počítá: 4 000 CHF hrubého, Valais, 1 měsíc.
 // Počítá ho stejná funkce jako kalkulačka z oficiálního tarifu A0 a průměrné prémie zdravotního pojištění
 // kantonu (dospělý 26+). Jakmile člověk cokoli zadá, ukázka zmizí a počítá se jeho zadání.
-const DEMO = { gross: 4000, canton: 'VS', cantonName: 'Valais', months: 3 };
+const DEMO = { gross: 4000, canton: 'VS', cantonName: 'Valais', months: 1 };
 const demoTariff = (valaisTariff as { tariffs: { A0N: { min: number; bands: [number, number][] } } }).tariffs.A0N;
 const demoLeft = Math.round(calculate({
   gross: DEMO.gross,
@@ -30,7 +30,7 @@ const demoLeft = Math.round(calculate({
   health: healthPremium(withholdingTax.year, 'adult', DEMO.canton) ?? 0,
 }).leftAfterTravel);
 const demoText = `${demoLeft.toLocaleString('cs-CZ')} CHF`;
-const demoCaption = `Příklad: ${DEMO.gross.toLocaleString('cs-CZ')} CHF hrubého, ${DEMO.cantonName}, ${DEMO.months} měsíce. Zadej svoje údaje.`;
+const demoCaption = `Příklad: ${DEMO.gross.toLocaleString('cs-CZ')} CHF hrubého, ${DEMO.cantonName}. Zadej svoje údaje.`;
 
 const fmtPct = (n: number) => n.toLocaleString('cs-CZ') + ' %';
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
@@ -55,14 +55,14 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     <label class="field">
       <span>Počet měsíců</span>
       <select id="c-months">
-        {months.map((m) => <option value={m} selected={m === 3}>{m}</option>)}
+        {months.map((m) => <option value={m} selected={m === 1}>{m}</option>)}
       </select>
     </label>
   </div>
 
   <div class="result">
     <div class="result-head">
-      <p class="result-label" id="r-label">Zbyde ti</p>
+      <p class="result-label" id="r-label">Zbyde ti za měsíc</p>
       <fieldset class="cur" aria-label="Měna výsledku">
         <label><input type="radio" name="currency" value="CHF" checked /><span>CHF</span></label>
         <label><input type="radio" name="currency" value="EUR" /><span>EUR</span></label>
@@ -98,7 +98,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     <details class="rozpis" id="r-breakdown" hidden>
       <summary>Rozpis výpočtu</summary>
       <dl class="breakdown">
-        <div><dt id="r-gross-label">Hrubá mzda za pobyt</dt><dd id="r-gross"></dd></div>
+        <div><dt id="r-gross-label">Hrubá mzda</dt><dd id="r-gross"></dd></div>
         <div><dt title={`AHV/IV/EO ${fmtPct(ahvIvEo.value!)}`}>Sociální pojištění <i class="ok" title="Ověřeno" aria-label="ověřeno">✓</i></dt><dd id="r-ahv"></dd></div>
         <div><dt title={`ALV ${fmtPct(alv.value!)}`}>Nezaměstnanost <i class="ok" title="Ověřeno" aria-label="ověřeno">✓</i></dt><dd id="r-alv"></dd></div>
         <div id="r-nbu-row"><dt>Úraz mimo práci <small id="r-nbu-pct"></small></dt><dd id="r-nbu"></dd></div>
@@ -421,6 +421,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('h-13').hidden = !has13;
     const gross = baseGross !== null && has13 ? (baseGross * 13) / 12 : baseGross;
     const months = Number($<HTMLSelectElement>('c-months').value);
+    $('r-label').textContent = months === 1 ? 'Zbyde ti za měsíc' : `Zbyde ti za ${months} ${months < 5 ? 'měsíce' : 'měsíců'}`;
     const manualTax = read('c-tax');
     const nbu = read('c-nbu');
     const health = read('c-health');
@@ -564,7 +565,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-state').textContent = stateText;
     $('r-state').hidden = stateText === '';
 
-    $('r-gross-label').textContent = has13 ? 'Hrubá mzda za pobyt (vč. 13. platu)' : 'Hrubá mzda za pobyt';
+    const grossLabel = months === 1 ? 'Hrubá mzda' : `Hrubá mzda za ${months} ${months < 5 ? 'měsíce' : 'měsíců'}`;
+    $('r-gross-label').textContent = has13 ? `${grossLabel} (vč. 13. platu)` : grossLabel;
     $('r-gross').textContent = money(r.grossTotal);
     $('r-ahv').textContent = minus(r.ahvIvEo);
     $('r-alv').textContent = minus(r.alv);
@@ -757,7 +759,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const t = e.target as HTMLInputElement;
     if (t.name === 'hmode' && t.value === 'own') $<HTMLInputElement>('c-health').focus();
   });
-  // Předvyplnění z odkazu (ukázky na úvodní stránce): ?mzda=4000&region=VS&mesicu=3
+  // Předvyplnění z odkazu: ?mzda=4000&region=VS&mesicu=1
   const validRegions = new Set(cantons.map((c) => c.code));
   function applyParams(params: URLSearchParams): boolean {
     const gross = (params.get('mzda') ?? '').trim();

@@ -63,15 +63,12 @@ export function computeExample(canton: string, gross: number, months: number): E
   };
 }
 
-export const EXAMPLES: Example[] = [
-  computeExample('VS', 4000, 3),
-  computeExample('ZH', 4500, 3),
-  computeExample('GR', 4200, 6),
-];
+// Ukázka pro výplatní pásku: jeden měsíc ve Valais.
+export const EXAMPLES: Example[] = [computeExample('VS', 4000, 1)];
 
 /** Kolik zbyde při dané mzdě v každém regionu (srážková daň + zdravotní pojištění 26+; bez ubytování, jídla a cesty). */
 export const MAP_GROSS = 4000;
-export const MAP_MONTHS = 3;
+export const MAP_MONTHS = 1;
 export function leftByRegion(gross = MAP_GROSS, months = MAP_MONTHS) {
   const out: Record<string, { left: number; taxPct: number; health: number; churchOnly: boolean }> = {};
   for (const c of cantons) {
