@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Calculator from '../components/Calculator.astro';
-import Examples from '../components/Examples.astro';
 import RegionMap from '../components/RegionMap.astro';
 import Payslip from '../components/Payslip.astro';
 import Traps from '../components/Traps.astro';
@@ -33,19 +32,16 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     </div>
   </section>
 
-  <!-- 2. Tři ukázky z kalkulačky -->
-  <Examples />
-
-  <!-- 3. Anotovaná výplatní páska -->
+  <!-- 2. Anotovaná výplatní páska -->
   <Payslip />
 
-  <!-- 4. Čtyři věci, na kterých se tratí peníze -->
+  <!-- 3. Čtyři věci, na kterých se tratí peníze -->
   <Traps />
 
-  <!-- 5. Jak web funguje (místo „O nás“; web je anonymní) -->
+  <!-- 4. Jak web funguje (místo „O nás“; web je anonymní) -->
   <Principles />
 
-  <!-- 6. E-mail výměnou za PDF checklist -->
+  <!-- 5. E-mail výměnou za PDF checklist -->
   <section class="cta panel" id="checklist" aria-labelledby="checklist-title">
     <div class="wrap cta-grid">
       <div>
