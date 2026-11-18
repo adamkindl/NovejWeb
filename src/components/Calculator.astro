@@ -91,7 +91,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       </div>
       <ul class="split-legend">
         <li><i class="sw part-ded" aria-hidden="true"></i><span>Srážky ze mzdy</span><b id="l-ded"></b></li>
-        <li><i class="sw part-cost" aria-hidden="true"></i><span>Náklady a cesta</span><b id="l-cost"></b></li>
+        <li><i class="sw part-cost" aria-hidden="true"></i><span>Pojištění a náklady</span><b id="l-cost"></b></li>
       </ul>
     </div>
 
@@ -106,7 +106,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         <div class="sum"><dt>Čistý příjem</dt><dd id="r-net"></dd></div>
       </dl>
       <dl class="breakdown">
-        <div><dt>Náklady na místě</dt><dd id="r-costs"></dd></div>
+        <div id="r-health-row"><dt>Zdravotní pojištění</dt><dd id="r-health"></dd></div>
+        <div id="r-costs-row"><dt>Ubytování a další náklady</dt><dd id="r-costs"></dd></div>
         <div id="r-travel-row"><dt>Cesta tam a zpět</dt><dd id="r-travel"></dd></div>
         <div class="sum total"><dt>Zbyde ti</dt><dd id="r-left"></dd></div>
       </dl>
@@ -264,7 +265,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
 <script>
   import { calculate } from '../lib/calc';
-  import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS, healthPremium } from '../data/calculator';
+  import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS, BVG_FREE_MONTHS, healthPremium } from '../data/calculator';
   import type { WithholdingTariff } from '../data/calculator';
 
   interface CantonTariffs {
@@ -322,9 +323,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   let displayCode = 'CHF';
   let factor = 1;
   const money = (n: number) => `${nf.format(Math.round(n * factor))} ${displayCode}`;
-  const minus = (n: number) => (Math.round(n * factor) === 0 ? money(0) : `− ${money(n)}`);
+  const minus = (n: number) => (Math.round(n * factor) === 0 ? money(0) : `−${money(n)}`);
   const pct = (n: number) => `(${n.toLocaleString('cs-CZ')} %)`;
-  const signed = (n: number) => (Math.round(n * factor) < 0 ? '− ' : '') + money(Math.abs(n));
+  const signed = (n: number) => (Math.round(n * factor) < 0 ? '−' : '') + money(Math.abs(n));
 
   // ---------- Animace ----------
   // Kdo má v systému vypnuté animace, dostane hodnoty hned.
@@ -362,7 +363,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     // Když náklady přesáhnou čistý příjem, nezbyde nic a díl nákladů zabere zbytek pruhu.
     const parts: [string, string, string, number, number][] = [
       ['s-ded', 'l-ded', 'Srážky ze mzdy', deductions, deductions],
-      ['s-cost', 'l-cost', 'Náklady a cesta', costs, Math.min(costs, gross - deductions)],
+      ['s-cost', 'l-cost', 'Pojištění a náklady', costs, Math.min(costs, gross - deductions)],
       ['s-left', 'l-left', 'Zbyde ti', left, Math.max(left, 0)],
     ];
     // Podíly v celých procentech, které dají dohromady 100 (zbytek po zaokrouhlení dolů
@@ -497,9 +498,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     if (tax === null) missing.push('srážková daň');
     if (nbu === null) missing.push('NBU');
     if (health === null) missing.push('zdravotní pojištění');
-    missing.push('BVG');
+    // BVG: smlouva do 3 měsíců se nepojišťuje (BVV 2, čl. 1j). Delší ano, výši určuje fond zaměstnavatele.
+    if (months > BVG_FREE_MONTHS) missing.push('BVG');
     const included = autoPremium !== undefined ? `Včetně zdravotního pojištění ${money(autoPremium)}/měs. ` : '';
-    $('r-missing-text').textContent = `${included}Chybí: ${missing.join(', ')}.`;
+    $('r-missing-text').textContent = `${included}${missing.length ? `Chybí: ${missing.join(', ')}.` : ''}`.trim();
     // Částka v hlavičce karty zdravotního pojištění (v měně výsledku).
     $('hv').textContent = hmode === 'none' ? 'nepočítá se'
       : health !== null ? `${money(health)} / měs.`
@@ -508,6 +510,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
     const warnings: string[] = [];
     if (months > PERMIT_FREE_MONTHS) warnings.push(`Nad ${PERMIT_FREE_MONTHS} měsíce potřebuješ povolení L.`);
+    if (months > BVG_FREE_MONTHS) warnings.push('Smlouva nad 3 měsíce: strhává se i penzijní fond (BVG). Kolik, určuje fond zaměstnavatele, proto ho nepočítáme. Výsledek bude o něco nižší.');
     const list = $('r-warnings');
     list.hidden = warnings.length === 0;
     list.replaceChildren(
@@ -571,7 +574,11 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-tax-dt').title = tax === null ? '' : `Srážková daň ${tax.toLocaleString('cs-CZ')} %${manualTax === null ? `, tarif ${tariffCode}` : ''}`;
     $('r-tax').textContent = tax === null ? '–' : minus(r.tax);
     $('r-net').textContent = money(r.netTotal);
-    $('r-costs').textContent = minus(r.costsTotal);
+    const healthTotal = (health ?? 0) * months;
+    $('r-health').textContent = minus(healthTotal);
+    $('r-health-row').hidden = healthTotal === 0;
+    $('r-costs').textContent = minus(r.costsTotal - healthTotal);
+    $('r-costs-row').hidden = Math.round(r.costsTotal - healthTotal) === 0;
     $('r-left').textContent = money(r.leftAfterTravel);
     $('r-travel').textContent = minus(r.travel);
     $('r-travel-row').hidden = r.travel === 0;

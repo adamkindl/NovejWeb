@@ -18,7 +18,7 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 ## Neověřeno (nutné doplnit)
 
 - **Zdravotní pojištění:** pravidlo i průměrné prémie jsou ověřené (viz výše). Neověřeno zůstává, co přesně BAG považuje za „rovnocenné soukromé pojištění“ (zda stačí české pojištění s EHIC) a jak se u krátkého pobytu účtují neúplné měsíce. Zeptat se příslušného regionu (seznam: https://www.bag.admin.ch/dam/de/sd-web/viK3gYRu2XFy/kantonale%20Stellen%20Befreiung%20OKP%202026%20(d).pdf).
-- **Důchodové pojištění (BVG):** vstupní práh 22 680 CHF ročně se objevil jen v neoficiálních zdrojích; jak se to týká krátkých pobytů, ověřit.
+- **Důchodové pojištění (BVG):** pravidlo je dohledané 18. 11. 2026: smlouva nejvýš na 3 měsíce se nepojišťuje (BVV 2, čl. 1j), delší ano, pokud roční mzda přesáhne 22 680 CHF (BSV, glosář „Eintrittsschwelle“). Neověřeno zůstává, kolik se strhává: sazbu určuje pensijní fond zaměstnavatele, proto se nepočítá. Znění čl. 1j zkontrolovat přímo na fedlex.admin.ch.
 - **Výše NBU:** není pevná, závisí na zaměstnavateli (odhady 0,5–1,5 % jsou z neoficiálních zdrojů). Do kalkulačky dát jako zadatelné pole.
 - **Česká strana:** daňová rezidence, hlášení pojišťovně, formulář A1 / potvrzení o sociálním pojištění, vyplacení daně v ČR. Nezkoumáno.
 - **Náklady:** ubytování, strava, doprava. Nezkoumáno (ceny se liší regionálně a zaměstnavatel často ubytování nabízí).

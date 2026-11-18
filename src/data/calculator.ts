@@ -170,13 +170,19 @@ export function healthPremium(year: number, age: PremiumAge, canton: string): nu
 export const bvg: ConfigItem = {
   id: 'bvg',
   label: 'BVG (penzijní pojištění)',
-  value: null, // TODO: ověřit – vstupní práh a jak se týká krátkých pobytů
+  value: null, // Výši srážky určuje pensijní fond zaměstnavatele, jednotná sazba neexistuje.
   unit: '%',
   verified: false,
   verifiedOn: null,
-  sources: [],
-  note: 'Kalkulačka ho zatím nepočítá. Jestli a kdy se u krátkých pobytů strhává, ještě ověřujeme.',
+  sources: [
+    { label: 'BSV – Eintrittsschwelle', url: 'https://www.bsv.admin.ch/bsv/de/home/glossar/eintrittsschwelle.html' },
+    { label: 'BVV 2, čl. 1j (fedlex)', url: 'https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de' },
+  ],
+  note: 'Smlouva nejvýš na 3 měsíce se do BVG nepojišťuje. Delší smlouva ano (při roční mzdě nad 22 680 CHF), výši srážky ale určuje fond zaměstnavatele, proto ji kalkulačka nepočítá.',
 };
+
+/** Do kolika měsíců smlouvy se BVG nestrhává (BVV 2, čl. 1j odst. 1 písm. b). */
+export const BVG_FREE_MONTHS = 3;
 
 /** Položky, které se zobrazují v sekci „Odkud čísla bereme". */
 export const verifiedItems: ConfigItem[] = [ahvIvEo, alv, alvCeiling];
