@@ -71,6 +71,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     </div>
     <!-- Číslo se při změně plynule přepočítá; čtečkám obrazovky jde jen výsledná hodnota níže. -->
     <p class="result-big" id="r-big" aria-hidden="true" data-initial={demoLeft}>{demoText}</p>
+    <p class="cz" id="r-cz" hidden></p>
     <p class="sr-only" id="r-sr" aria-live="polite"></p>
     <div class="rate" id="rate-wrap" hidden>
       <label for="c-rate">Kurz 1 CHF =</label>
@@ -269,7 +270,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
 <script>
   import { calculate } from '../lib/calc';
-  import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS, BVG_FREE_MONTHS, healthPremium } from '../data/calculator';
+  import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS, BVG_FREE_MONTHS, healthPremium, czAverageWage } from '../data/calculator';
   import type { WithholdingTariff } from '../data/calculator';
 
   interface CantonTariffs {
@@ -394,8 +395,24 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-split').hidden = false;
   }
 
+  /** Srovnání s Českem: kolik je měsíční zbytek v korunách a kolikrát víc než průměrná hrubá mzda v ČR (ČSÚ). */
+  function setCz(monthlyChf: number | null, months = 1) {
+    const el = $('r-cz');
+    const czk = rates?.CZK;
+    if (monthlyChf === null || !(monthlyChf > 0) || !czk) { el.hidden = true; return; }
+    const perMonth = monthlyChf * czk;
+    const times = (perMonth / czAverageWage.value!).toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    el.replaceChildren();
+    if (displayCode !== 'CZK' || months > 1) el.append(`≈ ${nf.format(Math.round(perMonth / 100) * 100)} Kč za měsíc · `);
+    const b = document.createElement('b');
+    b.textContent = `${times}násobek průměrné hrubé mzdy v ČR`;
+    el.append(b);
+    el.title = `Průměrná hrubá mzda v ČR ${nf.format(czAverageWage.value!)} Kč (ČSÚ, 2. čtvrtletí 2026). Kurz ECB.`;
+    el.hidden = false;
+  }
+
   function update() {
-    if (demoMode) return;
+    if (demoMode) { setCz(Number(big.dataset.initial ?? 0)); return; }
     // Zdravotní pojištění má tři režimy: „avg“ = průměrná prémie regionu (výchozí, protože je povinné
     // i při práci do 3 měsíců), „own“ = vlastní částka, „none“ = nepočítat.
     const hmode = (form.elements.namedItem('hmode') as RadioNodeList).value as 'avg' | 'own' | 'none';
@@ -535,6 +552,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       $('r-state').textContent = 'Zadej hrubou mzdu a uvidíš výsledek.';
       $('r-state').hidden = false;
       $('r-split').hidden = true;
+      setCz(null);
       $('r-missing').hidden = true;
       $('more-live').hidden = true;
       breakdown.hidden = true;
@@ -557,6 +575,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     });
 
     animateBig(r.leftAfterTravel);
+    setCz(tax === null ? null : r.leftAfterTravel / months, months);
     $('r-sr').textContent = `Zbyde ti po odečtení cesty ${signed(r.leftAfterTravel)}.`;
     $('more-live-val').textContent = signed(r.leftAfterTravel);
     $('more-live').hidden = false;
@@ -817,6 +836,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     return true;
   }
   if (!applyParams(new URLSearchParams(location.search))) update();
+  // Kurz CZK potřebuje i srovnání s Českem, proto se stahuje hned.
+  loadRates();
 
   // Mapa regionů: vybere region a, pokud ještě není zadaná mzda, doplní příkladovou, ať je hned vidět výsledek.
   document.addEventListener('wayvya:prefill', (e) => {
@@ -897,6 +918,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     font-size: clamp(1.9rem, 8cqw, 2.5rem); line-height: 1.1; color: #fff;
   }
   .result-state { margin: .2rem 0 0; font-size: .9rem; color: #fff; }
+  .cz { margin: .1rem 0 .3rem; font-size: .9rem; color: #cfdbe8; cursor: help; }
+  .cz[hidden] { display: none; }
+  .cz b { color: #fff; font-weight: 700; }
   /* Pruh „kam jde hrubá mzda". Barvy dílů jsou ověřené na rozlišitelnost i při poruchách barvocitu. */
   .split { margin-top: .9rem; padding-top: .8rem; border-top: 1px solid rgba(255, 255, 255, .2); }
   .split[hidden] { display: none; }
