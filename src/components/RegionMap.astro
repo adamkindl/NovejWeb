@@ -25,10 +25,10 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 }));
 ---
 
-<figure class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS}>
+<figure class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS} data-months={MAP_MONTHS}>
   <figcaption class="rm-head">
     <span class="rm-title" id="rm-title">Kde ti zbyde nejvíc</span>
-    <span class="rm-sub">Při {chf(MAP_GROSS)} hrubého, {MAP_MONTHS} měsíce. Klikni na region.</span>
+    <span class="rm-sub">Při {chf(MAP_GROSS)} hrubého měsíčně. Klikni na region.</span>
   </figcaption>
 
   <div class="rm-stage">
@@ -46,7 +46,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
             data-church={r.churchOnly ? '1' : '0'}
             tabindex="0"
             role="button"
-            aria-label={`${r.name}: zbyde ${chf(r.left)}. Předvyplnit kalkulačku.`}
+            aria-label={`${r.name}: z ${chf(MAP_GROSS)} měsíčně zbyde ${chf(Math.round(r.left / MAP_MONTHS))}, za ${MAP_MONTHS} měsíce ${chf(r.left)}. Předvyplnit kalkulačku.`}
           ></path>
         ))}
       </g>
@@ -95,10 +95,12 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
       }
       const left = document.createElement('span');
       left.className = 'tl';
-      left.textContent = `při ${nf.format(Number(fig.dataset.gross ?? 4000))} CHF zbyde ${nf.format(Number(el.dataset.left))} CHF`;
+      const months = Number(fig.dataset.months ?? 3);
+      const total = Number(el.dataset.left);
+      left.textContent = `Měsíčně ti zbyde ${nf.format(Math.round(total / months))} CHF`;
       const more = document.createElement('span');
       more.className = 'tm';
-      more.textContent = `daň ${tax.toLocaleString('cs-CZ')} % · pojištění ${nf.format(Number(el.dataset.health))} CHF/měs.`;
+      more.textContent = `za ${months} měsíce ${nf.format(total)} CHF · daň ${tax.toLocaleString('cs-CZ')} % · pojištění ${nf.format(Number(el.dataset.health))}/měs.`;
       tip.append(name, left, more);
     };
     const hide = () => {
@@ -173,11 +175,11 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
     border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 10px 24px -14px rgba(18, 26, 36, .45); pointer-events: none;
   }
   .rm-tip[hidden] { display: flex; visibility: hidden; }
-  .rm-tip strong { font-size: .92rem; color: var(--navy); white-space: nowrap; }
-  .rm-tip strong small { font-weight: 500; font-size: .74rem; color: #36404a; }
-  .rm-tip .tl, .rm-tip .tm { white-space: nowrap; }
-  .rm-tip .tl { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.015em; word-spacing: .06em; color: var(--navy); }
-  .rm-tip .tm { font-size: .76rem; color: #36404a; }
+  .rm-tip :global(strong) { font-size: .92rem; color: var(--navy); white-space: nowrap; }
+  .rm-tip :global(strong small) { font-weight: 500; font-size: .74rem; color: #36404a; }
+  .rm-tip :global(.tl), .rm-tip :global(.tm) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rm-tip :global(.tl) { font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.015em; word-spacing: .06em; color: var(--navy); }
+  .rm-tip :global(.tm) { font-size: .76rem; color: #36404a; }
 
   .rm-foot { display: flex; flex-direction: column; gap: .45rem; margin-top: .4rem; }
   .rm-scale { display: flex; align-items: center; gap: .6rem; font-size: .76rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
