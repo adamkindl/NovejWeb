@@ -13,7 +13,8 @@ interface Env {
 
 interface Doc { title: string; url: string; text: string }
 
-const MODEL = 'claude-opus-5-5';
+// Haiku stačí na krátké odpovědi z textů webu a je asi 50× levnější než Opus.
+const MODEL = 'claude-haiku-5-5';
 const MAX_QUESTION = 500;
 
 const SYSTEM = `Jsi asistent webu Wayvya pro Čechy, kteří jedou na sezónní práci do Švýcarska.
@@ -62,7 +63,7 @@ async function ask(request: Request, env: Env): Promise<Response> {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, maxRetries: 1, timeout: 60_000 });
 
   // Dokumenty jsou vždy stejné a ve stejném pořadí, takže se ukládají do mezipaměti (levnější opakované dotazy).
-  const docBlocks: Anthropic.Beta.BetaRequestDocumentBlock[] = docs.map((d, i) => ({
+  const docBlocks: Anthropic.DocumentBlockParam[] = docs.map((d, i) => ({
     type: 'document',
     source: { type: 'text', media_type: 'text/plain', data: d.text },
     title: d.title,
@@ -71,16 +72,32 @@ async function ask(request: Request, env: Env): Promise<Response> {
   }));
 
   try {
-    const msg = await client.beta.messages.create({
+    const msg = await client.messages.create({
       model: MODEL,
       max_tokens: 1024,
-      output_config: { effort: 'low' },
-      // Když model odpověď odmítne, API ji samo zkusí na záložním modelu.
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
+      // Bez přemýšlení: odpověď je krátké shrnutí z dokumentů, přemýšlení by jen zdražovalo.
+      thinking: { type: 'disabled' },
       system: SYSTEM,
       messages: [{ role: 'user', content: [...docBlocks, { type: 'text', text: question }] }],
     });
+
+    // Spotřeba do logu Cloudflaru (Workers Logs). Bez textu otázky, jen čísla.
+    const u = msg.usage;
+    const cost =
+      ((u.input_tokens ?? 0) * 0.1 +
+        (u.cache_creation_input_tokens ?? 0) * 0.125 +
+        (u.cache_read_input_tokens ?? 0) * 0.01 +
+        (u.output_tokens ?? 0) * 0.5) /
+      1_000_000;
+    console.log(JSON.stringify({
+      event: 'ask_usage',
+      model: msg.model,
+      input: u.input_tokens,
+      cache_write: u.cache_creation_input_tokens,
+      cache_read: u.cache_read_input_tokens,
+      output: u.output_tokens,
+      cost_usd: Number(cost.toFixed(5)),
+    }));
 
     if (msg.stop_reason === 'refusal') return json({ answer: 'Na tohle ti neumím odpovědět.', sources: [] });
 
