@@ -463,3 +463,10 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 @media (max-width: 370px) { .site-header nav { gap: .6rem; } }
 .nav-more, .site-header nav a { flex: none; white-space: nowrap; }
 @media (max-width: 370px) { .site-header .logo { font-size: 1.5rem; } }
+
+/* Safari: skrýt ikonu automatického vyplnění kontaktu/hesla v polích (našeptávač při psaní zůstává). */
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-credit-card-auto-fill-button {
+  visibility: hidden; display: none !important; pointer-events: none; position: absolute; right: 0; width: 0; height: 0;
+}
