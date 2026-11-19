@@ -63,7 +63,8 @@ const questions = ['Musím mít švýcarské zdravotní pojištění?', 'Co znam
   .cw-btn {
     position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; place-items: center; width: 56px; height: 56px;
     border: 0; border-radius: 50%; background: var(--navy); color: #fff; cursor: pointer;
-    box-shadow: 0 2px 6px rgba(15, 42, 67, .25), 0 14px 30px -10px rgba(15, 42, 67, .6); transition: transform .2s ease, background .2s ease;
+    /* Světlý lem, ať je bublina vidět i na tmavých sekcích. */
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 2px 6px rgba(15, 42, 67, .25), 0 14px 30px -10px rgba(15, 42, 67, .6); transition: transform .2s ease, background .2s ease;
   }
   .cw-btn:hover { transform: translateY(-2px); }
   .cw-btn:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 3px; }
