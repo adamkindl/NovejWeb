@@ -52,7 +52,7 @@ import ChatWidget from '../components/ChatWidget.astro';
       <div class="wrap">
         <a class="logo" href="/" aria-label="Wayvya – úvodní stránka">Wayvya</a>
         <nav aria-label="Hlavní navigace">
-          <a class="hide-sm" href="/#kalkulacka">Kalkulačka</a>
+          <a class="hide-sm" href="/">Kalkulačka</a>
           <a class="hide-sm" href="/clanky">Články</a>
           <a class="hide-sm hide-md" href="/zdroje">Zdroje</a>
           <a class="hide-sm hide-md" href="/o-nas">O nás</a>
@@ -64,7 +64,7 @@ import ChatWidget from '../components/ChatWidget.astro';
           </button>
         </nav>
         <div class="nav-menu" id="nav-menu" hidden>
-          <a class="nav-menu-sm" href="/#kalkulacka">Kalkulačka</a>
+          <a class="nav-menu-sm" href="/">Kalkulačka</a>
           <a class="nav-menu-sm" href="/clanky">Články</a>
           <a href="/zdroje">Zdroje</a>
           <a href="/o-nas">O nás</a>
@@ -80,7 +80,7 @@ import ChatWidget from '../components/ChatWidget.astro';
     <footer class="site-footer">
       <div class="wrap">
         <nav aria-label="Patička">
-          <a href="/#kalkulacka">Kalkulačka</a>
+          <a href="/">Kalkulačka</a>
           <a href="/clanky">Články</a>
           <a href="/clanky/jak-poznat-neduveryhodnou-agenturu">Jak poznat nedůvěryhodnou agenturu</a>
           <a href="/zasady-zpracovani-osobnich-udaju">Zásady zpracování osobních údajů</a>
@@ -102,6 +102,14 @@ import ChatWidget from '../components/ChatWidget.astro';
         document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) set(false); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
       })();
+      // „Kalkulačka“ vede na začátek úvodní stránky (nadpis + kalkulačka). Když už na ní jsi, jen plynule vyjede nahoru.
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href="/"]');
+        if (!a || location.pathname !== '/' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        if (location.hash) history.replaceState(null, '', '/');
+      });
     </script>
     <script is:inline>
       // Jemné nabíhání bloků při scrollování. Bez JavaScriptu nebo s vypnutými
