@@ -472,3 +472,8 @@ input::-webkit-credit-card-auto-fill-button {
 }
 /* Na telefonu je celé menu pod „Více“; Kalkulačka a Články jsou v rozbalovacím menu jen tam. */
 @media (min-width: 561px) { .nav-menu a.nav-menu-sm { display: none; } }
+
+/* Odkazy na části stránky (#kalkulacka, #checklist): plynulý posun a zastavení pod hlavičkou, ne pod ní schované. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+#kalkulacka, #checklist, #obsah { scroll-margin-top: 76px; }
+@media (max-width: 899px) { #kalkulacka { scroll-margin-top: 72px; } }
