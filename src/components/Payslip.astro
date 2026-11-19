@@ -2,7 +2,7 @@
 // Kompaktní výplatní páska: řádky jsou tlačítka, vysvětlení se ukáže vlevo.
 // Anotovaná výplatní páska: vlastní zjednodušená ilustrace (ne skutečný dokument) s čísly z ukázky pro Wallis.
 // Procenta jsou z konfigurace kalkulačky, takže se nemůžou rozejít s ověřenými daty.
-import { ahvIvEo, alv, alvCeiling } from '../data/calculator';
+import { ahvIvEo, alv } from '../data/calculator';
 import { EXAMPLES } from '../lib/examples';
 
 const e = EXAMPLES[0];
@@ -11,13 +11,13 @@ const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const net = e.gross - e.ahvPerMonth - e.alvPerMonth - e.taxPerMonth;
 
 const notes = [
-  { t: 'Hrubá mzda', d: 'Částka ze smlouvy. Z ní se počítá všechno ostatní.' },
-  { t: `AHV/IV/EO, ${pct(ahvIvEo.value!)}`, d: 'Důchodové, invalidní a náhrada výdělku. Strhává se z celé hrubé mzdy.' },
-  { t: `ALV, ${pct(alv.value!)}`, d: `Pojištění v nezaměstnanosti, jen z části mzdy do ${alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.` },
-  { t: 'NBU', d: 'Úraz mimo práci. Strhává se zaměstnanci, sazbu určuje zaměstnavatel, najdeš ji na pásce nebo ve smlouvě.' },
-  { t: 'Srážková daň', d: `Daň se strhne rovnou z výplaty. Sazba závisí na regionu a výši mzdy. V ukázce ${e.cantonName}, ${pct(e.taxPct)}.` },
-  { t: 'Ubytování a jídlo', d: 'Zajišťuje-li je zaměstnavatel, kolik ti za ně strhne, je ve smlouvě. Zeptej se před podpisem.' },
-  { t: 'Výplata na účet', d: 'Zdravotní pojištění na pásce nebude. Uzavíráš si ho sám a podle BAG ho musíš mít od začátku práce.' },
+  { t: 'Hrubá mzda', d: 'Mzda ze smlouvy před srážkami.' },
+  { t: `AHV/IV/EO, ${pct(ahvIvEo.value!)}`, d: 'Sociální pojištění, z celé mzdy.' },
+  { t: `ALV, ${pct(alv.value!)}`, d: 'Pojištění v nezaměstnanosti.' },
+  { t: 'NBU', d: 'Úraz mimo práci. Sazba je ve smlouvě.' },
+  { t: 'Srážková daň', d: 'Daň rovnou z výplaty, podle regionu.' },
+  { t: 'Ubytování a jídlo', d: 'Pokud je dává zaměstnavatel. Částka je ve smlouvě.' },
+  { t: 'Výplata na účet', d: 'Zdravotní pojištění platíš zvlášť.' },
 ];
 ---
 
