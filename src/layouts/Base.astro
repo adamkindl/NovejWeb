@@ -40,7 +40,8 @@ import ChatWidget from '../components/ChatWidget.astro';
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     {heroFx && <link rel="preload" as="image" href="/hero-bg.avif" type="image/avif" media="(min-width: 701px)" fetchpriority="high" />}
     {heroFx && <link rel="preload" as="image" href="/hero-bg-m.avif" type="image/avif" media="(max-width: 700px)" fetchpriority="high" />}
     {heroFx && <script is:inline>document.documentElement.classList.add("hero-fx");</script>}
@@ -56,7 +57,17 @@ import ChatWidget from '../components/ChatWidget.astro';
           <a class="hide-sm hide-md" href="/zdroje">Zdroje</a>
           <a class="hide-sm hide-md" href="/o-nas">O nás</a>
           <a class="hide-sm nav-cta" href="/#checklist">Checklist PDF</a>
+          <!-- Na mobilu: zbytek menu pod tlačítkem „Více“. -->
+          <button type="button" class="nav-more" aria-expanded="false" aria-controls="nav-menu">
+            Více
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
         </nav>
+        <div class="nav-menu" id="nav-menu" hidden>
+          <a href="/zdroje">Zdroje</a>
+          <a href="/o-nas">O nás</a>
+          <a class="nav-menu-cta" href="/#checklist">Checklist PDF</a>
+        </div>
       </div>
     </header>
 
@@ -77,6 +88,19 @@ import ChatWidget from '../components/ChatWidget.astro';
       </div>
     </footer>
 
+    <script is:inline>
+      // Menu „Více“ na mobilu: otevře/zavře se tlačítkem, zavře se klikem mimo, Esc nebo výběrem odkazu.
+      (() => {
+        const btn = document.querySelector('.nav-more');
+        const menu = document.getElementById('nav-menu');
+        if (!btn || !menu) return;
+        const set = (open) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+        btn.addEventListener('click', (e) => { e.stopPropagation(); set(menu.hidden); });
+        menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+        document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) set(false); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+      })();
+    </script>
     <script is:inline>
       // Jemné nabíhání bloků při scrollování. Bez JavaScriptu nebo s vypnutými
       // animacemi v systému je všechno vidět hned (třídu reveal-on přidává jen tenhle skript).
