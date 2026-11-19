@@ -28,6 +28,7 @@ Pravidla odpovědi:
 - Když odpověď v dokumentech není, napiš: „Tohle zatím nemáme ověřené.“ a krátce, kde si to zjistit (zaměstnavatel, region, úřad).
 - Na otázky mimo práci a život na sezóně ve Švýcarsku odpověz, že s tím nepomůžeš.
 Do "sources" dej čísla dokumentů, ze kterých jsi čerpal (žádné, když jsi z nich nečerpal).
+Do "followups" dej 2–3 krátké navazující otázky (nejvýš 6 slov), na které umíš z dokumentů odpovědět a které člověka po téhle odpovědi asi napadnou. Piš je jeho slovy, v první osobě („Kolik stojí…“, „Kdo mi…“).
 
 Ukázky dobrých odpovědí:
 Otázka: Potřebuju povolení, když budu pracovat 4 měsíce?
@@ -97,8 +98,9 @@ async function ask(request: Request, env: Env): Promise<Response> {
             properties: {
               answer: { type: 'string' },
               sources: { type: 'array', items: { type: 'integer' } },
+              followups: { type: 'array', items: { type: 'string' } },
             },
-            required: ['answer', 'sources'],
+            required: ['answer', 'sources', 'followups'],
             additionalProperties: false,
           },
         },
@@ -130,10 +132,14 @@ async function ask(request: Request, env: Env): Promise<Response> {
     const raw = msg.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
     let answer = raw;
     let used: number[] = [];
+    let followups: string[] = [];
     try {
-      const parsed = JSON.parse(raw) as { answer?: unknown; sources?: unknown };
+      const parsed = JSON.parse(raw) as { answer?: unknown; sources?: unknown; followups?: unknown };
       answer = String(parsed.answer ?? '');
       used = Array.isArray(parsed.sources) ? parsed.sources.filter((n): n is number => Number.isInteger(n)) : [];
+      followups = Array.isArray(parsed.followups)
+        ? parsed.followups.filter((q): q is string => typeof q === 'string' && q.trim().length > 2).map((q) => q.trim().slice(0, 80)).slice(0, 3)
+        : [];
     } catch {
       // Kdyby model neposlal JSON, ukážeme text tak, jak je.
     }
@@ -143,7 +149,7 @@ async function ask(request: Request, env: Env): Promise<Response> {
       .filter((d): d is Doc => !!d)
       .map((d) => ({ title: d.title, url: d.url }));
     if (!answer.trim()) return json({ error: 'upstream' }, 502);
-    return json({ answer: answer.trim(), sources });
+    return json({ answer: answer.trim(), sources, followups });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) return json({ error: 'busy' }, 503);
     if (err instanceof Anthropic.APIError) {

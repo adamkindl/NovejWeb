@@ -20,7 +20,7 @@ function plain(text: string): string {
     .trim();
 }
 
-interface Answer { answer?: string; sources?: { title: string; url: string }[]; error?: string }
+interface Answer { answer?: string; sources?: { title: string; url: string }[]; followups?: string[]; error?: string }
 
 /** Napojí chat uvnitř `root`: potřebuje .ai-log, .ai-form s inputem .ai-text a volitelně tlačítka .ai-chip. */
 export function mountChat(root: HTMLElement) {
@@ -74,7 +74,7 @@ export function mountChat(root: HTMLElement) {
   const ask = async (raw: string) => {
     const question = raw.trim();
     if (!question || send.disabled) return;
-    log.querySelector('.ai-q')?.remove();
+    log.querySelectorAll('.ai-q, .ai-more').forEach((el) => el.remove());
     add('me', question);
     input.value = '';
     send.disabled = true;
@@ -93,20 +93,47 @@ export function mountChat(root: HTMLElement) {
         const p = add('bot', '');
         const sources = data.sources ?? [];
         typeOut(p, plain(data.answer), () => {
+          // Zdroje jsou schované pod „···“, ukážou se až na kliknutí.
           if (sources.length) {
+            const more = document.createElement('button');
+            more.type = 'button';
+            more.className = 'ai-dots';
+            more.setAttribute('aria-label', 'Zobrazit zdroje');
+            more.setAttribute('aria-expanded', 'false');
+            more.textContent = '···';
             const src = document.createElement('span');
             src.className = 'ai-src';
+            src.hidden = true;
             src.append('Zdroje: ');
             sources.forEach((s, i) => {
               const a = document.createElement('a');
               a.href = s.url;
               a.textContent = s.title;
               src.append(a);
-              if (i < sources.length - 1) src.append(', ');
+              if (i < sources.length - 1) src.append(' · ');
             });
-            p.append(src);
-            log.scrollTop = log.scrollHeight;
+            more.addEventListener('click', () => {
+              src.hidden = !src.hidden;
+              more.setAttribute('aria-expanded', String(!src.hidden));
+              more.setAttribute('aria-label', src.hidden ? 'Zobrazit zdroje' : 'Skrýt zdroje');
+            });
+            p.append(more, src);
           }
+          // Navazující otázky jako klikací okénka.
+          const followups = (data.followups ?? []).slice(0, 3);
+          if (followups.length) {
+            const box = document.createElement('div');
+            box.className = 'ai-more';
+            for (const q of followups) {
+              const chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'ai-chip ai-next';
+              chip.textContent = q;
+              box.append(chip);
+            }
+            log.append(box);
+          }
+          log.scrollTop = log.scrollHeight;
           send.disabled = false;
         });
         return;
