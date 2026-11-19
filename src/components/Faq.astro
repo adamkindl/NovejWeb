@@ -1,8 +1,10 @@
 ---
-// Časté otázky: krátké odpovědi jen z ověřených dat (DATA-OVERENO.md), u každé odkaz na článek s podrobnostmi.
+// Časté otázky (stránka /faq): krátké odpovědi jen z ověřených dat (DATA-OVERENO.md), u každé odkaz na článek s podrobnostmi.
 // Čísla se berou z konfigurace, ať se nerozejdou s kalkulačkou.
 import { ahvIvEo, alv, PERMIT_FREE_MONTHS } from '../data/calculator';
 
+const { page = false } = Astro.props as { page?: boolean };
+const H = page ? 'h1' : 'h2';
 const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const faq = [
   {
@@ -17,7 +19,7 @@ const faq = [
   },
   {
     q: 'Kolik mi strhnou z výplaty?',
-    a: `Sociální pojištění ${pct(ahvIvEo.value!)}, pojištění v nezaměstnanosti ${pct(alv.value!)} a srážkovou daň podle regionu a výše mzdy. Přesnou částku ti spočítá kalkulačka nahoře.`,
+    a: `Sociální pojištění ${pct(ahvIvEo.value!)}, pojištění v nezaměstnanosti ${pct(alv.value!)} a srážkovou daň podle regionu a výše mzdy. Přesnou částku ti spočítá <a href="/">kalkulačka</a>.`,
     href: '/clanky/co-se-ti-strhne-ze-mzdy',
   },
   {
@@ -36,7 +38,7 @@ const faq = [
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
 };
 ---
 
@@ -44,14 +46,14 @@ const ld = {
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Časté otázky</p>
-      <h2 id="faq-title">Nejdůležitější otázky před sezónou</h2>
+      <H id="faq-title">Nejdůležitější otázky před sezónou</H>
     </div>
     <div class="faq-list">
       {faq.map((f, i) => (
         <details class="faq-item rv" open={i === 0}>
           <summary>{f.q}</summary>
           <div class="faq-a">
-            <p>{f.a}</p>
+            <p set:html={f.a} />
             <a href={f.href}>Víc v článku <span aria-hidden="true">→</span></a>
           </div>
         </details>
@@ -78,7 +80,8 @@ const ld = {
   .faq-item summary:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; border-radius: 16px; }
   .faq-a { padding: 0 1.25rem 1.1rem; }
   .faq-a p { margin: 0 0 .5rem; color: var(--muted); line-height: 1.6; max-width: 60ch; }
-  .faq-a a { font-weight: 700; font-size: .92rem; color: var(--navy); text-decoration: none; }
+  .faq-a p :global(a) { color: var(--navy); font-weight: 600; }
+  .faq-a > a { font-weight: 700; font-size: .92rem; color: var(--navy); text-decoration: none; }
   .faq-a a:hover { text-decoration: underline; }
   @media (prefers-reduced-motion: reduce) { .faq-item, .faq-item summary::after { transition: none; } }
 </style>

@@ -1,0 +1,16 @@
+---
+// FAQ: nejdůležitější otázky před sezónou. Odpovědi z ověřených dat, u každé odkaz na článek.
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+---
+
+<Base title="Časté otázky – Wayvya" description="Povolení, zdravotní pojištění, srážky ze mzdy, agentury a úrazy. Krátké odpovědi z ověřených zdrojů.">
+  <div class="page-panels">
+    <Faq page />
+  </div>
+</Base>
+
+<style>
+  .page-panels { padding-top: clamp(1rem, 3cqw, 2rem); }
+  .page-panels :global(.sec-head h1) { font-size: clamp(2.1rem, 5cqw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; max-width: 18ch; text-wrap: balance; }
+</style>
