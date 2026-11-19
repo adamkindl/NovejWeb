@@ -44,8 +44,8 @@ const notes = [
         </div>
         {[
           { k: 'Bruttolohn', s: 'hrubá mzda', v: num(e.gross), c: '' },
-          { k: `AHV/IV/EO ${pct(ahvIvEo.value!)}`, s: '', v: `−${num(e.ahvPerMonth)}`, c: 'neg' },
-          { k: `ALV ${pct(alv.value!)}`, s: '', v: `−${num(e.alvPerMonth)}`, c: 'neg' },
+          { k: `AHV/IV/EO ${pct(ahvIvEo.value!)}`, s: 'sociální pojištění (důchod, invalidita)', v: `−${num(e.ahvPerMonth)}`, c: 'neg' },
+          { k: `ALV ${pct(alv.value!)}`, s: 'pojištění v nezaměstnanosti', v: `−${num(e.alvPerMonth)}`, c: 'neg' },
           { k: 'NBU', s: 'úraz mimo práci', v: 'dle smlouvy', c: 'dots' },
           { k: `Quellensteuer ${pct(e.taxPct)}`, s: 'srážková daň', v: `−${num(e.taxPerMonth)}`, c: 'neg' },
           { k: 'Unterkunft / Verpflegung', s: 'ubytování, jídlo', v: 'dle smlouvy', c: 'dots' },
