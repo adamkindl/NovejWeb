@@ -9,6 +9,9 @@ const e = EXAMPLES[0];
 const num = (n: number) => n.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const net = e.gross - e.ahvPerMonth - e.alvPerMonth - e.taxPerMonth;
+// Most ke kalkulačce: výplata na účet minus zdravotní pojištění = „zbyde ti“ z kalkulačky (stejná ukázka).
+const whole = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
+const healthR = Math.round(net) - e.left;
 
 const notes = [
   { t: 'Hrubá mzda', d: 'Částka ze smlouvy. Z ní se počítá všechno ostatní.' },
@@ -34,7 +37,13 @@ const notes = [
         <span class="pin ex-n" aria-hidden="true">1</span>
         <div><strong class="ex-t">{notes[0].t}</strong><span class="ex-d">{notes[0].d}</span></div>
       </div>
-      <p class="slip-hint">Najeď nebo klepni na řádek pásky.</p>
+      <div class="slip-bridge">
+        <p class="sb-title">Co ti z výplaty opravdu zbyde</p>
+        <div class="sb-row"><span>Přijde na účet</span><b>{whole(net)}</b></div>
+        <div class="sb-row"><span>Zdravotní pojištění (platíš sám)</span><b>−{whole(healthR)}</b></div>
+        <div class="sb-row sb-total"><span>Zbyde ti</span><b>{whole(e.left)}</b></div>
+        <p class="sb-note">Stejně jako v kalkulačce nahoře.</p>
+      </div>
     </div>
 
     <div class="slip-fig rv">
@@ -47,9 +56,9 @@ const notes = [
           { k: 'Bruttolohn', s: 'hrubá mzda', v: num(e.gross), c: '' },
           { k: `AHV/IV/EO ${pct(ahvIvEo.value!)}`, s: '', v: `−${num(e.ahvPerMonth)}`, c: 'neg' },
           { k: `ALV ${pct(alv.value!)}`, s: '', v: `−${num(e.alvPerMonth)}`, c: 'neg' },
-          { k: 'NBU', s: 'úraz mimo práci', v: '−  ···', c: 'dots' },
+          { k: 'NBU', s: 'úraz mimo práci', v: 'dle smlouvy', c: 'dots' },
           { k: `Quellensteuer ${pct(e.taxPct)}`, s: 'srážková daň', v: `−${num(e.taxPerMonth)}`, c: 'neg' },
-          { k: 'Unterkunft / Verpflegung', s: 'ubytování, jídlo', v: '−  ···', c: 'dots' },
+          { k: 'Unterkunft / Verpflegung', s: 'ubytování, jídlo', v: 'dle smlouvy', c: 'dots' },
           { k: 'Auszahlung', s: 'výplata na účet', v: num(net), c: '' },
         ].map((r, i) => (
           <button type="button" class:list={['row', { total: i === 6, on: i === 0 }]} data-n={i + 1} data-t={notes[i].t} data-d={notes[i].d} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -60,7 +69,7 @@ const notes = [
         ))}
       </div>
     </div>
-    <p class="slip-note">Ilustrace, ne skutečný doklad. Skutečné pásky vypadají u každého zaměstnavatele jinak. V ukázce chybí NBU a ubytování, jejich výši najdeš ve smlouvě.</p>
+    <p class="slip-note">Ilustrace. Skutečné pásky se liší podle zaměstnavatele.</p>
   </div>
 </section>
 
@@ -76,10 +85,25 @@ const notes = [
       box.querySelector('.ex-t')!.textContent = r.dataset.t ?? '';
       box.querySelector('.ex-d')!.textContent = r.dataset.d ?? '';
     };
+    // Dokud člověk na pásku nesáhne, řádky se samy pomalu proklikávají, ať je vidět, že jsou interaktivní.
+    // Běží jen když je páska na obrazovce; vypnuté při omezení animací.
+    let auto = 0;
+    let idx = 0;
+    const stop = () => { clearInterval(auto); auto = -1; };
+    const start = () => {
+      if (auto !== 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      auto = window.setInterval(() => { idx = (idx + 1) % rows.length; set(rows[idx]); }, 2600);
+    };
+    new IntersectionObserver(([entry]) => {
+      if (auto === -1) return;
+      if (entry.isIntersecting) start();
+      else { clearInterval(auto); auto = 0; }
+    }, { threshold: 0.5 }).observe(sec.querySelector('.paper')!);
     rows.forEach((r) => {
-      r.addEventListener('pointerenter', () => set(r));
-      r.addEventListener('focus', () => set(r));
-      r.addEventListener('click', () => set(r));
+      const pick = () => { stop(); set(r); };
+      r.addEventListener('pointerenter', pick);
+      r.addEventListener('focus', pick);
+      r.addEventListener('click', pick);
     });
   }
 </script>
@@ -109,7 +133,13 @@ const notes = [
   }
   .slip-explain strong { display: block; color: var(--navy); font-size: 1rem; }
   .slip-explain .ex-d { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .15rem; }
-  .slip-hint { margin: .7rem 0 0; font-size: .84rem; color: var(--muted); }
+  .slip-bridge { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 16px; background: var(--navy); color: #fff; }
+  .sb-title { margin: 0 0 .45rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9fb6d1; }
+  .sb-row { display: flex; justify-content: space-between; gap: 1rem; padding: .28rem 0; font-size: .94rem; color: #cfdbe8; }
+  .sb-row b { color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sb-total { margin-top: .2rem; padding-top: .5rem; border-top: 1px solid rgba(255, 255, 255, .2); color: #fff; font-weight: 700; }
+  .sb-total b { font-size: 1.15rem; }
+  .sb-note { margin: .35rem 0 0; font-size: .8rem; color: #9fb6d1; }
 
   .pin {
     display: inline-grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%;
@@ -138,7 +168,7 @@ const notes = [
   .row .k small { display: block; font-family: var(--font-body); font-size: .72rem; color: #6a6f78; margin-top: .05rem; }
   .row .v { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
   .row .neg { color: #8a2d22; }
-  .row .dots { color: #8a8f98; letter-spacing: .1em; }
+  .row .dots { color: #8a8f98; font-size: .8rem; font-weight: 500; }
   .row.total { border-bottom: 0; border-top: 2px solid #2a2f36; margin-top: .2rem; padding-top: .8rem; font-weight: 800; border-radius: 0 0 6px 6px; }
   .row.total .v { font-size: 1.1rem; }
   @media (prefers-reduced-motion: reduce) { .paper { transform: none; } .row, .row .pin { transition: none; } .row.on .pin { transform: none; } }
