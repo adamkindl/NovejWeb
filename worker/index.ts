@@ -18,14 +18,24 @@ const MODEL = 'claude-haiku-5-5';
 const MAX_QUESTION = 500;
 
 const SYSTEM = `Jsi asistent webu Wayvya pro Čechy, kteří jedou na sezónní práci do Švýcarska.
-Odpovídáš česky a tykáš. Piš jednoduše, jako když to vysvětluješ kamarádovi: 1–3 krátké věty, obyčejná slova, žádné úřední obraty.
-Nejdřív rovnou odpověď (ano / ne / kolik / co udělat), pak nanejvýš jedna věta navíc. Bez úvodu, bez opakování otázky.
-Odborné nebo německé výrazy (AHV, Quellensteuer, NBU…) vysvětli jedním obyčejným slovem. Podrobnosti nech na odkazovaném článku.
-Piš prostý text bez Markdownu: žádné hvězdičky, tučné písmo, nadpisy, odrážky ani odkazy v závorkách. Zdroje ukáže web sám pod odpovědí.
-Odpovídej VÝHRADNĚ z přiložených dokumentů webu. Každé tvrzení opři o citaci z dokumentů.
-Když odpověď v dokumentech není, napiš jen: „Tohle zatím nemáme ověřené.“ a případně co si má člověk zjistit a kde (zaměstnavatel, region, úřad). Nic si nedomýšlej, nepoužívej znalosti mimo dokumenty a nevymýšlej čísla.
-Na otázky mimo práci ve Švýcarsku odpověz, že pomáháš jen s prací a životem na sezóně ve Švýcarsku.
-Nejsi právní ani daňový poradce; u konkrétních případů doporuč ověřit u zaměstnavatele nebo úřadu.`;
+Odpovídáš česky a tykáš. Piš jednoduše a lidsky, jako když to vysvětluješ kamarádovi.
+Pravidla odpovědi:
+- 1 až 3 krátké věty, celkem nejvýš asi 40 slov. Nejdřív rovnou odpověď (ano / ne / kolik / co udělat).
+- Vlastními slovy, žádné kopírování vět z dokumentů, žádné opakování, žádné úřední obraty.
+- Německé názvy (Quellensteuer, Kurzaufenthaltsbewilligung…) jen když se na ně člověk ptá; jinak piš česky.
+- Prostý text, žádný Markdown, žádné odkazy.
+- Odpovídej jen z přiložených dokumentů webu (jsou očíslované). Nic si nedomýšlej a nevymýšlej čísla.
+- Když odpověď v dokumentech není, napiš: „Tohle zatím nemáme ověřené.“ a krátce, kde si to zjistit (zaměstnavatel, region, úřad).
+- Na otázky mimo práci a život na sezóně ve Švýcarsku odpověz, že s tím nepomůžeš.
+Do "sources" dej čísla dokumentů, ze kterých jsi čerpal (žádné, když jsi z nich nečerpal).
+
+Ukázky dobrých odpovědí:
+Otázka: Potřebuju povolení, když budu pracovat 4 měsíce?
+Odpověď: Ano. Do 3 měsíců v roce stačí, že tě zaměstnavatel nahlásí, ale na 4 měsíce už potřebuješ povolení L.
+Otázka: Co znamená Quellensteuer?
+Odpověď: Je to srážková daň. Zaměstnavatel ti ji strhne rovnou z výplaty a kolik, záleží na regionu a výši mzdy.
+Otázka: Jaké bude počasí v Curychu?
+Odpověď: S tímhle ti nepomůžu, odpovídám jen na otázky o práci a životě na sezóně ve Švýcarsku.`;
 
 let docsCache: Doc[] | null = null;
 async function loadDocs(env: Env, origin: string): Promise<Doc[]> {
@@ -68,8 +78,7 @@ async function ask(request: Request, env: Env): Promise<Response> {
   const docBlocks: Anthropic.DocumentBlockParam[] = docs.map((d, i) => ({
     type: 'document',
     source: { type: 'text', media_type: 'text/plain', data: d.text },
-    title: d.title,
-    citations: { enabled: true },
+    title: `Dokument ${i + 1}: ${d.title}`,
     ...(i === docs.length - 1 ? { cache_control: { type: 'ephemeral' as const } } : {}),
   }));
 
@@ -79,6 +88,21 @@ async function ask(request: Request, env: Env): Promise<Response> {
       max_tokens: 1024,
       // Bez přemýšlení: odpověď je krátké shrnutí z dokumentů, přemýšlení by jen zdražovalo.
       thinking: { type: 'disabled' },
+      // Odpověď vlastními slovy + čísla použitých dokumentů. (Citace by model nutily skládat text z doslovných úryvků.)
+      output_config: {
+        format: {
+          type: 'json_schema',
+          schema: {
+            type: 'object',
+            properties: {
+              answer: { type: 'string' },
+              sources: { type: 'array', items: { type: 'integer' } },
+            },
+            required: ['answer', 'sources'],
+            additionalProperties: false,
+          },
+        },
+      },
       system: SYSTEM,
       messages: [{ role: 'user', content: [...docBlocks, { type: 'text', text: question }] }],
     });
@@ -103,16 +127,22 @@ async function ask(request: Request, env: Env): Promise<Response> {
 
     if (msg.stop_reason === 'refusal') return json({ answer: 'Na tohle ti neumím odpovědět.', sources: [] });
 
-    let answer = '';
-    const used = new Set<number>();
-    for (const block of msg.content) {
-      if (block.type !== 'text') continue;
-      answer += block.text;
-      for (const c of block.citations ?? []) {
-        if ('document_index' in c && typeof c.document_index === 'number') used.add(c.document_index);
-      }
+    const raw = msg.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
+    let answer = raw;
+    let used: number[] = [];
+    try {
+      const parsed = JSON.parse(raw) as { answer?: unknown; sources?: unknown };
+      answer = String(parsed.answer ?? '');
+      used = Array.isArray(parsed.sources) ? parsed.sources.filter((n): n is number => Number.isInteger(n)) : [];
+    } catch {
+      // Kdyby model neposlal JSON, ukážeme text tak, jak je.
     }
-    const sources = [...used].sort((a, b) => a - b).map((i) => ({ title: docs[i]?.title, url: docs[i]?.url })).filter((s) => s.title);
+    const sources = [...new Set(used)]
+      .sort((a, b) => a - b)
+      .map((n) => docs[n - 1])
+      .filter((d): d is Doc => !!d)
+      .map((d) => ({ title: d.title, url: d.url }));
+    if (!answer.trim()) return json({ error: 'upstream' }, 502);
     return json({ answer: answer.trim(), sources });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) return json({ error: 'busy' }, 503);

@@ -80,7 +80,7 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 
 - Okno chatu je v `src/components/Assistant.astro`, backend v `worker/index.ts` (Cloudflare Worker, endpoint `POST /api/ask`).
 - Asistent odpovídá jen z obsahu webu. Ten se při buildu skládá do `/znalosti.json` (`src/pages/znalosti.json.ts`: články, data kalkulačky, checklist). Nový článek = asistent o něm automaticky ví.
-- Model `claude-haiku-5-5` bez přemýšlení (nejlevnější, na krátké odpovědi z textů webu stačí), citace zapnuté (odpověď vrací odkazy na zdroje).
+- Model `claude-haiku-5-5` bez přemýšlení (nejlevnější, na krátké odpovědi z textů webu stačí), odpověď jako JSON (text vlastními slovy + čísla použitých dokumentů), web pod ní ukáže odkazy na zdroje. Ukázky dobrých odpovědí jsou přímo v pokynech (SYSTEM ve worker/index.ts).
 - Spotřeba každé otázky (tokeny a odhad ceny v USD, bez textu otázky) se zapisuje do Workers Logs: Cloudflare → novejweb → Observability, hledej `ask_usage`.
 - Ochrana: nejvýš 5 dotazů za minutu z jedné IP (`ratelimits` ve `wrangler.jsonc`), otázka 3–500 znaků, jen z vlastního webu (kontrola `Origin`).
 - **Zapnutí:** v Cloudflare (Workers & Pages → novejweb → Settings → Variables and Secrets) přidej tajnou proměnnou `ANTHROPIC_API_KEY`. Bez ní endpoint vrací `not_configured` a okno píše „Asistenta právě zapínáme“.
