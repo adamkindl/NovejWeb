@@ -8,6 +8,18 @@ const ERRORS: Record<string, string> = {
   bad_question: 'Napiš otázku o 3 až 500 znacích.',
 };
 
+/** Pojistka: když model přece jen pošle Markdown, uděláme z něj prostý text. */
+function plain(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // [text](odkaz) → text
+    .replace(/(\*\*|__)(.+?)\1/g, '$2') // **tučně** → tučně
+    .replace(/(^|[^*\w])\*(?!\s)([^*]+?)\*(?!\w)/g, '$1$2') // *kurzíva* → kurzíva
+    .replace(/^#{1,6}\s+/gm, '') // nadpisy
+    .replace(/^\s*[-*•]\s+/gm, '– ') // odrážky
+    .replace(/`([^`]+)`/g, '$1')
+    .trim();
+}
+
 interface Answer { answer?: string; sources?: { title: string; url: string }[]; error?: string }
 
 /** Napojí chat uvnitř `root`: potřebuje .ai-log, .ai-form s inputem .ai-text a volitelně tlačítka .ai-chip. */
@@ -80,7 +92,7 @@ export function mountChat(root: HTMLElement) {
       } else {
         const p = add('bot', '');
         const sources = data.sources ?? [];
-        typeOut(p, data.answer, () => {
+        typeOut(p, plain(data.answer), () => {
           if (sources.length) {
             const src = document.createElement('span');
             src.className = 'ai-src';
