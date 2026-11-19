@@ -6,7 +6,7 @@ const questions = ['Musím mít švýcarské zdravotní pojištění?', 'Co znam
 <div class="cw">
   <div class="cw-panel" id="cw-panel" role="dialog" aria-labelledby="cw-title" hidden>
     <header class="cw-head">
-      <span class="cw-ava" aria-hidden="true">W</span>
+      <img class="cw-ava" src="/logo-mark.svg" alt="" width="36" height="36" />
       <div class="cw-who">
         <strong id="cw-title">Wayvya asistent</strong>
         <span><i class="cw-dot" aria-hidden="true"></i>AI · Beta</span>
@@ -84,7 +84,7 @@ const questions = ['Musím mít švýcarské zdravotní pojištění?', 'Co znam
   @keyframes cw-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
 
   .cw-head { display: flex; align-items: center; gap: .7rem; padding: .8rem .8rem .8rem 1rem; border-bottom: 1px solid #edf0f5; }
-  .cw-ava { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--navy); color: #fff; font-family: "Lexend Variable", var(--font-display); font-weight: 700; font-size: 1.05rem; }
+  .cw-ava { display: block; flex: none; width: 36px; height: 36px; border-radius: 10px; }
   .cw-who { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
   .cw-who strong { font-size: .95rem; color: var(--navy); }
   .cw-who span { display: inline-flex; align-items: center; gap: .35rem; font-size: .76rem; color: var(--muted); }

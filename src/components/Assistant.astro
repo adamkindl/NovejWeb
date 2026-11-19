@@ -17,7 +17,7 @@ const questions = [
     </div>
 
     <div class="ai-chat rv">
-      <div class="ai-bar"><span class="dot"></span><span>Wayvya asistent</span></div>
+      <div class="ai-bar"><img class="ai-ava" src="/logo-mark.svg" alt="" width="28" height="28" /><span>Wayvya asistent</span><span class="dot"></span></div>
       <div class="ai-body ai-log" aria-live="polite">
         <p class="ai-msg bot">Na co se chceš zeptat? Třeba:</p>
         <div class="ai-q">
@@ -60,7 +60,8 @@ const questions = [
     box-shadow: 0 2px 4px rgba(18, 26, 36, .05), 0 30px 60px -36px rgba(18, 26, 36, .45);
   }
   .ai-bar { display: flex; align-items: center; gap: .55rem; padding: .85rem 1.1rem; background: #fff; border-bottom: 1px solid #e6ebf2; font-weight: 700; font-size: .92rem; color: var(--navy); }
-  .ai-bar .dot { width: .6rem; height: .6rem; border-radius: 50%; background: #3bb273; }
+  .ai-bar .dot { width: .5rem; height: .5rem; border-radius: 50%; background: #3bb273; }
+  .ai-ava { display: block; width: 28px; height: 28px; border-radius: 8px; }
   .ai-body { display: flex; flex-direction: column; gap: .55rem; padding: 1.1rem; height: 22rem; overflow-y: auto; overscroll-behavior: contain; }
   .ai-input { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .7rem 1.1rem 1.1rem; }
   .ai-input input { flex: 1; min-width: 0; height: 44px; padding: 0 1rem; border-radius: 99px; border: 1px solid #dfe5ee; background: #fff; font: inherit; font-size: .95rem; color: var(--navy); -webkit-appearance: none; appearance: none; }
