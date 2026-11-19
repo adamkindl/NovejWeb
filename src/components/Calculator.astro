@@ -61,16 +61,17 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   </div>
 
   <div class="result">
+    <!-- Popisek jen u víc měsíců („za 3 měsíce“); u jednoho měsíce je zbytečný. -->
+    <p class="result-label" id="r-label" hidden></p>
     <div class="result-head">
-      <p class="result-label" id="r-label">Zbyde ti za měsíc</p>
+      <!-- Číslo se při změně plynule přepočítá; čtečkám obrazovky jde jen výsledná hodnota níže. -->
+      <p class="result-big" id="r-big" aria-hidden="true" data-initial={demoLeft}>{demoText}</p>
       <fieldset class="cur" aria-label="Měna výsledku">
         <label><input type="radio" name="currency" value="CHF" checked /><span>CHF</span></label>
         <label><input type="radio" name="currency" value="EUR" /><span>EUR</span></label>
         <label><input type="radio" name="currency" value="CZK" /><span>CZK</span></label>
       </fieldset>
     </div>
-    <!-- Číslo se při změně plynule přepočítá; čtečkám obrazovky jde jen výsledná hodnota níže. -->
-    <p class="result-big" id="r-big" aria-hidden="true" data-initial={demoLeft}>{demoText}</p>
     <p class="sr-only" id="r-sr" aria-live="polite"></p>
     <div class="rate" id="rate-wrap" hidden>
       <label for="c-rate">Kurz 1 CHF =</label>
@@ -426,7 +427,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('h-13').hidden = !has13;
     const gross = baseGross !== null && has13 ? (baseGross * 13) / 12 : baseGross;
     const months = Number($<HTMLSelectElement>('c-months').value);
-    $('r-label').textContent = months === 1 ? 'Zbyde ti za měsíc' : `Zbyde ti za ${months} ${months < 5 ? 'měsíce' : 'měsíců'}`;
+    $('r-label').textContent = `Zbyde ti za ${months} ${months < 5 ? 'měsíce' : 'měsíců'}`;
+    $('r-label').hidden = months === 1;
     const manualTax = read('c-tax');
     const nbu = read('c-nbu');
     const health = read('c-health');
@@ -907,10 +909,11 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     background: radial-gradient(120% 90% at 100% 0%, #313d4c 0%, rgba(49, 61, 76, 0) 60%), var(--navy);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 4px rgba(15, 42, 67, .15), 0 18px 30px -14px rgba(15, 42, 67, .65);
   }
-  .result-label { margin: 0; font-size: .85rem; color: #cfdbe8; font-weight: 600; }
+  .result-label { margin: 0 0 .1rem; font-size: .85rem; color: #cfdbe8; font-weight: 600; }
+  .result-label[hidden] { display: none; }
   .result-big {
     margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; word-spacing: .06em;
-    font-size: clamp(1.9rem, 8cqw, 2.5rem); line-height: 1.1; color: #fff;
+    font-size: clamp(1.7rem, 7.4cqw, 2.5rem); line-height: 1.1; color: #fff;
   }
   .result-state { margin: .2rem 0 0; font-size: .9rem; color: #fff; }
   /* Pruh „kam jde hrubá mzda". Barvy dílů jsou ověřené na rozlišitelnost i při poruchách barvocitu. */
@@ -1146,11 +1149,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .notes b { color: var(--navy); }
   .notes a { margin-left: .25rem; }
 
-  .result-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .result-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; }
+  .result-head .result-big { white-space: nowrap; }
   .cur { border: 0; margin: 0; padding: 2px; display: flex; background: rgba(255, 255, 255, .12); border-radius: 99px; flex: none; }
   .cur label { position: relative; }
   .cur input { position: absolute; opacity: 0; inset: 0; }
   .cur span { display: grid; place-items: center; min-width: 46px; min-height: 32px; padding: 0 .65rem; border-radius: 99px; font-size: .8rem; font-weight: 700; color: #cfdbe8; cursor: pointer; transition: background .2s, color .2s; }
+  @media (max-width: 560px) { .cur span { min-width: 38px; min-height: 30px; padding: 0 .45rem; font-size: .75rem; } }
   .cur input:checked + span { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
   .cur input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
   .rate { margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; font-size: .85rem; color: #cfdbe8; }
