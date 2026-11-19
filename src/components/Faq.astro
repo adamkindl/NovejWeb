@@ -1,0 +1,84 @@
+---
+// Časté otázky: krátké odpovědi jen z ověřených dat (DATA-OVERENO.md), u každé odkaz na článek s podrobnostmi.
+// Čísla se berou z konfigurace, ať se nerozejdou s kalkulačkou.
+import { ahvIvEo, alv, PERMIT_FREE_MONTHS } from '../data/calculator';
+
+const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
+const faq = [
+  {
+    q: 'Potřebuju pracovní povolení?',
+    a: `Do ${PERMIT_FREE_MONTHS} měsíců v roce ne, stačí, že tě zaměstnavatel nahlásí nejpozději den před nástupem. Na 3 až 12 měsíců potřebuješ povolení L.`,
+    href: '/clanky/prace-do-3-mesicu-ohlaseni',
+  },
+  {
+    q: 'Musím mít švýcarské zdravotní pojištění?',
+    a: 'Ano, i když jedeš jen na pár měsíců, a to od prvního dne práce. Výjimka je jen s rovnocenným soukromým pojištěním a rozhoduje o ní region.',
+    href: '/clanky/co-se-ti-strhne-ze-mzdy',
+  },
+  {
+    q: 'Kolik mi strhnou z výplaty?',
+    a: `Sociální pojištění ${pct(ahvIvEo.value!)}, pojištění v nezaměstnanosti ${pct(alv.value!)} a srážkovou daň podle regionu a výše mzdy. Přesnou částku ti spočítá kalkulačka nahoře.`,
+    href: '/clanky/co-se-ti-strhne-ze-mzdy',
+  },
+  {
+    q: 'Smí po mně agentura chtít peníze?',
+    a: 'Česká agentura za zprostředkování práce nesmí chtít nic. Švýcarská smí jen zápisné do 45 CHF a provizi do 5 % z první roční mzdy, a to až po podpisu smlouvy.',
+    href: '/clanky/jak-poznat-neduveryhodnou-agenturu',
+  },
+  {
+    q: 'Kdo platí, když se zraním?',
+    a: 'Úraz v práci pojišťuje zaměstnavatel a ze mzdy se ti nestrhává. Úraz mimo práci se ti strhává ze mzdy, pokud pracuješ aspoň 8 hodin týdně.',
+    href: '/clanky/uraz-v-praci-a-mimo-ni',
+  },
+];
+
+// Strukturovaná data pro vyhledávače (Google umí otázky ukázat přímo ve výsledcích).
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<section class="faq alt panel" id="otazky" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Časté otázky</p>
+      <h2 id="faq-title">Nejdůležitější otázky před sezónou</h2>
+    </div>
+    <div class="faq-list">
+      {faq.map((f, i) => (
+        <details class="faq-item rv" open={i === 0}>
+          <summary>{f.q}</summary>
+          <div class="faq-a">
+            <p>{f.a}</p>
+            <a href={f.href}>Víc v článku <span aria-hidden="true">→</span></a>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>
+
+<style>
+  .faq-list { max-width: 46rem; margin: 0 auto; display: grid; gap: .6rem; }
+  .faq-item { background: #fff; border-radius: 16px; border: 1px solid transparent; box-shadow: 0 1px 2px rgba(18, 26, 36, .05); transition: border-color .2s, box-shadow .2s; }
+  .faq-item[open] { border-color: #d5dde8; box-shadow: 0 14px 30px -20px rgba(18, 26, 36, .35); }
+  .faq-item summary {
+    position: relative; list-style: none; cursor: pointer; padding: 1.05rem 3rem 1.05rem 1.25rem;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--navy);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: ''; position: absolute; right: 1.3rem; top: 50%; width: .55rem; height: .55rem; margin-top: -.4rem;
+    border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .25s;
+  }
+  .faq-item[open] summary::after { transform: rotate(-135deg); margin-top: -.1rem; }
+  .faq-item summary:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; border-radius: 16px; }
+  .faq-a { padding: 0 1.25rem 1.1rem; }
+  .faq-a p { margin: 0 0 .5rem; color: var(--muted); line-height: 1.6; max-width: 60ch; }
+  .faq-a a { font-weight: 700; font-size: .92rem; color: var(--navy); text-decoration: none; }
+  .faq-a a:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { .faq-item, .faq-item summary::after { transition: none; } }
+</style>

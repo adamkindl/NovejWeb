@@ -56,6 +56,15 @@ const questions = ['Kolik mi strhnou za ubytování a jídlo?', 'Musím mít šv
     btn.addEventListener('click', () => setOpen(panel.hidden));
     panel.querySelector('.cw-x')!.addEventListener('click', () => setOpen(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+    // Na úvodní stránce je chat i v sekci; dokud je ta na obrazovce, bublina se schová (nejsou dva chaty naráz).
+    const section = document.querySelector('.assistant .ai-chat');
+    if (section && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        const hide = entry.isIntersecting && panel.hidden;
+        btn.classList.toggle('cw-away', hide);
+        btn.tabIndex = hide ? -1 : 0;
+      }, { threshold: 0.25 }).observe(section);
+    }
   }
 </script>
 
@@ -67,6 +76,7 @@ const questions = ['Kolik mi strhnou za ubytování a jídlo?', 'Musím mít šv
     box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 2px 6px rgba(15, 42, 67, .25), 0 14px 30px -10px rgba(15, 42, 67, .6); transition: transform .2s ease, background .2s ease;
   }
   .cw-btn:hover { transform: translateY(-2px); }
+  .cw-btn.cw-away { opacity: 0; transform: scale(.7); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
   .cw-btn:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 3px; }
   .cw-btn svg { grid-area: 1 / 1; transition: opacity .2s ease, transform .25s ease; }
   .cw-btn .i-down { opacity: 0; transform: rotate(-90deg); }
@@ -106,8 +116,9 @@ const questions = ['Kolik mi strhnou za ubytování a jídlo?', 'Musím mít šv
   .cw-fine a { color: inherit; }
 
   @media (max-width: 560px) {
-    .cw-btn { right: 14px; bottom: 14px; width: 52px; height: 52px; }
-    .cw-panel { left: 8px; right: 8px; bottom: 76px; width: auto; height: min(560px, calc(100dvh - 96px)); }
+    .cw-btn { right: 10px; bottom: 10px; width: 46px; height: 46px; }
+    .cw-btn svg { width: 21px; height: 21px; }
+    .cw-panel { left: 8px; right: 8px; bottom: 66px; width: auto; height: min(560px, calc(100dvh - 96px)); }
   }
   @media (prefers-reduced-motion: reduce) { .cw-panel { animation: none; } .cw-btn, .cw-btn svg { transition: none; } }
   @media print { .cw { display: none; } }
