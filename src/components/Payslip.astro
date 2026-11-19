@@ -9,9 +9,6 @@ const e = EXAMPLES[0];
 const num = (n: number) => n.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const net = e.gross - e.ahvPerMonth - e.alvPerMonth - e.taxPerMonth;
-// Most ke kalkulačce: výplata na účet minus zdravotní pojištění = „zbyde ti“ z kalkulačky (stejná ukázka).
-const whole = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
-const healthR = Math.round(net) - e.left;
 
 const notes = [
   { t: 'Hrubá mzda', d: 'Částka ze smlouvy. Z ní se počítá všechno ostatní.' },
@@ -29,7 +26,7 @@ const notes = [
     <div class="slip-copy">
       <p class="eyebrow">Výplatní páska</p>
       <h2 id="slip-title">Takhle se hrubá mzda mění na výplatu</h2>
-      <p class="lead">Poprvé uvidíš švýcarskou výplatní pásku až po prvním měsíci. Tady je ta naše, zjednodušená, s vysvětlením každé řádky.</p>
+      <p class="lead">Poprvé uvidíš švýcarskou výplatní pásku až po prvním měsíci. Tady je ta naše, zjednodušená, s vysvětlením každého řádku.</p>
     </div>
 
     <div class="slip-ex">
@@ -37,7 +34,6 @@ const notes = [
         <span class="pin ex-n" aria-hidden="true">1</span>
         <div><strong class="ex-t">{notes[0].t}</strong><span class="ex-d">{notes[0].d}</span></div>
       </div>
-      <p class="slip-bridge">Na účet ti přijde <b>{whole(net)}</b>. Po zaplacení zdravotního pojištění ({whole(healthR)}) ti zbyde <b>{whole(e.left)}</b>, stejně jako v kalkulačce nahoře.</p>
     </div>
 
     <div class="slip-fig rv">
@@ -127,8 +123,6 @@ const notes = [
   }
   .slip-explain strong { display: block; color: var(--navy); font-size: 1rem; }
   .slip-explain .ex-d { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .15rem; }
-  .slip-bridge { margin: 1rem 0 0; padding-left: .9rem; border-left: 3px solid var(--navy); font-size: .95rem; line-height: 1.55; color: var(--muted); max-width: 46ch; }
-  .slip-bridge b { color: var(--navy); white-space: nowrap; }
 
   .pin {
     display: inline-grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%;
