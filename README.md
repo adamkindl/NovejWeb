@@ -75,3 +75,13 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 ## Mapa regionů
 
 Úvodní stránka má interaktivní mapu (`src/components/RegionMap.astro`). Obrysy jsou v `src/data/switzerlandMap.json`, generuje je `scripts/build-switzerland-map.mjs` z balíčku `swiss-maps` (Interactive Things, BSD-3-Clause, data swisstopo; licence je v `licenses/`), bez jezer. Barva regionu = kolik zbyde při 4 000 CHF na 3 měsíce (srážková daň + zdravotní pojištění 26+), počítá se při buildu stejnou funkcí jako kalkulačka. Ročně při aktualizaci tarifů se přepočítá samo.
+
+## AI asistent
+
+- Okno chatu je v `src/components/Assistant.astro`, backend v `worker/index.ts` (Cloudflare Worker, endpoint `POST /api/ask`).
+- Asistent odpovídá jen z obsahu webu. Ten se při buildu skládá do `/znalosti.json` (`src/pages/znalosti.json.ts`: články, data kalkulačky, checklist). Nový článek = asistent o něm automaticky ví.
+- Model `claude-opus-5-5`, effort `low`, citace zapnuté (odpověď vrací odkazy na zdroje), při odmítnutí odpovědi automatický záložní model (`fallbacks: "default"`).
+- Ochrana: nejvýš 5 dotazů za minutu z jedné IP (`ratelimits` ve `wrangler.jsonc`), otázka 3–500 znaků, jen z vlastního webu (kontrola `Origin`).
+- **Zapnutí:** v Cloudflare (Workers & Pages → novejweb → Settings → Variables and Secrets) přidej tajnou proměnnou `ANTHROPIC_API_KEY`. Bez ní endpoint vrací `not_configured` a okno píše „Asistenta právě zapínáme“.
+- V Anthropic Console nastav měsíční limit útraty.
+- Místní test bez klíče: do `.dev.vars` dej `ANTHROPIC_API_KEY=test` a `ANTHROPIC_BASE_URL` na vlastní mock server, pak `npm run build && npx wrangler dev`.
