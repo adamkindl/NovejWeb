@@ -44,7 +44,7 @@ import Base from '../layouts/Base.astro';
         <p>Když si v kalkulačce vybereš EUR nebo CZK, tvůj prohlížeč si stáhne aktuální směnný kurz ze služby Frankfurter (api.frankfurter.dev, referenční kurzy Evropské centrální banky). Službě se tím ukáže tvoje IP adresa, žádné údaje z kalkulačky jí neposíláme.</p>
 
         <h2>AI asistent</h2>
-        <p>Otázku, kterou napíšeš asistentovi, pošleme ke zpracování společnosti <strong>Anthropic</strong> (Anthropic PBC, USA), která provozuje model Claude. Anthropic je náš zpracovatel a otázku zpracovává podle svých podmínek pro API. My otázky ani odpovědi neukládáme. Kvůli ochraně proti zneužití dočasně pracujeme s tvou IP adresou (omezení počtu dotazů).</p>
+        <p>Otázku, kterou napíšeš asistentovi, pošleme ke zpracování společnosti <strong>Anthropic</strong> (Anthropic PBC, USA), která provozuje model Claude. Anthropic je náš zpracovatel a otázku zpracovává podle svých podmínek pro API. My otázky ani odpovědi neukládáme. Kvůli ochraně proti zneužití počítáme, kolik otázek denně položíš. Ukládáme k tomu jen otisk (hash) tvé IP adresy, ne adresu samotnou, a počet otázek za aktuální den; další den se počítá od nuly.</p>
         <p>Do otázek prosím nepiš jméno, e-mail ani jiné osobní údaje.</p>
 
         <h2>Cookies a měření</h2>

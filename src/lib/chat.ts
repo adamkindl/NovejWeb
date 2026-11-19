@@ -4,6 +4,7 @@
 const ERRORS: Record<string, string> = {
   not_configured: 'Asistenta právě zapínáme. Zkus to prosím za pár dní.',
   rate_limited: 'Moc otázek naráz. Zkus to znovu za minutu.',
+  daily_limit: 'Na dnešek jsi vyčerpal limit otázek. Zkus to zase zítra, nebo mrkni do článků.',
   busy: 'Asistent je teď přetížený. Zkus to za chvíli.',
   bad_question: 'Napiš otázku o 3 až 500 znacích.',
 };

@@ -2,6 +2,7 @@
 // Asistent odpovídá jen z obsahu webu (/znalosti.json) a vrací odkazy na zdroje (citace).
 // Klíč ANTHROPIC_API_KEY je tajná proměnná v Cloudflare, nikdy v kódu.
 import Anthropic from '@anthropic-ai/sdk';
+import { DurableObject } from 'cloudflare:workers';
 
 interface Env {
   ASSETS: Fetcher;
@@ -9,6 +10,9 @@ interface Env {
   /** Jen pro místní testy (mock serveru). V produkci nenastavovat. */
   ANTHROPIC_BASE_URL?: string;
   ASK_LIMITER?: RateLimit;
+  ASK_QUOTA?: DurableObjectNamespace<AskQuota>;
+  /** Volitelně přepíše denní limit otázek (výchozí DAILY_LIMIT). */
+  ASK_DAILY_LIMIT?: string;
 }
 
 interface Doc { title: string; url: string; text: string }
@@ -16,6 +20,28 @@ interface Doc { title: string; url: string; text: string }
 // Haiku stačí na krátké odpovědi z textů webu a je asi 50× levnější než Opus.
 const MODEL = 'claude-haiku-5-5';
 const MAX_QUESTION = 500;
+/** Kolik otázek denně smí položit jeden člověk (podle IP adresy). */
+const DAILY_LIMIT = 20;
+
+/**
+ * Denní počítadlo otázek pro jednoho člověka. Každá IP adresa (jen jako otisk SHA-256) má svou instanci.
+ * Ukládá jen dnešní datum a počet; další den se počítá od nuly.
+ */
+export class AskQuota extends DurableObject {
+  async hit(limit: number): Promise<{ ok: boolean; left: number }> {
+    const today = new Date().toISOString().slice(0, 10);
+    const saved = (await this.ctx.storage.get<{ day: string; count: number }>('q')) ?? { day: today, count: 0 };
+    const count = saved.day === today ? saved.count : 0;
+    if (count >= limit) return { ok: false, left: 0 };
+    await this.ctx.storage.put('q', { day: today, count: count + 1 });
+    return { ok: true, left: limit - count - 1 };
+  }
+}
+
+async function ipKey(ip: string): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`wayvya:${ip}`));
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 const SYSTEM = `Jsi asistent webu Wayvya pro Čechy, kteří jedou na sezónní práci do Švýcarska.
 Odpovídáš česky a tykáš. Piš jednoduše a lidsky, jako když to vysvětluješ kamarádovi.
@@ -76,6 +102,16 @@ async function ask(request: Request, env: Env): Promise<Response> {
     return json({ error: 'bad_request' }, 400);
   }
   if (question.length < 3 || question.length > MAX_QUESTION) return json({ error: 'bad_question' }, 400);
+
+  // Denní limit na člověka. Počítá se až platná otázka, těsně před voláním modelu.
+  let left: number | undefined;
+  if (env.ASK_QUOTA) {
+    const stub = env.ASK_QUOTA.get(env.ASK_QUOTA.idFromName(await ipKey(ip)));
+    const limit = Number(env.ASK_DAILY_LIMIT) || DAILY_LIMIT;
+    const q = await stub.hit(limit);
+    if (!q.ok) return json({ error: 'daily_limit', limit }, 429);
+    left = q.left;
+  }
 
   const docs = await loadDocs(env, self);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined, maxRetries: 1, timeout: 60_000 });
@@ -156,7 +192,7 @@ async function ask(request: Request, env: Env): Promise<Response> {
     // Pojistka: nejvýš 2 věty, i kdyby model napsal víc.
     answer = answer.trim().split(/(?<=[.!?…])\s+/).slice(0, 2).join(' ');
     if (!answer.trim()) return json({ error: 'upstream' }, 502);
-    return json({ answer: answer.trim(), sources, followups });
+    return json({ answer: answer.trim(), sources, followups, left });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) return json({ error: 'busy' }, 503);
     if (err instanceof Anthropic.APIError) {
