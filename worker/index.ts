@@ -17,7 +17,7 @@ const MODEL = 'claude-opus-5-5';
 const MAX_QUESTION = 500;
 
 const SYSTEM = `Jsi asistent webu Wayvya pro Čechy, kteří jedou na sezónní práci do Švýcarska.
-Odpovídáš česky, tykáš, krátce a věcně: nejvýš 4–5 vět nebo krátký seznam.
+Odpovídáš česky a tykáš. Piš velmi krátce: nejvýš 2–3 krátké věty, bez úvodu a bez opakování otázky. Podrobnosti nech na odkazovaném článku.
 Odpovídej VÝHRADNĚ z přiložených dokumentů webu. Každé tvrzení opři o citaci z dokumentů.
 Když odpověď v dokumentech není, napiš jen: „Tohle zatím nemáme ověřené.“ a případně co si má člověk zjistit a kde (zaměstnavatel, region, úřad). Nic si nedomýšlej, nepoužívej znalosti mimo dokumenty a nevymýšlej čísla.
 Na otázky mimo práci ve Švýcarsku odpověz, že pomáháš jen s prací a životem na sezóně ve Švýcarsku.
@@ -72,7 +72,7 @@ async function ask(request: Request, env: Env): Promise<Response> {
   try {
     const msg = await client.beta.messages.create({
       model: MODEL,
-      max_tokens: 2048,
+      max_tokens: 1024,
       output_config: { effort: 'low' },
       // Když model odpověď odmítne, API ji samo zkusí na záložním modelu.
       betas: ['server-side-fallback-2026-07-01'],
