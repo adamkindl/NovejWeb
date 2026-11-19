@@ -404,3 +404,16 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 .sec-head { text-align: center; max-width: 48rem; margin: 0 auto clamp(2.5rem, 5cqw, 4rem); }
 .sec-head h2 { font-size: clamp(2.1rem, 5cqw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; max-width: 18ch; text-wrap: balance; }
 .sec-head .lead { margin: 1.1rem auto 0; max-width: 46ch; text-wrap: pretty; }
+
+/* Zprávy chatu s AI asistentem (sekce na úvodní stránce i plovoucí okno). Vytváří je skript, proto globálně. */
+.ai-msg { margin: 0; max-width: 88%; padding: .65rem .9rem; font-size: .92rem; line-height: 1.5; white-space: pre-line; }
+.ai-msg.bot { align-self: flex-start; border-radius: 16px 16px 16px 4px; background: #fff; color: var(--navy); box-shadow: 0 1px 2px rgba(18, 26, 36, .06); }
+.ai-msg.me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--navy); color: #fff; }
+.ai-msg.wait { color: var(--muted); font-style: italic; }
+.ai-msg.err { color: #8a2d22; }
+.ai-src { display: block; margin-top: .5rem; font-size: .8rem; color: var(--muted); }
+.ai-src a { color: var(--navy); font-weight: 600; }
+.ai-q { display: grid; gap: .5rem; justify-items: end; }
+.ai-chip { max-width: 88%; padding: .6rem .9rem; border: 0; border-radius: 16px 16px 4px 16px; background: #dfe6ef; color: var(--navy); font: inherit; font-size: .88rem; line-height: 1.4; text-align: left; cursor: pointer; transition: background .2s, color .2s; }
+.ai-chip:hover { background: var(--navy); color: #fff; }
+.ai-chip:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }

@@ -153,8 +153,10 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       raf = requestAnimationFrame(step);
     };
 
+    // Ve plovoucím chatu se scrolluje jeho obsah, ne stránka.
+    const inChat = (e: Event) => !!(e.target as Element | null)?.closest?.('.cw-panel');
     window.addEventListener('wheel', (e) => {
-      if (reduce.matches) return;
+      if (reduce.matches || inChat(e)) return;
       if (locked) e.preventDefault();
       else if (atTop() && goal === 0 && e.deltaY > 0) { if (busy()) animateTo(1, false); else { e.preventDefault(); animateTo(1, true); } }
       else if (atTop() && goal === 1 && e.deltaY < 0 && !more?.open) animateTo(0, true);
@@ -163,7 +165,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     let touchY = 0;
     window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
     window.addEventListener('touchmove', (e) => {
-      if (reduce.matches) return;
+      if (reduce.matches || inChat(e)) return;
       const moved = touchY - e.touches[0].clientY; // kladné = tah prstem nahoru = scroll dolů
       if (locked) { if (e.cancelable) e.preventDefault(); }
       else if (atTop() && goal === 0 && moved > 8) { if (busy()) animateTo(1, false); else { if (e.cancelable) e.preventDefault(); animateTo(1, true); } }

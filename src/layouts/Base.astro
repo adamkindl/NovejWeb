@@ -20,6 +20,7 @@ const {
   heroFx = false,
 } = Astro.props;
 const year = new Date().getFullYear();
+import ChatWidget from '../components/ChatWidget.astro';
 ---
 
 <!doctype html>
@@ -101,5 +102,6 @@ const year = new Date().getFullYear();
         });
       })();
     </script>
+    <ChatWidget />
   </body>
 </html>
