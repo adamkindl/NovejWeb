@@ -18,7 +18,7 @@ export interface ConfigItem {
   label: string;
   /** Hodnota v jednotce `unit`. `null` = zatím neověřeno, nepočítat. */
   value: number | null;
-  unit: '%' | 'CHF/rok' | 'CHF/měsíc' | 'Kč/měsíc';
+  unit: '%' | 'CHF/rok' | 'CHF/měsíc';
   verified: boolean;
   /** Datum ověření (ISO), `null` u neověřených položek. */
   verifiedOn: string | null;
@@ -184,20 +184,8 @@ export const bvg: ConfigItem = {
 /** Do kolika měsíců smlouvy se BVG nestrhává (BVV 2, čl. 1j odst. 1 písm. b). */
 export const BVG_FREE_MONTHS = 3;
 
-/** Průměrná hrubá měsíční mzda v Česku (ČSÚ, předběžné údaje). Jen pro srovnání ve výsledku kalkulačky. */
-export const czAverageWage: ConfigItem = {
-  id: 'cz-average-wage',
-  label: 'Průměrná hrubá mzda v Česku (2. čtvrtletí 2026)',
-  value: 51966,
-  unit: 'Kč/měsíc',
-  verified: true,
-  verifiedOn: '2026-11-18',
-  sources: [{ label: 'ČSÚ – Průměrné mzdy 2. čtvrtletí 2026', url: 'https://csu.gov.cz/rychle-informace/prumerne-mzdy-2-ctvrtleti-2026' }],
-  note: 'Předběžný údaj ČSÚ ze 3. 9. 2026, hrubá mzda. Kalkulačka s ní srovnává, kolik ti ve Švýcarsku zbyde za měsíc.',
-};
-
 /** Položky, které se zobrazují v sekci „Odkud čísla bereme". */
-export const verifiedItems: ConfigItem[] = [ahvIvEo, alv, alvCeiling, czAverageWage];
+export const verifiedItems: ConfigItem[] = [ahvIvEo, alv, alvCeiling];
 export const unverifiedItems: ConfigItem[] = [nbu, bvg];
 
 // ---------- Pravidla pro povolení (ověřeno, bez čísel do výpočtu) ----------
