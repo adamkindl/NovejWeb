@@ -10,6 +10,18 @@ const num = (n: number) => n.toLocaleString('cs-CZ', { minimumFractionDigits: 2,
 const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const net = e.gross - e.ahvPerMonth - e.alvPerMonth - e.taxPerMonth;
 
+// Průběžný zůstatek po každém řádku pásky (NBU a ubytování jsou „dle smlouvy“, zůstatek nemění).
+const bal = [
+  e.gross,
+  e.gross - e.ahvPerMonth,
+  e.gross - e.ahvPerMonth - e.alvPerMonth,
+  e.gross - e.ahvPerMonth - e.alvPerMonth,
+  net,
+  net,
+  net,
+];
+const cut = [0, e.ahvPerMonth, e.alvPerMonth, 0, e.taxPerMonth, 0, 0];
+
 const notes = [
   { t: 'Hrubá mzda', d: 'Mzda ze smlouvy před srážkami.' },
   { t: `AHV/IV/EO, ${pct(ahvIvEo.value!)}`, d: 'Sociální pojištění, z celé mzdy.' },
@@ -34,6 +46,14 @@ const notes = [
         <span class="pin ex-n" aria-hidden="true">1</span>
         <div><strong class="ex-t">{notes[0].t}</strong><span class="ex-d">{notes[0].d}</span></div>
       </div>
+      <div class="run" data-gross={e.gross} aria-hidden="true">
+        <div class="run-top">
+          <span>Z výplaty zbývá</span>
+          <em class="run-cut"></em>
+        </div>
+        <b class="run-val">{num(e.gross)} CHF</b>
+        <div class="run-bar"><i class="run-fill"></i><i class="run-gone"></i></div>
+      </div>
     </div>
 
     <div class="slip-fig rv">
@@ -51,7 +71,7 @@ const notes = [
           { k: 'Unterkunft / Verpflegung', s: 'ubytování, jídlo', v: 'dle smlouvy', c: 'dots' },
           { k: 'Auszahlung', s: 'výplata na účet', v: num(net), c: '' },
         ].map((r, i) => (
-          <button type="button" class:list={['row', { total: i === 6, on: i === 0 }]} data-n={i + 1} data-t={notes[i].t} data-d={notes[i].d} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <button type="button" class:list={['row', { total: i === 6, on: i === 0 }]} data-n={i + 1} data-t={notes[i].t} data-d={notes[i].d} data-bal={bal[i]} data-cut={cut[i]} aria-pressed={i === 0 ? 'true' : 'false'}>
             <span class="pin" aria-hidden="true">{i + 1}</span>
             <span class="k">{r.k}{r.s && <small>{r.s}</small>}</span>
             <span class:list={['v', r.c]}>{r.v}</span>
@@ -69,11 +89,43 @@ const notes = [
   const box = sec?.querySelector<HTMLElement>('.slip-explain');
   if (sec && box) {
     const rows = sec.querySelectorAll<HTMLButtonElement>('.row');
+    // Živý zůstatek: částka se plynule odečítá a pruh se zkracuje podle řádku pásky.
+    const run = sec.querySelector<HTMLElement>('.run')!;
+    const grossV = Number(run.dataset.gross);
+    const fmt = new Intl.NumberFormat('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const valEl = run.querySelector<HTMLElement>('.run-val')!;
+    const cutEl = run.querySelector<HTMLElement>('.run-cut')!;
+    const fill = run.querySelector<HTMLElement>('.run-fill')!;
+    const gone = run.querySelector<HTMLElement>('.run-gone')!;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let shownBal = grossV;
+    let runFrame = 0;
+    const runTo = (target: number, cutV: number) => {
+      cutEl.textContent = cutV > 0 ? `−${fmt.format(cutV)}` : '';
+      cutEl.classList.remove('pop');
+      if (cutV > 0) { void cutEl.offsetWidth; cutEl.classList.add('pop'); }
+      // Pruh: tmavá část = zůstatek, červená = co se právě strhlo, zbytek už je pryč.
+      fill.style.width = `${(target / grossV) * 100}%`;
+      gone.style.left = `${(target / grossV) * 100}%`;
+      gone.style.width = `${(cutV / grossV) * 100}%`;
+      cancelAnimationFrame(runFrame);
+      const from = shownBal;
+      if (still.matches || from === target) { shownBal = target; valEl.textContent = `${fmt.format(target)} CHF`; return; }
+      const start = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - start) / 600);
+        shownBal = from + (target - from) * (1 - Math.pow(1 - k, 3));
+        valEl.textContent = `${fmt.format(shownBal)} CHF`;
+        if (k < 1) runFrame = requestAnimationFrame(step);
+      };
+      runFrame = requestAnimationFrame(step);
+    };
     const set = (r: HTMLButtonElement) => {
       rows.forEach((x) => { x.classList.toggle('on', x === r); x.setAttribute('aria-pressed', String(x === r)); });
       box.querySelector('.ex-n')!.textContent = r.dataset.n ?? '';
       box.querySelector('.ex-t')!.textContent = r.dataset.t ?? '';
       box.querySelector('.ex-d')!.textContent = r.dataset.d ?? '';
+      runTo(Number(r.dataset.bal), Number(r.dataset.cut));
     };
     // Dokud člověk na pásku nesáhne, řádky se samy pomalu proklikávají, ať je vidět, že jsou interaktivní.
     // Běží jen když je páska na obrazovce; vypnuté při omezení animací.
@@ -123,6 +175,20 @@ const notes = [
   }
   .slip-explain strong { display: block; color: var(--navy); font-size: 1rem; }
   .slip-explain .ex-d { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .15rem; }
+
+  .run { margin-top: 1rem; padding: 1.1rem 1.2rem 1.2rem; border-radius: 18px; color: #fff;
+    background: radial-gradient(120% 80% at 0% 0%, #2a3848 0%, rgba(42, 56, 72, 0) 60%), var(--navy);
+    box-shadow: 0 2px 4px rgba(15, 42, 67, .15), 0 18px 30px -16px rgba(15, 42, 67, .6); }
+  .run-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: .85rem; font-weight: 600; color: #cfdbe8; }
+  .run-cut { font-style: normal; font-weight: 700; color: #ff9b8f; font-variant-numeric: tabular-nums; }
+  .run-cut.pop { animation: run-pop .6s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes run-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .run-val { display: block; margin-top: .15rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 4.4cqw, 2.2rem); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .run-bar { position: relative; height: 8px; margin-top: .8rem; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+  .run-fill, .run-gone { position: absolute; top: 0; bottom: 0; transition: width .6s cubic-bezier(.2, .7, .2, 1), left .6s cubic-bezier(.2, .7, .2, 1); }
+  .run-fill { left: 0; width: 100%; background: #fff; border-radius: 99px; }
+  .run-gone { width: 0; background: #ff6b5c; }
+  @media (prefers-reduced-motion: reduce) { .run-fill, .run-gone { transition: none; } .run-cut.pop { animation: none; } }
 
   .pin {
     display: inline-grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%;
