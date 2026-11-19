@@ -21,7 +21,7 @@ interface Doc { title: string; url: string; text: string }
 const MODEL = 'claude-haiku-5-5';
 const MAX_QUESTION = 500;
 /** Kolik otázek denně smí položit jeden člověk (podle IP adresy). */
-const DAILY_LIMIT = 20;
+const DAILY_LIMIT = 10;
 
 /**
  * Denní počítadlo otázek pro jednoho člověka. Každá IP adresa (jen jako otisk SHA-256) má svou instanci.
