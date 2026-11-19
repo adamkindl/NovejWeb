@@ -18,6 +18,38 @@ export function mountChat(root: HTMLElement) {
   if (!log || !form || !input) return;
   const send = form.querySelector('button') as HTMLButtonElement;
 
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /** Bublina „píše…“ se třemi tečkami, dokud nepřijde odpověď. */
+  const typing = () => {
+    const p = document.createElement('p');
+    p.className = 'ai-msg bot typing';
+    p.setAttribute('aria-label', 'Asistent píše');
+    for (let i = 0; i < 3; i++) p.append(document.createElement('i'));
+    log.append(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  };
+
+  /** Vypíše odpověď plynule slovo po slově (celkem nejvýš ~1,5 s), pak ukáže zdroje. */
+  const typeOut = (p: HTMLElement, text: string, done: () => void) => {
+    if (still.matches) { p.textContent = text; done(); return; }
+    const words = text.split(/(\s+)/);
+    const step = Math.max(12, Math.min(40, 1500 / Math.max(1, words.length / 2)));
+    const span = document.createElement('span');
+    p.append(span);
+    let i = 0;
+    const tick = () => {
+      span.textContent += (words[i] ?? '') + (words[i + 1] ?? '');
+      i += 2;
+      const nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+      if (nearBottom) log.scrollTop = log.scrollHeight;
+      if (i < words.length) window.setTimeout(tick, step);
+      else done();
+    };
+    tick();
+  };
+
   const add = (cls: string, text: string) => {
     const p = document.createElement('p');
     p.className = `ai-msg ${cls}`;
@@ -34,7 +66,7 @@ export function mountChat(root: HTMLElement) {
     add('me', question);
     input.value = '';
     send.disabled = true;
-    const wait = add('bot wait', 'Hledám v ověřených zdrojích…');
+    const wait = typing();
     try {
       const res = await fetch('/api/ask', {
         method: 'POST',
@@ -46,21 +78,26 @@ export function mountChat(root: HTMLElement) {
       if (!res.ok || !data.answer) {
         add('bot err', ERRORS[data.error ?? ''] ?? 'Něco se pokazilo. Zkus to prosím znovu.');
       } else {
-        const p = add('bot', data.answer);
+        const p = add('bot', '');
         const sources = data.sources ?? [];
-        if (sources.length) {
-          const src = document.createElement('span');
-          src.className = 'ai-src';
-          src.append('Zdroje: ');
-          sources.forEach((s, i) => {
-            const a = document.createElement('a');
-            a.href = s.url;
-            a.textContent = s.title;
-            src.append(a);
-            if (i < sources.length - 1) src.append(', ');
-          });
-          p.append(src);
-        }
+        typeOut(p, data.answer, () => {
+          if (sources.length) {
+            const src = document.createElement('span');
+            src.className = 'ai-src';
+            src.append('Zdroje: ');
+            sources.forEach((s, i) => {
+              const a = document.createElement('a');
+              a.href = s.url;
+              a.textContent = s.title;
+              src.append(a);
+              if (i < sources.length - 1) src.append(', ');
+            });
+            p.append(src);
+            log.scrollTop = log.scrollHeight;
+          }
+          send.disabled = false;
+        });
+        return;
       }
     } catch {
       wait.remove();
