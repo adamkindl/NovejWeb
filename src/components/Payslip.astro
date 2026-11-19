@@ -37,13 +37,7 @@ const notes = [
         <span class="pin ex-n" aria-hidden="true">1</span>
         <div><strong class="ex-t">{notes[0].t}</strong><span class="ex-d">{notes[0].d}</span></div>
       </div>
-      <div class="slip-bridge">
-        <p class="sb-title">Co ti z výplaty opravdu zbyde</p>
-        <div class="sb-row"><span>Přijde na účet</span><b>{whole(net)}</b></div>
-        <div class="sb-row"><span>Zdravotní pojištění (platíš sám)</span><b>−{whole(healthR)}</b></div>
-        <div class="sb-row sb-total"><span>Zbyde ti</span><b>{whole(e.left)}</b></div>
-        <p class="sb-note">Stejně jako v kalkulačce nahoře.</p>
-      </div>
+      <p class="slip-bridge">Na účet ti přijde <b>{whole(net)}</b>. Po zaplacení zdravotního pojištění ({whole(healthR)}) ti zbyde <b>{whole(e.left)}</b>, stejně jako v kalkulačce nahoře.</p>
     </div>
 
     <div class="slip-fig rv">
@@ -133,13 +127,8 @@ const notes = [
   }
   .slip-explain strong { display: block; color: var(--navy); font-size: 1rem; }
   .slip-explain .ex-d { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .15rem; }
-  .slip-bridge { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 16px; background: var(--navy); color: #fff; }
-  .sb-title { margin: 0 0 .45rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9fb6d1; }
-  .sb-row { display: flex; justify-content: space-between; gap: 1rem; padding: .28rem 0; font-size: .94rem; color: #cfdbe8; }
-  .sb-row b { color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .sb-total { margin-top: .2rem; padding-top: .5rem; border-top: 1px solid rgba(255, 255, 255, .2); color: #fff; font-weight: 700; }
-  .sb-total b { font-size: 1.15rem; }
-  .sb-note { margin: .35rem 0 0; font-size: .8rem; color: #9fb6d1; }
+  .slip-bridge { margin: 1rem 0 0; padding-left: .9rem; border-left: 3px solid var(--navy); font-size: .95rem; line-height: 1.55; color: var(--muted); max-width: 46ch; }
+  .slip-bridge b { color: var(--navy); white-space: nowrap; }
 
   .pin {
     display: inline-grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%;
