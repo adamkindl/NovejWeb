@@ -394,8 +394,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-split').hidden = false;
   }
 
+  const demoCaptionText = $('r-state').textContent ?? '';
+
   function update() {
-    if (demoMode) return;
     // Zdravotní pojištění má tři režimy: „avg“ = průměrná prémie regionu (výchozí, protože je povinné
     // i při práci do 3 měsíců), „own“ = vlastní částka, „none“ = nepočítat.
     const hmode = (form.elements.namedItem('hmode') as RadioNodeList).value as 'avg' | 'own' | 'none';
@@ -451,6 +452,16 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const rateMissing = converting && (rate === null || rate <= 0);
     displayCode = converting && !rateMissing ? currency : 'CHF';
     factor = converting && !rateMissing ? (rate as number) : 1;
+
+    // Ukázka v prázdné kalkulačce: jen přepočet do zvolené měny, jinak nic nepočítáme.
+    if (demoMode) {
+      animateBig(Number(big.dataset.initial ?? 0));
+      $('r-state').textContent = rateMissing
+        ? (rates === undefined ? 'Načítám kurz…' : `Zadej kurz CHF → ${currency}.`)
+        : demoCaptionText;
+      $('r-state').hidden = false;
+      return;
+    }
 
 
     // Srážková daň: vlastní sazba má přednost, jinak tarif A0 vybraného kantonu.
@@ -782,12 +793,17 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     }
   });
 
-  const endDemo = () => { demoMode = false; };
+  // Přepnutí měny nebo úprava kurzu ukázku neukončí, jen ji přepočte.
+  const endDemo = (e: Event) => {
+    const el = e.target as HTMLInputElement;
+    if (el.name === 'currency' || el.id === 'c-rate') return;
+    demoMode = false;
+  };
   form.addEventListener('input', endDemo, true);
   form.addEventListener('change', endDemo, true);
   // Tlačítka (např. přidání vlastního nákladu) ukázku ukončí taky; rozbalení sekcí ne.
   form.addEventListener('click', (e) => {
-    if (demoMode && (e.target as HTMLElement).closest('button')) { endDemo(); update(); }
+    if (demoMode && (e.target as HTMLElement).closest('button')) { demoMode = false; update(); }
   }, true);
 
   form.addEventListener('input', update);
