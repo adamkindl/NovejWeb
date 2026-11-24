@@ -17,6 +17,8 @@ const articles = defineCollection({
      *              článek se zobrazí s upozorněním.
      */
     status: z.enum(['verified', 'review']).default('verified'),
+    /** 2–3 věty „ve zkratce“ nahoře v článku. Jen ověřená tvrzení z textu článku. */
+    tldr: z.array(z.string()).optional(),
     sources: z.array(z.object({ label: z.string(), url: z.string().url() })),
   }),
 });

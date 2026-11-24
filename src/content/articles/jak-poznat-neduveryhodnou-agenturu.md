@@ -3,6 +3,10 @@ title: Jak poznat nedůvěryhodnou agenturu
 description: Čtyři varovné signály, které se dají opřít o zákon, a pár kontrol, které zvládneš sám před odjezdem.
 order: 0
 verifiedOn: "2026-11-11"
+tldr:
+  - "Česká agentura za zprostředkování práce nesmí chtít nic."
+  - "Švýcarská nejvýš 45 CHF zápisné a 5 % z první roční mzdy, a to až po podpisu smlouvy."
+  - "Agenturu si před odjezdem najdi v seznamu SECO nebo MPSV."
 sources:
   - label: Zákon č. 435/2004 Sb., o zaměstnanosti – § 14, § 58 a § 60 (znění účinné od 1. 7. 2026)
     url: https://www.zakonyprolidi.cz/cs/2004-435
@@ -53,9 +57,7 @@ Když pracuješ do 3 měsíců, musí tě zaměstnavatel nahlásit nejpozději d
 
 ## Co si zkontroluj sám
 
-Tohle nejsou paragrafy, jen zdravý rozum:
-
 - Znáš před odjezdem přesný název a adresu zaměstnavatele?
 - Máš písemnou smlouvu? Je v ní hrubá mzda, pracovní doba a srážky za ubytování a stravu?
 - Neposílej peníze předem ani originály dokladů.
-- [Spočítej si](/#kalkulacka), kolik ti po srážkách a nákladech zbyde.
+- [Spočítej si](/), kolik ti po srážkách a nákladech zbyde.

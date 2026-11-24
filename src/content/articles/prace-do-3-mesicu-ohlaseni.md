@@ -3,6 +3,10 @@ title: Potřebuješ pracovní povolení?
 description: Kdy jako občan EU nepotřebuješ pracovní povolení, co musí udělat zaměstnavatel a kdy už potřebuješ povolení L.
 order: 2
 verifiedOn: "2026-11-11"
+tldr:
+  - "Do 3 měsíců v roce povolení nepotřebuješ."
+  - "Zaměstnavatel tě musí nahlásit nejpozději den před nástupem."
+  - "Na déle než 3 měsíce potřebuješ povolení L."
 sources:
   - label: ch.ch – práce cizinců ve Švýcarsku
     url: https://www.ch.ch/de/arbeit/als-auslander-in-der-schweiz-arbeiten/

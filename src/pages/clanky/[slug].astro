@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { articleFigs } from '../../data/articleFigs';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -9,40 +10,141 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
-const { title, description, verifiedOn, status, sources } = article.data;
+const { title, description, verifiedOn, status, sources, tldr } = article.data;
 const verifiedDate = new Date(verifiedOn).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+const minutes = Math.max(1, Math.round((article.body ?? '').split(/\s+/).length / 200));
+const fig = articleFigs[article.id];
+const others = (await getCollection('articles')).filter((a) => a.id !== article.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---
 
 <Base title={`${title} – Wayvya`} description={description}>
-  <article class="page">
-    <div class="wrap">
-      <p class="eyebrow"><a href="/clanky">Články</a></p>
+  <header class="a-hero panel">
+    <div class="wrap a-narrow">
+      <a class="a-back" href="/clanky">← Články</a>
       <h1>{title}</h1>
-      <p class="lead">{description}</p>
-      <p class="meta">
-        {status === 'verified' ? `Ověřeno k ${verifiedDate}` : `Pracovní verze k ${verifiedDate}`}
-      </p>
-
-      {status === 'review' && (
-        <p class="notice">
-          <strong>Pracovní verze.</strong> Právní body v tomhle článku ještě kontrolujeme proti plnému znění zákonů.
-          Než se podle nich rozhodneš, ověř si je ve zdrojích dole.
-        </p>
+      {fig && (
+        <p class="a-fig"><b>{fig.fig}</b><span>{fig.figNote}</span></p>
       )}
-
-      <div class="prose">
-        <Content />
-      </div>
-
-      <aside class="article-sources" aria-labelledby="sources-title">
-        <h2 id="sources-title">Zdroje</h2>
-        <ul>
-          {sources.map((s) => (
-            <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>
-          ))}
-        </ul>
-        <p>Informace jsou orientační, nejde o právní ani daňové poradenství.</p>
-      </aside>
+      <p class="a-meta">
+        <span>{status === 'verified' ? `Ověřeno ${verifiedDate}` : `Pracovní verze ${verifiedDate}`}</span>
+        <span>{minutes} min čtení</span>
+        <span>{sources.length} {sources.length === 1 ? 'zdroj' : sources.length < 5 ? 'zdroje' : 'zdrojů'}</span>
+      </p>
     </div>
+  </header>
+
+  <article class="wrap a-narrow a-body">
+    {tldr && tldr.length > 0 && (
+      <section class="a-tldr" aria-label="Ve zkratce">
+        <p class="a-tldr-h">Ve zkratce</p>
+        <ul>{tldr.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )}
+
+    {status === 'review' && (
+      <p class="notice">
+        <strong>Pracovní verze.</strong> Právní body ještě kontrolujeme proti plnému znění zákonů. Než se podle nich rozhodneš, ověř si je ve zdrojích dole.
+      </p>
+    )}
+
+    <div class="prose a-prose">
+      <Content />
+    </div>
+
+    <aside class="a-cta">
+      <div>
+        <p class="a-cta-h">Kolik ti z toho zbyde?</p>
+        <p>Zadej mzdu a region, kalkulačka spočítá srážky, daň i pojištění.</p>
+      </div>
+      <div class="a-cta-btns">
+        <a class="a-btn a-btn-light" href="/">Spočítat</a>
+        <a class="a-btn a-btn-ghost" href="/#checklist">Checklist PDF</a>
+      </div>
+    </aside>
+
+    <details class="a-sources">
+      <summary>Zdroje ({sources.length})</summary>
+      <ul>
+        {sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+      <p>Informace jsou orientační, nejde o právní ani daňové poradenství.</p>
+    </details>
   </article>
+
+  <nav class="wrap a-narrow a-more" aria-labelledby="more-title">
+    <h2 id="more-title">Další články</h2>
+    <ul>
+      {others.map((o) => (
+        <li>
+          <a href={`/clanky/${o.id}`}>
+            <b>{o.data.title}</b>
+            {articleFigs[o.id] && <span>{articleFigs[o.id].fig}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </Base>
+
+<style>
+  .a-narrow { max-width: 46rem; }
+  .a-hero { position: relative; z-index: 0; color: #fff; padding: clamp(2.6rem, 6cqw, 4.5rem) 0 clamp(2.2rem, 5cqw, 3.4rem);
+    background: radial-gradient(700px 360px at 6% 8%, rgba(74, 134, 216, .22), transparent 70%), radial-gradient(640px 340px at 96% 80%, rgba(120, 150, 190, .16), transparent 70%), var(--navy); }
+  .a-back { display: inline-block; margin-bottom: 1.2rem; font-size: .9rem; font-weight: 600; color: #9fb6d1; text-decoration: none; }
+  .a-back:hover { color: #fff; }
+  .a-hero h1 { color: #fff; font-size: clamp(2rem, 5cqw, 3.2rem); line-height: 1.06; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+  .a-fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin: 1.2rem 0 0; }
+  .a-fig b { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3.6cqw, 2.2rem); letter-spacing: -.02em; color: #9fb6d1; }
+  .a-fig span { color: #c3cfdc; }
+  .a-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 0; }
+  .a-meta span { font-size: .8rem; font-weight: 600; color: #c3cfdc; padding: .3rem .7rem; border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); }
+
+  .a-body { padding-top: 2rem; }
+  .a-tldr { margin: 0 0 2rem; padding: 1.2rem 1.4rem; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(18, 26, 36, .05), 0 18px 40px -28px rgba(18, 26, 36, .35); }
+  .a-tldr-h { margin: 0 0 .6rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--navy-2); }
+  .a-tldr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .a-tldr li { position: relative; padding-left: 1.7rem; font-weight: 600; color: var(--navy); line-height: 1.5; }
+  .a-tldr li::before { content: ''; position: absolute; left: 0; top: .2em; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--navy); }
+  .a-tldr li::after { content: ''; position: absolute; left: .36rem; top: .42em; width: .3rem; height: .52rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  /* Kapitoly: číslo v nadpisu jako odznak, ostatní nadpisy s linkou. */
+  .a-prose { counter-reset: none; }
+  .a-prose :global(h2) { display: flex; align-items: center; gap: .7rem; margin: 2.6rem 0 .8rem; font-size: clamp(1.3rem, 2.6cqw, 1.6rem); letter-spacing: -.015em; }
+  .a-prose :global(h2)::before { content: ''; flex: none; width: .55rem; height: 1.6rem; border-radius: 99px; background: var(--navy); }
+  .a-prose :global(p) { line-height: 1.7; }
+  .a-prose :global(strong) { color: var(--navy); }
+  .a-prose :global(table) { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(18, 26, 36, .05), 0 14px 30px -24px rgba(18, 26, 36, .35); }
+  .a-prose :global(th) { background: #eef1f5; }
+  .a-prose :global(th), .a-prose :global(td) { padding: .8rem 1rem; }
+  .a-prose :global(a) { color: var(--navy); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  /* Poslední seznam v článku („Co si z toho vzít“) jako zaškrtávací seznam. */
+  .a-prose :global(ul:last-child) { list-style: none; padding: 1rem 1.2rem; border-radius: 16px; background: #eef1f5; display: grid; gap: .55rem; }
+  .a-prose :global(ul:last-child li) { position: relative; margin: 0; padding-left: 1.8rem; }
+  .a-prose :global(ul:last-child li)::before { content: ''; position: absolute; left: 0; top: .2em; width: 1.05rem; height: 1.05rem; border-radius: 5px; border: 2px solid var(--navy); background: #fff; }
+
+  .a-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; margin: 2.6rem 0 1.4rem; padding: 1.5rem 1.6rem; border-radius: 20px; color: #fff;
+    background: linear-gradient(115deg, #101a26 0%, #1a2b44 34%, #2c476d 44%, #1d3150 53%, #121d2c 100%); box-shadow: 0 18px 40px -24px rgba(18, 26, 36, .6); }
+  .a-cta-h { margin: 0 0 .25rem; font-family: var(--font-display); font-weight: 750; font-size: 1.25rem; color: #fff; }
+  .a-cta p:not(.a-cta-h) { margin: 0; color: #c3cfdc; max-width: 30ch; }
+  .a-cta-btns { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .a-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 99px; font-weight: 700; text-decoration: none; }
+  .a-btn-light { background: #fff; color: var(--navy); }
+  .a-btn-ghost { color: #fff; border: 1.5px solid rgba(255, 255, 255, .4); }
+  .a-btn:hover { transform: translateY(-1px); }
+
+  .a-sources { margin: 0 0 1rem; padding: .2rem 1.2rem; border-radius: 14px; background: #fff; border: 1px solid #e3e6eb; }
+  .a-sources summary { cursor: pointer; padding: .85rem 0; font-weight: 700; color: var(--navy); }
+  .a-sources ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
+  .a-sources li { margin-bottom: .35rem; overflow-wrap: anywhere; font-size: .92rem; }
+  .a-sources p { margin: 0 0 1rem; color: var(--muted); font-size: .88rem; }
+
+  .a-more { padding: 1rem 1.25rem 3.5rem; display: block; }
+  .a-more h2 { font-size: 1.2rem; margin: 0 0 .8rem; }
+  .a-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+  @media (min-width: 700px) { .a-more ul { grid-template-columns: repeat(3, 1fr); } }
+  .a-more a { display: flex; flex-direction: column; gap: .5rem; height: 100%; padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--navy); color: #fff; text-decoration: none; transition: transform .2s ease; }
+  .a-more a:hover { transform: translateY(-2px); color: #fff; }
+  .a-more b { font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
+  .a-more span { margin-top: auto; font-weight: 700; color: #9fb6d1; }
+  @media (prefers-reduced-motion: reduce) { .a-more a, .a-btn { transition: none; } .a-more a:hover, .a-btn:hover { transform: none; } }
+</style>
