@@ -32,9 +32,9 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
           <li class="rv">
             <a class="trap" href={`/clanky/${a.id}`}>
               <span class="trap-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h2>{a.data.title}</h2>
               {figs[a.id] && <span class="trap-fig">{figs[a.id].fig}</span>}
               {figs[a.id] && <span class="trap-fignote">{figs[a.id].figNote}</span>}
-              <h2>{a.data.title}</h2>
               {a.data.status === 'review' && <span class="soon">pracovní verze</span>}
               <span class="trap-more">Číst článek <span aria-hidden="true">→</span></span>
             </a>
@@ -77,4 +77,8 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
   .trap-more span { transition: transform .2s ease; }
   .trap:hover .trap-more span { transform: translateX(4px); }
   @media (prefers-reduced-motion: reduce) { .trap, .trap-more span { transition: none; } .trap:hover { transform: none; } }
+  /* Název nahoře (hlavní), číslo pod ním jako háček. */
+  .trap h2 { font-size: clamp(1.3rem, 2.4cqw, 1.6rem); line-height: 1.2; margin: 0 2.2rem .9rem 0; letter-spacing: -0.015em; }
+  .trap .trap-fig { font-size: clamp(1.5rem, 3.2cqw, 2rem); color: #9fb6d1; }
+  .trap .trap-fignote { margin-bottom: 1.1rem; }
 </style>
