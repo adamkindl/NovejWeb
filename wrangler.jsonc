@@ -3,6 +3,11 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Vlastní doména: Cloudflare při nasazení sám vytvoří DNS záznamy a certifikát.
+  "routes": [
+    { "pattern": "wayvya.cz", "custom_domain": true },
+    { "pattern": "www.wayvya.cz", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
