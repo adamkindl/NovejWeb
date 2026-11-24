@@ -1,5 +1,5 @@
 ---
-title: "Úraz v práci a mimo ni: kdo co platí"
+title: Kdo platí, když se zraníš?
 description: Ve Švýcarsku jsou dvě úrazová pojištění. Jedno platí zaměstnavatel, druhé se strhává tobě.
 order: 3
 verifiedOn: "2026-11-11"

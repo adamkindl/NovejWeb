@@ -49,7 +49,7 @@ Smlouvu máš mít přímo se švýcarským zaměstnavatelem, nebo se švýcarsk
 
 ## 4. Nikdo tě nenahlásil úřadům
 
-Když pracuješ do 3 měsíců, musí tě zaměstnavatel nahlásit nejpozději den před nástupem. Zeptej se na to a požádej o potvrzení. Víc v článku [Do 3 měsíců ti stačí ohlášení](/clanky/prace-do-3-mesicu-ohlaseni).
+Když pracuješ do 3 měsíců, musí tě zaměstnavatel nahlásit nejpozději den před nástupem. Zeptej se na to a požádej o potvrzení. Víc v článku [Potřebuješ pracovní povolení?](/clanky/prace-do-3-mesicu-ohlaseni).
 
 ## Co si zkontroluj sám
 

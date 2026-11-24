@@ -1,5 +1,5 @@
 ---
-title: Do 3 měsíců ti stačí ohlášení, ne povolení
+title: Potřebuješ pracovní povolení?
 description: Kdy jako občan EU nepotřebuješ pracovní povolení, co musí udělat zaměstnavatel a kdy už potřebuješ povolení L.
 order: 2
 verifiedOn: "2026-11-11"
