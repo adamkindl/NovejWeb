@@ -39,7 +39,7 @@ Potřebuješ Node.js 18.20+ (doporučeno 20 nebo novější).
 ## PDF checklist
 
 - Obsah je v `src/data/checklist.ts`. Platí stejné pravidlo jako všude: jen ověřená fakta, zbytek do sekce „Na co se ještě zeptat".
-- Tisková podoba je stránka `/checklist-tisk`, hotové PDF je `public/checklist-wayvya.pdf`.
+- Hotové PDF je `public/checklist-wayvya.pdf`. Jeho zdroj je `design-source/checklist-pdf/checklist.html`; nové PDF vyrobíš příkazem `node design-source/checklist-pdf/build-pdf.cjs "$PWD/design-source/checklist-pdf"` a výsledek `Wayvya_checklist_Svycarsko.pdf` zkopíruješ do `public/checklist-wayvya.pdf`. (Stránka `/checklist-tisk` je starší podoba, PDF z ní už nevzniká.)
 - Po změně obsahu PDF přegenerujte: `npm run checklist:pdf` (potřebuje Playwright, návod je v `scripts/build-checklist-pdf.mjs`). Jde to i ručně: otevřít `/checklist-tisk` a dát Tisk → Uložit jako PDF.
 
 ## Animace
