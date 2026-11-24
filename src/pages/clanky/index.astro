@@ -7,10 +7,10 @@ import { ahvIvEo, alv, PERMIT_FREE_MONTHS } from '../../data/calculator';
 
 const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const figs: Record<string, { fig: string; figNote: string }> = {
-  'jak-poznat-neduveryhodnou-agenturu': { fig: '45 CHF + 5 %', figNote: 'víc agentura chtít nesmí' },
-  'co-se-ti-strhne-ze-mzdy': { fig: `${pct(ahvIvEo.value!)} + ${pct(alv.value!)}`, figNote: 'strhne se ti vždycky' },
-  'prace-do-3-mesicu-ohlaseni': { fig: `${PERMIT_FREE_MONTHS} měsíce`, figNote: 'v roce ti stačí ohlášení' },
-  'uraz-v-praci-a-mimo-ni': { fig: '8 hodin týdně', figNote: 'od tolika ti strhnou úraz mimo práci' },
+  'jak-poznat-neduveryhodnou-agenturu': { fig: '45 CHF + 5 %', figNote: 'víc si švýcarská agentura vzít nesmí' },
+  'co-se-ti-strhne-ze-mzdy': { fig: `${pct(ahvIvEo.value!)} + ${pct(alv.value!)}`, figNote: 'na pojištění, k tomu daň podle regionu' },
+  'prace-do-3-mesicu-ohlaseni': { fig: `${PERMIT_FREE_MONTHS} měsíce`, figNote: 'v roce můžeš pracovat bez povolení' },
+  'uraz-v-praci-a-mimo-ni': { fig: '2 pojištění', figNote: 'v práci platí firma, mimo práci ty' },
 };
 
 const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
