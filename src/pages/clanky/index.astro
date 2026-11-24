@@ -7,10 +7,10 @@ import { ahvIvEo, alv, PERMIT_FREE_MONTHS } from '../../data/calculator';
 
 const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const figs: Record<string, { fig: string; figNote: string }> = {
-  'jak-poznat-neduveryhodnou-agenturu': { fig: '45 CHF + 5 %', figNote: 'nejvíc, co smí chtít švýcarská agentura' },
-  'co-se-ti-strhne-ze-mzdy': { fig: `${pct(ahvIvEo.value!)} + ${pct(alv.value!)}`, figNote: 'sociální pojištění a nezaměstnanost, k tomu daň' },
-  'prace-do-3-mesicu-ohlaseni': { fig: `${PERMIT_FREE_MONTHS} měsíce`, figNote: 'v roce můžeš pracovat bez povolení' },
-  'uraz-v-praci-a-mimo-ni': { fig: '8 hodin týdně', figNote: 'od tolika se ti strhává úraz mimo práci (NBU)' },
+  'jak-poznat-neduveryhodnou-agenturu': { fig: '45 CHF + 5 %', figNote: 'víc agentura chtít nesmí' },
+  'co-se-ti-strhne-ze-mzdy': { fig: `${pct(ahvIvEo.value!)} + ${pct(alv.value!)}`, figNote: 'strhne se ti vždycky' },
+  'prace-do-3-mesicu-ohlaseni': { fig: `${PERMIT_FREE_MONTHS} měsíce`, figNote: 'bez povolení' },
+  'uraz-v-praci-a-mimo-ni': { fig: '8 hodin týdně', figNote: 'a úraz mimo práci platíš ze mzdy' },
 };
 
 const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
@@ -25,7 +25,7 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
       <div class="sec-head">
         <p class="eyebrow">Články</p>
         <h1 id="clanky-title">Co je dobré vědět předem</h1>
-        <p class="lead">Krátce a česky. U každého článku najdeš zdroje a datum, kdy jsme ho ověřili.</p>
+        <p class="lead">Krátce, česky, ověřené.</p>
       </div>
       <ol class="trap-list">
         {articles.map((a, i) => (
@@ -35,7 +35,6 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
               {figs[a.id] && <span class="trap-fig">{figs[a.id].fig}</span>}
               {figs[a.id] && <span class="trap-fignote">{figs[a.id].figNote}</span>}
               <h2>{a.data.title}</h2>
-              <p>{a.data.description}</p>
               {a.data.status === 'review' && <span class="soon">pracovní verze</span>}
               <span class="trap-more">Číst článek <span aria-hidden="true">→</span></span>
             </a>
@@ -72,7 +71,7 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
   .trap-n { position: absolute; top: 1.3rem; right: 1.4rem; font-family: var(--font-display); font-weight: 800; font-size: .95rem; letter-spacing: .04em; color: #6f8299; }
   .trap-fig { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 4.4cqw, 2.5rem); line-height: 1.05; letter-spacing: -0.03em; word-spacing: .06em; color: #fff; padding-right: 2.2rem; }
   .trap-fignote { margin-top: .3rem; font-size: .86rem; color: #9fb0c3; }
-  .trap h2 { color: #fff; font-size: 1.2rem; margin: 1.4rem 0 .4rem; letter-spacing: -0.01em; }
+  .trap h2 { color: #fff; font-size: 1.2rem; margin: 1.2rem 0 1rem; letter-spacing: -0.01em; }
   .trap p { margin: 0 0 1rem; color: #c3cfdc; max-width: 46ch; }
   .trap-more { margin-top: auto; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: .35rem; }
   .trap-more span { transition: transform .2s ease; }
