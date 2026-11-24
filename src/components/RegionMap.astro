@@ -60,13 +60,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 
   </div>
 
-  <div class="rm-foot">
-    <div class="rm-scale" aria-hidden="true">
-      <span>méně</span>
-      <i class="bar"></i>
-      <span>více</span>
-    </div>
-  </div>
 </figure>
 
 <script>
@@ -139,9 +132,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .lab.l0 { fill: var(--navy); }
   .lab.l1, .lab.l2, .lab.l3, .lab.l4 { fill: #fff; }
 
-  .rm-foot { display: flex; flex-direction: column; gap: .45rem; margin-top: .4rem; }
-  .rm-scale { display: flex; align-items: center; gap: .6rem; font-size: .76rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
-  .rm-scale .bar { flex: 1; height: 8px; border-radius: 99px; max-width: 14rem; background: linear-gradient(90deg, #aebfd6, #8aa3c4, #62809f, #3c5878, #17263a); }
   @media (prefers-reduced-motion: reduce) { .rm-r { transition: none; } }
   @media print { .rmap { display: none; } }
 </style>
