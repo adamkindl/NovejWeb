@@ -22,35 +22,35 @@ sources:
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
 
-Ve smlouvě stojí třeba 4 000 CHF. Na účet ti nepřijde ani zdaleka tolik. Tady je, kam peníze zmizí, položka po položce.
+Ve smlouvě máš třeba 4 000 CHF. Na účet ti přijde míň. Tady je proč.
 
-## Dvě srážky, které jsou vždycky
+## Co se strhne vždycky
 
-| Srážka | Kolik | Ze 4 000 CHF |
+| Za co | Kolik | Ze 4 000 CHF |
 |---|---|---|
-| Sociální pojištění (AHV/IV/EO) | 5,3 % | 212 CHF |
-| Nezaměstnanost (ALV) | 1,1 % | 44 CHF |
+| Sociální pojištění | 5,3 % | 212 CHF |
+| Nezaměstnanost | 1,1 % | 44 CHF |
 
-Sociální pojištění pokrývá důchod, invaliditu a náhradu výdělku. Nezaměstnanost se platí jen z části mzdy do 148&nbsp;200&nbsp;CHF ročně, což se tě při sezónní mzdě netýká.
+Sociální pojištění je na důchod a pro případ invalidity.
 
-## Daň, která se liší podle regionu
+## Daň
 
-Srážková daň (*Quellensteuer*) se strhne rovnou z výplaty. Kolik, záleží na **regionu**, **výši mzdy** a rodinné situaci.
+Daň se ti strhne rovnou z výplaty. Kolik, záleží na **regionu** a na **výši mzdy**.
 
-Pro představu: v Curychu je v roce 2026 při mzdě 4 500 CHF sazba pro svobodného bez dětí 4,87 %, tedy asi 219 CHF měsíčně. V jiném regionu to může být víc i míň. [Kalkulačka](/) ti to spočítá pro kterýkoli z 26 regionů.
+Příklad: v Curychu při mzdě 4 500 CHF je to asi 219 CHF měsíčně. Jinde to může být víc i míň. [Kalkulačka](/) ti to spočítá pro tvůj region.
 
 ## Úraz mimo práci
 
-Když pracuješ aspoň **8 hodin týdně**, strhává se ti pojištění úrazu mimo práci (NBU). Kolik, určuje pojišťovna zaměstnavatele. Sazbu najdeš ve smlouvě nebo na pásce. Úraz v práci platí zaměstnavatel, ten na pásce být nemá.
+Pracuješ aspoň **8 hodin týdně**? Pak se ti strhává i pojištění úrazu mimo práci. Kolik, najdeš ve smlouvě nebo na výplatní pásce.
 
-## Co na pásce nenajdeš
+## Co se ti nestrhne
 
-- **Zdravotní pojištění.** Povinné je, ale platíš ho sám a zvlášť. Víc v článku [Musíš mít švýcarské zdravotní pojištění?](/clanky/zdravotni-pojisteni)
-- **Penzijní pojištění (BVG)** se u smlouvy do 3 měsíců nestrhává. U delší ano a výši určuje fond zaměstnavatele.
+- **Zdravotní pojištění.** Je povinné, ale platíš ho sám. Víc v článku [Musíš mít švýcarské zdravotní pojištění?](/clanky/zdravotni-pojisteni)
+- **Penzijní pojištění** se do 3 měsíců nestrhává.
 
 ## Než podepíšeš smlouvu
 
-- Víš, jestli je mzda ve smlouvě hrubá.
-- Znáš sazbu úrazu mimo práci (NBU).
+- Víš, že mzda ve smlouvě je hrubá.
+- Víš, kolik ti strhnou za úraz mimo práci.
 - Víš, kolik ti strhnou za ubytování a jídlo.
-- [Spočítal sis](/), kolik ti po všem zbyde.
+- [Spočítal sis](/), kolik ti zbyde.

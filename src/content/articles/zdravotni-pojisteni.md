@@ -18,37 +18,35 @@ sources:
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
 ---
 
-Na výplatní pásce ho neuvidíš, a proto na něj spousta lidí zapomene. Pak přijde účet.
+Ano, musíš. Na výplatní pásce ho ale neuvidíš, a tak na něj lidi zapomínají.
 
-## Jedeš na sezónu do 3 měsíců
+## Jedeš do 3 měsíců
 
-Jsi pojištěný povinně **od prvního dne práce** až do jejího konce, nejpozději do odjezdu.
+Pojištění musíš mít **od prvního dne práce**.
 
-Výjimku dostaneš jen s **rovnocenným soukromým pojištěním pro léčbu ve Švýcarsku**. Rozhoduje o ní region, kde pracuješ. Jestli stačí české pojištění s evropským průkazem (EHIC), jsme zatím neověřili, tak se zeptej přímo regionu.
+Výjimka je jen tehdy, když máš soukromé pojištění, které ve Švýcarsku platí stejně. O výjimce rozhoduje region. Jestli stačí české pojištění, se zeptej přímo tam.
 
-## Zůstáváš déle než 3 měsíce
+## Zůstáváš déle
 
-Máš **3 měsíce** na to, abys pojištění uzavřel.
+Pojištění si uzavři **do 3 měsíců**.
 
-| Kdy ho uzavřeš | Odkdy platí |
+| Kdy ho uzavřeš | Co se stane |
 |---|---|
-| Do 3 měsíců | zpětně od začátku pobytu |
-| Později | až od uzavření, a zaplatíš přirážku |
+| Do 3 měsíců | platí od začátku pobytu |
+| Později | platí až od uzavření a zaplatíš navíc |
 
-## Kolik tě to bude stát
+## Kolik stojí
 
-Průměrně v roce 2026 podle regionu:
-
-| Věk | Měsíčně |
+| Věk | Za měsíc |
 |---|---|
 | 26 a víc | 418 až 740 CHF |
 | 19 až 25 | 302 až 544 CHF |
 
-Nejlevnější je Zug, nejdražší Ticino (u mladých Ženeva). Jde o průměry pojišťoven při franšíze 300 CHF a s krytím úrazu, tvoje cena se může lišit. Platíš ho **sám, zvlášť**, ze mzdy se nestrhává.
+Cena záleží na regionu. Nejlevnější je Zug, nejdražší Ticino a Ženeva. Platíš ho **sám**, ze mzdy se nestrhává.
 
 ## Než odjedeš
 
 - Počítáš s pojištěním od prvního dne práce.
-- Víš, kolik stojí v tvém regionu, a máš to v rozpočtu.
-- Pokud máš soukromé pojištění, zeptal ses regionu, jestli ho uzná.
-- [Spočítal sis](/), kolik ti po pojištění zbyde.
+- Víš, kolik stojí v tvém regionu.
+- Máš soukromé pojištění? Zeptal ses regionu, jestli platí.
+- [Spočítal sis](/), kolik ti zbyde.

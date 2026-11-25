@@ -19,33 +19,35 @@ sources:
     url: https://www.weka.ch/themen/personal/arbeitsvertraege-und-reglemente/arbeitsbewilligungen/article/kurzaufenthaltsbewilligung-euefta-die-bestimmungen-der-l-bewilligung/
 ---
 
+Záleží na tom, jak dlouho tam budeš.
+
 ## Do 3 měsíců v roce
 
-Jako občan EU můžeš ve Švýcarsku pracovat až 3 měsíce (90 dní) v kalendářním roce **bez povolení**.
+Povolení **nepotřebuješ**.
 
-Jedna věc ale být musí: zaměstnavatel tě **nahlásí úřadům nejpozději den před nástupem** (*Meldeverfahren*). Je to jeho povinnost, ne tvoje. Klidně se zeptej, jestli to udělal, a nech si to potvrdit.
+Zaměstnavatel tě ale musí **nahlásit úřadům den před nástupem**. To je jeho práce, ne tvoje. Zeptej se ho, jestli to udělal.
 
 ## Déle než 3 měsíce
 
-Pak už povolení potřebuješ. Jaké, záleží na délce smlouvy:
+Potřebuješ povolení:
 
 | Smlouva | Povolení |
 |---|---|
-| kratší než rok | L (krátkodobý pobyt) |
-| na rok a déle | B (pobyt) |
+| kratší než rok | L |
+| rok a víc | B |
 
-Do **14 dnů od příjezdu**, a ještě **před prvním dnem v práci**, se musíš přihlásit na obci, kde bydlíš (*Einwohnerkontrolle*), a tam o povolení požádáš.
+Do **14 dnů od příjezdu** zajdi na obecní úřad, kde bydlíš. Musíš to stihnout ještě **před prvním dnem v práci**. Tam o povolení požádáš.
 
-S sebou budeš potřebovat:
+Vezmi si s sebou:
 
-- platný pas nebo občanský průkaz,
-- písemné potvrzení od zaměstnavatele, tedy smlouvu s délkou a rozsahem práce.
+- pas nebo občanku,
+- pracovní smlouvu.
 
-Obec může chtít i další doklady. Zeptej se jich předem.
+Obec může chtít i něco dalšího. Zeptej se předem.
 
 ## Než nastoupíš
 
 - Víš, jestli budeš pracovat do 3 měsíců, nebo déle.
 - Do 3 měsíců: zaměstnavatel ti potvrdil, že tě nahlásil.
-- Déle: máš termín na obci do 14 dnů od příjezdu.
+- Déle: víš, kdy půjdeš na obecní úřad.
 - Máš s sebou pas nebo občanku a smlouvu.

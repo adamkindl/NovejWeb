@@ -1,6 +1,6 @@
 ---
-// Detail článku jako tištěný průvodce: tmavá hlavička s odpovědí, krátké shrnutí velkým písmem,
-// na počítači obsah článku vlevo (zvýrazní se kapitola, kterou čteš), kapitoly s čísly,
+// Detail článku: tmavá hlavička s odpovědí,
+// jeden sloupec zarovnaný s nadpisem, kapitoly s čísly,
 // závěrečný seznam jde odškrtávat, na konci odkaz na další článek.
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -15,18 +15,17 @@ export async function getStaticPaths() {
 }
 
 const { article, next, index, total } = Astro.props;
-const { Content, headings } = await render(article);
-const { title, description, verifiedOn, status, sources, tldr } = article.data;
+const { Content } = await render(article);
+const { title, description, verifiedOn, status, sources } = article.data;
 const verifiedDate = new Date(verifiedOn).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const fig = articleFigs[article.id];
-const chapters = headings.filter((h) => h.depth === 2);
 const pad = (n: number) => String(n).padStart(2, '0');
 const url = `https://wayvya.cz/clanky/${article.id}`;
 ---
 
 <Base title={`${title} – Wayvya`} description={description} image={`/share/${article.id}.png`}>
   <header class="a-hero panel">
-    <div class="wrap a-hero-in">
+    <div class="wrap a-col">
       <a class="a-back" href="/clanky">Články <span>/ {pad(index)} z {pad(total)}</span></a>
       <h1>{title}</h1>
       {fig && (
@@ -35,20 +34,8 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
     </div>
   </header>
 
-  <div class="wrap a-layout">
-    <aside class="a-side" aria-label="Obsah článku">
-      <p class="a-side-h">V článku</p>
-      <ol>
-        {chapters.map((h, i) => (
-          <li><a href={`#${h.slug}`} data-toc={h.slug}><i>{pad(i + 1)}</i>{h.text}</a></li>
-        ))}
-      </ol>
-      <p class="a-side-foot">{status === 'verified' ? 'Ověřeno' : 'Pracovní verze'} {verifiedDate}<br /><a href="#zdroje" data-open-sources>Odkud to víme</a></p>
-    </aside>
-
+  <div class="wrap a-col a-layout">
     <article class="a-main">
-      {tldr && tldr.length > 0 && <p class="a-stand">{tldr.join(' ')}</p>}
-
       {status === 'review' && (
         <p class="notice">
           <strong>Pracovní verze.</strong> Právní body ještě kontrolujeme proti plnému znění zákonů. Než se podle nich rozhodneš, ověř si je ve zdrojích dole.
@@ -103,39 +90,26 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
   /* Hlavička */
   .a-hero { position: relative; z-index: 0; color: #fff; padding: clamp(2.4rem, 5.5cqw, 4.2rem) 0 clamp(2.2rem, 5cqw, 3.4rem);
     background: radial-gradient(700px 360px at 6% 8%, rgba(74, 134, 216, .22), transparent 70%), radial-gradient(640px 340px at 96% 80%, rgba(120, 150, 190, .16), transparent 70%), var(--navy); }
-  .a-hero-in { max-width: 62rem; }
+  /* Jeden sloupec: nadpis i text začínají na stejném místě. */
+  .a-col { max-width: calc(42rem + 2.5rem); }
   .a-back { display: inline-block; margin-bottom: 1.4rem; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; text-decoration: none; }
   .a-back span { color: #7f90a7; letter-spacing: .06em; }
   .a-back:hover { color: #c3cfdc; }
-  .a-hero h1 { color: #fff; font-size: clamp(2.2rem, 6cqw, 4rem); line-height: 1.02; letter-spacing: -.035em; margin: 0; max-width: 18ch; text-wrap: balance; }
-  .a-answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, .14); max-width: 46rem; }
+  .a-hero h1 { color: #fff; font-size: clamp(2rem, 5cqw, 3.2rem); line-height: 1.06; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+  .a-answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .14); }
   .a-answer b { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.4cqw, 2.1rem); letter-spacing: -.02em; color: #9fb6d1; }
   .a-answer span { color: #c3cfdc; }
 
   /* Rozložení: obsah vlevo, text vpravo */
-  .a-layout { display: grid; gap: 2rem; padding-top: clamp(2rem, 4cqw, 3.2rem); padding-bottom: 4rem; }
-  @media (min-width: 980px) { .a-layout { grid-template-columns: 14rem minmax(0, 42rem); column-gap: 4.5rem; justify-content: center; } }
-  .a-side { display: none; }
+  .a-layout { padding-top: clamp(1.6rem, 3.5cqw, 2.6rem); padding-bottom: 4rem; }
   @media (min-width: 980px) {
-    .a-side { display: block; position: sticky; top: 5.5rem; align-self: start; }
-  }
-  .a-side-h { margin: 0 0 .8rem; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .a-side ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid #dfe5ee; }
-  .a-side li a { display: flex; gap: .6rem; padding: .45rem 0 .45rem 1rem; margin-left: -1px; border-left: 2px solid transparent; font-size: .9rem; line-height: 1.35; color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s; }
-  .a-side li a i { font-style: normal; font-variant-numeric: tabular-nums; color: #a3acb8; }
-  .a-side li a:hover { color: var(--navy); }
-  .a-side li a.on { color: var(--navy); font-weight: 650; border-left-color: var(--navy); }
-  .a-side li a.on i { color: var(--navy); }
-  .a-side-foot { margin: 1.4rem 0 0; font-size: .8rem; line-height: 1.6; color: var(--muted); }
-  .a-side-foot a { color: var(--navy); font-weight: 600; }
+    }
 
-  /* Shrnutí velkým písmem místo boxu */
-  .a-stand { margin: 0 0 2.4rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 2.4cqw, 1.45rem); line-height: 1.45; letter-spacing: -.01em; color: var(--navy); text-wrap: pretty; }
 
   /* Text a kapitoly */
   .a-prose { counter-reset: kap; font-size: 1.08rem; }
   .a-prose :global(p) { line-height: 1.75; color: #2a323c; }
-  .a-prose :global(h2) { counter-increment: kap; position: relative; margin: 3.2rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid #dfe5ee; font-size: clamp(1.35rem, 2.8cqw, 1.7rem); line-height: 1.2; letter-spacing: -.02em; scroll-margin-top: 5.5rem; }
+  .a-prose :global(h2) { counter-increment: kap; position: relative; margin: 2.6rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid #dfe5ee; font-size: clamp(1.35rem, 2.8cqw, 1.7rem); line-height: 1.2; letter-spacing: -.02em; scroll-margin-top: 5.5rem; }
   .a-prose :global(h2)::before { content: counter(kap, decimal-leading-zero); display: block; margin-bottom: .45rem; font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: #8a94a2; }
   .a-prose :global(strong) { color: var(--navy); font-weight: 700; }
   .a-prose :global(a) { color: var(--navy); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
@@ -188,29 +162,10 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
   .a-sources li { margin-bottom: .3rem; overflow-wrap: anywhere; font-size: .86rem; }
   .a-sources a { color: var(--muted); }
   .a-sources p { margin: 0 0 1rem; color: var(--muted); font-size: .82rem; }
-  @media (prefers-reduced-motion: reduce) { .a-ic, .a-toast, .a-next, .a-next i, .a-side li a { transition: none; } .a-next:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .a-ic, .a-toast, .a-next, .a-next i { transition: none; } .a-next:hover { transform: none; } }
 </style>
 
 <script>
-  // Obsah vlevo: zvýrazní kapitolu, kterou zrovna čteš.
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
-  const heads = links.map((a) => document.getElementById(a.dataset.toc ?? '')).filter(Boolean) as HTMLElement[];
-  if (links.length && 'IntersectionObserver' in window) {
-    const mark = () => {
-      let cur = heads[0];
-      for (const h of heads) if (h.getBoundingClientRect().top < window.innerHeight * 0.35) cur = h;
-      links.forEach((a) => a.classList.toggle('on', a.dataset.toc === cur?.id));
-    };
-    window.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
-    mark();
-  }
-
-  // „Odkud to víme“ v obsahu rozbalí zdroje dole.
-  document.querySelector('[data-open-sources]')?.addEventListener('click', () => {
-    const d = document.getElementById('zdroje') as HTMLDetailsElement | null;
-    if (d) d.open = true;
-  });
-
   // Sdílení: na telefonu nativní nabídka, jinak ikony; kopírování s hláškou.
   const share = document.querySelector<HTMLElement>('.a-share');
   if (share) {
