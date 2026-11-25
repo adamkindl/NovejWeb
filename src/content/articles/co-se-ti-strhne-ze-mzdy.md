@@ -22,33 +22,35 @@ sources:
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
 
-## Co víme přesně (rok 2026)
+Ve smlouvě stojí třeba 4 000 CHF. Na účet ti nepřijde ani zdaleka tolik. Tady je, kam peníze zmizí, položka po položce.
 
-| Srážka | Kolik | Z čeho |
+## Dvě srážky, které jsou vždycky
+
+| Srážka | Kolik | Ze 4 000 CHF |
 |---|---|---|
-| AHV/IV/EO | 5,3 % | z celé hrubé mzdy |
-| ALV | 1,1 % | z části mzdy do 148&nbsp;200&nbsp;CHF ročně |
+| Sociální pojištění (AHV/IV/EO) | 5,3 % | 212 CHF |
+| Nezaměstnanost (ALV) | 1,1 % | 44 CHF |
 
-**AHV/IV/EO** je důchodové a invalidní pojištění a náhrada výdělku (4,35 % + 0,7 % + 0,25 %). **ALV** je pojištění v nezaměstnanosti.
+Sociální pojištění pokrývá důchod, invaliditu a náhradu výdělku. Nezaměstnanost se platí jen z části mzdy do 148&nbsp;200&nbsp;CHF ročně, což se tě při sezónní mzdě netýká.
 
-**Příklad:** z hrubé mzdy 4 000 CHF měsíčně je to 212 CHF na AHV/IV/EO a 44 CHF na ALV.
+## Daň, která se liší podle regionu
 
-## Úrazové pojištění
+Srážková daň (*Quellensteuer*) se strhne rovnou z výplaty. Kolik, záleží na **regionu**, **výši mzdy** a rodinné situaci.
 
-- **Úraz v práci (BU)** platí zaměstnavatel. Ze mzdy se ti neodečítá.
-- **Úraz mimo práci (NBU)** se ti ze mzdy strhává. Povinné je, pokud u jednoho zaměstnavatele pracuješ průměrně aspoň 8 hodin týdně. Kolik to dělá, závisí na odvětví a pojišťovně zaměstnavatele. Sazbu najdeš ve smlouvě nebo na výplatní pásce.
+Pro představu: v Curychu je v roce 2026 při mzdě 4 500 CHF sazba pro svobodného bez dětí 4,87 %, tedy asi 219 CHF měsíčně. V jiném regionu to může být víc i míň. [Kalkulačka](/) ti to spočítá pro kterýkoli z 26 regionů.
 
-## Srážková daň
+## Úraz mimo práci
 
-Srážková daň (*Quellensteuer*) se ti strhává rovnou z výplaty. Sazba závisí na **regionu** a na **výši měsíční hrubé mzdy**. Záleží taky na rodinné situaci. Pro svobodného bez dětí platí tarif A0.
+Když pracuješ aspoň **8 hodin týdně**, strhává se ti pojištění úrazu mimo práci (NBU). Kolik, určuje pojišťovna zaměstnavatele. Sazbu najdeš ve smlouvě nebo na pásce. Úraz v práci platí zaměstnavatel, ten na pásce být nemá.
 
-**Příklad:** v regionu Curych je v roce 2026 při hrubé mzdě 4 500 CHF měsíčně sazba tarifu A0 bez církevní daně 4,87 %. To je asi 219 CHF měsíčně.
+## Co na pásce nenajdeš
 
-[Kalkulačka](/) ti po výběru regionu spočítá daň sama, sazby bereme přímo od federální daňové správy (ESTV).
+- **Zdravotní pojištění.** Povinné je, ale platíš ho sám a zvlášť. Víc v článku [Musíš mít švýcarské zdravotní pojištění?](/clanky/zdravotni-pojisteni)
+- **Penzijní pojištění (BVG)** se u smlouvy do 3 měsíců nestrhává. U delší ano a výši určuje fond zaměstnavatele.
 
-## Co na pásce nebude
+## Než podepíšeš smlouvu
 
-- **Zdravotní pojištění.** Je povinné i při práci do 3 měsíců, ale platíš ho sám. Víc v článku [Musíš mít švýcarské zdravotní pojištění?](/clanky/zdravotni-pojisteni)
-- **Penzijní pojištění (BVG)** se u smlouvy do 3 měsíců nestrhává. U delší ano, výši určuje fond zaměstnavatele.
-
-Všechno dohromady si [spočítej v kalkulačce](/).
+- Víš, jestli je mzda ve smlouvě hrubá.
+- Znáš sazbu úrazu mimo práci (NBU).
+- Víš, kolik ti strhnou za ubytování a jídlo.
+- [Spočítal sis](/), kolik ti po všem zbyde.

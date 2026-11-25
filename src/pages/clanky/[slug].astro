@@ -1,171 +1,184 @@
 ---
+// Detail článku jako tištěný průvodce: tmavá hlavička s odpovědí, krátké shrnutí velkým písmem,
+// na počítači obsah článku vlevo (zvýrazní se kapitola, kterou čteš), kapitoly s čísly,
+// závěrečný seznam jde odškrtávat, na konci odkaz na další článek.
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { articleFigs } from '../../data/articleFigs';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('articles');
-  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+  const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+  return articles.map((article, i) => ({
+    params: { slug: article.id },
+    props: { article, next: articles[(i + 1) % articles.length], index: i + 1, total: articles.length },
+  }));
 }
 
-const { article } = Astro.props;
-const { Content } = await render(article);
+const { article, next, index, total } = Astro.props;
+const { Content, headings } = await render(article);
 const { title, description, verifiedOn, status, sources, tldr } = article.data;
 const verifiedDate = new Date(verifiedOn).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const fig = articleFigs[article.id];
-const others = (await getCollection('articles')).filter((a) => a.id !== article.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const chapters = headings.filter((h) => h.depth === 2);
+const pad = (n: number) => String(n).padStart(2, '0');
+const url = `https://wayvya.cz/clanky/${article.id}`;
 ---
 
 <Base title={`${title} – Wayvya`} description={description} image={`/share/${article.id}.png`}>
   <header class="a-hero panel">
-    <div class="wrap a-narrow">
-      <a class="a-back" href="/clanky">← Články</a>
+    <div class="wrap a-hero-in">
+      <a class="a-back" href="/clanky">Články <span>/ {pad(index)} z {pad(total)}</span></a>
       <h1>{title}</h1>
       {fig && (
-        <p class="a-fig"><b>{fig.fig}</b><span>{fig.figNote}</span></p>
+        <p class="a-answer"><b>{fig.fig}</b><span>{fig.figNote}</span></p>
       )}
     </div>
   </header>
 
-  <article class="wrap a-narrow a-body">
-    {tldr && tldr.length > 0 && (
-      <section class="a-tldr" aria-label="Ve zkratce">
-        <p class="a-tldr-h">Ve zkratce</p>
-        <ul>{tldr.map((t) => <li>{t}</li>)}</ul>
-      </section>
-    )}
-
-    {status === 'review' && (
-      <p class="notice">
-        <strong>Pracovní verze.</strong> Právní body ještě kontrolujeme proti plnému znění zákonů. Než se podle nich rozhodneš, ověř si je ve zdrojích dole.
-      </p>
-    )}
-
-    <div class="prose a-prose">
-      <Content />
-    </div>
-
-    <aside class="a-cta">
-      <div>
-        <p class="a-cta-h">Kolik ti z toho zbyde?</p>
-        <p>Zadej mzdu a region, kalkulačka spočítá srážky, daň i pojištění.</p>
-      </div>
-      <div class="a-cta-btns">
-        <a class="a-btn a-btn-light" href="/">Spočítat</a>
-        <a class="a-btn a-btn-ghost" href="/#checklist">Checklist PDF</a>
-      </div>
+  <div class="wrap a-layout">
+    <aside class="a-side" aria-label="Obsah článku">
+      <p class="a-side-h">V článku</p>
+      <ol>
+        {chapters.map((h, i) => (
+          <li><a href={`#${h.slug}`} data-toc={h.slug}><i>{pad(i + 1)}</i>{h.text}</a></li>
+        ))}
+      </ol>
+      <p class="a-side-foot">{status === 'verified' ? 'Ověřeno' : 'Pracovní verze'} {verifiedDate}<br /><a href="#zdroje" data-open-sources>Odkud to víme</a></p>
     </aside>
 
-    <div class="a-share" data-url={`https://wayvya.cz/clanky/${article.id}`} data-title={title}>
-      <p>Pomohlo ti to? <span>Pošli to dál.</span></p>
-      <div class="a-share-btns">
-        <button type="button" class="a-ic a-native" data-native hidden aria-label="Sdílet">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-          <span>Sdílet</span>
-        </button>
-        <a class="a-ic a-net" href={`https://wa.me/?text=${encodeURIComponent(`${title} – https://wayvya.cz/clanky/${article.id}`)}`} target="_blank" rel="noopener" aria-label="Sdílet přes WhatsApp" title="WhatsApp">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
-        </a>
-        <a class="a-ic a-net" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://wayvya.cz/clanky/${article.id}`)}`} target="_blank" rel="noopener" aria-label="Sdílet na Facebooku" title="Facebook">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>
-        </a>
-        <button type="button" class="a-ic" data-copy aria-label="Kopírovat odkaz" title="Kopírovat odkaz">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-        </button>
-        <span class="a-toast" role="status" aria-live="polite"></span>
+    <article class="a-main">
+      {tldr && tldr.length > 0 && <p class="a-stand">{tldr.join(' ')}</p>}
+
+      {status === 'review' && (
+        <p class="notice">
+          <strong>Pracovní verze.</strong> Právní body ještě kontrolujeme proti plnému znění zákonů. Než se podle nich rozhodneš, ověř si je ve zdrojích dole.
+        </p>
+      )}
+
+      <div class="prose a-prose">
+        <Content />
       </div>
-    </div>
 
-    <details class="a-sources" id="zdroje">
-      <summary>Odkud to víme</summary>
-      <ul>
-        {sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
-      </ul>
-      <p>{status === 'verified' ? `Ověřeno ${verifiedDate}.` : `Pracovní verze ${verifiedDate}.`} Informace jsou orientační, nejde o právní ani daňové poradenství.</p>
-    </details>
-  </article>
+      <div class="a-end">
+        <div class="a-share" data-url={url} data-title={title}>
+          <span>Znáš někoho, kdo jede taky?</span>
+          <div class="a-share-btns">
+            <button type="button" class="a-ic a-native" data-native hidden aria-label="Sdílet">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+              <span>Sdílet</span>
+            </button>
+            <a class="a-ic a-net" href={`https://wa.me/?text=${encodeURIComponent(`${title} – ${url}`)}`} target="_blank" rel="noopener" aria-label="Poslat přes WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
+            </a>
+            <a class="a-ic a-net" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener" aria-label="Sdílet na Facebooku" title="Facebook">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>
+            </a>
+            <button type="button" class="a-ic" data-copy aria-label="Kopírovat odkaz" title="Kopírovat odkaz">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            </button>
+            <span class="a-toast" role="status" aria-live="polite"></span>
+          </div>
+        </div>
 
-  <nav class="wrap a-narrow a-more" aria-labelledby="more-title">
-    <h2 id="more-title">Další články</h2>
-    <ul>
-      {others.map((o) => (
-        <li>
-          <a href={`/clanky/${o.id}`}>
-            <b>{o.data.title}</b>
-            {articleFigs[o.id] && <span>{articleFigs[o.id].fig}</span>}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+        <a class="a-next" href={`/clanky/${next.id}`}>
+          <span class="a-next-k">Další článek</span>
+          <b>{next.data.title}</b>
+          {articleFigs[next.id] && <span class="a-next-fig">{articleFigs[next.id].fig}</span>}
+          <i aria-hidden="true">→</i>
+        </a>
+
+        <details class="a-sources" id="zdroje">
+          <summary>Odkud to víme</summary>
+          <ul>
+            {sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
+          </ul>
+          <p>{status === 'verified' ? `Ověřeno ${verifiedDate}.` : `Pracovní verze ${verifiedDate}.`} Informace jsou orientační, nejde o právní ani daňové poradenství.</p>
+        </details>
+      </div>
+    </article>
+  </div>
 </Base>
 
 <style>
-  .a-narrow { max-width: 46rem; }
-  .a-hero { position: relative; z-index: 0; color: #fff; padding: clamp(2.6rem, 6cqw, 4.5rem) 0 clamp(2.2rem, 5cqw, 3.4rem);
+  /* Hlavička */
+  .a-hero { position: relative; z-index: 0; color: #fff; padding: clamp(2.4rem, 5.5cqw, 4.2rem) 0 clamp(2.2rem, 5cqw, 3.4rem);
     background: radial-gradient(700px 360px at 6% 8%, rgba(74, 134, 216, .22), transparent 70%), radial-gradient(640px 340px at 96% 80%, rgba(120, 150, 190, .16), transparent 70%), var(--navy); }
-  .a-back { display: inline-block; margin-bottom: 1.2rem; font-size: .9rem; font-weight: 600; color: #9fb6d1; text-decoration: none; }
-  .a-back:hover { color: #fff; }
-  .a-hero h1 { color: #fff; font-size: clamp(2rem, 5cqw, 3.2rem); line-height: 1.06; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
-  .a-fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin: 1.2rem 0 0; }
-  .a-fig b { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3.6cqw, 2.2rem); letter-spacing: -.02em; color: #9fb6d1; }
-  .a-fig span { color: #c3cfdc; }
+  .a-hero-in { max-width: 62rem; }
+  .a-back { display: inline-block; margin-bottom: 1.4rem; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; text-decoration: none; }
+  .a-back span { color: #7f90a7; letter-spacing: .06em; }
+  .a-back:hover { color: #c3cfdc; }
+  .a-hero h1 { color: #fff; font-size: clamp(2.2rem, 6cqw, 4rem); line-height: 1.02; letter-spacing: -.035em; margin: 0; max-width: 18ch; text-wrap: balance; }
+  .a-answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, .14); max-width: 46rem; }
+  .a-answer b { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.4cqw, 2.1rem); letter-spacing: -.02em; color: #9fb6d1; }
+  .a-answer span { color: #c3cfdc; }
 
-  .a-body { padding-top: 2rem; }
-  .a-tldr { margin: 0 0 1.4rem; padding: 1.2rem 1.4rem; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(18, 26, 36, .05), 0 18px 40px -28px rgba(18, 26, 36, .35); }
-  .a-tldr-h { margin: 0 0 .6rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--navy-2); }
-  .a-tldr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
-  .a-tldr li { position: relative; padding-left: 1.7rem; font-weight: 600; color: var(--navy); line-height: 1.5; }
-  .a-tldr li::before { content: ''; position: absolute; left: 0; top: .2em; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--navy); }
-  .a-tldr li::after { content: ''; position: absolute; left: .36rem; top: .42em; width: .3rem; height: .52rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  /* Rozložení: obsah vlevo, text vpravo */
+  .a-layout { display: grid; gap: 2rem; padding-top: clamp(2rem, 4cqw, 3.2rem); padding-bottom: 4rem; }
+  @media (min-width: 980px) { .a-layout { grid-template-columns: 14rem minmax(0, 42rem); column-gap: 4.5rem; justify-content: center; } }
+  .a-side { display: none; }
+  @media (min-width: 980px) {
+    .a-side { display: block; position: sticky; top: 5.5rem; align-self: start; }
+  }
+  .a-side-h { margin: 0 0 .8rem; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .a-side ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid #dfe5ee; }
+  .a-side li a { display: flex; gap: .6rem; padding: .45rem 0 .45rem 1rem; margin-left: -1px; border-left: 2px solid transparent; font-size: .9rem; line-height: 1.35; color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s; }
+  .a-side li a i { font-style: normal; font-variant-numeric: tabular-nums; color: #a3acb8; }
+  .a-side li a:hover { color: var(--navy); }
+  .a-side li a.on { color: var(--navy); font-weight: 650; border-left-color: var(--navy); }
+  .a-side li a.on i { color: var(--navy); }
+  .a-side-foot { margin: 1.4rem 0 0; font-size: .8rem; line-height: 1.6; color: var(--muted); }
+  .a-side-foot a { color: var(--navy); font-weight: 600; }
 
-  /* Kapitoly: číslo v nadpisu jako odznak, ostatní nadpisy s linkou. */
-  .a-prose { counter-reset: none; }
-  .a-prose :global(h2) { display: flex; align-items: center; gap: .7rem; margin: 2.6rem 0 .8rem; font-size: clamp(1.3rem, 2.6cqw, 1.6rem); letter-spacing: -.015em; }
-  .a-prose :global(h2)::before { content: ''; flex: none; width: .55rem; height: 1.6rem; border-radius: 99px; background: var(--navy); }
-  .a-prose :global(p) { line-height: 1.7; }
-  .a-prose :global(strong) { color: var(--navy); }
-  .a-prose :global(table) { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(18, 26, 36, .05), 0 14px 30px -24px rgba(18, 26, 36, .35); }
-  .a-prose :global(th) { background: #eef1f5; }
-  .a-prose :global(th), .a-prose :global(td) { padding: .8rem 1rem; }
+  /* Shrnutí velkým písmem místo boxu */
+  .a-stand { margin: 0 0 2.4rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 2.4cqw, 1.45rem); line-height: 1.45; letter-spacing: -.01em; color: var(--navy); text-wrap: pretty; }
+
+  /* Text a kapitoly */
+  .a-prose { counter-reset: kap; font-size: 1.08rem; }
+  .a-prose :global(p) { line-height: 1.75; color: #2a323c; }
+  .a-prose :global(h2) { counter-increment: kap; position: relative; margin: 3.2rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid #dfe5ee; font-size: clamp(1.35rem, 2.8cqw, 1.7rem); line-height: 1.2; letter-spacing: -.02em; scroll-margin-top: 5.5rem; }
+  .a-prose :global(h2)::before { content: counter(kap, decimal-leading-zero); display: block; margin-bottom: .45rem; font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: #8a94a2; }
+  .a-prose :global(strong) { color: var(--navy); font-weight: 700; }
   .a-prose :global(a) { color: var(--navy); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-  /* Poslední seznam v článku („Co si z toho vzít“) jako zaškrtávací seznam. */
-  .a-prose :global(ul:last-child) { list-style: none; padding: 1rem 1.2rem; border-radius: 16px; background: #eef1f5; display: grid; gap: .55rem; }
-  .a-prose :global(ul:last-child li) { position: relative; margin: 0; padding-left: 1.8rem; }
-  .a-prose :global(ul:last-child li)::before { content: ''; position: absolute; left: 0; top: .2em; width: 1.05rem; height: 1.05rem; border-radius: 5px; border: 2px solid var(--navy); background: #fff; }
-  .a-prose :global(ul:last-child li[role='checkbox']) { cursor: pointer; border-radius: 8px; transition: color .2s ease, opacity .2s ease; }
-  .a-prose :global(ul:last-child li[role='checkbox']:focus-visible) { outline: 2px solid var(--navy-2); outline-offset: 3px; }
-  .a-prose :global(ul:last-child li[aria-checked='true']) { color: var(--muted); text-decoration: line-through; text-decoration-color: #9aa5b1; }
+  .a-prose :global(table) { margin: 1.4rem 0 1.6rem; border-top: 2px solid var(--navy); font-size: 1rem; }
+  .a-prose :global(th) { padding: .7rem .8rem .7rem 0; background: none; font-size: .74rem; letter-spacing: .1em; color: var(--muted); }
+  .a-prose :global(td) { padding: .85rem .8rem .85rem 0; }
+  .a-prose :global(td:last-child), .a-prose :global(th:last-child) { padding-right: 0; }
+  .a-prose :global(td:nth-child(2)) { font-family: var(--font-display); font-weight: 750; }
+
+  /* Závěrečný seznam: odškrtávací řádky oddělené linkami */
+  .a-prose :global(ul:last-child) { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid #dfe5ee; }
+  .a-prose :global(ul:last-child li) { position: relative; margin: 0; padding: .95rem 0 .95rem 2.4rem; border-bottom: 1px solid #dfe5ee; line-height: 1.5; }
+  .a-prose :global(ul:last-child li)::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: 1.3rem; height: 1.3rem; border-radius: 6px; border: 2px solid var(--navy); background: #fff; transition: background .15s; }
+  .a-prose :global(ul:last-child li[role='checkbox']) { cursor: pointer; transition: color .2s; }
+  .a-prose :global(ul:last-child li[role='checkbox']:focus-visible) { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+  .a-prose :global(ul:last-child li[aria-checked='true']) { color: #8a94a2; text-decoration: line-through; text-decoration-color: #b9c2cd; }
   .a-prose :global(ul:last-child li[aria-checked='true'])::before { background: var(--navy); }
-  .a-prose :global(ul:last-child li[aria-checked='true'])::after { content: ''; position: absolute; left: .36rem; top: .36em; width: .3rem; height: .55rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-  @media (hover: hover) { .a-prose :global(ul:last-child li[role='checkbox']:hover)::before { box-shadow: 0 0 0 3px #dfe6ef; } }
+  .a-prose :global(ul:last-child li[aria-checked='true'])::after { content: ''; position: absolute; left: .47rem; top: 1.25rem; width: .35rem; height: .65rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  @media (hover: hover) { .a-prose :global(ul:last-child li[role='checkbox']:hover)::before { background: #eef1f5; } .a-prose :global(ul:last-child li[aria-checked='true']:hover)::before { background: var(--navy); } }
 
-  .a-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; margin: 2.6rem 0 1.4rem; padding: 1.5rem 1.6rem; border-radius: 20px; color: #fff;
-    background: linear-gradient(115deg, #101a26 0%, #1a2b44 34%, #2c476d 44%, #1d3150 53%, #121d2c 100%); box-shadow: 0 18px 40px -24px rgba(18, 26, 36, .6); }
-  .a-cta-h { margin: 0 0 .25rem; font-family: var(--font-display); font-weight: 750; font-size: 1.25rem; color: #fff; }
-  .a-cta p:not(.a-cta-h) { margin: 0; color: #c3cfdc; max-width: 30ch; }
-  .a-cta-btns { display: flex; gap: .6rem; flex-wrap: wrap; }
-  .a-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 99px; font-weight: 700; text-decoration: none; }
-  .a-btn-light { background: #fff; color: var(--navy); }
-  .a-btn-ghost { color: #fff; border: 1.5px solid rgba(255, 255, 255, .4); }
-  .a-btn:hover { transform: translateY(-1px); }
-
-  /* Sdílení: bez boxu, řada kulatých ikon; na mobilu nativní „Sdílet“. */
-  .a-share { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; margin: 0 0 1.2rem; padding: 1.1rem 0; border-top: 1px solid #e3e6eb; border-bottom: 1px solid #e3e6eb; }
-  .a-share p { margin: 0; font-weight: 700; color: var(--navy); }
-  .a-share p span { font-weight: 500; color: var(--muted); }
-  .a-share-btns { position: relative; display: flex; align-items: center; gap: .5rem; }
-  .a-ic { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #dfe5ee; background: #fff; color: var(--navy); cursor: pointer; text-decoration: none; transition: background .2s, color .2s, border-color .2s, transform .2s; }
-  .a-ic:hover { background: var(--navy); border-color: var(--navy); color: #fff; transform: translateY(-2px); }
+  /* Konec článku */
+  .a-end { margin-top: 3rem; }
+  .a-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; }
+  .a-share > span { font-weight: 650; color: var(--navy); }
+  .a-share-btns { position: relative; display: flex; align-items: center; gap: .45rem; }
+  .a-ic { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #dfe5ee; background: #fff; color: var(--navy); cursor: pointer; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+  .a-ic:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
   .a-ic:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
   .a-native { display: inline-flex; width: auto; gap: .45rem; padding: 0 1.1rem; border-radius: 99px; background: var(--navy); border-color: var(--navy); color: #fff; font: inherit; font-weight: 700; font-size: .92rem; }
   .a-native[hidden] { display: none; }
   .has-native .a-net { display: none; }
   .a-toast { position: absolute; right: 0; bottom: calc(100% + .5rem); padding: .4rem .75rem; border-radius: 8px; background: var(--navy); color: #fff; font-size: .8rem; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
   .a-toast.on { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .a-ic, .a-toast { transition: none; } .a-ic:hover { transform: none; } }
-  /* Zdroje: nenápadný odkaz pod článkem, rozbalí se až na klik. */
-  .a-sources { margin: 0 0 1rem; }
+
+  .a-next { position: relative; display: block; margin: 2rem 0 1.4rem; padding: 1.6rem 4rem 1.6rem 1.6rem; border-radius: 20px; color: #fff; text-decoration: none;
+    background: linear-gradient(115deg, #101a26 0%, #1a2b44 34%, #2c476d 44%, #1d3150 53%, #121d2c 100%); transition: transform .2s ease; }
+  .a-next:hover { color: #fff; transform: translateY(-2px); }
+  .a-next-k { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fb6d1; }
+  .a-next b { display: block; margin-top: .5rem; font-family: var(--font-display); font-size: clamp(1.3rem, 2.8cqw, 1.7rem); line-height: 1.2; letter-spacing: -.02em; }
+  .a-next-fig { display: block; margin-top: .4rem; font-weight: 700; color: #9fb6d1; }
+  .a-next i { position: absolute; right: 1.6rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 1.6rem; transition: transform .2s; }
+  .a-next:hover i { transform: translate(4px, -50%); }
+
   .a-sources summary { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; list-style: none; font-size: .84rem; color: var(--muted); padding: .3rem 0; }
   .a-sources summary::-webkit-details-marker { display: none; }
   .a-sources summary::after { content: ''; width: .4rem; height: .4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
@@ -175,20 +188,30 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
   .a-sources li { margin-bottom: .3rem; overflow-wrap: anywhere; font-size: .86rem; }
   .a-sources a { color: var(--muted); }
   .a-sources p { margin: 0 0 1rem; color: var(--muted); font-size: .82rem; }
-
-  .a-more { padding: 1rem 1.25rem 3.5rem; display: block; }
-  .a-more h2 { font-size: 1.2rem; margin: 0 0 .8rem; }
-  .a-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
-  @media (min-width: 700px) { .a-more ul { grid-template-columns: repeat(3, 1fr); } }
-  .a-more a { display: flex; flex-direction: column; gap: .5rem; height: 100%; padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--navy); color: #fff; text-decoration: none; transition: transform .2s ease; }
-  .a-more a:hover { transform: translateY(-2px); color: #fff; }
-  .a-more b { font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
-  .a-more span { margin-top: auto; font-weight: 700; color: #9fb6d1; }
-  @media (prefers-reduced-motion: reduce) { .a-more a, .a-btn { transition: none; } .a-more a:hover, .a-btn:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .a-ic, .a-toast, .a-next, .a-next i, .a-side li a { transition: none; } .a-next:hover { transform: none; } }
 </style>
 
 <script>
-  // Sdílení: na telefonu nativní nabídka (WhatsApp, Messenger, Instagram…), jinak ikony; kopírování s hláškou.
+  // Obsah vlevo: zvýrazní kapitolu, kterou zrovna čteš.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  const heads = links.map((a) => document.getElementById(a.dataset.toc ?? '')).filter(Boolean) as HTMLElement[];
+  if (links.length && 'IntersectionObserver' in window) {
+    const mark = () => {
+      let cur = heads[0];
+      for (const h of heads) if (h.getBoundingClientRect().top < window.innerHeight * 0.35) cur = h;
+      links.forEach((a) => a.classList.toggle('on', a.dataset.toc === cur?.id));
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    mark();
+  }
+
+  // „Odkud to víme“ v obsahu rozbalí zdroje dole.
+  document.querySelector('[data-open-sources]')?.addEventListener('click', () => {
+    const d = document.getElementById('zdroje') as HTMLDetailsElement | null;
+    if (d) d.open = true;
+  });
+
+  // Sdílení: na telefonu nativní nabídka, jinak ikony; kopírování s hláškou.
   const share = document.querySelector<HTMLElement>('.a-share');
   if (share) {
     const url = share.dataset.url ?? location.href;
@@ -206,8 +229,7 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
     });
   }
 
-  // Závěrečný seznam v článku jde odškrtávat. Stav si pamatuje jen tenhle prohlížeč (localStorage);
-  // když úložiště nejde použít, odškrtávání funguje dál, jen se nezapamatuje.
+  // Závěrečný seznam jde odškrtávat; stav si pamatuje jen tenhle prohlížeč.
   const list = document.querySelector<HTMLUListElement>('.a-prose ul:last-child');
   if (list) {
     const key = `wayvya:check:${location.pathname}`;
@@ -228,4 +250,3 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
     });
   }
 </script>
-

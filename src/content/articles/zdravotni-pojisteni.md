@@ -18,34 +18,37 @@ sources:
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
 ---
 
-Na výplatní pásce ho neuvidíš, a proto na něj spousta lidí zapomene.
+Na výplatní pásce ho neuvidíš, a proto na něj spousta lidí zapomene. Pak přijde účet.
 
-## Práce do 3 měsíců
+## Jedeš na sezónu do 3 měsíců
 
-Jako občan EU pracující ve Švýcarsku do 3 měsíců jsi povinně pojištěný **od začátku práce**. Pojištění končí s koncem práce, nejpozději odjezdem.
+Jsi pojištěný povinně **od prvního dne práce** až do jejího konce, nejpozději do odjezdu.
 
-Výjimku dostaneš jen tehdy, když máš **rovnocenné soukromé pojištění pro léčbu ve Švýcarsku**. O osvobození rozhoduje region, ve kterém pracuješ. Jestli stačí české pojištění s evropským průkazem (EHIC), jsme zatím neověřili, proto se zeptej přímo regionu.
+Výjimku dostaneš jen s **rovnocenným soukromým pojištěním pro léčbu ve Švýcarsku**. Rozhoduje o ní region, kde pracuješ. Jestli stačí české pojištění s evropským průkazem (EHIC), jsme zatím neověřili, tak se zeptej přímo regionu.
 
-## Pobyt delší než 3 měsíce
+## Zůstáváš déle než 3 měsíce
 
-Pojištění musíš uzavřít **do 3 měsíců** od začátku pobytu.
+Máš **3 měsíce** na to, abys pojištění uzavřel.
 
 | Kdy ho uzavřeš | Odkdy platí |
 |---|---|
 | Do 3 měsíců | zpětně od začátku pobytu |
-| Později | až od uzavření, navíc zaplatíš přirážku |
+| Později | až od uzavření, a zaplatíš přirážku |
 
-## Kolik stojí
+## Kolik tě to bude stát
 
-Průměrná měsíční prémie pro dospělé (26+) je v roce 2026 podle regionu zhruba **418 až 740 CHF**. Pro mladé (19–25) **302 až 544 CHF**. Nejlevnější je Zug, nejdražší Ticino (u mladých Ženeva).
+Průměrně v roce 2026 podle regionu:
 
-Jsou to průměry pojišťoven při franšíze 300 CHF a s krytím úrazu. Tvoje cena se může lišit podle pojišťovny, franšízy a modelu.
+| Věk | Měsíčně |
+|---|---|
+| 26 a víc | 418 až 740 CHF |
+| 19 až 25 | 302 až 544 CHF |
 
-Platíš ho **sám, zvlášť**. Ze mzdy se nestrhává.
+Nejlevnější je Zug, nejdražší Ticino (u mladých Ženeva). Jde o průměry pojišťoven při franšíze 300 CHF a s krytím úrazu, tvoje cena se může lišit. Platíš ho **sám, zvlášť**, ze mzdy se nestrhává.
 
-## Co si z toho vzít
+## Než odjedeš
 
-- Počítej s pojištěním od prvního dne práce.
-- Zjisti si předem, kolik stojí v tvém regionu, a zahrň to do rozpočtu.
-- Máš soukromé pojištění? Zeptej se regionu, jestli ho uzná.
-- [Spočítej si](/), kolik ti po pojištění zbyde.
+- Počítáš s pojištěním od prvního dne práce.
+- Víš, kolik stojí v tvém regionu, a máš to v rozpočtu.
+- Pokud máš soukromé pojištění, zeptal ses regionu, jestli ho uzná.
+- [Spočítal sis](/), kolik ti po pojištění zbyde.

@@ -22,42 +22,45 @@ sources:
     url: https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/meldeverfahren/ref_faq.html
 ---
 
-Ne každá agentura je podvod. Tady jsou čtyři signály, které se dají opřít o zákon.
+Agentur, které slibují práci ve Švýcarsku, je hodně a většina z nich funguje férově. Podvodníka ale obvykle prozradí jedna ze čtyř věcí níže. U každé ti dává za pravdu zákon, takže nejde o pocit.
 
-## 1. Chce po tobě peníze, které chtít nesmí
+## Chce peníze předem
 
-Záleží na tom, kde agentura sídlí.
+Tohle je nejčastější a nejjasnější signál.
 
-**Česká agentura práce** po tobě za zprostředkování práce nesmí chtít nic. Zákon o zaměstnanosti (§ 58) říká, že když agentura zprostředkovává za úhradu, nemůže ji požadovat od člověka, kterému práci zprostředkovává. Zakázané jsou i srážky ze mzdy ve prospěch agentury.
+**Česká agentura** za zprostředkování práce **nesmí chtít nic**. Ani poplatek, ani srážku z tvé budoucí mzdy (zákon o zaměstnanosti, § 58).
 
-**Švýcarská agentura** si od uchazeče účtovat smí, ale jen do stropu:
+**Švýcarská agentura** si říct smí, ale jen o tohle:
 
-| Poplatek | Nejvýš |
+| Co | Kolik nejvýš |
 |---|---|
-| Zápisné (*Einschreibgebühr*) | 45 CHF, jen jednou za jednu zakázku |
-| Provize (*Vermittlungsprovision*) | 5 % z první hrubé roční mzdy (plus DPH) |
+| Zápisné (*Einschreibgebühr*) | 45 CHF, jednou za zakázku |
+| Provize (*Vermittlungsprovision*) | 5 % z první hrubé roční mzdy, plus DPH |
 
-Provizi navíc dlužíš **až ve chvíli, kdy je uzavřená pracovní smlouva**. Kdo ji chce předem, porušuje pravidla.
+A provizi jí dlužíš **až po podpisu pracovní smlouvy**. Kdo chce zaplatit dřív, porušuje pravidla.
 
-## 2. Česká agentura tě chce zaměstnat a „půjčit" švýcarské firmě
+## Chce tě zaměstnat sama a „půjčit“ švýcarské firmě
 
-Švýcarský zákon (AVG, čl. 12 odst. 2) to říká přímo: **pronájem pracovníků ze zahraničí do Švýcarska není dovolen**. Agentura se sídlem mimo Švýcarsko tě tedy nemůže zaměstnat a poslat pracovat ke švýcarské firmě.
+Zní to pohodlně: smlouvu máš s českou firmou a pracuješ ve švýcarském hotelu. Jenže švýcarský zákon (AVG, čl. 12) **pronájem pracovníků ze zahraničí do Švýcarska nedovoluje**.
 
-Smlouvu máš mít přímo se švýcarským zaměstnavatelem, nebo se švýcarskou agenturou, která má povolení.
+Smlouvu máš mít buď **přímo se švýcarským zaměstnavatelem**, nebo se **švýcarskou agenturou s povolením**.
 
-## 3. Agentura nemá povolení
+## Nemá povolení
 
-**Ve Švýcarsku** potřebuje agentura povolení regionu, ve kterém sídlí. Když zprostředkovává práci přes hranice, potřebuje navíc povolení od SECO (Státní sekretariát pro hospodářství). SECO vede s regiony [veřejný seznam agentur s povolením](https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih#Verzeichnis-VZAVG). Než agentuře cokoli pošleš, najdi si ji tam.
+Ověříš to za dvě minuty:
 
-**V Česku** smí práci zprostředkovávat jen agentura práce s povolením. Vydává ho Ministerstvo práce a sociálních věcí. Na jeho webu je [vyhledávání agentur práce](https://mpsv.gov.cz/hledani-agentur-prace), které mají oprávnění zprostředkovat práci v Česku, případně práci pro české občany v zahraničí.
+- **Švýcarská agentura** potřebuje povolení regionu, a když zprostředkovává přes hranice, i povolení SECO. Najdi ji v [seznamu agentur s povolením](https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih#Verzeichnis-VZAVG).
+- **Česká agentura** musí mít povolení ministerstva práce. Najdi ji ve [vyhledávání agentur práce](https://mpsv.gov.cz/hledani-agentur-prace).
 
-## 4. Nikdo tě nenahlásil úřadům
+Když tam není, dál neřeš.
 
-Když pracuješ do 3 měsíců, musí tě zaměstnavatel nahlásit nejpozději den před nástupem. Zeptej se na to a požádej o potvrzení. Víc v článku [Potřebuješ pracovní povolení?](/clanky/prace-do-3-mesicu-ohlaseni).
+## Neví nic o ohlášení
 
-## Co si zkontroluj sám
+Pracuješ do 3 měsíců? Pak tě zaměstnavatel musí nahlásit úřadům **nejpozději den před nástupem**. Kdo o tom neví nebo to odbude, nedělá věci pořádně. Víc v článku [Potřebuješ pracovní povolení?](/clanky/prace-do-3-mesicu-ohlaseni)
 
-- Znáš před odjezdem přesný název a adresu zaměstnavatele?
-- Máš písemnou smlouvu? Je v ní hrubá mzda, pracovní doba a srážky za ubytování a stravu?
-- Neposílej peníze předem ani originály dokladů.
-- [Spočítej si](/), kolik ti po srážkách a nákladech zbyde.
+## Než pošleš první e-mail
+
+- Znáš přesný název a adresu zaměstnavatele.
+- Agenturu jsi našel v seznamu SECO nebo MPSV.
+- Máš písemnou smlouvu s hrubou mzdou, pracovní dobou a srážkami za ubytování a jídlo.
+- Nikomu neposíláš peníze předem ani originály dokladů.

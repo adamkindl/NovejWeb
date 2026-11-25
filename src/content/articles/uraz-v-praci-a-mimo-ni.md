@@ -14,20 +14,20 @@ sources:
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
 
-Na výplatní pásce uvidíš zkratky BU a NBU.
+Na výplatní pásce najdeš zkratky BU a NBU. Obě znamenají úrazové pojištění, ale každé platí někdo jiný. A tady se dá snadno přijít o peníze.
 
-## BU: úraz v práci
+## Úraz v práci platí firma
 
-*Berufsunfallversicherung.* Platí ho **zaměstnavatel**. Ze mzdy se ti nic neodečítá.
+*Berufsunfallversicherung* (BU) platí **zaměstnavatel**. Na tvé výplatní pásce se jako srážka objevit nemá.
 
-## NBU: úraz mimo práci
+## Úraz mimo práci platíš ty
 
-*Nichtberufsunfallversicherung.* Je povinné, pokud u jednoho zaměstnavatele pracuješ **průměrně aspoň 8 hodin týdně**. Pojistné se strhává **tobě ze mzdy**.
+*Nichtberufsunfallversicherung* (NBU) je povinná, když u jednoho zaměstnavatele pracuješ **průměrně aspoň 8 hodin týdně**. Strhává se **tobě ze mzdy**.
 
-Kolik to dělá, není dané jedním číslem. Záleží na odvětví a na pojišťovně zaměstnavatele. Sazbu najdeš ve smlouvě nebo na výplatní pásce.
+Kolik, záleží na odvětví a pojišťovně zaměstnavatele. Jedno číslo pro všechny neexistuje. Sazbu najdeš ve smlouvě nebo na první pásce.
 
-## Co si z toho vzít
+## Když dostaneš první výplatu
 
-- Srážka NBU na výplatní pásce je v pořádku.
-- Srážka za BU v pořádku není, to má platit zaměstnavatel.
-- Sazbu NBU si zjisti předem a zadej ji do [kalkulačky](/).
+- Srážka NBU na pásce je v pořádku.
+- Srážka za BU v pořádku není, tu má platit zaměstnavatel.
+- Sazbu NBU sis zjistil a zadal do [kalkulačky](/).
