@@ -5,3 +5,7 @@ dist/
 .DS_Store
 .dev.vars
 .wrangler/
+
+# výstupy build-pdf.cjs
+design-source/checklist-pdf/*.pdf
+design-source/checklist-pdf/*.png
