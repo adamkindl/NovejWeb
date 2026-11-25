@@ -11,296 +11,110 @@
   @font-face { font-family: Lexend; src: url(file:///home/user/NovejWeb/node_modules/@fontsource-variable/lexend/files/lexend-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 100 900; unicode-range: U+0100-024F; }
   @font-face { font-family: Lexend; src: url(file:///home/user/NovejWeb/node_modules/@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F; }
 
+
   @page { size: A4; margin: 0; }
-  :root { --acc: #1d3150; --acc-soft: #eceef2; --ink: #121a24; --mid: #4a5563; --soft: #8a94a2; --rule: #d9dee5; --tint: #f2f4f7; }
+  :root { --ink: #121a24; --navy: #1d3150; --mid: #4f5966; --soft: #8a94a2; --rule: #dde2e8; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #fff; color: var(--ink); font-family: Inter, sans-serif; font-size: 9.1pt; line-height: 1.36; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 13mm 17mm 11mm; display: flex; flex-direction: column; page-break-after: always; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font-family: Inter, sans-serif; font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 16mm 20mm 12mm; display: flex; flex-direction: column; page-break-after: always; }
   .page:last-child { page-break-after: auto; }
 
-  .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 4.5mm; border-bottom: 1.4pt solid var(--ink); }
-  .brand { display: flex; align-items: center; gap: 2.2mm; font-family: Lexend, sans-serif; font-weight: 700; font-size: 14pt; letter-spacing: -.01em; }
-  .brand svg { width: 7mm; height: 7mm; }
-  .meta { font-size: 8pt; color: var(--mid); text-align: right; line-height: 1.35; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 8.4pt; color: var(--soft); }
+  .brand { font-family: Lexend, sans-serif; font-weight: 700; font-size: 12pt; color: var(--ink); letter-spacing: -.01em; }
 
-  h1 { font-family: Jakarta, sans-serif; font-weight: 800; font-size: 27pt; line-height: 1.02; letter-spacing: -.025em; margin: 5.5mm 0 1.5mm; }
-  .lede { margin: 0 0 2mm; font-size: 10pt; color: var(--mid); max-width: 112mm; }
+  h1 { font-family: Jakarta, sans-serif; font-weight: 800; font-size: 30pt; line-height: 1.04; letter-spacing: -.03em; margin: 10mm 0 3.4mm; max-width: 140mm; }
+  .lede { margin: 0; font-size: 11pt; line-height: 1.55; color: var(--mid); max-width: 128mm; }
 
-  .sec { display: grid; grid-template-columns: 12mm 1fr; column-gap: 3mm; margin-top: 4.2mm; }
-  .num { font-family: Jakarta, sans-serif; font-weight: 800; font-size: 22pt; line-height: .95; color: var(--acc); }
-  .sec-h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1.6mm; border-bottom: .8pt solid var(--ink); }
-  .sec-h h2 { margin: 0; font-family: Jakarta, sans-serif; font-weight: 750; font-size: 13pt; letter-spacing: -.01em; }
-  .sec-h span { font-size: 8pt; color: var(--mid); }
+  .sec { margin-top: 9mm; }
+  .page + .page .sec:first-of-type { margin-top: 9mm; }
+  .sec-h { display: flex; align-items: baseline; gap: 4mm; padding-bottom: 2.4mm; border-bottom: 1.4pt solid var(--ink); }
+  .sec-h i { font-style: normal; font-family: Jakarta, sans-serif; font-weight: 800; font-size: 11pt; color: var(--navy); min-width: 5mm; }
+  .sec-h h2 { margin: 0; font-family: Jakarta, sans-serif; font-weight: 750; font-size: 14.5pt; letter-spacing: -.015em; }
+  .sec-h span { margin-left: auto; font-size: 8.6pt; color: var(--soft); }
 
-  .item { display: grid; grid-template-columns: 4.2mm 1fr auto; column-gap: 3mm; align-items: start; padding: 1.35mm 0; border-bottom: .5pt solid var(--rule); }
-  .box { width: 3.6mm; height: 3.6mm; border: 1.1pt solid var(--ink); border-radius: .6mm; margin-top: .55mm; }
-  .item b { display: block; font-weight: 650; font-size: 9.5pt; }
-  .item p { margin: .1mm 0 0; color: var(--mid); }
-  .when { font-size: 8pt; font-weight: 650; white-space: nowrap; padding-top: .4mm; }
+  .item { display: grid; grid-template-columns: 4mm 1fr 22mm; column-gap: 4mm; padding: 2.7mm 0 2.7mm 9mm; border-bottom: .5pt solid var(--rule); }
+  .box { width: 4mm; height: 4mm; border: 1pt solid var(--ink); border-radius: .5mm; margin-top: .45mm; }
+  .item b { font-weight: 650; }
+  .item p { margin: .6mm 0 0; color: var(--mid); }
+  .when { text-align: right; font-size: 8.4pt; font-weight: 600; color: var(--navy); padding-top: .4mm; }
 
-  .note { margin-top: 2.2mm; padding: 2mm 3mm; background: var(--acc-soft); border-left: 2pt solid var(--acc); }
-  .note strong { font-weight: 650; }
+  .aside { margin: 3.4mm 0 0 9mm; padding-left: 4mm; border-left: 1.4pt solid var(--navy); color: var(--mid); }
+  .aside b { color: var(--ink); font-weight: 650; }
 
-  table { width: 100%; border-collapse: collapse; margin-top: .5mm; }
-  td { padding: 1.4mm 0; border-bottom: .5pt solid var(--rule); vertical-align: top; }
-  td.k { width: 30mm; font-weight: 650; padding-right: 3mm; }
-  td.d { color: var(--mid); padding-right: 4mm; }
-  td.v { width: 24mm; text-align: right; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .plus { margin-top: auto; padding-top: 4mm; border-top: .5pt solid var(--rule); display: grid; grid-template-columns: 46mm 1fr; column-gap: 6mm; font-size: 8.8pt; color: var(--mid); }
+  .plus b { display: block; color: var(--ink); font-family: Jakarta, sans-serif; font-size: 10.5pt; font-weight: 750; }
+  .plus ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 6mm; }
+  .plus li { padding: .4mm 0; }
+  .plus li::before { content: '– '; color: var(--soft); }
 
-  .plus { margin-top: 4.4mm; border: .8pt solid var(--ink); padding: 2.8mm 3.8mm; }
-  .plus-h { display: flex; justify-content: space-between; align-items: baseline; }
-  .plus-h b { font-family: Jakarta, sans-serif; font-size: 11pt; font-weight: 750; }
-  .plus-h span { font-size: 7.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
-  .plus { display: grid; grid-template-columns: 34mm 1fr; column-gap: 5mm; align-items: start; }
-  .plus-h { flex-direction: column; gap: .8mm; }
-  .plus ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 6mm; font-size: 8.3pt; }
-  .plus li { padding: .45mm 0; break-inside: avoid; }
-  .plus li i { font-style: normal; color: var(--soft); margin-right: 2mm; font-variant-numeric: tabular-nums; }
-
-  .notes-lines { margin-top: 5mm; }
-  .notes-lines h3 { margin: 0 0 1mm; font-size: 8pt; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
-  .notes-lines div { height: 7mm; border-bottom: .5pt solid var(--rule); }
-
-  .foot { display: flex; justify-content: space-between; gap: 6mm; margin-top: 5mm; padding-top: 2.5mm; border-top: .5pt solid var(--rule); font-size: 7.4pt; color: var(--soft); }
+  .foot { display: flex; justify-content: space-between; margin-top: 7mm; font-size: 7.6pt; color: var(--soft); }
   .spacer { flex: 1; }
-  .head-wrap { position: relative; }
-  .mtn { position: absolute; right: 0; top: 0; width: 52mm; height: auto; }
-
-  /* Časová osa sezóny */
-  .tl { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin: 1mm 0 1mm; padding-top: 6mm; }
-  .tl::before { content: ''; position: absolute; left: 2mm; right: 2mm; top: 7.6mm; height: 1pt; background: var(--ink); }
-  .tl div { position: relative; padding-right: 2mm; }
-  .tl div::before { content: ''; position: absolute; left: 0; top: .2mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; background: #fff; border: 1.2pt solid var(--ink); }
-  .tl div.on::before { background: var(--acc); border-color: var(--acc); }
-  .tl b { display: block; margin-top: 5mm; font-size: 8.3pt; font-weight: 700; }
-  .tl span { display: block; font-size: 7.6pt; color: var(--mid); line-height: 1.3; }
-  .tl small { position: absolute; top: -5.5mm; left: 0; font-size: 7pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
-
-  /* Ukázka výplatní pásky */
-  .slip { display: grid; grid-template-columns: 70mm 1fr; gap: 6mm; align-items: start; margin-top: 2.4mm; }
-  .paper { border: .8pt solid #2a2f36; padding: 3mm 3.4mm 2.4mm; font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, monospace; font-size: 8pt; background: #fffef9; }
-  .paper-h { display: flex; justify-content: space-between; padding-bottom: 1.6mm; margin-bottom: .6mm; border-bottom: 1.2pt solid #2a2f36; font-size: 7pt; font-weight: 700; letter-spacing: .12em; }
-  .pr { display: flex; justify-content: space-between; gap: 2mm; padding: .85mm 0; border-bottom: .5pt dashed #c9c4b4; }
-  .pr em { font-style: normal; display: block; font-family: Inter, sans-serif; font-size: 6.8pt; color: #6a6f78; }
-  .pr .n { color: #8a2d22; font-weight: 700; white-space: nowrap; }
-  .pr .g { color: #8a8f98; white-space: nowrap; }
-  .pr.tot { border-bottom: 0; border-top: 1.2pt solid #2a2f36; margin-top: .6mm; padding-top: 1.6mm; font-weight: 800; font-size: 9pt; }
-  .slip-cap { margin-top: 1.4mm; font-size: 7pt; color: var(--soft); }
-  .checks { margin: 0; padding: 0; list-style: none; }
-  .checks li { display: grid; grid-template-columns: 4.2mm 1fr; column-gap: 2.6mm; padding: 1.35mm 0; border-bottom: .5pt solid var(--rule); }
-  .checks li b { font-weight: 650; }
-  .checks li p { margin: .1mm 0 0; color: var(--mid); }
-
-  /* Slovníček */
-  .gloss { margin-top: 6mm; }
-  .note.web { margin: 5mm 0 0 15mm; }
-  .gloss h3 { margin: 0 0 1.4mm; font-family: Jakarta, sans-serif; font-size: 11pt; font-weight: 750; }
-  .gloss h3 span { font-family: Inter, sans-serif; font-size: 8pt; font-weight: 500; color: var(--mid); margin-left: 2mm; }
-  .gloss dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
-  .gloss dl div { display: flex; justify-content: space-between; gap: 3mm; padding: .8mm 0; border-bottom: .5pt solid var(--rule); }
-  .gloss dt { font-weight: 650; }
-  .gloss dd { margin: 0; color: var(--mid); text-align: right; }
-
-  /* --- Barvy a hloubka --- */
-  .page { background: linear-gradient(#f5f6f8, #ebedf0); }
-  .top { border-bottom-color: rgba(18, 26, 36, .85); }
-  h1 { color: #121a24; }
-  .mtn path:first-child { stroke: #1d3150; }
-  .sec > div:nth-child(2) {
-    background: #fff; border-radius: 3.2mm; padding: 2.6mm 4mm 1.6mm;
-    box-shadow: 0 .3mm .8mm rgba(18, 26, 36, .06), 0 3mm 7mm -2mm rgba(18, 26, 36, .16);
-  }
-  .sec { margin-top: 3.6mm; }
-  .page:first-child .sec { margin-top: 5.5mm; }
-  .page:first-child .item { padding: 2mm 0; }
-  .num { padding-top: 2.4mm; color: #1d3150; }
-  .sec-h { border-bottom: 1pt solid #e3e6eb; }
-  .item:last-of-type { border-bottom: 0; }
-  .box { border-color: #1d3150; border-radius: 1mm; background: #f4f5f7; }
-  .when { color: #1d3150; background: #e6e8ec; padding: .5mm 1.8mm; border-radius: 3mm; }
-  .note { border-left: 0; border-radius: 2.4mm; background: #eceef2; margin-bottom: 1.4mm; }
-  .tl { padding: 6mm 3mm 2.6mm; margin-top: 1.2mm; background: #fff; border-radius: 3.2mm; box-shadow: 0 2mm 6mm -2mm rgba(18, 26, 36, .14); }
-  .tl::before { left: 5mm; right: 5mm; top: 7.6mm; height: 1.4pt; background: linear-gradient(90deg, #121a24 0 38%, #1d3150 38%); }
-  .tl div::before { border-color: #1d3150; }
-  .tl small { top: -4.8mm; }
-  .gloss, .notes-lines { background: #fff; border-radius: 3.2mm; padding: 3mm 4mm 2mm; box-shadow: 0 .3mm .8mm rgba(18, 26, 36, .06), 0 3mm 7mm -2mm rgba(18, 26, 36, .16); }
-  .gloss dl div:nth-last-child(-n+2) { border-bottom: 0; }
-  .notes-lines h3 { margin-bottom: 0; }
-  .note.web { margin-left: 15mm; }
-  .notes-lines.fill + .spacer { display: none; }
-  .notes-lines.fill { flex: 1; margin-top: 5mm; margin-bottom: 0; display: flex; flex-direction: column; padding-bottom: 3mm; }
-  .notes-lines.fill { min-height: 0; overflow: hidden; }
-  .notes-lines.fill .lines { flex: 1 1 0; min-height: 0; overflow: hidden; }
-  .notes-lines.fill .lines i { display: block; height: 7mm; border-bottom: .6pt solid #e3e6eb; }
-  .plus { border: 0; border-radius: 3.2mm; color: #fff;
-    background: linear-gradient(135deg, #121a24, #1d3150);
-    box-shadow: 0 4mm 9mm -3mm rgba(18, 26, 36, .45); }
-  .plus-h span, .plus li i { color: #a3acb8; }
-  .foot { border-top-color: #e3e6eb; }
-  .ptag { align-self: center; white-space: nowrap; font-size: 7.4pt; font-weight: 650; color: #fff; background: #1d3150; padding: .7mm 2.4mm; border-radius: 3mm; }
-  .gloss h3.gh { display: flex; align-items: baseline; }
-  .gloss h3.gh .ptag { margin-left: auto; align-self: center; color: #fff; font-size: 7.4pt; font-weight: 650; }
-
-  /* --- Tmavé odstíny s leskem (jen plné barvy, žádná průhlednost) --- */
-  .band { margin: -13mm -17mm 0; padding: 11mm 17mm 7mm; background: linear-gradient(115deg, #101a26 0%, #1a2b44 34%, #2c476d 44%, #1d3150 53%, #121d2c 100%); color: #fff; border-radius: 0 0 7mm 7mm; }
-  .band-sm { padding-bottom: 5mm; margin-bottom: 2mm; }
-  .band .top { border-bottom: .8pt solid #3a5275; }
-  .band .brand { color: #fff; }
-  .band .brand svg rect { fill: #fff; }
-  .band .brand svg path[stroke="#fff"] { stroke: #031326; }
-  .band .meta { color: #b8c3d1; }
-  .band h1 { color: #fff; }
-  .band .lede { color: #c9d3df; margin-bottom: 0; }
-  .band .mtn path:first-child { stroke: #9fb0c6; }
-  .band .mtn path:nth-child(2) { fill: #fff; }
-  .band .mtn path:last-child { stroke: #3a5275; }
-  .tl { margin-top: 5mm; }
-  .num { display: grid; place-items: center; width: 10.5mm; height: 10.5mm; margin-top: 1.6mm; padding: 0; border-radius: 2.6mm; font-size: 15pt; color: #fff; background: linear-gradient(115deg, #101a26 0%, #1a2b44 34%, #2c476d 44%, #1d3150 53%, #121d2c 100%); box-shadow: 0 1.5mm 3.5mm -1mm rgba(18, 26, 36, .45); }
-  .note, .note.web { background: linear-gradient(115deg, #101a26 0%, #1a2b44 34%, #2c476d 44%, #1d3150 53%, #121d2c 100%); color: #dbe2eb; border-radius: 2.4mm; }
-  .note strong { color: #fff; }
-  .when { color: #fff; background: #1d3150; }
-  .sec-h h2 { color: #121a24; }
-
-  .plus2 { margin-top: 8mm; padding: 5mm 6mm 5.5mm; border-radius: 4mm; color: #fff; background: linear-gradient(115deg, #101a26 0%, #1a2b44 34%, #2c476d 44%, #1d3150 53%, #121d2c 100%); box-shadow: 0 4mm 9mm -3mm rgba(18, 26, 36, .45); }
-  .p2-h { display: flex; justify-content: space-between; align-items: flex-start; }
-  .p2-h b { display: block; font-family: Jakarta, sans-serif; font-weight: 650; font-size: 17pt; letter-spacing: -.01em; line-height: 1.1; }
-  .p2-h span { display: block; margin-top: 1mm; font-size: 9pt; color: #9fb0c6; }
-  .p2-h em { font-style: normal; font-size: 7.6pt; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: #121a24; padding: 1.6mm 4mm; border-radius: 5mm; background: linear-gradient(180deg, #ffffff, #c9d3e2); box-shadow: 0 .6mm 1.6mm rgba(0, 0, 0, .35); }
-  .plus2 ol { margin: 4.4mm 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; row-gap: 2.2mm; }
-  .plus2 li { display: flex; align-items: center; font-size: 9.4pt; color: #e8edf3; }
-  .plus2 li i { font-style: normal; font-size: 7.6pt; font-weight: 650; color: #7f90a7; padding-right: 2.6mm; margin-right: 2.6mm; border-right: .8pt solid #3a5275; font-variant-numeric: tabular-nums; }
-
-  /* Jen jeden tmavý blok na stránce (Wayvya Plus); upozornění světlá. */
-  .note { background: #eceef2 !important; color: #3a4350 !important; border-left: 2.2pt solid #1d3150 !important; border-radius: 0 2.4mm 2.4mm 0 !important; }
-  .note strong { color: #121a24 !important; }
-  .note.web { background: #fff !important; box-shadow: 0 .3mm .8mm rgba(18, 26, 36, .06), 0 3mm 7mm -2mm rgba(18, 26, 36, .16); }
-  .page:last-child .sec { margin-top: 6mm; }
-  .page:last-child .item { padding: 2.2mm 0; }
-  .page:last-child .note.web { margin-top: 7mm; padding: 3.4mm 4mm; }
-
-  .links { margin-top: 6mm; background: #fff; border-radius: 3.2mm; padding: 3.4mm 4.4mm 2.6mm; box-shadow: 0 .3mm .8mm rgba(18, 26, 36, .06), 0 3mm 7mm -2mm rgba(18, 26, 36, .16); }
-  .links h3 { margin: 0 0 1.6mm; font-family: Jakarta, sans-serif; font-size: 11pt; font-weight: 750; }
-  .links dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
-  .links dl div { display: flex; justify-content: space-between; padding: 1.4mm 0; border-bottom: .5pt solid #e3e6eb; }
-  .links dl div:nth-last-child(-n+2) { border-bottom: 0; }
-  .links dt { font-weight: 650; }
-  .links dd { margin: 0; color: #1d3150; font-weight: 600; }
-
-  .note.web { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 5mm 0 0 15mm !important; color: #4a5563 !important; }
-
-  .page:last-child .sec { margin-top: 9mm; }
-  .page:last-child .item { padding: 3mm 0; }
-  .page:last-child .sec-h { padding-bottom: 2.4mm; }
-  .page:last-child .sec > div:nth-child(2) { padding: 4mm 5mm 3mm; }
-  .page:last-child .note { margin-top: 3.4mm; padding: 3mm 3.6mm; }
-  .page:last-child .note.web { margin-top: 8mm !important; font-size: 10pt; }
-  .page:last-child .plus2 { margin-top: 10mm; padding: 6.5mm 7mm 7mm; }
-  .page:last-child .plus2 ol { row-gap: 3.2mm; margin-top: 5.4mm; }
 </style>
 </head>
 <body>
 
 <section class="page">
-  <div class="band">
-  <header class="top">
-    <div class="brand">
-      Wayvya
-    </div>
-    <div class="meta">Checklist na sezónu ve Švýcarsku<br>Ověřeno v listopadu 2026</div>
-  </header>
+  <header class="top"><span class="brand">Wayvya</span><span>wayvya.cz</span></header>
 
-  <div class="head-wrap">
-    <svg class="mtn" viewBox="0 0 240 70" aria-hidden="true"><path d="M0 66 L34 38 L48 47 L80 14 L100 33 L112 25 L142 52 L166 30 L188 44 L206 36 L240 62" fill="none" stroke="#121a24" stroke-width="1.3" stroke-linejoin="round"/><path d="M72 22 L80 14 L88 22 L83 20 L80 24 L76 20 Z" fill="#121a24"/><path d="M0 68 L240 68" stroke="#d9dee5" stroke-width="1"/></svg>
-    <h1>Švýcarsko krok za krokem</h1>
-    <p class="lede">Co a kdy vyřídit, od podpisu smlouvy po první výplatu. Vytiskni si to a odškrtávej.</p>
-  </div>
-  </div>
+  <h1>Než odjedeš na sezónu do Švýcarska</h1>
+  <p class="lede">Všechno, co je potřeba vyřídit, od smlouvy po první výplatu. Vytiskni si to a odškrtávej postupně.</p>
 
-  <div class="tl">
-    <div><small>Doma</small><b>Smlouva</b><span>co si ohlídat</span></div>
-    <div><b>Odjezd</b><span>doklady s sebou</span></div>
-    <div class="on"><small>Ve Švýcarsku</small><b>Příjezd</b><span>den 0</span></div>
-    <div><b>Do 14 dnů</b><span>obec a povolení</span></div>
-    <div><b>Do 3 měsíců</b><span>pojištění</span></div>
-    <div><b>1. výplata</b><span>porovnej s kalkulačkou</span></div>
+  <div class="sec">
+    <div class="sec-h"><i>1</i><h2>Než podepíšeš smlouvu</h2></div>
+    <div class="item"><i class="box"></i><div><b>Mzda ve smlouvě je hrubá.</b><p>Na účet ti přijde míň. Kolik, spočítáš na wayvya.cz. 13. plat dostaneš, jen když je ve smlouvě.</p></div></div>
+    <div class="item"><i class="box"></i><div><b>Víš, jak se platí přesčasy.</b><p>Zákon říká příplatek aspoň 25 %, nebo stejně dlouhé volno, když s tím souhlasíš. Smlouva to může upravit jinak, tak se do ní podívej.</p></div></div>
+    <div class="item"><i class="box"></i><div><b>Máš aspoň 4 týdny dovolené ročně.</b><p>Do 20 let 5 týdnů. Méně se sjednat nedá.</p></div></div>
+    <div class="item"><i class="box"></i><div><b>Víš, kolik ti strhnou za ubytování a jídlo.</b><p>Ať je ta částka napsaná ve smlouvě.</p></div></div>
+    <div class="item"><i class="box"></i><div><b>Agentura má povolení a nechce peníze předem.</b><p>Česká agentura od tebe nesmí chtít nic. Švýcarská nejvýš 45 CHF zápisné a 5&nbsp;% z první roční mzdy, a to až po podpisu smlouvy.</p></div></div>
   </div>
 
   <div class="sec">
-    <div class="num">1</div>
-    <div>
-      <div class="sec-h"><h2>Než podepíšeš smlouvu</h2><span>co ti náleží</span></div>
-      <div class="item"><i class="box"></i><div><b>Mzda ve smlouvě bývá hrubá</b><p>Čistá bude nižší o srážky, spočítáš ji na wayvya.cz. 13. plat dostaneš, jen když je ve smlouvě.</p></div></div>
-      <div class="item"><i class="box"></i><div><b>Přesčasy</b><p>Ze zákona s příplatkem aspoň 25 %, nebo se souhlasem jako stejně dlouhé volno. Smlouva může určit jinak, zkontroluj ji.</p></div></div>
-      <div class="item"><i class="box"></i><div><b>Dovolená</b><p>Aspoň 4 týdny ročně, do 20 let 5 týdnů. Kratší dovolenou sjednat nejde.</p></div></div>
-      <div class="item"><i class="box"></i><div><b>Ubytování a jídlo</b><p>Zjisti, jestli je dává zaměstnavatel a kolik ti za ně strhne. Ať je ta částka ve smlouvě.</p></div></div>
-      <div class="item"><i class="box"></i><div><b>Agentura nebo zprostředkovatel</b><p>Musí mít povolení. Česká agentura za zprostředkování nesmí chtít nic. Švýcarská nejvýš 45 CHF zápisné a 5 % z první roční mzdy, až po podpisu smlouvy.</p></div></div>
-    </div>
-  </div>
-
-  <div class="sec">
-    <div class="num">2</div>
-    <div>
-      <div class="sec-h"><h2>Před odjezdem</h2><span>připrav si doma</span></div>
-      <div class="item"><i class="box"></i><div><b>Platný pas nebo občanský průkaz</b><p>Budeš ho potřebovat při registraci na obci.</p></div></div>
-      <div class="item"><i class="box"></i><div><b>Pracovní smlouva nebo potvrzení od zaměstnavatele</b><p>Písemné potvrzení s délkou a rozsahem práce. Předkládáš ho při registraci.</p></div></div>
-      <div class="item"><i class="box"></i><div><b>Další doklady podle obce</b><p>Obec může chtít víc, třeba nájemní smlouvu, fotky nebo rodný list. Zeptej se předem na obci, kde budeš bydlet.</p></div></div>
-      <div class="item"><i class="box"></i><div><b>Vybraná zdravotní pojišťovna</b><p>Nabídky porovnej už doma. Termíny najdeš v kroku 4.</p></div><span class="ptag">více ve Wayvya Plus</span></div>
-    </div>
+    <div class="sec-h"><i>2</i><h2>Před odjezdem</h2></div>
+    <div class="item"><i class="box"></i><div><b>Pas nebo občanka, platné.</b><p>Budeš je potřebovat na obecním úřadě.</p></div></div>
+    <div class="item"><i class="box"></i><div><b>Smlouva nebo potvrzení od zaměstnavatele.</b><p>Musí v něm být, jak dlouho a kolik budeš pracovat.</p></div></div>
+    <div class="item"><i class="box"></i><div><b>Zeptal ses na obci, co dalšího chtějí.</b><p>Někde chtějí i nájemní smlouvu, fotku nebo rodný list.</p></div></div>
+    <div class="item"><i class="box"></i><div><b>Porovnal sis zdravotní pojišťovny.</b><p>Je lepší mít vybráno už doma. Kdy ho musíš uzavřít, je na druhé straně.</p></div></div>
   </div>
 
   <div class="spacer"></div>
-  <footer class="foot"><span>wayvya.cz · Přehled, ne právní ani daňové poradenství.</span><span>1 / 2</span></footer>
+  <footer class="foot"><span>Ověřeno v listopadu 2026. Přehled, ne právní ani daňové poradenství.</span><span>1 / 2</span></footer>
 </section>
 
 <section class="page">
-  <div class="band band-sm">
-  <header class="top">
-    <div class="brand">
-      Wayvya
-    </div>
-    <div class="meta">Po příjezdu</div>
-  </header>
+  <header class="top"><span class="brand">Wayvya</span><span>wayvya.cz</span></header>
+
+  <div class="sec">
+    <div class="sec-h"><i>3</i><h2>Prvních 14 dní</h2><span>když jsi tam déle než 3 měsíce</span></div>
+    <div class="item"><i class="box"></i><div><b>Přihlas se na obecním úřadě.</b><p>Do 14 dnů od příjezdu a ještě před prvním dnem v práci. Na úřadě se tomu říká Einwohnerkontrolle.</p></div><span class="when">do 14 dnů</span></div>
+    <div class="item"><i class="box"></i><div><b>Požádej o povolení k pobytu.</b><p>Rovnou při přihlášení. Smlouva kratší než rok znamená povolení L, rok a déle povolení B.</p></div><span class="when">do 14 dnů</span></div>
+    <p class="aside"><b>Jsi tam do 3 měsíců v roce?</b> Povolení nepotřebuješ. Zaměstnavatel tě nahlásí nejpozději den před nástupem. Zeptej se ho, jestli to udělal.</p>
   </div>
 
   <div class="sec">
-    <div class="num">3</div>
-    <div>
-      <div class="sec-h"><h2>Prvních 14 dní po příjezdu</h2><span>při práci delší než 3 měsíce</span></div>
-      <div class="item"><i class="box"></i><div><b>Registrace na obecním úřadě</b><p>Einwohnerkontrolle. Nejpozději do 14 dnů od příjezdu a před prvním dnem v práci.</p></div><span class="when">do 14 dnů</span></div>
-      <div class="item"><i class="box"></i><div><b>Žádost o povolení k pobytu</b><p>Podáváš ji spolu s registrací. Smlouva kratší než rok = povolení L, na rok a déle = B.</p></div><span class="when">do 14 dnů</span></div>
-      <div class="note"><strong>Pracuješ do 3 měsíců v kalendářním roce?</strong> Povolení nepotřebuješ. Zaměstnavatel tě nahlásí online, nejpozději den před nástupem.</div>
-    </div>
+    <div class="sec-h"><i>4</i><h2>Zdravotní pojištění</h2></div>
+    <div class="item"><i class="box"></i><div><b>Uzavři švýcarské zdravotní pojištění.</b><p>Do 3 měsíců od příjezdu. Když to stihneš, platí zpětně od prvního dne. Když ne, platí až od podpisu a zaplatíš přirážku.</p></div><span class="when">do 3 měsíců</span></div>
+    <p class="aside"><b>Jsi tam kratší dobu?</b> Pojištění je povinné i tak, od prvního dne práce. Výjimku můžeš dostat jen s rovnocenným soukromým pojištěním a rozhoduje o ní region.</p>
   </div>
 
   <div class="sec">
-    <div class="num">4</div>
-    <div>
-      <div class="sec-h"><h2>Do 3 měsíců</h2><span>další povinnosti</span></div>
-      <div class="item"><i class="box"></i><div><b>Základní zdravotní pojištění (KVG/LAMal)</b><p>Povinné. Uzavři ho do 3 měsíců od začátku pobytu, pak platí zpětně. Pozdě = platí až od uzavření a s přirážkou.</p></div><span class="when">do 3 měsíců</span></div>
-      <div class="note"><strong>Pracuješ méně než 3 měsíce?</strong> Švýcarské pojištění je povinné od začátku práce. Výjimku dostaneš jen s rovnocenným soukromým pojištěním pro léčbu ve Švýcarsku a rozhoduje o ní region.</div>
-    </div>
+    <div class="sec-h"><i>5</i><h2>První výplata</h2></div>
+    <div class="item"><i class="box"></i><div><b>Na pásce je 5,3 % na sociální pojištění a 1,1 % na nezaměstnanost.</b><p>Strhávají se každému.</p></div></div>
+    <div class="item"><i class="box"></i><div><b>Úraz v práci (BU) tam být nemá.</b><p>Ten platí firma. Úraz mimo práci (NBU) se strhává, když pracuješ aspoň 8&nbsp;hodin týdně.</p></div></div>
+    <div class="item"><i class="box"></i><div><b>Částka sedí s tím, co sis spočítal.</b><p>Když nesedí, zeptej se zaměstnavatele, za co je která srážka.</p></div></div>
   </div>
 
-  <div class="note web"><strong>Kolik ti z výplaty zbyde a co znamená každý řádek pásky?</strong> Spočítáš a najdeš na wayvya.cz.</div>
-
-
-
-  <div class="plus2">
-    <div class="p2-h">
-      <div><b>Wayvya Plus</b><span>Obsahuje:</span></div>
-      <em>Připravujeme</em>
-    </div>
-    <ol>
-      <li><i>01</i>Výplatní páska řádek po řádku</li>
-      <li><i>04</i>Pracovní smlouva a na co si dát pozor</li>
-      <li><i>02</i>Výběr pojišťovny a franšízy</li>
-      <li><i>05</i>Daně, bankovní účet a další pojištění</li>
-      <li><i>03</i>Hledání bydlení a nájemní smlouva</li>
-      <li><i>06</i>Pracovní výrazy v DE, FR a IT</li>
-    </ol>
+  <div class="plus">
+    <div><b>Wayvya Plus</b>připravujeme</div>
+    <ul>
+      <li>Výplatní páska řádek po řádku</li>
+      <li>Výběr pojišťovny a franšízy</li>
+      <li>Hledání bydlení a nájemní smlouva</li>
+      <li>Na co si dát pozor ve smlouvě</li>
+      <li>Daně, účet a další pojištění</li>
+      <li>Pracovní výrazy v DE, FR a IT</li>
+    </ul>
   </div>
-  <div class="spacer"></div>
-  <footer class="foot"><span>wayvya.cz · Ověřeno v listopadu 2026 · Přehled, ne právní ani daňové poradenství.</span><span>2 / 2</span></footer>
+  <footer class="foot"><span>Ověřeno v listopadu 2026. Přehled, ne právní ani daňové poradenství.</span><span>2 / 2</span></footer>
 </section>
 
 </body>
