@@ -22,7 +22,7 @@ sources:
     url: https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/meldeverfahren/ref_faq.html
 ---
 
-Většina agentur je v pořádku. Podvodníka poznáš podle čtyř věcí.
+Na tyhle čtyři věci si dej pozor dřív, než agentuře cokoli pošleš.
 
 ## Chce peníze předem
 

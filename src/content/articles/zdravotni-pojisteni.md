@@ -18,7 +18,7 @@ sources:
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
 ---
 
-Ano, musíš. Na výplatní pásce ho ale neuvidíš, a tak na něj lidi zapomínají.
+Ano, musíš. Na výplatní pásce ho ale neuvidíš, tak s ním počítej předem.
 
 ## Jedeš do 3 měsíců
 
