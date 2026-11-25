@@ -52,7 +52,7 @@ Pracuješ aspoň **8 hodin týdně**? Pak se ti strhává i pojištění úrazu 
 
 ## Než podepíšeš smlouvu
 
-- Víš, že mzda ve smlouvě je hrubá.
+- Víš, že ve smlouvě je hrubá mzda.
 - Víš, kolik ti strhnou za úraz mimo práci.
 - Víš, kolik ti strhnou za ubytování a jídlo.
 - [Spočítal sis](/), kolik ti zbyde.
