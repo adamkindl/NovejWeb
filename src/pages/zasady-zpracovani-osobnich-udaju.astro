@@ -1,6 +1,6 @@
 ---
 // Ochrana osobních údajů. Příjemce uvádíme kategoriemi (čl. 13 odst. 1 písm. e) GDPR to dovoluje),
-// konkrétní seznam pošleme na vyžádání. Správce musí být uveden – jen v patičce.
+// konkrétní seznam pošleme na vyžádání. Správce musí být uveden – je v poslední sbalené sekci.
 import Base from '../layouts/Base.astro';
 
 const sections = [
@@ -38,6 +38,10 @@ const sections = [
       'Můžeš kdykoli odvolat souhlas, zjistit, co o tobě máme, chtít opravu, výmaz, omezení nebo přenos údajů. Stížnost můžeš podat u <a href="https://www.uoou.cz" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů</a>.',
     ],
   },
+  {
+    title: 'Kdo údaje spravuje',
+    body: ['Web provozují jako společní správci Adam Kindl a Kristián Sikora. Kontakt: <a href="mailto:info@wayvya.cz">info@wayvya.cz</a>.'],
+  },
 ];
 ---
 
@@ -61,7 +65,7 @@ const sections = [
 
     <p class="p-contact">Na cokoli se zeptej na <a href="mailto:info@wayvya.cz">info@wayvya.cz</a>.</p>
 
-    <p class="p-legal">Správci: Adam Kindl a Kristián Sikora. Platné od 25. 11. 2026.</p>
+    <p class="p-legal">Platné od 25. 11. 2026.</p>
   </div>
 </Base>
 
