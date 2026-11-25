@@ -19,14 +19,13 @@ const { Content } = await render(article);
 const { title, description, verifiedOn, status, sources } = article.data;
 const verifiedDate = new Date(verifiedOn).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const fig = articleFigs[article.id];
-const pad = (n: number) => String(n).padStart(2, '0');
 const url = `https://wayvya.cz/clanky/${article.id}`;
 ---
 
 <Base title={`${title} – Wayvya`} description={description} image={`/share/${article.id}.png`}>
   <header class="a-hero panel">
     <div class="wrap a-col">
-      <a class="a-back" href="/clanky">Články <span>/ {pad(index)} z {pad(total)}</span></a>
+      <a class="a-back" href="/clanky"><span aria-hidden="true">←</span> Všechny články</a>
       <h1>{title}</h1>
       {fig && (
         <p class="a-answer"><b>{fig.fig}</b><span>{fig.figNote}</span></p>
@@ -92,9 +91,10 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
     background: radial-gradient(700px 360px at 6% 8%, rgba(74, 134, 216, .22), transparent 70%), radial-gradient(640px 340px at 96% 80%, rgba(120, 150, 190, .16), transparent 70%), var(--navy); }
   /* Jeden sloupec: nadpis i text začínají na stejném místě. */
   .a-col { max-width: calc(42rem + 2.5rem); }
-  .a-back { display: inline-block; margin-bottom: 1.4rem; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; text-decoration: none; }
-  .a-back span { color: #7f90a7; letter-spacing: .06em; }
-  .a-back:hover { color: #c3cfdc; }
+  .a-back { display: inline-flex; gap: .4rem; margin-bottom: 1.3rem; font-size: .92rem; font-weight: 600; color: #9fb6d1; text-decoration: none; }
+  .a-back span { transition: transform .2s; }
+  .a-back:hover span { transform: translateX(-3px); }
+  .a-back:hover { color: #fff; }
   .a-hero h1 { color: #fff; font-size: clamp(2rem, 5cqw, 3.2rem); line-height: 1.06; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
   .a-answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .14); }
   .a-answer b { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.4cqw, 2.1rem); letter-spacing: -.02em; color: #9fb6d1; }
