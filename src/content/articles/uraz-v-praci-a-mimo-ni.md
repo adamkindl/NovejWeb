@@ -26,6 +26,8 @@ Pracuješ aspoň **8 hodin týdně**? Pak se ti ze mzdy strhává pojištění �
 
 Kolik, záleží na firmě. Najdeš to ve smlouvě nebo na výplatní pásce.
 
+<a class="a-try" href="/">Zadej sazbu do kalkulačky <span aria-hidden="true">→</span></a>
+
 ## Na výplatní pásce
 
 Pojištění se tam píšou zkratkami:

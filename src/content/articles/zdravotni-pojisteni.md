@@ -44,6 +44,8 @@ Pojištění si uzavři **do 3 měsíců**.
 
 Cena záleží na regionu. Nejlevnější je Zug, nejdražší Ticino a Ženeva. Platíš ho **sám**, ze mzdy se nestrhává.
 
+<a class="a-try" href="/">Spočítej si, kolik ti po pojištění zbyde <span aria-hidden="true">→</span></a>
+
 ## Než odjedeš
 
 - Počítáš s pojištěním od prvního dne práce.
