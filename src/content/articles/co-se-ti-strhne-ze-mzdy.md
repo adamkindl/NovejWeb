@@ -2,7 +2,7 @@
 title: Co se ti strhne z hrubé mzdy
 description: Sociální pojištění, pojištění v nezaměstnanosti, úraz mimo práci a srážková daň. Které srážky známe přesně a které ještě ověřujeme.
 order: 1
-verifiedOn: "2026-11-12"
+verifiedOn: "2026-11-24"
 tldr:
   - "Vždycky se strhne 5,3 % na sociální pojištění a 1,1 % na nezaměstnanost."
   - "K tomu srážková daň podle regionu a výše mzdy a úraz mimo práci (NBU)."
@@ -48,7 +48,7 @@ Srážková daň (*Quellensteuer*) se ti strhává rovnou z výplaty. Sazba záv
 
 ## Co na pásce nebude
 
-- **Zdravotní pojištění.** Je povinné i při práci do 3 měsíců, od začátku práce, ale platíš ho sám. Výjimka je jen s rovnocenným soukromým pojištěním a rozhoduje o ní region.
+- **Zdravotní pojištění.** Je povinné i při práci do 3 měsíců, ale platíš ho sám. Víc v článku [Musíš mít švýcarské zdravotní pojištění?](/clanky/zdravotni-pojisteni)
 - **Penzijní pojištění (BVG)** se u smlouvy do 3 měsíců nestrhává. U delší ano, výši určuje fond zaměstnavatele.
 
 Všechno dohromady si [spočítej v kalkulačce](/).

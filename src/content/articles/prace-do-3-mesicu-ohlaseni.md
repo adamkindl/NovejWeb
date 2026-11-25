@@ -1,7 +1,7 @@
 ---
 title: Potřebuješ pracovní povolení?
 description: Kdy jako občan EU nepotřebuješ pracovní povolení, co musí udělat zaměstnavatel a kdy už potřebuješ povolení L.
-order: 2
+order: 3
 verifiedOn: "2026-11-11"
 tldr:
   - "Do 3 měsíců v roce povolení nepotřebuješ."

@@ -86,3 +86,9 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 - **Zapnutí:** v Cloudflare (Workers & Pages → novejweb → Settings → Variables and Secrets) přidej tajnou proměnnou `ANTHROPIC_API_KEY`. Bez ní endpoint vrací `not_configured` a okno píše „Asistenta právě zapínáme“.
 - V Anthropic Console nastav měsíční limit útraty.
 - Místní test bez klíče: do `.dev.vars` dej `ANTHROPIC_API_KEY=test` a `ANTHROPIC_BASE_URL` na vlastní mock server, pak `npm run build && npx wrangler dev`.
+
+## Náhledy pro sdílení
+
+- Každý článek má náhledový obrázek (1200×630) v `public/share/<slug>.png`, úvodní stránka `public/share/home.png`.
+- Šablona je stránka `src/pages/og/[slug].astro`, čísla se berou z `src/data/articleFigs.ts`.
+- Po přidání nebo přejmenování článku spusť `npm run og` a nové obrázky commitni.

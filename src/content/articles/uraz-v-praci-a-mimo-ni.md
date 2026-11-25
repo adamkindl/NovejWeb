@@ -1,7 +1,7 @@
 ---
 title: Kdo platí, když se zraníš?
 description: Ve Švýcarsku jsou dvě úrazová pojištění. Jedno platí zaměstnavatel, druhé se strhává tobě.
-order: 3
+order: 4
 verifiedOn: "2026-11-11"
 tldr:
   - "Úraz v práci (BU) platí zaměstnavatel."
