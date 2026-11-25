@@ -113,6 +113,12 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
   .a-prose :global(ul:last-child) { list-style: none; padding: 1rem 1.2rem; border-radius: 16px; background: #eef1f5; display: grid; gap: .55rem; }
   .a-prose :global(ul:last-child li) { position: relative; margin: 0; padding-left: 1.8rem; }
   .a-prose :global(ul:last-child li)::before { content: ''; position: absolute; left: 0; top: .2em; width: 1.05rem; height: 1.05rem; border-radius: 5px; border: 2px solid var(--navy); background: #fff; }
+  .a-prose :global(ul:last-child li[role='checkbox']) { cursor: pointer; border-radius: 8px; transition: color .2s ease, opacity .2s ease; }
+  .a-prose :global(ul:last-child li[role='checkbox']:focus-visible) { outline: 2px solid var(--navy-2); outline-offset: 3px; }
+  .a-prose :global(ul:last-child li[aria-checked='true']) { color: var(--muted); text-decoration: line-through; text-decoration-color: #9aa5b1; }
+  .a-prose :global(ul:last-child li[aria-checked='true'])::before { background: var(--navy); }
+  .a-prose :global(ul:last-child li[aria-checked='true'])::after { content: ''; position: absolute; left: .36rem; top: .36em; width: .3rem; height: .55rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  @media (hover: hover) { .a-prose :global(ul:last-child li[role='checkbox']:hover)::before { box-shadow: 0 0 0 3px #dfe6ef; } }
 
   .a-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; margin: 2.6rem 0 1.4rem; padding: 1.5rem 1.6rem; border-radius: 20px; color: #fff;
     background: linear-gradient(115deg, #101a26 0%, #1a2b44 34%, #2c476d 44%, #1d3150 53%, #121d2c 100%); box-shadow: 0 18px 40px -24px rgba(18, 26, 36, .6); }
@@ -146,4 +152,28 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
   .a-more span { margin-top: auto; font-weight: 700; color: #9fb6d1; }
   @media (prefers-reduced-motion: reduce) { .a-more a, .a-btn { transition: none; } .a-more a:hover, .a-btn:hover { transform: none; } }
 </style>
+
+<script>
+  // Závěrečný seznam v článku jde odškrtávat. Stav si pamatuje jen tenhle prohlížeč (localStorage);
+  // když úložiště nejde použít, odškrtávání funguje dál, jen se nezapamatuje.
+  const list = document.querySelector<HTMLUListElement>('.a-prose ul:last-child');
+  if (list) {
+    const key = `wayvya:check:${location.pathname}`;
+    let saved: number[] = [];
+    try { saved = JSON.parse(localStorage.getItem(key) ?? '[]'); } catch { saved = []; }
+    const items = [...list.querySelectorAll<HTMLLIElement>(':scope > li')];
+    const store = () => {
+      const on = items.flatMap((li, i) => (li.getAttribute('aria-checked') === 'true' ? [i] : []));
+      try { localStorage.setItem(key, JSON.stringify(on)); } catch { /* bez úložiště */ }
+    };
+    items.forEach((li, i) => {
+      li.setAttribute('role', 'checkbox');
+      li.tabIndex = 0;
+      li.setAttribute('aria-checked', String(saved.includes(i)));
+      const toggle = () => { li.setAttribute('aria-checked', String(li.getAttribute('aria-checked') !== 'true')); store(); };
+      li.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('a')) toggle(); });
+      li.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    });
+  }
+</script>
 
