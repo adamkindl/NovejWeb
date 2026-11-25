@@ -37,7 +37,9 @@ Sociální pojištění je na důchod a pro případ invalidity.
 
 Daň se ti strhne rovnou z výplaty. Kolik, záleží na **regionu** a na **výši mzdy**.
 
-Příklad: v Curychu při mzdě 4 500 CHF je to asi 219 CHF měsíčně. Jinde to může být víc i míň. [Kalkulačka](/) ti to spočítá pro tvůj region.
+Příklad: v Curychu při mzdě 4 500 CHF je to asi 219 CHF měsíčně. Jinde to může být víc i míň.
+
+<a class="a-try" href="/?mzda=4500&amp;region=ZH">Vyzkoušej si to v kalkulačce <span aria-hidden="true">→</span></a>
 
 ## Úraz mimo práci
 

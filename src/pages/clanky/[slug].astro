@@ -113,6 +113,11 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
   .a-prose :global(h2)::before { content: counter(kap, decimal-leading-zero); display: block; margin-bottom: .45rem; font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: #8a94a2; }
   .a-prose :global(strong) { color: var(--navy); font-weight: 700; }
   .a-prose :global(a) { color: var(--navy); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  /* Tlačítko do kalkulačky přímo v textu (předvyplněné podle příkladu). */
+  .a-prose :global(a.a-try) { display: inline-flex; align-items: center; gap: .5rem; min-height: 46px; padding: 0 1.3rem; border-radius: 99px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 10px 22px -14px rgba(18, 26, 36, .6); transition: transform .2s; }
+  .a-prose :global(a.a-try:hover) { color: #fff; transform: translateY(-2px); }
+  .a-prose :global(a.a-try span) { transition: transform .2s; }
+  .a-prose :global(a.a-try:hover span) { transform: translateX(3px); }
   .a-prose :global(table) { margin: 1.4rem 0 1.6rem; border-top: 2px solid var(--navy); font-size: 1rem; }
   .a-prose :global(th) { padding: .7rem .8rem .7rem 0; background: none; font-size: .74rem; letter-spacing: .1em; color: var(--muted); }
   .a-prose :global(td) { padding: .85rem .8rem .85rem 0; }
