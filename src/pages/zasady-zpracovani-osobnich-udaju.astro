@@ -1,59 +1,43 @@
 ---
-// Ochrana osobních údajů. Správce (čl. 13 GDPR) musí být uveden; jména jsou až na konci v sekci Správce,
-// kontakt je společná schránka info@wayvya.cz.
+// Ochrana osobních údajů. Příjemce uvádíme kategoriemi (čl. 13 odst. 1 písm. e) GDPR to dovoluje),
+// konkrétní seznam pošleme na vyžádání. Správce musí být uveden – jen v patičce.
 import Base from '../layouts/Base.astro';
 
 const sections = [
   {
-    title: 'Co o tobě víme',
-    body: ['Jen tvůj <b>e-mail</b>, a to jen když nám ho sám necháš ve formuláři u checklistu.'],
-  },
-  {
-    title: 'Proč ho máme',
+    title: 'Jaké údaje o tobě máme',
     body: [
-      'Abychom ti poslali checklist a novinky z Wayvya. Právním základem je tvůj souhlas (čl. 6 odst. 1 písm. a) GDPR), který dáváš zaškrtnutím políčka u formuláře.',
-      'Přihlášení potvrzuješ e-mailem s odkazem. Dokud na něj neklikneš, e-mail se do seznamu neuloží.',
+      'Jen tvůj e-mail, a to jen když nám ho sám necháš u checklistu.',
+      'Kalkulačka počítá v tvém prohlížeči, čísla, která zadáš, se nikam neposílají. Web nepoužívá cookies ani měření návštěvnosti.',
     ],
   },
   {
-    title: 'Jak dlouho',
-    body: ['Dokud se neodhlásíš. Odkaz na odhlášení je v každém e-mailu.'],
-  },
-  {
-    title: 'Kdo k němu má přístup',
+    title: 'Proč a jak dlouho',
     body: [
-      'My a služba, přes kterou e-maily posíláme: <b>Brevo</b> (Sendinblue SAS, Francie). Řídí se GDPR. Tvůj e-mail nikomu neprodáváme.',
-    ],
-  },
-  {
-    title: 'Kalkulačka',
-    body: [
-      'Počítá jen v tvém prohlížeči. Čísla, která zadáš, se nikam neposílají.',
-      'Když vybereš EUR nebo CZK, prohlížeč si stáhne kurz ze služby Frankfurter (kurzy Evropské centrální banky). Služba tím uvidí tvou IP adresu, nic víc.',
+      'Abychom ti poslali checklist a novinky. Základem je tvůj souhlas (čl. 6 odst. 1 písm. a) GDPR), který dáš zaškrtnutím políčka a potvrzením odkazu v e-mailu.',
+      'E-mail máme, dokud se neodhlásíš. Odkaz na odhlášení je v každém e-mailu.',
     ],
   },
   {
     title: 'AI asistent',
     body: [
-      'Tvoji otázku pošleme ke zpracování společnosti <b>Anthropic</b> (USA), která provozuje model Claude. Otázky ani odpovědi neukládáme.',
-      'Abychom zabránili zneužití, počítáme, kolik otázek denně položíš. Ukládáme k tomu jen otisk (hash) tvé IP adresy, ne adresu samotnou. Další den se počítá od nuly.',
-      'Do otázek prosím nepiš jméno, e-mail ani jiné osobní údaje.',
+      'Otázku zpracuje poskytovatel AI modelu a my ji neukládáme. Proti zneužití si počítáme, kolik otázek denně položíš, a to jen podle otisku (hashe) IP adresy, ne adresy samotné.',
+      'Do otázek prosím nepiš jméno ani jiné osobní údaje.',
     ],
   },
   {
-    title: 'Hosting a cookies',
+    title: 'Kdo další k údajům přistupuje',
     body: [
-      'Web běží na <b>Cloudflare</b> (USA). Ten při návštěvě technicky zpracuje tvou IP adresu, aby ti doručil stránku a chránil web před útoky.',
-      'Web nepoužívá cookies ani měření návštěvnosti. Když se to změní, napíšeme to sem.',
+      'Jen služby, bez kterých web nefunguje: hosting, rozesílka e-mailů, AI asistent a převod měn. Zpracovávají údaje jen podle našich pokynů a nikomu je neprodáváme.',
+      'Některé z nich sídlí mimo EU. Údaje se tam předávají jen se zárukami podle GDPR. Konkrétní seznam ti rádi pošleme.',
     ],
   },
-];
-
-const rights = [
-  'kdykoli odvolat souhlas',
-  'zjistit, jaké údaje o tobě máme, a dostat jejich kopii',
-  'chtít opravu nebo výmaz',
-  'chtít omezení zpracování nebo přenos údajů jinam',
+  {
+    title: 'Tvoje práva',
+    body: [
+      'Můžeš kdykoli odvolat souhlas, zjistit, co o tobě máme, chtít opravu, výmaz, omezení nebo přenos údajů. Stížnost můžeš podat u <a href="https://www.uoou.cz" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů</a>.',
+    ],
+  },
 ];
 ---
 
@@ -61,30 +45,23 @@ const rights = [
   <header class="p-hero panel">
     <div class="wrap p-col">
       <h1>Ochrana osobních údajů</h1>
-      <p>Krátce: máme jen tvůj e-mail, a to jen když nám ho dáš. Nikomu ho neprodáváme a odhlásíš se jedním klikem.</p>
+      <p>Máme jen tvůj e-mail, a to jen když nám ho dáš. Nikomu ho neprodáváme a odhlásíš se jedním klikem.</p>
     </div>
   </header>
 
   <div class="wrap p-col p-body">
-    {sections.map((s) => (
-      <section class="p-sec">
-        <h2>{s.title}</h2>
-        {s.body.map((p) => <p set:html={p} />)}
-      </section>
-    ))}
+    <div class="p-list">
+      {sections.map((s) => (
+        <details class="p-item">
+          <summary>{s.title}<span class="p-plus" aria-hidden="true"></span></summary>
+          <div class="p-text">{s.body.map((p) => <p set:html={p} />)}</div>
+        </details>
+      ))}
+    </div>
 
-    <section class="p-sec">
-      <h2>Tvoje práva</h2>
-      <p>Máš právo:</p>
-      <ul>{rights.map((r) => <li>{r},</li>)}<li>podat stížnost u <a href="https://www.uoou.cz" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů</a>.</li></ul>
-      <p>Stačí napsat na <a href="mailto:info@wayvya.cz">info@wayvya.cz</a>. Odpovíme bez zbytečného odkladu.</p>
-    </section>
+    <p class="p-contact">Na cokoli se zeptej na <a href="mailto:info@wayvya.cz">info@wayvya.cz</a>.</p>
 
-    <footer class="p-legal">
-      <p><b>Správce:</b> web Wayvya provozují jako společní správci Adam Kindl a Kristián Sikora. Kontakt: <a href="mailto:info@wayvya.cz">info@wayvya.cz</a>.</p>
-      <p>Zpracovatelé: Brevo (Sendinblue SAS, Francie), Cloudflare, Inc. (USA), Anthropic PBC (USA).</p>
-      <p>Platné od 19. 11. 2026.</p>
-    </footer>
+    <p class="p-legal">Správci: Adam Kindl a Kristián Sikora. Platné od 25. 11. 2026.</p>
   </div>
 </Base>
 
@@ -95,16 +72,25 @@ const rights = [
   .p-hero h1 { margin: 0; color: #fff; font-size: clamp(2rem, 5cqw, 3.2rem); line-height: 1.06; letter-spacing: -.03em; }
   .p-hero p { margin: 1rem 0 0; max-width: 46ch; font-size: 1.08rem; line-height: 1.6; color: #c3cfdc; }
 
-  .p-body { padding-top: clamp(1.4rem, 3cqw, 2.2rem); padding-bottom: 4rem; }
-  .p-sec { padding: 1.5rem 0; border-bottom: 1px solid #dfe5ee; }
-  .p-sec h2 { margin: 0 0 .5rem; font-size: 1.2rem; letter-spacing: -.015em; }
-  .p-sec p { margin: 0 0 .6rem; line-height: 1.7; color: #2a323c; }
-  .p-sec p:last-child { margin-bottom: 0; }
-  .p-sec :global(b) { color: var(--navy); }
-  .p-sec ul { margin: 0 0 .8rem; padding-left: 1.2rem; line-height: 1.7; color: #2a323c; }
-  .p-sec a, .p-legal a { color: var(--navy); font-weight: 600; }
+  .p-body { padding-top: clamp(1.6rem, 3.5cqw, 2.6rem); padding-bottom: 4rem; }
+  .p-list { border-top: 1px solid #dfe5ee; }
+  .p-item { border-bottom: 1px solid #dfe5ee; }
+  .p-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.15rem 0; font-family: var(--font-display, inherit); font-weight: 650; font-size: 1.08rem; color: var(--navy); }
+  .p-item summary::-webkit-details-marker { display: none; }
+  .p-plus { position: relative; flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #eef2f7; transition: transform .25s ease, background .2s; }
+  .p-plus::before, .p-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: .7rem; height: 2px; background: var(--navy); border-radius: 2px; transform: translate(-50%, -50%); }
+  .p-plus::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s ease; }
+  .p-item[open] .p-plus { background: var(--navy); }
+  .p-item[open] .p-plus::before { background: #fff; }
+  .p-item[open] .p-plus::after { transform: translate(-50%, -50%) rotate(0); background: #fff; }
+  .p-item summary:hover .p-plus { background: #e2e8f0; }
+  .p-item[open] summary:hover .p-plus { background: var(--navy); }
+  .p-text { padding: 0 2.7rem 1.2rem 0; }
+  .p-text p { margin: 0 0 .6rem; line-height: 1.7; color: #2a323c; }
+  .p-text p:last-child { margin-bottom: 0; }
+  .p-text :global(a), .p-contact a { color: var(--navy); font-weight: 600; }
 
-  .p-legal { margin-top: 2rem; font-size: .84rem; line-height: 1.6; color: var(--muted); }
-  .p-legal p { margin: 0 0 .4rem; }
-  .p-legal b { color: var(--muted); }
+  .p-contact { margin: 1.8rem 0 0; font-size: 1rem; color: #2a323c; }
+  .p-legal { margin: 2.4rem 0 0; font-size: .8rem; color: var(--muted); }
 </style>
