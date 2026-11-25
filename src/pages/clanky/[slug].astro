@@ -12,7 +12,6 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const { title, description, verifiedOn, status, sources, tldr } = article.data;
 const verifiedDate = new Date(verifiedOn).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
-const minutes = Math.max(1, Math.round((article.body ?? '').split(/\s+/).length / 200));
 const fig = articleFigs[article.id];
 const others = (await getCollection('articles')).filter((a) => a.id !== article.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---
@@ -25,11 +24,6 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
       {fig && (
         <p class="a-fig"><b>{fig.fig}</b><span>{fig.figNote}</span></p>
       )}
-      <p class="a-meta">
-        <span>{status === 'verified' ? `Ověřeno ${verifiedDate}` : `Pracovní verze ${verifiedDate}`}</span>
-        <span>{minutes} min čtení</span>
-        <a href="#zdroje" data-open-sources>{sources.length} {sources.length === 1 ? 'zdroj' : sources.length < 5 ? 'zdroje' : 'zdrojů'}</a>
-      </p>
     </div>
   </header>
 
@@ -67,7 +61,7 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
       <ul>
         {sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
       </ul>
-      <p>Informace jsou orientační, nejde o právní ani daňové poradenství.</p>
+      <p>{status === 'verified' ? `Ověřeno ${verifiedDate}.` : `Pracovní verze ${verifiedDate}.`} Informace jsou orientační, nejde o právní ani daňové poradenství.</p>
     </details>
   </article>
 
@@ -96,8 +90,6 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
   .a-fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin: 1.2rem 0 0; }
   .a-fig b { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3.6cqw, 2.2rem); letter-spacing: -.02em; color: #9fb6d1; }
   .a-fig span { color: #c3cfdc; }
-  .a-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 0; }
-  .a-meta span { font-size: .8rem; font-weight: 600; color: #c3cfdc; padding: .3rem .7rem; border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); }
 
   .a-body { padding-top: 2rem; }
   .a-tldr { margin: 0 0 1.4rem; padding: 1.2rem 1.4rem; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(18, 26, 36, .05), 0 18px 40px -28px rgba(18, 26, 36, .35); }
@@ -143,8 +135,6 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
   .a-sources li { margin-bottom: .3rem; overflow-wrap: anywhere; font-size: .86rem; }
   .a-sources a { color: var(--muted); }
   .a-sources p { margin: 0 0 1rem; color: var(--muted); font-size: .82rem; }
-  .a-meta a { font-size: .8rem; font-weight: 600; color: #c3cfdc; padding: .3rem .7rem; border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); text-decoration: none; }
-  .a-meta a:hover { color: #fff; }
 
   .a-more { padding: 1rem 1.25rem 3.5rem; display: block; }
   .a-more h2 { font-size: 1.2rem; margin: 0 0 .8rem; }
@@ -157,10 +147,3 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
   @media (prefers-reduced-motion: reduce) { .a-more a, .a-btn { transition: none; } .a-more a:hover, .a-btn:hover { transform: none; } }
 </style>
 
-<script>
-  // Klik na „N zdrojů“ v hlavičce rozbalí zdroje dole a sjede k nim.
-  document.querySelector('[data-open-sources]')?.addEventListener('click', () => {
-    const d = document.getElementById('zdroje') as HTMLDetailsElement | null;
-    if (d) d.open = true;
-  });
-</script>
