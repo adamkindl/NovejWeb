@@ -28,7 +28,7 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
       <p class="a-meta">
         <span>{status === 'verified' ? `Ověřeno ${verifiedDate}` : `Pracovní verze ${verifiedDate}`}</span>
         <span>{minutes} min čtení</span>
-        <span>{sources.length} {sources.length === 1 ? 'zdroj' : sources.length < 5 ? 'zdroje' : 'zdrojů'}</span>
+        <a href="#zdroje" data-open-sources>{sources.length} {sources.length === 1 ? 'zdroj' : sources.length < 5 ? 'zdroje' : 'zdrojů'}</a>
       </p>
     </div>
   </header>
@@ -62,8 +62,8 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
       </div>
     </aside>
 
-    <details class="a-sources">
-      <summary>Zdroje ({sources.length})</summary>
+    <details class="a-sources" id="zdroje">
+      <summary>Zdroje a upozornění</summary>
       <ul>
         {sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
       </ul>
@@ -132,11 +132,19 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
   .a-btn-ghost { color: #fff; border: 1.5px solid rgba(255, 255, 255, .4); }
   .a-btn:hover { transform: translateY(-1px); }
 
-  .a-sources { margin: 0 0 1rem; padding: .2rem 1.2rem; border-radius: 14px; background: #fff; border: 1px solid #e3e6eb; }
-  .a-sources summary { cursor: pointer; padding: .85rem 0; font-weight: 700; color: var(--navy); }
-  .a-sources ul { margin: 0 0 .8rem; padding-left: 1.2rem; }
-  .a-sources li { margin-bottom: .35rem; overflow-wrap: anywhere; font-size: .92rem; }
-  .a-sources p { margin: 0 0 1rem; color: var(--muted); font-size: .88rem; }
+  /* Zdroje: nenápadný odkaz pod článkem, rozbalí se až na klik. */
+  .a-sources { margin: 0 0 1rem; }
+  .a-sources summary { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; list-style: none; font-size: .84rem; color: var(--muted); padding: .3rem 0; }
+  .a-sources summary::-webkit-details-marker { display: none; }
+  .a-sources summary::after { content: ''; width: .4rem; height: .4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+  .a-sources[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+  .a-sources summary:hover { color: var(--navy); }
+  .a-sources ul { margin: .4rem 0 .6rem; padding-left: 1.1rem; }
+  .a-sources li { margin-bottom: .3rem; overflow-wrap: anywhere; font-size: .86rem; }
+  .a-sources a { color: var(--muted); }
+  .a-sources p { margin: 0 0 1rem; color: var(--muted); font-size: .82rem; }
+  .a-meta a { font-size: .8rem; font-weight: 600; color: #c3cfdc; padding: .3rem .7rem; border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12); text-decoration: none; }
+  .a-meta a:hover { color: #fff; }
 
   .a-more { padding: 1rem 1.25rem 3.5rem; display: block; }
   .a-more h2 { font-size: 1.2rem; margin: 0 0 .8rem; }
@@ -148,3 +156,11 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
   .a-more span { margin-top: auto; font-weight: 700; color: #9fb6d1; }
   @media (prefers-reduced-motion: reduce) { .a-more a, .a-btn { transition: none; } .a-more a:hover, .a-btn:hover { transform: none; } }
 </style>
+
+<script>
+  // Klik na „N zdrojů“ v hlavičce rozbalí zdroje dole a sjede k nim.
+  document.querySelector('[data-open-sources]')?.addEventListener('click', () => {
+    const d = document.getElementById('zdroje') as HTMLDetailsElement | null;
+    if (d) d.open = true;
+  });
+</script>
