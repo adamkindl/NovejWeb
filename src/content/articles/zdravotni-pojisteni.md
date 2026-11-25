@@ -28,12 +28,14 @@ Výjimka je jen tehdy, když máš soukromé pojištění, které ve Švýcarsku
 
 ## Práce delší než 3 měsíce
 
-Pojištění si uzavři **do 3 měsíců**.
+Na uzavření pojištění máš **3 měsíce od příjezdu**.
 
-| Kdy ho uzavřeš | Co se stane |
-|---|---|
-| Do 3 měsíců | platí od začátku pobytu |
-| Později | platí až od uzavření a zaplatíš navíc |
+Například: přijedeš 1. prosince. Pojištění si musíš sjednat **nejpozději do 1. března**.
+
+- **Stihneš to?** Pojištění platí zpětně už od 1. prosince. Jsi krytý i za dobu, kdy jsi ho ještě neměl.
+- **Nestihneš to?** Pojištění platí až ode dne, kdy ho uzavřeš. A k ceně ti připočtou přirážku.
+
+Nejjednodušší je vyřídit ho hned v prvních týdnech.
 
 ## Kolik stojí
 
