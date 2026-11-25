@@ -57,7 +57,7 @@ const others = (await getCollection('articles')).filter((a) => a.id !== article.
     </aside>
 
     <details class="a-sources" id="zdroje">
-      <summary>Zdroje a upozornění</summary>
+      <summary>Odkud to víme</summary>
       <ul>
         {sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
       </ul>
