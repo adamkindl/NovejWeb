@@ -20,13 +20,13 @@ sources:
 
 Ano, musíš. Na výplatní pásce ho ale neuvidíš, tak s ním počítej předem.
 
-## Jedeš do 3 měsíců
+## Práce do 3 měsíců
 
 Pojištění musíš mít **od prvního dne práce**.
 
 Výjimka je jen tehdy, když máš soukromé pojištění, které ve Švýcarsku platí stejně. O výjimce rozhoduje region. Jestli stačí české pojištění, se zeptej přímo tam.
 
-## Zůstáváš déle
+## Práce delší než 3 měsíce
 
 Pojištění si uzavři **do 3 měsíců**.
 
