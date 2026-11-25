@@ -22,8 +22,6 @@ sources:
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
 
-Ve smlouvě máš hrubou mzdu, na účet ti přijde míň. Tady je, co se strhává a kolik.
-
 ## Co víme přesně (rok 2026)
 
 | Srážka | Kolik | Z čeho |

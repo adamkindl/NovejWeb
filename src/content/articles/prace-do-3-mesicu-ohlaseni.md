@@ -16,8 +16,6 @@ sources:
     url: https://www.weka.ch/themen/personal/arbeitsvertraege-und-reglemente/arbeitsbewilligungen/article/kurzaufenthaltsbewilligung-euefta-die-bestimmungen-der-l-bewilligung/
 ---
 
-Záleží na tom, jak dlouho budeš ve Švýcarsku pracovat.
-
 ## Do 3 měsíců v roce
 
 Jako občan EU nebo EFTA můžeš ve Švýcarsku pracovat až 3 měsíce (90 dní) v roce **bez povolení**.

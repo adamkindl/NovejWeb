@@ -14,7 +14,7 @@ sources:
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
 
-Na výplatní pásce uvidíš zkratky BU a NBU. Obě znamenají úrazové pojištění, ale platí je někdo jiný.
+Na výplatní pásce uvidíš zkratky BU a NBU.
 
 ## BU: úraz v práci
 

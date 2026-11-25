@@ -22,7 +22,7 @@ sources:
     url: https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/meldeverfahren/ref_faq.html
 ---
 
-Ne každá agentura je podvod. Tyhle čtyři signály ale stojí za pozornost, protože se dají opřít o zákon.
+Ne každá agentura je podvod. Tady jsou čtyři signály, které se dají opřít o zákon.
 
 ## 1. Chce po tobě peníze, které chtít nesmí
 
