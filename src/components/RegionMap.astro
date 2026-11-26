@@ -82,6 +82,13 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
       document.dispatchEvent(
         new CustomEvent('wayvya:prefill', { detail: { region: el.dataset.code, gross: fig.dataset.gross ?? '4000' } }),
       );
+      // Když je mapa pod kalkulačkou (telefon), vrátí se ke kalkulačce, ať je výsledek hned vidět.
+      const calc = document.getElementById('kalkulacka');
+      if (calc && fig.getBoundingClientRect().top > calc.getBoundingClientRect().bottom) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const top = calc.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(1, top), behavior: reduce ? 'auto' : 'smooth' });
+      }
     };
 
     for (const el of regions) {
@@ -111,8 +118,9 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 </script>
 
 <style>
-  .rmap { margin: 1.4rem 0 0; max-width: 26rem; display: none; }
-  @media (min-width: 900px) { .rmap { display: block; } }
+  .rmap { margin: 1.4rem 0 0; max-width: 26rem; }
+  /* Pod kalkulačkou na telefonu a tabletu: přes celou šířku sloupce. */
+  @media (max-width: 899px) { .rmap { margin: .6rem 0 0; max-width: none; } }
   .rm-head { display: flex; flex-direction: column; gap: .05rem; margin-bottom: .4rem; }
   .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
   .rm-sub { font-size: .84rem; color: #263849; }

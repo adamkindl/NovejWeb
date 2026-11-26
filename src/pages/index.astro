@@ -20,8 +20,10 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
-        <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
+        <div class="hero-intro">
+          <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
+          <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
+        </div>
         <RegionMap />
       </div>
       <div class="calc-col">
@@ -92,7 +94,10 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       bg.style.backgroundSize = '';
       bg.style.backgroundPosition = '';
       const w = bg.clientWidth;
-      const h = bg.clientHeight;
+      // Na užší obrazovce je mapa až pod kalkulačkou: fotka se řídí výškou úvodu bez ní, pod mapou je barva mlhy.
+      const map = hero.querySelector<HTMLElement>('.rmap');
+      const mapBelow = map && map.getBoundingClientRect().top > calc.getBoundingClientRect().bottom;
+      const h = mapBelow ? map.getBoundingClientRect().top - bg.getBoundingClientRect().top : bg.clientHeight;
       const ratio = phone.matches ? 1080 / 608 : 2560 / 1440;
       const iw = Math.max(w, h * ratio);
       const ih = iw / ratio;
