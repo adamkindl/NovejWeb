@@ -12,59 +12,66 @@
   @font-face { font-family: Inter; src: url(file:///home/user/NovejWeb/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2190-21FF; }
 
   @page { size: A4; margin: 0; }
-  :root { --ink: #1b1b1a; --grey: #5c5a56; --light: #8d8a84; --rule: #cfcbc4; --red: #a8352b; }
+  /* Barvy webu Wayvya: tmavě modrá na text, ocelově modrá jako jediný akcent. */
+  :root { --ink: #121a24; --grey: #565d66; --light: #8a929b; --rule: #d9dde2; --acc: #2c4f7c; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #fff; color: var(--ink); font-family: Inter, sans-serif; font-size: 9pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-feature-settings: 'tnum' 0; }
-  .page { width: 210mm; height: 297mm; overflow: hidden; padding: 15mm 18mm 12mm 18mm; display: flex; flex-direction: column; page-break-after: always; }
-  .page:last-child { page-break-after: auto; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font-family: Inter, sans-serif; font-size: 9pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  p { text-wrap: pretty; orphans: 3; widows: 3; }
+  .page { width: 210mm; height: 296.8mm; overflow: hidden; padding: 15mm 18mm 12mm; display: flex; flex-direction: column; break-after: page; }
+  .page:last-child { break-after: auto; }
 
-  /* Hlavička: jedna linka, dva údaje */
   .run { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 2.2mm; border-bottom: .4pt solid var(--ink); font-size: 7.6pt; letter-spacing: .02em; color: var(--grey); }
   .run b { font-weight: 700; color: var(--ink); letter-spacing: .01em; font-size: 8.4pt; }
 
-  /* Mřížka: úzký levý sloupec pro čísla, široký pro obsah */
   .grid { display: grid; grid-template-columns: 34mm 1fr; column-gap: 8mm; }
 
-  .title { margin-top: 15mm; }
-  .title .kicker { font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--red); font-weight: 600; padding-top: 2.6mm; }
-  h1 { margin: 0; font-family: 'SourceSerif'; font-weight: 600; font-size: 34pt; line-height: 1.02; letter-spacing: -.018em; font-variation-settings: 'opsz' 60; }
-  .lede { margin: 5mm 0 0; font-family: 'SourceSerif'; font-size: 11.6pt; line-height: 1.5; color: #3b3936; max-width: 118mm; font-variation-settings: 'opsz' 12; }
+  .title { margin-top: 12mm; }
+  .title .kicker { font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); font-weight: 600; padding-top: 2.6mm; }
+  h1 { margin: 0; font-family: 'SourceSerif'; font-weight: 400; font-size: 34pt; line-height: 1.02; letter-spacing: -.018em; font-variation-settings: 'opsz' 60; }
+  .lede { margin: 4.5mm 0 0; font-family: 'SourceSerif'; font-size: 11.6pt; line-height: 1.5; color: #2f3742; max-width: 128mm; font-variation-settings: 'opsz' 12; }
 
-  .sec { margin-top: 10mm; padding-top: 3mm; border-top: .4pt solid var(--ink); }
-  .sec .no { font-family: 'SourceSerif'; font-weight: 400; font-size: 26pt; line-height: .9; color: var(--red); font-variation-settings: 'opsz' 48; }
+  .sec { margin-top: 9mm; padding-top: 3mm; border-top: .4pt solid var(--ink); break-inside: avoid; }
+  .sec .no { font-family: 'SourceSerif'; font-size: 26pt; line-height: .9; color: var(--acc); font-variation-settings: 'opsz' 48; }
   .sec .no small { display: block; margin-top: 2.6mm; font-family: Inter; font-size: 7.2pt; line-height: 1.35; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--grey); }
-  h2 { margin: 0 0 1.2mm; font-family: 'SourceSerif'; font-weight: 600; font-size: 17pt; line-height: 1.15; letter-spacing: -.008em; font-variation-settings: 'opsz' 32; }
-  .intro { margin: 0 0 1mm; color: var(--grey); font-size: 9pt; }
+  h2 { margin: 0 0 1.2mm; font-family: 'SourceSerif'; font-weight: 400; font-size: 17pt; line-height: 1.15; letter-spacing: -.008em; font-variation-settings: 'opsz' 32; }
+  .intro { margin: 0 0 1mm; color: var(--grey); }
 
-  .item { display: grid; grid-template-columns: 3.4mm 1fr; column-gap: 3.6mm; padding: 2.4mm 0 2.5mm; border-bottom: .3pt solid var(--rule); }
-  .item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .item { display: grid; grid-template-columns: 3.4mm 1fr; column-gap: 3.6mm; padding: 2.3mm 0 2.4mm; border-bottom: .3pt solid var(--rule); break-inside: avoid; page-break-inside: avoid; }
+  .item:last-of-type { border-bottom: 0; }
   .box { width: 3.4mm; height: 3.4mm; border: .6pt solid var(--ink); margin-top: .55mm; }
   .item p { margin: 0; }
   .item b { font-weight: 650; }
 
+  /* Jiný režim (do tří měsíců): žádný úkol, jen poznámka */
+  .note { margin: 2.4mm 0 0; padding: .4mm 0 .4mm 4mm; border-left: .9pt solid var(--acc); color: var(--grey); break-inside: avoid; }
+  .note b { color: var(--ink); font-weight: 650; }
+
   .spacer { flex: 1; }
   .folio { display: flex; justify-content: space-between; align-items: baseline; padding-top: 2.4mm; border-top: .3pt solid var(--rule); font-size: 7.2pt; color: var(--light); }
 
-  /* Poznámka pod čarou: Wayvya Plus */
-  .fn { margin-top: 9mm; padding-top: 2.6mm; position: relative; font-size: 8pt; line-height: 1.5; color: var(--grey); }
+  .fn { margin: 0; padding-top: 2.6mm; position: relative; font-size: 8pt; line-height: 1.5; color: var(--grey); }
   .fn::before { content: ''; position: absolute; top: 0; left: 0; width: 22mm; border-top: .4pt solid var(--ink); }
   .fn i { font-family: 'SourceSerif'; font-style: italic; font-size: 9.4pt; color: var(--ink); }
-  .p2 .sec { margin-top: 15mm; }
-  .p2 .item { padding: 3.2mm 0 3.3mm; }
-  .p2 .intro { margin-bottom: 1.6mm; }
-  .colophon { margin-top: 4mm; font-size: 7.2pt; line-height: 1.45; color: var(--light); }
+  .colophon { margin: 3mm 0 0; font-size: 7.2pt; line-height: 1.45; color: var(--light); }
+  .end { margin-top: 11mm; }
+  /* Druhá strana má méně obsahu: větší rozestupy, ať je volného místa dole na obou stranách stejně. */
+  .p2 .sec { margin-top: 19mm; }
+  .p2 .sec.first { margin-top: 15mm; }
+  .p2 .item { padding: 3.4mm 0 3.5mm; }
+  .p2 .note { margin-top: 3.2mm; }
+  .p2 .end { margin-top: 22mm; }
 </style>
 </head>
 <body>
 
 <section class="page">
-  <div class="run"><b>Wayvya</b><span>Sezóna ve Švýcarsku · tahák k vytištění</span></div>
+  <div class="run"><b>Wayvya</b><span>Sezóna ve Švýcarsku&nbsp;· tahák k&nbsp;vytištění</span></div>
 
   <div class="grid title">
     <div class="kicker">Od smlouvy<br>po výplatu</div>
     <div>
       <h1>Švýcarsko<br>krok za krokem</h1>
-      <p class="lede">Všechno, co je potřeba vyřídit, seřazené tak, jak to na tebe postupně přijde: nejdřív smlouva, pak doklady, první dny na místě a nakonec výplata. Vytiskni si to a odškrtávej, co máš hotové.</p>
+      <p class="lede">Všechno, co je potřeba vyřídit, seřazené tak, jak to na tebe postupně přijde: nejdřív smlouva, pak doklady, první dny na místě a&nbsp;nakonec výplata. Vytiskni si to a&nbsp;odškrtávej, co máš hotové.</p>
     </div>
   </div>
 
@@ -72,22 +79,22 @@
     <div class="no">1<small>Doma</small></div>
     <div>
       <h2>Než podepíšeš smlouvu</h2>
-      <div class="item"><i class="box"></i><p><b>Mzda ve smlouvě bývá hrubá.</b> Na účet ti přijde méně, protože se z ní strhává pojištění a daň. Kolik ti opravdu zbyde, si spočítáš na wayvya.cz. A třináctý plat dostaneš jen tehdy, když ho máš ve smlouvě.</p></div>
-      <div class="item"><i class="box"></i><p><b>Podívej se, jak se platí přesčasy.</b> Zákon počítá s příplatkem nejméně 25&nbsp;%. Pokud se dohodnete, můžeš místo peněz dostat stejně dlouhé volno. Smlouva si to ale může upravit po svém, proto ji čti pozorně.</p></div>
-      <div class="item"><i class="box"></i><p><b>Dovolené máš nejméně čtyři týdny ročně</b>, a dokud ti není dvacet, tak pět. Na kratší se dohodnout nejde.</p></div>
-      <div class="item"><i class="box"></i><p><b>Zeptej se na ubytování a jídlo.</b> Zajišťuje je zaměstnavatel? A kolik ti za ně bude každý měsíc strhávat? Tu částku chtěj mít napsanou ve smlouvě.</p></div>
-      <div class="item"><i class="box"></i><p><b>Prověř agenturu.</b> Kdo ti práci zprostředkovává, musí na to mít povolení. Česká agentura si od tebe za zprostředkování nesmí vzít nic. Švýcarská nejvýš 45&nbsp;CHF zápisného a 5&nbsp;% z první roční mzdy, a to až poté, co smlouvu podepíšeš.</p></div>
+      <div class="item"><i class="box"></i><p><b>Zkontroluj si hrubou mzdu a&nbsp;13. plat.</b> Mzda ve smlouvě bývá hrubá, takže na účet ti přijde méně: strhává se z&nbsp;ní pojištění a&nbsp;daň. Kolik ti opravdu zbyde, si spočítáš na wayvya.cz. Třináctý plat dostaneš jen tehdy, když ho máš ve smlouvě.</p></div>
+      <div class="item"><i class="box"></i><p><b>Podívej se, jak se platí přesčasy.</b> Zákon počítá s&nbsp;příplatkem nejméně 25&nbsp;%. Pokud se dohodnete, můžeš místo peněz dostat stejně dlouhé volno. Smlouva si to ale může upravit po svém, proto ji čti pozorně.</p></div>
+      <div class="item"><i class="box"></i><p><b>Ověř si délku dovolené.</b> Ze zákona máš nejméně čtyři týdny ročně, a&nbsp;dokud ti není dvacet, tak pět. Na kratší se dohodnout nejde.</p></div>
+      <div class="item"><i class="box"></i><p><b>Zeptej se na ubytování a&nbsp;jídlo.</b> Zajišťuje je zaměstnavatel? A&nbsp;kolik ti za ně bude každý měsíc strhávat? Tu částku chtěj mít napsanou ve smlouvě.</p></div>
+      <div class="item"><i class="box"></i><p><b>Prověř agenturu.</b> Kdo ti práci zprostředkovává, musí na to mít povolení. Česká agentura si od tebe za zprostředkování nesmí vzít nic. Švýcarská nejvýš 45&nbsp;CHF zápisného a&nbsp;5&nbsp;% z&nbsp;první roční mzdy, a&nbsp;to až poté, co smlouvu podepíšeš.</p></div>
     </div>
   </div>
 
   <div class="grid sec">
     <div class="no">2<small>Před<br>odjezdem</small></div>
     <div>
-      <h2>Co si zabalit a zařídit</h2>
+      <h2>Co si zabalit a&nbsp;zařídit</h2>
       <div class="item"><i class="box"></i><p><b>Platný pas nebo občanský průkaz.</b> Budeš ho potřebovat při registraci na obci.</p></div>
-      <div class="item"><i class="box"></i><p><b>Pracovní smlouvu nebo písemné potvrzení od zaměstnavatele</b>, ze kterého je vidět, na jak dlouho a v jakém rozsahu budeš pracovat. I to se předkládá při registraci.</p></div>
-      <div class="item"><i class="box"></i><p><b>Zjisti, co chce tvoje obec.</b> Může chtít i další doklady, třeba nájemní smlouvu, fotografie nebo rodný list. Zeptej se předem na obci, kde budeš bydlet.</p></div>
-      <div class="item"><i class="box"></i><p><b>Porovnej zdravotní pojišťovny.</b> Klidně už doma, v klidu a s časem. Do kdy musíš mít pojištění uzavřené, najdeš na druhé straně.</p></div>
+      <div class="item"><i class="box"></i><p><b>Pracovní smlouvu nebo písemné potvrzení od zaměstnavatele</b>, ze kterého je vidět, na jak dlouho a&nbsp;v&nbsp;jakém rozsahu budeš pracovat. Také ho předložíš při registraci.</p></div>
+      <div class="item"><i class="box"></i><p><b>Zjisti, co chce tvoje obec.</b> Může chtít i&nbsp;další doklady, třeba nájemní smlouvu, fotografie nebo rodný list. Zeptej se předem na obci, kde budeš bydlet.</p></div>
+      <div class="item"><i class="box"></i><p><b>Porovnej zdravotní pojišťovny.</b> Klidně už doma, v&nbsp;klidu a&nbsp;s&nbsp;časem. Do kdy musíš mít pojištění uzavřené, najdeš na druhé straně.</p></div>
     </div>
   </div>
 
@@ -96,25 +103,25 @@
 </section>
 
 <section class="page p2">
-  <div class="run"><b>Wayvya</b><span>Po příjezdu</span></div>
+  <div class="run"><b>Wayvya</b><span>Sezóna ve Švýcarsku&nbsp;· tahák k&nbsp;vytištění</span></div>
 
-  <div class="grid sec" style="margin-top: 9mm">
+  <div class="grid sec first">
     <div class="no">3<small>Na místě</small></div>
     <div>
       <h2>Prvních čtrnáct dní</h2>
       <p class="intro">Týká se tě, pokud budeš ve Švýcarsku pracovat déle než tři měsíce.</p>
-      <div class="item"><i class="box"></i><p><b>Přihlas se na obecním úřadě</b> (Einwohnerkontrolle). Musíš to stihnout do 14 dnů od příjezdu a zároveň dřív, než poprvé nastoupíš do práce.</p></div>
-      <div class="item"><i class="box"></i><p><b>Požádej o povolení k pobytu.</b> Podává se rovnou při registraci. Se smlouvou kratší než rok dostaneš povolení L, se smlouvou na rok a déle povolení B.</p></div>
-      <div class="item"><i class="box"></i><p><b>Pracuješ v kalendářním roce celkem do tří měsíců?</b> Pak žádné povolení nepotřebuješ. Zaměstnavatel tě nahlásí online, nejpozději den před nástupem. Ověř si u něj, že to udělal.</p></div>
+      <div class="item"><i class="box"></i><p><b>Přihlas se na obecním úřadě</b> (Einwohnerkontrolle). Musíš to stihnout do 14&nbsp;dnů od příjezdu a&nbsp;zároveň dřív, než poprvé nastoupíš do práce.</p></div>
+      <div class="item"><i class="box"></i><p><b>Požádej o&nbsp;povolení k&nbsp;pobytu.</b> Podává se rovnou při registraci. Se smlouvou kratší než rok dostaneš povolení L, se smlouvou na rok a&nbsp;déle povolení B.</p></div>
+      <p class="note"><b>Jedeš jen na sezónu do tří měsíců?</b> Když v&nbsp;kalendářním roce pracuješ celkem nejvýš tři měsíce, povolení nepotřebuješ. Zaměstnavatel tě nahlásí online, nejpozději den před nástupem. Ověř si u&nbsp;něj, že to udělal.</p>
     </div>
   </div>
 
   <div class="grid sec">
-    <div class="no">4<small>Pojištění</small></div>
+    <div class="no">4</div>
     <div>
       <h2>Zdravotní pojištění</h2>
-      <div class="item"><i class="box"></i><p><b>Uzavři základní zdravotní pojištění</b> (KVG/LAMal). Je povinné a máš na to tři měsíce od začátku pobytu. Když to stihneš, platí zpětně od začátku. Když ne, kryje tě až ode dne uzavření a ještě zaplatíš přirážku.</p></div>
-      <div class="item"><i class="box"></i><p><b>Jedeš na méně než tři měsíce?</b> Švýcarské pojištění je povinné i tak, a to od prvního dne práce. Výjimku můžeš dostat jen s rovnocenným soukromým pojištěním, které kryje léčbu ve Švýcarsku. Rozhoduje o ní region, kde pracuješ.</p></div>
+      <div class="item"><i class="box"></i><p><b>Uzavři základní zdravotní pojištění</b> (KVG/LAMal). Je povinné a&nbsp;máš na to tři měsíce od začátku pobytu. Když to stihneš, platí zpětně od začátku. Když ne, kryje tě až ode dne uzavření a&nbsp;ještě zaplatíš přirážku.</p></div>
+      <p class="note"><b>Jedeš jen na sezónu do tří měsíců?</b> Švýcarské pojištění potřebuješ i&nbsp;tak, a&nbsp;to od prvního dne práce. Výjimku můžeš dostat jen s&nbsp;rovnocenným soukromým pojištěním, které kryje léčbu ve Švýcarsku. Rozhoduje o&nbsp;ní region, kde pracuješ.</p>
     </div>
   </div>
 
@@ -122,21 +129,20 @@
     <div class="no">5<small>Konec<br>měsíce</small></div>
     <div>
       <h2>První výplata</h2>
-      <div class="item"><i class="box"></i><p><b>Porovnej výplatní pásku s kalkulačkou</b> na wayvya.cz. Najdeš tam, kolik ti má zbýt, i to, co znamená který řádek pásky.</p></div>
+      <div class="item"><i class="box"></i><p><b>Porovnej výplatní pásku s&nbsp;kalkulačkou</b> na wayvya.cz. Najdeš tam, kolik ti má zbýt, i&nbsp;to, co znamená který řádek pásky.</p></div>
+    </div>
+  </div>
+
+  <div class="grid end">
+    <div></div>
+    <div>
+      <p class="fn"><i>Připravujeme Wayvya Plus,</i> podrobnějšího průvodce pro ty, kdo chtějí jít víc do hloubky: výplatní páska řádek po řádku, jak vybrat pojišťovnu a&nbsp;franšízu, hledání bydlení a&nbsp;nájemní smlouva, na co si dát pozor v&nbsp;pracovní smlouvě, daně, bankovní účet a&nbsp;další pojištění a&nbsp;k&nbsp;tomu pracovní slovníček v&nbsp;němčině, francouzštině a&nbsp;italštině.</p>
+      <p class="colophon">Fakta jsme ověřili v&nbsp;listopadu 2026 z&nbsp;oficiálních zdrojů. Jde o&nbsp;přehled, ne o&nbsp;právní ani daňové poradenství.</p>
     </div>
   </div>
 
   <div class="spacer"></div>
-
-  <div class="grid">
-    <div></div>
-    <div>
-      <p class="fn"><i>Připravujeme Wayvya Plus,</i> podrobnějšího průvodce pro ty, kdo chtějí jít víc do hloubky: výplatní páska řádek po řádku, jak vybrat pojišťovnu a franšízu, hledání bydlení a nájemní smlouva, na co si dát pozor v pracovní smlouvě, daně, bankovní účet a další pojištění a k tomu pracovní slovníček v němčině, francouzštině a italštině.</p>
-      <p class="colophon">Fakta jsme ověřili v listopadu 2026 z oficiálních zdrojů. Jde o přehled, ne o právní ani daňové poradenství.</p>
-    </div>
-  </div>
-
-  <div class="folio" style="margin-top: 6mm"><span>wayvya.cz</span><span>2</span></div>
+  <div class="folio"><span>wayvya.cz</span><span>2</span></div>
 </section>
 
 </body>
