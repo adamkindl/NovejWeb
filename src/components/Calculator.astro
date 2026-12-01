@@ -290,9 +290,16 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const form = $<HTMLFormElement>('kalkulacka');
 
-  /** Prázdné pole = null (nezadáno), jinak nezáporné číslo. Bere čárku i tečku. */
+  /** Prázdné pole = null (nezadáno), jinak nezáporné číslo. Bere čárku i tečku a švýcarský zápis
+   *  ze smlouvy: „4'300“, „CHF 4300.–“, „Fr. 4300“. U mzdy bere i tisíce s tečkou či čárkou („4.300“). */
   const read = (id: string): number | null => {
-    const raw = $<HTMLInputElement>(id).value.replace(/\s/g, '').replace(',', '.');
+    let raw = $<HTMLInputElement>(id).value
+      .replace(/[\s'’‘ʼ`]/g, '')
+      .replace(/^(s?fr\.?|chf)/i, '')
+      .replace(/(s?fr\.?|chf)$/i, '')
+      .replace(/[.,]?[-–—]+$/, '');
+    if (id === 'c-gross' && /^\d{1,3}([.,]\d{3})+$/.test(raw)) raw = raw.replace(/[.,]/g, '');
+    raw = raw.replace(',', '.');
     if (raw === '') return null;
     const n = Number(raw);
     return Number.isFinite(n) && n >= 0 ? n : null;
@@ -527,6 +534,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('open-more').hidden = nbu !== null && health !== null;
 
     const warnings: string[] = [];
+    // Hodinová mzda místo měsíční (u sezónní práce časté): jinak by vyšel záporný nesmysl bez vysvětlení.
+    if (gross !== null && gross > 0 && gross < 1000) warnings.push('Zadal jsi asi hodinovou mzdu? Kalkulačka počítá s hrubou mzdou za měsíc.');
     if (months > PERMIT_FREE_MONTHS) warnings.push(`Nad ${PERMIT_FREE_MONTHS} měsíce potřebuješ povolení L.`);
     if (months > BVG_FREE_MONTHS) warnings.push('Smlouva nad 3 měsíce: strhává se i penzijní fond (BVG). Kolik, určuje fond zaměstnavatele, proto ho nepočítáme. Výsledek bude o něco nižší.');
     const list = $('r-warnings');
