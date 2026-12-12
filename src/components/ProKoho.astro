@@ -13,9 +13,14 @@ const items = [
       <p class="eyebrow">Pro koho</p>
       <h2 id="pk-title">Jsi tu správně, pokud:</h2>
     </div>
-    <ul class="pk-list">
-      {items.map((t) => <li class="rv">{t}</li>)}
-    </ul>
+    <ol class="pk-list">
+      {items.map((t, i) => (
+        <li class="rv">
+          <span class="pk-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <p>{t}</p>
+        </li>
+      ))}
+    </ol>
     <p class="pk-note">Ať je to zatím jen nápad v hlavě.</p>
   </div>
 </section>
@@ -24,12 +29,16 @@ const items = [
   .pro-koho { background: var(--navy); color: #fff; }
   .pro-koho .sec-head > h2 { color: #fff; }
   .pro-koho .eyebrow { color: #9fb6d1; }
-  .pk-list { list-style: none; margin: 0 auto; padding: 0; max-width: 40rem; }
+  .pk-list { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 1rem; max-width: 64rem; }
+  @media (min-width: 820px) { .pk-list { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
   .pk-list li {
-    font-family: var(--font-display); font-weight: 800; font-size: clamp(1.35rem, 3.2cqw, 2rem);
-    line-height: 1.2; letter-spacing: -0.02em; padding: 1.2rem 0; border-top: 1px solid rgba(255, 255, 255, .16);
-    text-wrap: balance;
+    display: flex; flex-direction: column; gap: 1.4rem; padding: 1.6rem 1.5rem 1.7rem; border-radius: 20px;
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
   }
-  .pk-list li:first-child { border-top: 0; padding-top: 0; }
-  .pk-note { max-width: 40rem; margin: 1.6rem auto 0; color: #c3cfdc; font-size: 1.05rem; }
+  .pk-n { font-family: var(--font-display); font-weight: 800; font-size: .95rem; letter-spacing: .04em; color: #9fb6d1; }
+  .pk-list p {
+    margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 1.8cqw, 1.35rem);
+    line-height: 1.3; letter-spacing: -0.01em; color: #fff; text-wrap: pretty;
+  }
+  .pk-note { text-align: center; margin: 2rem auto 0; color: #c3cfdc; font-size: 1.05rem; }
 </style>
