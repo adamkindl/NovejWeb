@@ -1,0 +1,39 @@
+# Wayvya: pravidla pro práci na webu
+
+Web wayvya.cz pro Čechy, kteří jedou na sezónní práci do Švýcarska. Astro (statický web) + Cloudflare Worker (`worker/index.ts`, AI asistent na `/api/ask`). Na webu pracují dva lidé, každý se svým Claudem. Přehled souborů a příkazů je v `README.md`.
+
+## Větve a nasazení
+
+- Výchozí větev `claude/youthful-thompson-p2e2em` se automaticky nasazuje na wayvya.cz. Co se do ní pushne, je do pár minut živě.
+- Nepushuj přímo do ní. Udělej si vlastní větev, tam pracuj a změny pošli přes pull request. Sloučit ho má člověk, ne Claude.
+- Před pushem spusť `npm run build` a ověř, že prošel.
+
+## Fakta
+
+- Nic si nevymýšlej. Každé číslo, sazba a pravidlo musí mít oficiální zdroj (admin.ch, ch.ch, SECO, ESTV, kantonální úřady) a datum ověření.
+- Ověřená data jsou v `DATA-OVERENO.md` a `src/data/calculator.ts`. Co nejde ověřit, na web nepatří, nebo se napíše, že to nevíme.
+- Web není agentura, nebere provize a neslibuje výdělky. Nic takového nepiš.
+
+## Jak psát (texty na webu i odpovědi)
+
+- Česky, tykání, krátké a jednoduché věty, běžná slova. Bez marketingových frází a bez nadšení.
+- V článcích a na webu mluvíme v první osobě množného čísla („ověřili jsme“), ale nepíšeme, kdo jsme.
+- Pevná mezera nebo nezalomitelná mezera před `%` a jednotkami (`25 %`, `4 300 CHF`).
+- Nesmí to vypadat ani znít jako výstup z AI: žádné šablonovité odrážky s emoji, žádné „pojďme se podívat“, žádné zbytečné nadpisy.
+
+## Vzhled
+
+- Barvy jsou proměnné na začátku `src/styles/global.css` (tmavě modrá `--navy`, modrošedé pozadí, bílá). Písma: Plus Jakarta Sans (nadpisy), Inter (text). Nepřidávej nové barvy ani písma.
+- Než změníš vzhled, rozvržení nebo tón, zeptej se. Opravy chyb udělej rovnou.
+- Kontroluj i mobil (šířka 390 px), nic nesmí přetékat do strany.
+
+## Na co nesahat bez domluvy
+
+- `public/checklist-wayvya.pdf` je ručně dodaná finální verze. Nespouštěj `npm run checklist:pdf`, přepsalo by ji to.
+- AI asistent ve `worker/index.ts` odpovídá jen na otázky o sezóně ve Švýcarsku (pole `on_topic`, kontrola kódu, denní limit). Ta omezení nepovoluj.
+- Zásady zpracování osobních údajů (`src/pages/zasady-zpracovani-osobnich-udaju.astro`) měň jen po domluvě. Nejmenujeme v nich konkrétní firmy, které zpracovávají data.
+
+## Bezpečnost
+
+- API klíče a hesla nikdy do kódu, do commitů ani do chatu. Klíč pro Anthropic je jen v Cloudflaru jako secret `ANTHROPIC_API_KEY`, lokálně v `.dev.vars` (je v `.gitignore`).
+- Token Cloudflare Web Analytics v `src/layouts/Base.astro` je veřejný, to je v pořádku.
