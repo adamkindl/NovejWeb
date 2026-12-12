@@ -1,3 +1,6 @@
+/* Text webu je v písmu Satoshi (Fontshare, licence ITF Free Font License), soubory v public/fonts. */
+@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-Variable.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
 :root {
   --navy: #121a24;
   --navy-2: #24384d;
@@ -18,7 +21,7 @@
   --max: 1120px;
   --font-display: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Písmo je součástí webu (ne systémové), takže texty se zalamují stejně na Macu, ve Windows i na telefonu. */
-  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Satoshi", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -72,10 +75,6 @@ p { margin: 0 0 1rem; }
   color: var(--navy); text-decoration: none; font-family: "Lexend Variable", var(--font-display);
   font-weight: 700; font-size: 1.75rem; line-height: 1; letter-spacing: -0.04em; padding: .4rem 0;
 }
-/* Menu je v písmu Satoshi (Fontshare, licence ITF Free Font License), soubory v public/fonts. */
-@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-.site-header nav, .nav-menu { font-family: "Satoshi", var(--font-body); }
 .site-header nav { display: flex; gap: 1.5rem; }
 .site-header nav a { color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 500; }
 .site-header nav a:hover { text-decoration: underline; }
