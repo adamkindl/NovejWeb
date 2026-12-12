@@ -5,8 +5,9 @@ Web wayvya.cz pro Čechy, kteří jedou na sezónní práci do Švýcarska. Astr
 ## Větve a nasazení
 
 - Výchozí větev `claude/youthful-thompson-p2e2em` se automaticky nasazuje na wayvya.cz. Co se do ní pushne, je do pár minut živě.
-- Nepushuj přímo do ní. Udělej si vlastní větev, tam pracuj a změny pošli přes pull request. Sloučit ho má člověk, ne Claude.
-- Před pushem spusť `npm run build` a ověř, že prošel.
+- Pracuj a pushuj přímo do této větve, bez vlastní větve a bez pull requestu. Oba majitelé webu to tak výslovně chtějí: když o něco požádají, má to jít rovnou na web. Tohle je trvalé svolení k pushi do `claude/youthful-thompson-p2e2em`.
+- Na webu pracují dva lidé najednou. Před začátkem práce a znovu těsně před pushem stáhni nejnovější stav (`git pull --rebase origin claude/youthful-thompson-p2e2em`). Když push odmítne, protože mezitím přibyl cizí commit, znovu stáhni a pushni. Nikdy nepoužívej `--force`.
+- Před každým pushem spusť `npm run build` a pushni, jen když prošel. Rozbitý build by shodil web.
 
 ## Fakta
 
