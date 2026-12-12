@@ -60,7 +60,7 @@ import ChatWidget from '../components/ChatWidget.astro';
         <a class="logo" href="/" aria-label="Wayvya – úvodní stránka">Wayvya</a>
         <nav aria-label="Hlavní navigace">
           <a class="hide-sm" href="/">Kalkulačka</a>
-          <a class="hide-sm" href="/#clanky">Články</a>
+          <a class="hide-sm" href="/clanky">Články</a>
           <a class="hide-sm hide-md" href="/#faq">FAQ</a>
           <a class="hide-sm hide-md" href="/#o-webu">O webu</a>
           <a class="hide-sm nav-cta" href="/#checklist">Checklist PDF</a>
@@ -72,7 +72,7 @@ import ChatWidget from '../components/ChatWidget.astro';
         </nav>
         <div class="nav-menu" id="nav-menu" hidden>
           <a class="nav-menu-sm" href="/">Kalkulačka</a>
-          <a class="nav-menu-sm" href="/#clanky">Články</a>
+          <a class="nav-menu-sm" href="/clanky">Články</a>
           <a href="/#faq">FAQ</a>
           <a href="/#o-webu">O webu</a>
           <a class="nav-menu-cta" href="/#checklist">Checklist PDF</a>
@@ -111,7 +111,7 @@ import ChatWidget from '../components/ChatWidget.astro';
         document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) set(false); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
       })();
-      // Odkazy na sekce úvodní stránky (/#clanky, /#faq…): když už na ní jsi, jen plynule posunou, bez nového načtení.
+      // Odkazy na sekce úvodní stránky (/#faq, /#o-webu…): když už na ní jsi, jen plynule posunou, bez nového načtení.
       document.addEventListener('click', (e) => {
         const a = e.target.closest('a[href^="/#"]');
         if (!a || location.pathname !== '/' || e.metaKey || e.ctrlKey || e.shiftKey) return;

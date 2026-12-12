@@ -4,7 +4,6 @@ import Calculator from '../components/Calculator.astro';
 import RegionMap from '../components/RegionMap.astro';
 import Payslip from '../components/Payslip.astro';
 import Assistant from '../components/Assistant.astro';
-import ArticleList from '../components/ArticleList.astro';
 import Faq from '../components/Faq.astro';
 import Principles from '../components/Principles.astro';
 import { VERIFIED_ON } from '../data/calculator';
@@ -42,8 +41,7 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
   <!-- 3. AI asistent (připravujeme) -->
   <Assistant />
 
-  <!-- 4. Články, časté otázky a o webu (odkazy v hlavičce sem plynule posunou) -->
-  <ArticleList />
+  <!-- 4. Časté otázky a o webu (odkazy v hlavičce sem plynule posunou). Články jsou na /clanky. -->
   <Faq />
   <Principles />
 
