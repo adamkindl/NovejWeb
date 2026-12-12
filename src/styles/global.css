@@ -478,5 +478,5 @@ input::-webkit-credit-card-auto-fill-button {
 
 /* Odkazy na části stránky (#kalkulacka, #checklist): plynulý posun a zastavení pod hlavičkou, ne pod ní schované. */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-#kalkulacka, #checklist, #obsah { scroll-margin-top: 76px; }
+#kalkulacka, #checklist, #obsah, #clanky, #faq, #o-webu { scroll-margin-top: 76px; }
 @media (max-width: 899px) { #kalkulacka { scroll-margin-top: 72px; } }
