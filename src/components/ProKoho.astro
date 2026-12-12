@@ -1,0 +1,35 @@
+---
+// Pro koho je Wayvya. Text podle našeho Instagram postu (instagram.com/p/DgpWdq_ACfR), převedený do tykání.
+const items = [
+  'Přemýšlíš o práci nebo životě ve Švýcarsku.',
+  'Nevíš, kde začít.',
+  'Chceš vědět, co tě reálně čeká.',
+];
+---
+
+<section class="pro-koho panel" id="pro-koho" aria-labelledby="pk-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Pro koho</p>
+      <h2 id="pk-title">Jsi tu správně, pokud:</h2>
+    </div>
+    <ul class="pk-list">
+      {items.map((t) => <li class="rv">{t}</li>)}
+    </ul>
+    <p class="pk-note">Ať je to zatím jen nápad v hlavě.</p>
+  </div>
+</section>
+
+<style>
+  .pro-koho { background: var(--navy); color: #fff; }
+  .pro-koho .sec-head > h2 { color: #fff; }
+  .pro-koho .eyebrow { color: #9fb6d1; }
+  .pk-list { list-style: none; margin: 0 auto; padding: 0; max-width: 40rem; }
+  .pk-list li {
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(1.35rem, 3.2cqw, 2rem);
+    line-height: 1.2; letter-spacing: -0.02em; padding: 1.2rem 0; border-top: 1px solid rgba(255, 255, 255, .16);
+    text-wrap: balance;
+  }
+  .pk-list li:first-child { border-top: 0; padding-top: 0; }
+  .pk-note { max-width: 40rem; margin: 1.6rem auto 0; color: #c3cfdc; font-size: 1.05rem; }
+</style>

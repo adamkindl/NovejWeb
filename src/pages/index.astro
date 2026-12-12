@@ -6,6 +6,7 @@ import Payslip from '../components/Payslip.astro';
 import Assistant from '../components/Assistant.astro';
 import Faq from '../components/Faq.astro';
 import Principles from '../components/Principles.astro';
+import ProKoho from '../components/ProKoho.astro';
 import { VERIFIED_ON } from '../data/calculator';
 import { checklist } from '../data/checklist';
 import { DEFAULT_SIGNUP_ACTION } from '../data/signup';
@@ -34,6 +35,9 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
       </div>
     </div>
   </section>
+
+  <!-- Pro koho je Wayvya (odkaz v menu) -->
+  <ProKoho />
 
   <!-- 2. Výplatní páska -->
   <Payslip />
