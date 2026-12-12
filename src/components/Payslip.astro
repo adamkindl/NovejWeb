@@ -99,13 +99,9 @@ const notes = [
 </script>
 
 <style>
-  /* Tmavý panel: papírová páska na něm vynikne. */
-  .slip-sec.panel { padding: clamp(3rem, 5cqw, 4.5rem) 0; color: #fff; position: relative;
-    background: var(--navy); }
-  .slip-sec h2 { color: #fff; }
-  .slip-sec .eyebrow { color: #9fb6d1; }
-  .slip-sec .lead { color: #c3cfdc; }
-  .slip-note { color: #9fb0c3 !important; }
+  /* Světlý panel mezi dvěma tmavými (Pro koho nad ním, AI asistent pod ním). */
+  .slip-sec.panel { padding: clamp(3rem, 5cqw, 4.5rem) 0; position: relative;
+    background: var(--bg-alt); }
   /* Telefon: text, páska, vysvětlení pod ní. Počítač: vlevo text a vysvětlení, vpravo páska. */
   .slip-grid { display: grid; gap: 1.6rem; grid-template-areas: 'copy' 'fig' 'ex' 'note'; }
   .slip-copy { grid-area: copy; }
