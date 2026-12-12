@@ -57,6 +57,28 @@ const questions = ['Kolik mi strhnou za ubytování a jídlo?', 'Musím mít šv
     btn.addEventListener('click', () => setOpen(panel.hidden));
     panel.querySelector('.cw-x')!.addEventListener('click', () => setOpen(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+    // Tlačítko nemá okraj, takže na tmavé sekci (patička, tmavé bloky) by splynulo s pozadím.
+    // Zjistíme barvu pod tlačítkem a na tmavém pozadí ho přepneme na bílé.
+    const isDark = (el: Element | null) => {
+      for (; el && el !== document.documentElement; el = el.parentElement) {
+        const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (!m || (m[3] !== undefined && +m[3] < 0.5)) continue;
+        const [r, g, b] = m.map(Number);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b < 110;
+      }
+      return false;
+    };
+    let ticking = false;
+    const checkBg = () => {
+      ticking = false;
+      const r = btn.getBoundingClientRect();
+      const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((el) => !btn.contains(el) && !el.closest('.cw-panel'));
+      btn.classList.toggle('cw-on-dark', isDark(under ?? null));
+    };
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(checkBg); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    checkBg();
     // Na úvodní stránce je chat i v sekci; dokud je ta na obrazovce, bublina se schová (nejsou dva chaty naráz).
     const section = document.querySelector('.assistant .ai-chat');
     if (section && 'IntersectionObserver' in window) {
@@ -80,7 +102,7 @@ const questions = ['Kolik mi strhnou za ubytování a jídlo?', 'Musím mít šv
   .cw-btn:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 3px; }
   .cw-btn svg { grid-area: 1 / 1; transition: opacity .2s ease, transform .25s ease; }
   .cw-btn .i-down { opacity: 0; transform: rotate(-90deg); }
-  :global(.cw-open) .cw-btn { background: #fff; color: var(--navy); }
+  .cw-btn.cw-on-dark, :global(.cw-open) .cw-btn { background: #fff; color: var(--navy); }
   :global(.cw-open) .cw-btn .i-chat { opacity: 0; transform: rotate(90deg); }
   :global(.cw-open) .cw-btn .i-down { opacity: 1; transform: none; }
 
