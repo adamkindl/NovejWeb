@@ -305,6 +305,29 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     return Number.isFinite(n) && n >= 0 ? n : null;
   };
 
+  /** Do číselných polí (inputmode="decimal") jdou jen číslice, mezera, čárka a tečka. Ostatní znaky
+   *  (písmena, „CHF“, apostrof z „4'300“) se hned smažou, i při vložení textu. Kurzor zůstane na místě. */
+  const NOT_NUMERIC = /[^\d\s.,]/g;
+  const keepNumeric = (e: Event): boolean => {
+    const el = e.target as HTMLInputElement;
+    if (!(el instanceof HTMLInputElement) || el.inputMode !== 'decimal') return false;
+    if ((e as InputEvent).isComposing) return false; // vyčistí se po compositionend
+    const value = el.value;
+    const clean = value.replace(NOT_NUMERIC, '');
+    if (clean === value) return false;
+    const pos = el.selectionStart ?? value.length;
+    const caret = value.slice(0, pos).replace(NOT_NUMERIC, '').length;
+    el.value = clean;
+    el.setSelectionRange(caret, caret);
+    return true;
+  };
+  // Na dokumentu ve fázi zachycení, aby se pole vyčistilo dřív, než ho přečte přepočet.
+  document.addEventListener('input', keepNumeric, true);
+  document.addEventListener('compositionend', (e) => {
+    // Po vyčištění pošle input znovu, ať se přepočet a ostatní posluchači dozví o nové hodnotě.
+    if (keepNumeric(e)) e.target!.dispatchEvent(new Event('input', { bubbles: true }));
+  }, true);
+
   const nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
   // Kurz CHF → EUR/CZK: referenční kurzy ECB přes api.frankfurter.dev, stahují se až když si
   // člověk vybere jinou měnu než CHF. Když se nepovede, jde kurz zadat ručně.
