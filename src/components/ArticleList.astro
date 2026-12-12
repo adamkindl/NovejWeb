@@ -39,7 +39,7 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
   .clanky .sec-head > :is(h1, h2) { color: #fff; }
   .clanky .eyebrow { color: #9fb6d1; }
   .clanky::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(700px 360px at 6% 8%, rgba(74, 134, 216, .22), transparent 70%), radial-gradient(640px 340px at 96% 80%, rgba(120, 150, 190, .16), transparent 70%); }
+    background: none; }
   .clanky { min-height: 70vh; }
   .clanky .lead { color: #c3cfdc; margin: 1rem auto 0; }
   .clanky .sec-head > :is(h1, h2) { font-size: clamp(2.1rem, 5cqw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; max-width: 18ch; text-wrap: balance; }
