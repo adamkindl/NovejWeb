@@ -309,10 +309,23 @@ p { margin: 0 0 1rem; }
 .cta-preview-note { margin: .7rem 0 0; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .7rem; }
 
 /* Footer */
-.site-footer { padding: 2rem 0; font-size: .88rem; color: #c9cfd6; background: var(--gray-footer); }
-.site-footer a { color: #fff; }
+
+/* Patička: logo vlevo, sloupce odkazů, dole copyright a zásady. */
+.site-footer { padding: clamp(2.8rem, 6cqw, 4.5rem) 0 2rem; font-size: .92rem; color: #9aa3ad; background: var(--gray-footer); }
+.site-footer a { color: #c9cfd6; text-decoration: none; }
 .site-footer a:hover { color: #fff; text-decoration: underline; }
-.site-footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
+.f-top { display: grid; gap: 2.2rem; }
+@media (min-width: 760px) { .f-top { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 3rem; } }
+.f-logo.f-logo { font-family: "Lexend Variable", var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: -0.04em; color: #fff; }
+.f-logo:hover { text-decoration: none; }
+.f-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+@media (min-width: 560px) { .f-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.f-cols div { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; min-width: 0; }
+/* Odkazy mají na telefonu dost vysokou plochu na klepnutí (aspoň 32 px). */
+.f-cols a { padding: .3rem 0; overflow-wrap: anywhere; }
+.f-h { margin: 0 0 .5rem; font-weight: 700; color: #fff; }
+.f-bottom { display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between; align-items: baseline; margin-top: clamp(2.5rem, 5cqw, 3.5rem); padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .84rem; }
+.f-bottom span { max-width: 60ch; }
 
 /* Simple text page */
 .page { padding: 3rem 0 5rem; }
@@ -374,9 +387,6 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 .article-list h2 { font-size: 1.3rem; margin-bottom: .3rem; }
 .article-list p { color: var(--muted); margin: 0; }
 .article-list .badge { margin: .6rem 0 0; }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; flex-basis: 100%; }
-/* Odkazy v patičce mají na telefonu dost vysokou plochu na klepnutí (aspoň 32 px). */
-.site-footer nav a { display: inline-block; padding: .3rem 0; }
 
 /* ---------- Animace ---------- */
 
@@ -481,5 +491,5 @@ input::-webkit-credit-card-auto-fill-button {
 
 /* Odkazy na části stránky (#kalkulacka, #checklist): plynulý posun a zastavení pod hlavičkou, ne pod ní schované. */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-#kalkulacka, #checklist, #obsah, #clanky, #faq, #o-webu { scroll-margin-top: 76px; }
+#kalkulacka, #checklist, #obsah, #clanky, #faq, #o-webu, #asistent { scroll-margin-top: 76px; }
 @media (max-width: 899px) { #kalkulacka { scroll-margin-top: 72px; } }

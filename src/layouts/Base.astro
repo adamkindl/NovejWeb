@@ -103,16 +103,32 @@ import ChatWidget from '../components/ChatWidget.astro';
 
     <footer class="site-footer">
       <div class="wrap">
-        <nav aria-label="Patička">
-          <a href="/">Kalkulačka</a>
-          <a href="/clanky">Články</a>
-          <a href="/faq">FAQ</a>
-          <a href="/zdroje">Zdroje</a>
-          <a href="/o-webu">O webu</a>
+        <div class="f-top">
+          <a class="f-logo" href="/" aria-label="Wayvya – úvodní stránka">Wayvya</a>
+          <nav class="f-cols" aria-label="Patička">
+            <div>
+              <p class="f-h">Nástroje</p>
+              <a href="/">Kalkulačka</a>
+              <a href="/#asistent">AI asistent</a>
+              <a href="/#checklist">Checklist PDF</a>
+            </div>
+            <div>
+              <p class="f-h">Informace</p>
+              <a href="/clanky">Články</a>
+              <a href="/faq">Časté otázky</a>
+              <a href="/zdroje">Zdroje</a>
+            </div>
+            <div>
+              <p class="f-h">Wayvya</p>
+              <a href="/o-webu">O webu</a>
+              <a href="mailto:info@wayvya.cz">info@wayvya.cz</a>
+            </div>
+          </nav>
+        </div>
+        <div class="f-bottom">
+          <span>© {year} Wayvya. Nejsme agentura a nebereme provize. Informace jsou orientační, nejde o právní ani daňové poradenství.</span>
           <a href="/zasady-zpracovani-osobnich-udaju">Zásady ochrany údajů</a>
-        </nav>
-        <span>© {year} Wayvya. Nejsme agentura a nebereme provize.</span>
-        <span>Informace jsou orientační, nejde o právní ani daňové poradenství.</span>
+        </div>
       </div>
     </footer>
 
