@@ -6,7 +6,7 @@ const ERRORS: Record<string, string> = {
   rate_limited: 'Moc otázek naráz. Zkus to znovu za minutu.',
   daily_limit: 'Na dnešek jsi vyčerpal limit otázek. Zkus to zase zítra, nebo mrkni do článků.',
   busy: 'Asistent je teď přetížený. Zkus to za chvíli.',
-  bad_question: 'Napiš otázku o 3 až 500 znacích.',
+  bad_question: 'Napiš otázku o 3 až 300 znacích.',
 };
 
 /** Pojistka: když model přece jen pošle Markdown, uděláme z něj prostý text. */
