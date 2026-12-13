@@ -12,9 +12,8 @@ const articles = (await getCollection('articles', (a) => a.data.listed)).sort((a
 
 <section class="clanky panel" id="clanky" aria-labelledby="clanky-title">
   <div class="wrap">
-    <div class="sec-head">
-      <H id="clanky-title">Co je dobré vědět předem</H>
-    </div>
+    <!-- Nadpis jen pro čtečky obrazovky a vyhledávače, vidět nemá být (Chris 13. 12. 2026). -->
+    <H id="clanky-title" class="sr-only">Články</H>
     <ol class="trap-list">
       {articles.map((a) => (
         <li class="rv">
