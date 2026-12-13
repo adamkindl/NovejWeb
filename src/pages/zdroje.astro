@@ -1,6 +1,6 @@
 ---
 // Odkud to víme: všechna čísla a pravidla z webu v jedné tabulce podle témat (co, kolik, zdroj, kdy ověřeno),
-// zvlášť co zatím nepočítáme, a kam nahlásit chybu. Hodnoty se berou z konfigurace (src/data/calculator.ts).
+// zvlášť co zatím nepočítáme. Hodnoty se berou z konfigurace (src/data/calculator.ts).
 import Base from '../layouts/Base.astro';
 import { ahvIvEo, alv, alvCeiling, unverifiedItems, withholdingTax, PERMIT_FREE_MONTHS } from '../data/calculator';
 import healthPremiums from '../data/healthPremiums.json';
@@ -84,13 +84,6 @@ const groups: { title: string; rows: Row[] }[] = [
       </ul>
     </section>
 
-    <section class="z-report">
-      <div>
-        <h2>Našel jsi chybu?</h2>
-        <p>Pravidla se mění. Když narazíš na něco, co nesedí, dej nám vědět a opravíme to.</p>
-      </div>
-      <a class="z-btn" href="mailto:info@wayvya.cz?subject=Chyba%20na%20webu">Napsat na info@wayvya.cz</a>
-    </section>
 
     <p class="z-credit">
       Mapa regionů: obrysy z dat swisstopo ve zpracování Interactive Things
@@ -107,9 +100,8 @@ const groups: { title: string; rows: Row[] }[] = [
   .z-hero p { margin: 1rem 0 0; max-width: 44ch; font-size: 1.08rem; line-height: 1.6; color: #c3cfdc; }
 
   .z-body { padding-top: clamp(1.8rem, 4cqw, 2.8rem); padding-bottom: 4rem; }
-  .z-group, .z-report { padding: 0; }
+  .z-group { padding: 0; }
   .z-group { margin-bottom: 2.4rem; }
-  .z-report { padding: 1.6rem; }
   .z-group h2 { margin: 0 0 .4rem; font-size: 1.25rem; letter-spacing: -.015em; }
   .z-rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
   .z-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .9rem 0; border-bottom: 1px solid #dfe5ee; }
@@ -129,12 +121,7 @@ const groups: { title: string; rows: Row[] }[] = [
   .z-not li { padding: .9rem 0; border-bottom: 1px solid #dfe5ee; color: #4a5563; line-height: 1.6; }
   .z-not li b { color: var(--navy); }
 
-  .z-report { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 1.6rem; border-radius: 20px; color: #fff;
     background: var(--navy); }
-  .z-report h2 { margin: 0 0 .3rem; color: #fff; font-size: 1.3rem; }
-  .z-report p { margin: 0; color: #c3cfdc; max-width: 38ch; }
-  .z-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.3rem; border-radius: 99px; background: #fff; color: var(--navy); font-weight: 700; text-decoration: none; }
-  .z-btn:hover { color: var(--navy); transform: translateY(-1px); }
 
   .z-credit { margin: 2rem 0 0; font-size: .82rem; line-height: 1.6; color: var(--muted); }
   .z-credit a { color: var(--muted); }
