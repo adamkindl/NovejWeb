@@ -52,10 +52,13 @@ const groups: { title: string; rows: Row[] }[] = [
 ---
 
 <Base title="Zdroje – Wayvya" description="Odkazy na oficiální zdroje čísel a pravidel na webu.">
-  <section class="page">
+  <div class="page-panels">
+  <section class="panel z-panel">
     <div class="wrap z">
-      <h1>Zdroje</h1>
-      <p class="z-lead">Odkazy na oficiální stránky, ze kterých bereme čísla na webu. Ověřeno v listopadu 2026.</p>
+      <div class="sec-head z-head">
+        <h1>Zdroje</h1>
+        <p class="z-lead">Odkazy na oficiální stránky, ze kterých bereme čísla na webu. Ověřeno v listopadu 2026.</p>
+      </div>
 
       {groups.map((g) => (
         <>
@@ -78,24 +81,28 @@ const groups: { title: string; rows: Row[] }[] = [
       </p>
     </div>
   </section>
+  </div>
 </Base>
 
 <style>
   /* Jen odkazy: tematické skupiny, každý zdroj jako řádek se šipkou. Adresa je schovaná v odkazu. */
+  /* Hlavička jako na Častých otázkách: světlý pruh nahoře, pod ním bílý pás s obsahem. */
+  .page-panels { padding-top: clamp(1rem, 3cqw, 2rem); }
+  .z-panel { background: var(--card); }
+  .z-head h1 { font-size: clamp(1.85rem, 4.3cqw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; }
   .z { max-width: 40rem; margin-inline: auto; font-size: .92rem; }
   .z > * { max-width: none; }
-  .z h1 { margin-bottom: .3rem; font-size: clamp(1.5rem, 3cqw, 1.9rem); }
-  .z-lead { margin: 0 0 .6rem; color: var(--muted); }
+  .z-lead { margin: .8rem auto 0; color: var(--muted); max-width: 46ch; }
   .z h2 { margin: 1.6rem 0 .45rem; font-family: var(--font-body); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .z-links { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .z-links { list-style: none; margin: 0; padding: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .z-links li + li { border-top: 1px solid var(--bg-alt); }
   .z-links a {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     padding: .75rem 1rem; color: var(--text); text-decoration: none; transition: background .15s;
   }
-  .z-links a:hover { background: var(--bg); color: var(--navy); }
+  .z-links a:hover { background: var(--bg-alt); color: var(--navy); }
   .z-links a:focus-visible { outline-offset: -3px; }
-  .z-links i { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--bg-alt); color: var(--navy); font-style: normal; font-size: .8rem; transition: background .15s, color .15s; }
+  .z-links i { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--card); color: var(--navy); font-style: normal; font-size: .8rem; transition: background .15s, color .15s; }
   .z-links a:hover i { background: var(--navy); color: #fff; }
   .z-foot { margin: 1.6rem 0 0; font-size: .78rem; color: var(--muted); }
   .z-foot a { color: var(--muted); }
