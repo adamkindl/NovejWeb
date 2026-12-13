@@ -55,7 +55,7 @@ const groups: { title: string; rows: Row[] }[] = [
   <section class="page">
     <div class="wrap z">
       <h1>Zdroje</h1>
-      <p class="z-lead">Čísla a pravidla na webu bereme z oficiálních stránek. U každého je datum, kdy jsme ho ověřili.</p>
+      <p class="z-lead">Oficiální zdroje čísel na webu a datum ověření.</p>
 
       {groups.map((g) => (
         <>
@@ -63,8 +63,7 @@ const groups: { title: string; rows: Row[] }[] = [
           <ul>
             {g.rows.map((r) => (
               <li>
-                {r.what}: <b>{r.value}</b>
-                <small><a href={r.url} target="_blank" rel="noopener">{r.src}</a>, ověřeno {d(r.date)}</small>
+                {r.what}: <b>{r.value}</b> <small>(<a href={r.url} target="_blank" rel="noopener">{r.src}</a>, {d(r.date)})</small>
               </li>
             ))}
           </ul>
@@ -74,7 +73,7 @@ const groups: { title: string; rows: Row[] }[] = [
       <h2>Co zatím nepočítáme</h2>
       <ul>
         {unverifiedItems.map((i) => (
-          <li>{i.label}. <small>{i.note}</small></li>
+          <li>{i.label}</li>
         ))}
       </ul>
 
@@ -87,15 +86,16 @@ const groups: { title: string; rows: Row[] }[] = [
 </Base>
 
 <style>
-  /* Obyčejná textová stránka: nadpis, krátké seznamy, odkaz na zdroj a datum menším písmem. */
-  .z h1 { margin-bottom: .6rem; }
-  .z-lead { color: var(--muted); }
-  .z h2 { margin: 2.2rem 0 .5rem; font-size: 1.15rem; letter-spacing: -.01em; }
+  /* Co nejmenší: drobné písmo, jeden řádek na položku, bez čar. */
+  .z { max-width: 46rem; font-size: .9rem; line-height: 1.5; }
+  .z h1 { margin-bottom: .3rem; font-size: clamp(1.5rem, 3cqw, 1.9rem); }
+  .z-lead { margin: 0; color: var(--muted); }
+  .z h2 { margin: 1.3rem 0 .3rem; font-size: .95rem; letter-spacing: 0; }
   .z ul { list-style: none; margin: 0; padding: 0; }
-  .z li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
-  .z li b { color: var(--navy); }
-  .z li small { display: block; margin-top: .1rem; font-size: .84rem; color: var(--muted); }
-  .z li small a { color: var(--muted); }
-  .z-credit { margin: 2.5rem 0 0; font-size: .82rem; color: var(--muted); }
-  .z-credit a { color: var(--muted); }
+  .z li { padding: .15rem 0; }
+  .z li b { color: var(--navy); font-weight: 600; }
+  .z li small, .z li small a, .z-credit, .z-credit a { color: var(--muted); }
+  .z li small { font-size: .8rem; }
+  .z li small a { display: inline-block; padding: .3rem 0; margin: -.3rem 0; }
+  .z-credit { margin: 1.5rem 0 0; font-size: .78rem; }
 </style>
