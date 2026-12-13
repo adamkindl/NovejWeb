@@ -5,41 +5,44 @@ import { VERIFIED_ON } from '../data/calculator';
 const { page = false } = Astro.props as { page?: boolean };
 const H = page ? 'h1' : 'h2';
 
-const date = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+const date = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/ /g, '\u00a0');
 const principles = [
   {
-    title: 'Každé číslo má zdroj',
-    text: `Sazby, tarify i prémie jsou z úřadů (ESTV, BAG, sociální pojištění) a u každého je datum ověření. Naposledy ${date}.`,
+    title: 'Každé číslo má zdroj.',
+    text: `Sazby a prémie bereme z úřadů (ESTV, BAG, sociální pojištění). Ověřeno ${date}.`,
     href: '/zdroje',
     cta: 'Všechny zdroje',
   },
   {
-    title: 'Co nevíme, to napíšeme',
-    text: 'Penzijní pojištění (BVG) u smluv nad 3 měsíce nepočítáme, protože ho určuje fond zaměstnavatele. Kalkulačka ti to řekne rovnou, místo aby hádala.',
+    title: 'Co nevíme, napíšeme.',
+    text: 'Penzijní pojištění (BVG) u smluv nad 3 měsíce nepočítáme, určuje ho fond zaměstnavatele.',
   },
   {
-    title: 'Nejsme agentura',
-    text: 'Nebereme od tebe provizi, nezprostředkováváme práci a e-mail od tebe používáme jen na zaslání checklistu a novinek z webu.',
+    title: 'Nejsme agentura.',
+    text: 'Nebereme provize a nezprostředkováváme práci. E-mail použijeme jen na checklist a novinky.',
   },
 ];
 ---
 
 <section class="principles alt panel" id="o-webu" aria-labelledby="pr-title">
-  <div class="wrap">
-    <div class="sec-head">
+  <div class="wrap pr-grid">
+    <div class="pr-head">
       <p class="eyebrow">O webu</p>
       <H id="pr-title">Web, který jsme sami hledali, když jsme začínali</H>
     </div>
     <ul class="pr-list">
-      {principles.map((p, i) => (
+      {principles.map((p) => (
         <li class="rv">
-          <span class="pr-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{p.title}</h3>
-          <p>{p.text}</p>
-          {p.href && <a href={p.href}>{p.cta} <span aria-hidden="true">→</span></a>}
+          <p>
+            {p.text}
+            {p.href && <> <a href={p.href}>{p.cta}&nbsp;<span aria-hidden="true">→</span></a></>}
+          </p>
         </li>
       ))}
     </ul>
+  </div>
+  <div class="wrap">
     <p class="pr-next">
       Chystáme nabídky zaměstnavatelů, kalendář náboru, ověřené recenze a průvodce pro ty, kdo chtějí zůstat natrvalo.
       <a href="/#checklist">Nech nám e-mail a ozveme se.</a>
@@ -48,20 +51,17 @@ const principles = [
 </section>
 
 <style>
-  .principles .sec-head h2, .principles .sec-head h1 { font-size: clamp(1.9rem, 3.8cqw, 2.8rem); max-width: 22ch; }
-  .pr-list { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 1rem; max-width: 64rem; }
-  @media (min-width: 860px) { .pr-list { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
-  .pr-list li {
-    display: flex; flex-direction: column; padding: 1.6rem 1.5rem 1.5rem; border-radius: 20px; background: #fff;
-    box-shadow: 0 1px 2px rgba(18, 26, 36, .05), 0 14px 30px -22px rgba(18, 26, 36, .3);
-  }
-  .pr-n {
-    display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; margin-bottom: 1.2rem;
-    background: var(--navy); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: .85rem; line-height: 1;
-  }
-  .pr-list h3 { font-size: 1.2rem; line-height: 1.25; margin: 0 0 .55rem; color: var(--navy); }
-  .pr-list p { margin: 0 0 .8rem; color: var(--muted); font-size: .95rem; line-height: 1.55; }
-  .pr-list a { margin-top: auto; font-weight: 700; color: var(--navy); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; }
-  .pr-next { max-width: 46rem; margin: 2rem auto 0; text-align: center; color: var(--muted); text-wrap: pretty; }
+  .pr-grid { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .pr-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; align-items: start; } }
+  .pr-head .eyebrow { margin-bottom: .8rem; }
+  .pr-head :is(h1, h2) { font-size: clamp(1.9rem, 3.6cqw, 2.7rem); line-height: 1.1; letter-spacing: -.025em; margin: 0; max-width: 14ch; text-wrap: balance; }
+  .pr-list { list-style: none; margin: 0; padding: 0; }
+  .pr-list li { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+  .pr-list li:first-child { border-top: 0; padding-top: .2rem; }
+  .pr-list li:last-child { padding-bottom: 0; }
+  .pr-list h3 { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.4rem, 2.4cqw, 1.8rem); line-height: 1.2; letter-spacing: -.015em; margin: 0 0 .4rem; color: var(--navy); }
+  .pr-list p { margin: 0; color: var(--muted); max-width: 52ch; }
+  .pr-list a { font-weight: 700; color: var(--navy); text-underline-offset: 3px; white-space: nowrap; }
+  .pr-next { margin: 0; margin-top: clamp(2.5rem, 5cqw, 3.5rem); padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
   .pr-next a { font-weight: 700; color: var(--navy); }
 </style>
