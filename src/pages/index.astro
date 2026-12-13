@@ -248,30 +248,4 @@ const points = (n: number) => `${n} ${n === 1 ? 'bod' : n < 5 ? 'body' : 'bodů'
     apply(current);
   }
 
-  // Sekce pod úvodem se při scrollování rozvinou z menší karty na plnou šířku (opak animace hory nahoře).
-  // Řídí to přímo pozice na obrazovce, takže pohyb jde s prstem/kolečkem oběma směry.
-  {
-    const panels = [...document.querySelectorAll<HTMLElement>('main > .panel')];
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (panels.length && !still.matches) {
-      let ticking = false;
-      const paint = () => {
-        ticking = false;
-        const vh = window.innerHeight;
-        for (const el of panels) {
-          const top = el.getBoundingClientRect().top;
-          // 0 = horní hrana sekce je u spodku obrazovky, 1 = je ve třetině výšky.
-          const p = Math.min(1, Math.max(0, (vh - top) / (vh * 0.66)));
-          const e = 1 - Math.pow(1 - p, 3);
-          // Na telefonu jen malé zúžení, ať se neořízne text u okrajů.
-          const side = (1 - e) * (window.innerWidth < 700 ? 8 : Math.min(150, el.clientWidth * 0.1));
-          el.style.clipPath = e >= 1 ? '' : `inset(${(1 - e) * 40}px ${side}px 0 ${side}px round ${28 + (1 - e) * 20}px)`;
-        }
-      };
-      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      paint();
-    }
-  }
 </script>
