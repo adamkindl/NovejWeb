@@ -1,4 +1,5 @@
 ---
+listed: false
 title: Kdo platí, když se zraníš?
 description: Ve Švýcarsku jsou dvě úrazová pojištění. Jedno platí zaměstnavatel, druhé se strhává tobě.
 order: 4

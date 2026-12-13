@@ -7,7 +7,7 @@ import { articleFigs as figs } from '../data/articleFigs';
 const { page = false } = Astro.props as { page?: boolean };
 const H = page ? 'h1' : 'h2';
 const H2 = page ? 'h2' : 'h3';
-const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const articles = (await getCollection('articles', (a) => a.data.listed)).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <section class="clanky panel" id="clanky" aria-labelledby="clanky-title">

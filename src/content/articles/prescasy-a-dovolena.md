@@ -1,4 +1,5 @@
 ---
+listed: false
 title: Kolik ti patří za přesčas a dovolenou?
 description: Kolik ti zaměstnavatel musí dát za přesčas a kolik dní dovolené máš ve Švýcarsku ze zákona.
 order: 5

@@ -9,6 +9,8 @@ const articles = defineCollection({
     description: z.string(),
     /** Pořadí v přehledu (menší = výš). */
     order: z.number().default(100),
+    /** false = článek není v přehledu /clanky ani jako „Další článek“, ale stránka dál existuje (odkazují na ni FAQ). */
+    listed: z.boolean().default(true),
     /** Datum, ke kterému jsme obsah ověřili (ISO). */
     verifiedOn: z.string(),
     /**
