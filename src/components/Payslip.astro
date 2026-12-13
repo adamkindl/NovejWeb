@@ -108,7 +108,7 @@ const notes = [
   .slip-ex { grid-area: ex; }
   .slip-note { grid-area: note; margin: 0; font-size: .84rem; color: var(--muted); max-width: 46ch; }
   @media (min-width: 900px) {
-    .slip-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; row-gap: 0; grid-template-rows: 1fr 1fr auto; grid-template-areas: 'copy fig' 'ex fig' '. note'; }
+    .slip-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; row-gap: 0; grid-template-rows: 1fr 1fr auto; grid-template-areas: 'fig copy' 'fig ex' 'note .'; }
     .slip-copy { align-self: end; }
     .slip-ex { align-self: start; margin-top: 1.6rem; }
     .slip-fig { align-self: center; }
