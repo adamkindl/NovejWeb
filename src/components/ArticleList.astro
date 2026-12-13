@@ -17,15 +17,16 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
       <p class="lead">Krátce, česky, ověřené.</p>
     </div>
     <ol class="trap-list">
-      {articles.map((a, i) => (
+      {articles.map((a) => (
         <li class="rv">
           <a class="trap" href={`/clanky/${a.id}`}>
-            <span class="trap-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <H2 class="trap-title">{a.data.title}</H2>
-            {figs[a.id] && <span class="trap-fig">{figs[a.id].fig}</span>}
-            {figs[a.id] && <span class="trap-fignote">{figs[a.id].figNote}</span>}
             {a.data.status === 'review' && <span class="soon">pracovní verze</span>}
-            <span class="trap-more">Číst článek <span aria-hidden="true">→</span></span>
+            <span class="trap-foot">
+              {figs[a.id] && <b class="trap-fig">{figs[a.id].fig}</b>}
+              {figs[a.id] && <span class="trap-fignote">{figs[a.id].figNote}</span>}
+              <i class="trap-go" aria-hidden="true">→</i>
+            </span>
           </a>
         </li>
       ))}
@@ -41,31 +42,35 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
   .clanky { min-height: 70vh; }
   .clanky .lead { color: #c3cfdc; margin: 1rem auto 0; }
   .clanky .sec-head > :is(h1, h2) { font-size: clamp(1.85rem, 4.3cqw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; max-width: 18ch; text-wrap: balance; }
-  .soon { display: inline-block; margin-top: .6rem; font-size: .78rem; font-weight: 700; color: #f3d27a; }
-  .trap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-  @media (min-width: 760px) { .trap-list { grid-template-columns: 1fr 1fr; } }
+  .soon { display: inline-block; margin-top: .6rem; font-size: .78rem; font-weight: 700; color: #8a5a00; }
+  /* Světlé karty na tmavém pásu, střídavě bílá a modrošedá, užší a širší (jako dlaždice). Jen název a hlavní číslo. */
+  .trap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  @media (min-width: 760px) {
+    .trap-list { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+    .trap-list li { grid-column: span 6; }
+    .trap-list li:nth-child(4n + 1), .trap-list li:nth-child(4n + 4) { grid-column: span 5; }
+    .trap-list li:nth-child(4n + 2), .trap-list li:nth-child(4n + 3) { grid-column: span 7; }
+  }
   .trap-list li { display: flex; }
   .trap {
-    position: relative; display: flex; flex-direction: column; width: 100%; padding: 1.5rem 1.5rem 1.3rem; border-radius: 20px;
-    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); color: inherit; text-decoration: none;
-    transition: background .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    position: relative; overflow: hidden; display: flex; flex-direction: column; width: 100%; min-height: 11rem;
+    padding: clamp(1.4rem, 2.6cqw, 2rem); border-radius: 18px; background: var(--card); color: var(--navy); text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease;
   }
-  .trap:hover { color: inherit; }
-  @media (hover: hover) {
-    .trap:hover { background: rgba(255, 255, 255, .11); border-color: rgba(255, 255, 255, .35); transform: translateY(-3px); box-shadow: 0 22px 40px -24px rgba(0, 0, 0, .7); }
-  }
+  @media (min-width: 760px) { .trap { min-height: 17rem; } }
+  /* Každá druhá karta modrošedá s jemnými kruhy v rohu. */
+  .trap-list { --trap-blue: radial-gradient(circle at 100% 50%, var(--bg-alt) 0 34%, var(--bg) 34.2% 52%, transparent 52.2%), var(--bg-alt); }
+  @media (max-width: 759px) { .trap-list li:nth-child(even) .trap { background: var(--trap-blue); } }
+  @media (min-width: 760px) { .trap-list li:nth-child(4n + 2) .trap, .trap-list li:nth-child(4n + 3) .trap { background: var(--trap-blue); } }
+  .trap:hover { color: var(--navy); }
+  @media (hover: hover) { .trap:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -26px rgba(0, 0, 0, .75); } }
   .trap:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  .trap-n { position: absolute; top: 1.3rem; right: 1.4rem; font-family: var(--font-display); font-weight: 800; font-size: .95rem; letter-spacing: .04em; color: #6f8299; }
-  .trap-fig { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 4.4cqw, 2.5rem); line-height: 1.05; letter-spacing: -0.03em; word-spacing: .06em; color: #fff; padding-right: 2.2rem; }
-  .trap-fignote { margin-top: .3rem; font-size: .86rem; color: #9fb0c3; }
-  .trap .trap-title { color: #fff; font-size: 1.2rem; margin: 1.2rem 0 1rem; letter-spacing: -0.01em; }
-  .trap p { margin: 0 0 1rem; color: #c3cfdc; max-width: 46ch; }
-  .trap-more { margin-top: auto; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: .35rem; }
-  .trap-more span { transition: transform .2s ease; }
-  .trap:hover .trap-more span { transform: translateX(4px); }
-  @media (prefers-reduced-motion: reduce) { .trap, .trap-more span { transition: none; } .trap:hover { transform: none; } }
-  /* Název nahoře (hlavní), číslo pod ním jako háček. */
-  .trap .trap-title { font-size: clamp(1.3rem, 2.4cqw, 1.6rem); line-height: 1.2; margin: 0 2.2rem .9rem 0; letter-spacing: -0.015em; }
-  .trap .trap-fig { font-size: clamp(1.5rem, 3.2cqw, 2rem); color: #9fb6d1; }
-  .trap .trap-fignote { margin-bottom: 1.1rem; }
+  .trap .trap-title { position: relative; margin: 0; max-width: 22ch; font-family: var(--font-display); font-weight: 650; font-size: clamp(1.35rem, 2.4cqw, 1.85rem); line-height: 1.18; letter-spacing: -.02em; color: var(--navy); text-wrap: balance; }
+  .trap-foot { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; margin-top: auto; padding-top: 1.6rem; }
+  .trap-fig { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.15rem, 1.8cqw, 1.4rem); letter-spacing: -.02em; color: var(--navy); white-space: nowrap; padding-right: 1rem; border-right: 1px solid var(--line); }
+  .trap-fignote { font-size: .88rem; line-height: 1.4; color: var(--muted); }
+  .trap-go { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--navy); color: #fff; font-style: normal; font-weight: 700; transition: transform .2s ease; }
+  .trap:hover .trap-go { transform: translateX(3px); }
+  @media (max-width: 420px) { .trap-foot { grid-template-columns: minmax(0, 1fr) auto; row-gap: .25rem; } .trap-fig { border-right: 0; padding-right: 0; } .trap-fignote { grid-column: 1; grid-row: 2; } .trap-go { grid-column: 2; grid-row: 1 / 3; } }
+  @media (prefers-reduced-motion: reduce) { .trap, .trap-go { transition: none; } .trap:hover { transform: none; } }
 </style>
