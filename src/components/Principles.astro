@@ -1,11 +1,9 @@
 ---
 // Stránka O webu: web je zatím anonymní, takže důvěra stojí na tom, jak pracuje, ne na tom, kdo ho dělá.
-import { VERIFIED_ON } from '../data/calculator';
 
 const { page = false } = Astro.props as { page?: boolean };
 const H = page ? 'h1' : 'h2';
 
-const date = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/ /g, '\u00a0');
 const principles = [
   {
     title: 'Spočítáš si výplatu.',
@@ -14,10 +12,8 @@ const principles = [
     cta: 'Kalkulačka',
   },
   {
-    title: 'Čísla přímo od úřadů.',
-    text: `Daně, pojištění i odvody bereme ze stránek švýcarských úřadů, ne z fór a doslechu. Naposledy jsme je ověřili ${date}.`,
-    href: '/zdroje',
-    cta: 'Všechny zdroje',
+    title: 'Sami jsme to řešili.',
+    text: 'Taky jsme plánovali odjezd za prací do Švýcarska a informace hledali po kouskách. Tak jsme je dali dohromady na jedno místo.',
   },
   {
     title: 'Nejsme agentura.',
