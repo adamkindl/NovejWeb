@@ -25,7 +25,7 @@ Pracuješ déle, než máš ve smlouvě? Zákon ti dává dvě možnosti:
 
 Volno místo peněz jen tehdy, když s tím **oba souhlasíte**.
 
-Smlouva to ale může upravit jinak, když je to v ní **písemně**. Jinak to může upravit i kolektivní smlouva pro celý obor. Podívej se, co máš ve smlouvě.
+Písemná smlouva nebo kolektivní smlouva pro obor to ale může upravit jinak. Podívej se, co máš ve smlouvě.
 
 ## Dovolená
 

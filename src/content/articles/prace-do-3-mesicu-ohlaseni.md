@@ -9,12 +9,12 @@ tldr:
 sources:
   - label: ch.ch – práce cizinců ve Švýcarsku
     url: https://www.ch.ch/de/arbeit/als-auslander-in-der-schweiz-arbeiten/
-  - label: SEM – Meldeverfahren, časté otázky
-    url: https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/meldeverfahren/ref_faq.html
+  - label: SEM – Meldeverfahren
+    url: https://www.sem.admin.ch/de/meldeverfahren
   - label: SEM – časté otázky k volnému pohybu osob (registrace, doklady)
-    url: https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/eu-efta_buerger_schweiz/faq.html
-  - label: SEM – povolení pro občany EU/EFTA (L a B)
-    url: https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta.html
+    url: https://www.sem.admin.ch/de/faq-personenfreizuegigkeit
+  - label: SEM – povolení L pro občany EU/EFTA
+    url: https://www.sem.admin.ch/de/ausweis-l-eu-efta-kurzaufenthaltsbewilligung
   - label: WEKA – povolení L
     url: https://www.weka.ch/themen/personal/arbeitsvertraege-und-reglemente/arbeitsbewilligungen/article/kurzaufenthaltsbewilligung-euefta-die-bestimmungen-der-l-bewilligung/
 ---

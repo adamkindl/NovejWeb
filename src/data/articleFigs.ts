@@ -2,7 +2,7 @@
 // Hodnoty jsou z ověřené konfigurace, ať se nerozejdou s kalkulačkou.
 import { ahvIvEo, alv, PERMIT_FREE_MONTHS } from './calculator';
 
-const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
+const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 
 export const articleFigs: Record<string, { fig: string; figNote: string }> = {
   'jak-poznat-neduveryhodnou-agenturu': { fig: '45 CHF + 5 %', figNote: 'víc si švýcarská agentura vzít nesmí' },

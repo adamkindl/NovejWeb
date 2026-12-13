@@ -78,7 +78,7 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
           <ul>
             {sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
           </ul>
-          <p>{status === 'verified' ? `Ověřeno ${verifiedDate}.` : `Pracovní verze ${verifiedDate}.`} Informace jsou orientační, nejde o právní ani daňové poradenství.</p>
+          <p>{status === 'verified' ? `Ověřeno ${verifiedDate}.` : `Pracovní verze ${verifiedDate}.`}</p>
         </details>
       </div>
     </article>
@@ -152,7 +152,7 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
   .a-next { position: relative; display: block; margin: 2rem 0 1.4rem; padding: 1.6rem 4rem 1.6rem 1.6rem; border-radius: 20px; color: #fff; text-decoration: none;
     background: var(--navy); transition: transform .2s ease; }
   .a-next:hover { color: #fff; transform: translateY(-2px); }
-  .a-next-k { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fb6d1; }
+  .a-next-k { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fb6d1; }
   .a-next b { display: block; margin-top: .5rem; font-family: var(--font-display); font-size: clamp(1.3rem, 2.8cqw, 1.7rem); line-height: 1.2; letter-spacing: -.02em; }
   .a-next-fig { display: block; margin-top: .4rem; font-weight: 700; color: #9fb6d1; }
   .a-next i { position: absolute; right: 1.6rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 1.6rem; transition: transform .2s; }
@@ -164,7 +164,7 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
   .a-sources[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
   .a-sources summary:hover { color: var(--navy); }
   .a-sources ul { margin: .4rem 0 .6rem; padding-left: 1.1rem; }
-  .a-sources li { margin-bottom: .3rem; overflow-wrap: anywhere; font-size: .86rem; }
+  .a-sources li { margin-bottom: .1rem; line-height: 1.5; padding: .2rem 0; overflow-wrap: anywhere; font-size: .86rem; }
   .a-sources a { color: var(--muted); }
   .a-sources p { margin: 0 0 1rem; color: var(--muted); font-size: .82rem; }
   @media (prefers-reduced-motion: reduce) { .a-ic, .a-toast, .a-next, .a-next i { transition: none; } .a-next:hover { transform: none; } }

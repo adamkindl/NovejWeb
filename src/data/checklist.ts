@@ -23,7 +23,7 @@ export interface ChecklistSection {
   items: ChecklistItem[];
 }
 
-const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
+const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 
 // Stropy poplatků švýcarských agentur: GebV-AVG (SR 823.113) čl. 2 a 3, viz DATA-OVERENO.md.
 const SWISS_AGENCY_MAX_REGISTRATION_CHF = 45;
@@ -49,7 +49,7 @@ export const checklist: ChecklistSection[] = [
       },
       {
         text: 'Agentura po mně nechce peníze, které chtít nesmí.',
-        note: `Česká agentura za zprostředkování práce nesmí chtít nic. Švýcarská nejvýš ${SWISS_AGENCY_MAX_REGISTRATION_CHF} CHF zápisné a provizi ${SWISS_AGENCY_MAX_COMMISSION_PCT} % z první hrubé roční mzdy, a tu až po uzavření smlouvy.`,
+        note: `Česká agentura za zprostředkování práce nesmí chtít nic. Švýcarská nejvýš ${SWISS_AGENCY_MAX_REGISTRATION_CHF} CHF zápisné a provizi ${SWISS_AGENCY_MAX_COMMISSION_PCT} % z první hrubé roční mzdy, a tu až po uzavření smlouvy.`,
       },
       { text: 'Nikomu jsem neposlal peníze předem ani originály dokladů.' },
       {
@@ -90,7 +90,7 @@ export const checklist: ChecklistSection[] = [
       { text: `AHV/IV/EO je ${pct(ahvIvEo.value!)} z hrubé mzdy.` },
       {
         text: `ALV je ${pct(alv.value!)} z hrubé mzdy.`,
-        note: `Platí se jen z části mzdy do ${alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.`,
+        note: `Platí se jen z části mzdy do ${alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.`,
       },
       { text: 'NBU odpovídá sazbě ze smlouvy.' },
       { text: 'Za úraz v práci (BU) se mi nic nestrhává.', note: 'To platí zaměstnavatel.' },
@@ -133,11 +133,11 @@ export const checklist: ChecklistSection[] = [
 
 /** Zdroje k faktům v checklistu (stejné jako u kalkulačky a článků). */
 export const checklistSources: Source[] = [
-  { label: 'Sazby AHV/IV/EO a ALV 2026', url: 'https://sozialversicherungen.admin.ch/de/d/6877/download' },
+  { label: 'Sazby AHV/IV/EO a ALV 2026', url: 'https://www.ahv-iv.ch/p/2.01.d' },
   { label: 'Tarify srážkové daně 2026 (ESTV)', url: 'https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme' },
   { label: 'Úrazové pojištění (Beobachter)', url: 'https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468' },
   { label: 'Práce cizinců ve Švýcarsku (ch.ch)', url: 'https://www.ch.ch/de/arbeit/als-auslander-in-der-schweiz-arbeiten/' },
-  { label: 'Ohlášení práce do 3 měsíců (SEM)', url: 'https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/meldeverfahren/ref_faq.html' },
+  { label: 'Ohlášení práce do 3 měsíců (SEM)', url: 'https://www.sem.admin.ch/de/meldeverfahren' },
   { label: 'Zákon o zaměstnanosti, § 58', url: 'https://www.zakonyprolidi.cz/cs/2004-435' },
   { label: 'Švýcarský zákon AVG, čl. 9 a 12', url: 'https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de' },
   { label: 'Vyhláška GebV-AVG, čl. 2 a 3', url: 'https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de' },

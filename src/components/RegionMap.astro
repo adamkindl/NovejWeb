@@ -12,7 +12,7 @@ const min = Math.min(...lefts);
 const max = Math.max(...lefts);
 // 5 stupňů světlá → tmavá (světlejší = zbyde míň).
 const shade = (v: number) => Math.min(4, Math.floor(((v - min) / (max - min || 1)) * 5));
-const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
+const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
 const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   code,
   d: c.d,

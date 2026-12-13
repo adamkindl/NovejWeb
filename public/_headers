@@ -2,3 +2,9 @@
 # PDF checklist je odměna za e-mail, nemá se objevovat ve vyhledávačích.
 /checklist-wayvya.pdf
   X-Robots-Tag: noindex
+
+# Soubory se jménem podle obsahu (styly, skripty, písma z buildu) se nemění, prohlížeč je smí držet rok.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

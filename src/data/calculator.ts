@@ -33,8 +33,8 @@ export const VERIFIED_ON = '2026-11-11';
 export const VALID_FOR_YEAR = 2026;
 
 const SRC_RATES_2026: Source = {
-  label: 'Federální sociální pojištění – sazby k 1. 1. 2026',
-  url: 'https://sozialversicherungen.admin.ch/de/d/6877/download',
+  label: 'ahv-iv.ch – Merkblatt 2.01, sazby k 1. 1. 2026',
+  url: 'https://www.ahv-iv.ch/p/2.01.d',
 };
 
 // ---------- Ověřeno ----------
@@ -225,7 +225,7 @@ export const facts: Fact[] = [
       { label: 'ch.ch', url: 'https://www.ch.ch/de/arbeit/als-auslander-in-der-schweiz-arbeiten/' },
       {
         label: 'SEM – Meldeverfahren',
-        url: 'https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/meldeverfahren/ref_faq.html',
+        url: 'https://www.sem.admin.ch/de/meldeverfahren',
       },
     ],
   },

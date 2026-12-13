@@ -8,8 +8,8 @@ tldr:
   - "K tomu srážková daň podle regionu a výše mzdy a úraz mimo práci (NBU)."
   - "Zdravotní pojištění na pásce nebude, platíš ho zvlášť."
 sources:
-  - label: Federální sociální pojištění – sazby k 1. 1. 2026
-    url: https://sozialversicherungen.admin.ch/de/d/6877/download
+  - label: ahv-iv.ch – Merkblatt 2.01, sazby k 1. 1. 2026
+    url: https://www.ahv-iv.ch/p/2.01.d
   - label: ahv-iv.ch – Merkblatt 2.08 (ALV)
     url: https://www.ahv-iv.ch/p/2.08.d
   - label: ESTV – tarify srážkové daně 2026

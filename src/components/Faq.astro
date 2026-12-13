@@ -1,11 +1,10 @@
 ---
 // Časté otázky (stránka /faq): krátké odpovědi jen z ověřených dat (DATA-OVERENO.md), u každé odkaz na článek s podrobnostmi.
 // Čísla se berou z konfigurace, ať se nerozejdou s kalkulačkou.
-import { ahvIvEo, alv, PERMIT_FREE_MONTHS } from '../data/calculator';
+import { PERMIT_FREE_MONTHS } from '../data/calculator';
 
 const { page = false } = Astro.props as { page?: boolean };
 const H = page ? 'h1' : 'h2';
-const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const faq = [
   {
     q: 'Potřebuju pracovní povolení?',
@@ -18,9 +17,9 @@ const faq = [
     href: '/clanky/zdravotni-pojisteni',
   },
   {
-    q: 'Kolik mi strhnou z výplaty?',
-    a: `Sociální pojištění ${pct(ahvIvEo.value!)}, pojištění v nezaměstnanosti ${pct(alv.value!)} a srážkovou daň podle regionu a výše mzdy. Přesnou částku ti spočítá <a href="/">kalkulačka</a>.`,
-    href: '/clanky/co-se-ti-strhne-ze-mzdy',
+    q: 'Kolik dostanu za přesčas a kolik mám dovolené?',
+    a: 'Za přesčas mzdu a aspoň 25 % navíc, nebo stejně dlouhé volno, když s tím oba souhlasíte. Písemná smlouva to může upravit jinak. Dovolená je aspoň 4 týdny za rok, do 20 let 5 týdnů.',
+    href: '/clanky/prescasy-a-dovolena',
   },
   {
     q: 'Smí po mně agentura chtít peníze?',
@@ -82,7 +81,7 @@ const ld = {
   .faq-a { padding: 0 1.25rem 1.1rem; }
   .faq-a p { margin: 0 0 .5rem; color: var(--muted); line-height: 1.6; max-width: 60ch; }
   .faq-a p :global(a) { color: var(--navy); font-weight: 600; }
-  .faq-a > a { font-weight: 700; font-size: .92rem; color: var(--navy); text-decoration: none; }
+  .faq-a > a { display: inline-block; padding: .3rem 0; font-weight: 700; font-size: .92rem; color: var(--navy); text-decoration: none; }
   .faq-a a:hover { text-decoration: underline; }
   @media (prefers-reduced-motion: reduce) { .faq-item, .faq-item summary::after { transition: none; } }
 </style>

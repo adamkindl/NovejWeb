@@ -33,6 +33,9 @@ import ChatWidget from '../components/ChatWidget.astro';
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} />}
+    <!-- Písmo textu se načte hned s HTML, ne až po stylech: text se dřív ukáže ve správném písmu. -->
+    <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

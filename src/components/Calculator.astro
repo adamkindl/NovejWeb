@@ -29,10 +29,10 @@ const demoLeft = Math.round(calculate({
   nbuPct: 0, housing: 0, food: 0, transport: 0, travel: 0,
   health: healthPremium(withholdingTax.year, 'adult', DEMO.canton) ?? 0,
 }).leftAfterTravel);
-const demoText = `${demoLeft.toLocaleString('cs-CZ')} CHF`;
-const demoCaption = `Příklad: ${DEMO.gross.toLocaleString('cs-CZ')} CHF hrubého, ${DEMO.cantonName}. Zadej svoje údaje.`;
+const demoText = `${demoLeft.toLocaleString('cs-CZ')} CHF`;
+const demoCaption = `Příklad: ${DEMO.gross.toLocaleString('cs-CZ')} CHF hrubého, ${DEMO.cantonName}.`;
 
-const fmtPct = (n: number) => n.toLocaleString('cs-CZ') + ' %';
+const fmtPct = (n: number) => n.toLocaleString('cs-CZ') + ' %';
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const months = Array.from({ length: 12 }, (_, i) => i + 1);
 ---
@@ -262,7 +262,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <li id="h-nbu"><b>NBU</b> je povinné od 8 hodin týdně. Sazbu najdeš ve smlouvě nebo na výplatní pásce.</li>
       <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého regionu. V upřesnění můžeš zadat vlastní částku, nebo ho nepočítat, když máš rovnocenné soukromé pojištění. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
       <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
-      <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
+      <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
       <li>Sazby jsou ověřené k {fmtDate(VERIFIED_ON)}. <a href="/zdroje">Odkud čísla bereme</a></li>
     </ul>
   </details>
@@ -359,7 +359,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   let factor = 1;
   const money = (n: number) => `${nf.format(Math.round(n * factor))} ${displayCode}`;
   const minus = (n: number) => (Math.round(n * factor) === 0 ? money(0) : `−${money(n)}`);
-  const pct = (n: number) => `(${n.toLocaleString('cs-CZ')} %)`;
+  const pct = (n: number) => `(${n.toLocaleString('cs-CZ')} %)`;
   const signed = (n: number) => (Math.round(n * factor) < 0 ? '−' : '') + money(Math.abs(n));
 
   // ---------- Animace ----------
@@ -413,7 +413,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const names: string[] = [];
     for (const [i, [segId, labelId, name, amount, width]] of parts.entries()) {
       const seg = $(segId);
-      const text = showShares ? `${money(amount)} · ${shares[i]} %` : signed(amount);
+      const text = showShares ? `${money(amount)} · ${shares[i]} %` : signed(amount);
       seg.hidden = width <= 0;
       seg.style.flexGrow = String(width / gross);
       seg.title = `${name}: ${text}`;
@@ -619,10 +619,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-gross').textContent = money(r.grossTotal);
     $('r-ahv').textContent = minus(r.ahvIvEo);
     $('r-alv').textContent = minus(r.alv);
-    $('r-nbu-pct').textContent = nbu === null ? 'nezadáno' : `${nbu.toLocaleString('cs-CZ')} %`;
+    $('r-nbu-pct').textContent = nbu === null ? 'nezadáno' : `${nbu.toLocaleString('cs-CZ')} %`;
     $('r-nbu').textContent = nbu === null ? '–' : minus(r.nbu);
     $('r-nbu-row').hidden = nbu === null;
-    $('r-tax-dt').title = tax === null ? '' : `Srážková daň ${tax.toLocaleString('cs-CZ')} %${manualTax === null ? `, tarif ${tariffCode}` : ''}`;
+    $('r-tax-dt').title = tax === null ? '' : `Srážková daň ${tax.toLocaleString('cs-CZ')} %${manualTax === null ? `, tarif ${tariffCode}` : ''}`;
     $('r-tax').textContent = tax === null ? '–' : minus(r.tax);
     $('r-net').textContent = money(r.netTotal);
     const healthTotal = (health ?? 0) * months;
@@ -1036,7 +1036,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .tile input[type='text'] { box-shadow: none; }
   .tile input::placeholder { color: #7d8791; }
   .tile-value i { font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); transition: color .3s; }
-  .tile small { font-size: .74rem; line-height: 1.3; color: var(--muted); transition: color .3s; }
+  .tile small { font-size: .78rem; line-height: 1.3; color: var(--muted); transition: color .3s; }
   .tile.filled .tile-value i, .tile.filled small { color: #cfdbe8; }
   @media (hover: hover) { .tile:hover { transform: translateY(-1px); } }
 
@@ -1198,5 +1198,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .rate-input i { position: absolute; right: .65rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); pointer-events: none; }
   .rate p { flex-basis: 100%; margin: 0; font-size: .8rem; }
   .rate a { color: #fff; }
+  /* iPhone při klepnutí do pole s písmem menším než 16 px stránku přiblíží. Na dotykových displejích proto 16 px. */
+  @media (pointer: coarse) {
+    .field select, .input input, .extra input[type='text'], .extra select, .ex-period, .rate-input input { font-size: 16px; }
+  }
 
 </style>

@@ -7,7 +7,7 @@ import { EXAMPLES } from '../lib/examples';
 
 const e = EXAMPLES[0];
 const num = (n: number) => n.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
+const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const net = e.gross - e.ahvPerMonth - e.alvPerMonth - e.taxPerMonth;
 
 const notes = [
@@ -25,7 +25,7 @@ const notes = [
   <div class="wrap slip-grid">
     <div class="slip-copy rv">
       <h2 id="slip-title">Takhle se hrubá mzda mění na výplatu</h2>
-      <p class="lead">Poprvé uvidíš švýcarskou výplatní pásku až po prvním měsíci. Tady je ta naše, zjednodušená, s vysvětlením každého řádku.</p>
+      <p class="lead">První švýcarskou výplatní pásku uvidíš až po měsíci práce. Tady je zjednodušená, s vysvětlením každého řádku.</p>
     </div>
 
     <div class="slip-ex rv">
@@ -157,7 +157,7 @@ const notes = [
   .row .pin { transition: transform .2s ease; }
   .row.on .pin { transform: scale(1.18); }
   .row .k { min-width: 0; }
-  .row .k small { display: block; font-family: var(--font-body); font-size: .72rem; color: #6a6f78; margin-top: .05rem; }
+  .row .k small { display: block; font-family: var(--font-body); font-size: .76rem; color: #6a6f78; margin-top: .05rem; }
   .row .v { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
   .row .neg { color: #8a2d22; }
   .row .dots { color: #8a8f98; font-size: .8rem; font-weight: 500; }

@@ -18,8 +18,8 @@ sources:
     url: https://mpsv.gov.cz/agentury-prace
   - label: SECO – soukromé zprostředkování práce a seznam agentur s povolením
     url: https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih
-  - label: SEM – Meldeverfahren, časté otázky
-    url: https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/meldeverfahren/ref_faq.html
+  - label: SEM – Meldeverfahren
+    url: https://www.sem.admin.ch/de/meldeverfahren
 ---
 
 Na tyhle čtyři věci si dej pozor dřív, než agentuře cokoli pošleš.

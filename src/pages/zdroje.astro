@@ -6,7 +6,7 @@ import { ahvIvEo, alv, alvCeiling, unverifiedItems, withholdingTax, PERMIT_FREE_
 import healthPremiums from '../data/healthPremiums.json';
 
 const d = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
-const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
+const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 const adult = Object.values((healthPremiums.years as Record<string, { adult: Record<string, number> }>)[String(withholdingTax.year)].adult);
 const lo = Math.round(Math.min(...adult));
 const hi = Math.round(Math.max(...adult));
@@ -16,9 +16,9 @@ const groups: { title: string; rows: Row[] }[] = [
   {
     title: 'Srážky ze mzdy',
     rows: [
-      { what: 'Sociální pojištění (AHV/IV/EO)', value: pct(ahvIvEo.value!), src: 'Federální sociální pojištění', url: ahvIvEo.sources[0].url, date: '2026-11-11' },
-      { what: 'Nezaměstnanost (ALV)', value: pct(alv.value!), src: 'Federální sociální pojištění', url: alv.sources[0].url, date: '2026-11-11' },
-      { what: 'Strop mzdy pro ALV', value: `${alvCeiling.value!.toLocaleString('cs-CZ')} CHF/rok`, src: 'Federální sociální pojištění', url: alvCeiling.sources[0].url, date: '2026-11-11' },
+      { what: 'Sociální pojištění (AHV/IV/EO)', value: pct(ahvIvEo.value!), src: 'Informační centrum AHV/IV', url: ahvIvEo.sources[0].url, date: '2026-11-11' },
+      { what: 'Nezaměstnanost (ALV)', value: pct(alv.value!), src: 'Informační centrum AHV/IV', url: alv.sources[0].url, date: '2026-11-11' },
+      { what: 'Strop mzdy pro ALV', value: `${alvCeiling.value!.toLocaleString('cs-CZ')} CHF/rok`, src: 'Informační centrum AHV/IV', url: alvCeiling.sources[0].url, date: '2026-11-11' },
       { what: `Srážková daň ${withholdingTax.year}, všech 26 regionů`, value: 'tarif A0', src: 'Federální daňová správa (ESTV)', url: withholdingTax.sources[0].url, date: withholdingTax.downloadedOn },
     ],
   },
@@ -26,16 +26,16 @@ const groups: { title: string; rows: Row[] }[] = [
     title: 'Zdravotní pojištění',
     rows: [
       { what: 'Povinné i při práci do 3 měsíců', value: 'od 1. dne', src: 'Spolkový úřad zdravotnictví (BAG)', url: 'https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz', date: '2026-11-12' },
-      { what: 'Průměrná měsíční cena pro dospělé', value: `${lo}–${hi} CHF`, src: 'BAG, průměrné prémie', url: 'https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich', date: '2026-11-12' },
+      { what: 'Průměrná měsíční cena pro dospělé', value: `${lo}–${hi} CHF`, src: 'BAG, průměrné prémie', url: 'https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich', date: '2026-11-12' },
       { what: 'Lhůta na uzavření při delším pobytu', value: '3 měsíce', src: 'BAG, časté otázky 2026', url: 'https://www.bag.admin.ch/dam/de/sd-web/bN8mlQd4BiyU/FAQ%20Versicherungspflicht_2026.pdf', date: '2026-11-24' },
     ],
   },
   {
     title: 'Pobyt a práce',
     rows: [
-      { what: 'Práce bez povolení, jen s ohlášením', value: `do ${PERMIT_FREE_MONTHS} měsíců`, src: 'Státní sekretariát pro migraci (SEM)', url: 'https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/meldeverfahren/ref_faq.html', date: '2026-11-11' },
-      { what: 'Registrace na obci', value: 'do 14 dnů', src: 'SEM, časté otázky', url: 'https://www.sem.admin.ch/sem/de/home/themen/fza_schweiz-eu-efta/eu-efta_buerger_schweiz/faq.html', date: '2026-11-24' },
-      { what: 'Povolení L / B', value: 'pod rok / rok+', src: 'SEM', url: 'https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta.html', date: '2026-11-24' },
+      { what: 'Práce bez povolení, jen s ohlášením', value: `do ${PERMIT_FREE_MONTHS} měsíců`, src: 'Státní sekretariát pro migraci (SEM)', url: 'https://www.sem.admin.ch/de/meldeverfahren', date: '2026-11-11' },
+      { what: 'Registrace na obci', value: 'do 14 dnů', src: 'SEM, časté otázky', url: 'https://www.sem.admin.ch/de/faq-personenfreizuegigkeit', date: '2026-11-24' },
+      { what: 'Povolení L / B', value: 'pod rok / rok+', src: 'SEM', url: 'https://www.sem.admin.ch/de/ausweis-l-eu-efta-kurzaufenthaltsbewilligung', date: '2026-11-24' },
       { what: 'Příplatek za přesčasy', value: 'aspoň 25 %', src: 'Státní sekretariát pro hospodářství (SECO)', url: 'https://www.seco.admin.ch/seco/de/home/Arbeit/Personenfreizugigkeit_Arbeitsbeziehungen/Arbeitsrecht/FAQ_zum_privaten_Arbeitsrecht/ueberstunden.html', date: '2026-11-24' },
       { what: 'Dovolená (do 20 let 5 týdnů)', value: '4 týdny', src: 'SECO', url: 'https://www.seco.admin.ch/de/faq-ferien', date: '2026-11-24' },
     ],
@@ -95,7 +95,6 @@ const groups: { title: string; rows: Row[] }[] = [
     <p class="z-credit">
       Mapa regionů: obrysy z dat swisstopo ve zpracování Interactive Things
       (<a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">swiss-maps</a>, licence BSD-3-Clause), zjednodušené.
-      Informace na webu jsou orientační, nejde o právní ani daňové poradenství.
     </p>
   </div>
 </Base>
