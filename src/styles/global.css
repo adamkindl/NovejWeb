@@ -1,8 +1,6 @@
 /* Text webu je v písmu Satoshi (Fontshare, licence ITF Free Font License), soubory v public/fonts. */
 @font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-Variable.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
-/* Nadpisy jsou v písmu Cabinet Grotesk (Fontshare, licence ITF Free Font License), soubor v public/fonts. */
-@font-face { font-family: "Cabinet Grotesk"; src: url("/fonts/CabinetGrotesk-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root {
   --navy: #121a24;
   --navy-2: #24384d;
@@ -21,7 +19,7 @@
   --note-line: #c5cfdb;
   --radius: 16px;
   --max: 1120px;
-  --font-display: "Cabinet Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Písmo je součástí webu (ne systémové), takže texty se zalamují stejně na Macu, ve Windows i na telefonu. */
   --font-body: "Satoshi", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
