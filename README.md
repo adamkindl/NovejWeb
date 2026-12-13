@@ -48,7 +48,7 @@ Dokud nejsou nastavené všechny tři, Worker formulář přesměruje do původn
 ## Animace
 
 - Kalkulačka: výsledek se plynule přepočítá a pruh „Kam jde hrubá mzda" mění šířky dílů (`src/components/Calculator.astro`).
-- Bloky na stránkách nabíhají při scrollování a logo se při načtení nakreslí (`src/layouts/Base.astro` a konec `src/styles/global.css`).
+- Při scrollování se obsah nevysouvá (Chris 13. 12. 2026). Animace zůstaly jen v úvodu s kalkulačkou (pozadí, mlha) a v kalkulačce.
 - Kdo má v systému vypnuté animace, nedostane žádnou. Bez JavaScriptu je obsah vidět normálně.
 
 ## Tarify srážkové daně
