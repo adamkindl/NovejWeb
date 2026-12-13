@@ -76,7 +76,6 @@ p { margin: 0 0 1rem; }
 }
 .site-header nav { display: flex; gap: 1.5rem; }
 .site-header nav a { color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 500; }
-.site-header nav a:hover { text-decoration: underline; }
 .site-header nav a.nav-cta, .hero-fx .site-header nav a.nav-cta, .hero-fx.hero-light .site-header nav a.nav-cta {
   background: var(--navy);
   color: #fff; padding: .4rem .95rem; border-radius: 99px; font-weight: 700;
@@ -313,7 +312,7 @@ p { margin: 0 0 1rem; }
 /* Patička: světle modrošedá jako pozadí webu (tmavá by splynula s checklistem nad ní). Logo vlevo, sloupce odkazů, dole copyright a zásady. */
 .site-footer { padding: clamp(2.8rem, 6cqw, 4.5rem) 0 2rem; font-size: .92rem; color: var(--muted); background: var(--bg-alt); border-top: 1px solid var(--line); }
 .site-footer a { color: var(--text); text-decoration: none; }
-.site-footer a:hover { color: var(--navy); text-decoration: underline; }
+.site-footer a:hover { color: var(--navy); }
 .f-top { display: grid; gap: 2.2rem; }
 @media (min-width: 760px) { .f-top { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 3rem; } }
 .f-logo.f-logo { font-family: "Lexend Variable", var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: -0.04em; color: var(--navy); }
@@ -355,7 +354,6 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 
 /* Articles and text pages */
 .page .eyebrow a { color: inherit; text-decoration: none; }
-.page .eyebrow a:hover { text-decoration: underline; }
 .page h1 { font-size: clamp(1.8rem, 4.3cqw, 2.6rem); }
 .meta { font-size: .88rem; font-weight: 600; color: var(--muted); margin: 0 0 1.5rem; }
 .notice {
@@ -422,7 +420,7 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 .ai-src { display: block; margin-top: .4rem; font-size: .8rem; color: var(--muted); }
 .ai-src[hidden] { display: none; }
 .ai-src a { color: var(--navy); font-weight: 600; text-decoration: none; }
-.ai-src a:hover { color: var(--navy-2); text-decoration: underline; }
+.ai-src a:hover { color: var(--navy-2); }
 .ai-dots { display: block; margin: .3rem 0 -.2rem; padding: 0 .35rem; min-height: 22px; border: 0; border-radius: 8px; background: none; color: #8a95a3; font: inherit; font-size: 1rem; font-weight: 800; letter-spacing: .08em; line-height: 1; cursor: pointer; }
 .ai-dots:hover, .ai-dots[aria-expanded='true'] { background: rgba(18, 26, 36, .07); color: var(--navy); }
 .ai-dots:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 1px; }
@@ -485,3 +483,15 @@ input::-webkit-credit-card-auto-fill-button {
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 #kalkulacka, #checklist, #obsah, #clanky, #faq, #o-webu, #asistent { scroll-margin-top: 76px; }
 @media (max-width: 899px) { #kalkulacka { scroll-margin-top: 72px; } }
+
+/* Podtržení při najetí myší se vysune zleva doprava (menu, patička, drobné odkazy). */
+.site-header nav a:not(.nav-cta), .site-footer a:not(.f-logo), .page .eyebrow a, .ai-src a, .faq-a a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat content-box;
+  transition: background-size .3s ease;
+}
+.site-header nav a:not(.nav-cta):hover, .site-footer a:not(.f-logo):hover, .page .eyebrow a:hover, .ai-src a:hover, .faq-a a:hover,
+.site-header nav a:not(.nav-cta):focus-visible, .site-footer a:not(.f-logo):focus-visible { background-size: 100% 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header nav a, .site-footer a, .page .eyebrow a, .ai-src a, .faq-a a { transition: none; }
+}
