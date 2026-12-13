@@ -57,27 +57,28 @@ const groups: { title: string; rows: Row[] }[] = [
       <h1>Zdroje</h1>
       <p class="z-lead">Oficiální zdroje čísel na webu a datum ověření.</p>
 
-      {groups.map((g) => (
-        <>
-          <h2>{g.title}</h2>
-          <ul>
-            {g.rows.map((r) => (
-              <li>
-                {r.what}: <b>{r.value}</b> <small>(<a href={r.url} target="_blank" rel="noopener">{r.src}</a>, {d(r.date)})</small>
-              </li>
-            ))}
-          </ul>
-        </>
-      ))}
-
-      <h2>Co zatím nepočítáme</h2>
-      <ul>
-        {unverifiedItems.map((i) => (
-          <li>{i.label}</li>
+      <div class="z-grid">
+        {groups.map((g, gi) => (
+          <section class="z-card" aria-labelledby={`zg-${gi}`}>
+            <h2 id={`zg-${gi}`}>{g.title}<span>{g.rows.length}</span></h2>
+            <ul>
+              {g.rows.map((r) => (
+                <li>
+                  <span class="z-what">{r.what}</span>
+                  <b class="z-val">{r.value}</b>
+                  <a class="z-src" href={r.url} target="_blank" rel="noopener">{r.src} <span aria-hidden="true">↗</span></a>
+                  <time datetime={r.date}>{d(r.date)}</time>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
 
-      <p class="z-credit">
+      <p class="z-foot">
+        <b>Zatím nepočítáme:</b> {unverifiedItems.map((i) => i.label).join(', ')}.
+      </p>
+      <p class="z-foot">
         Mapa regionů: obrysy z dat swisstopo ve zpracování Interactive Things
         (<a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">swiss-maps</a>, licence BSD-3-Clause), zjednodušené.
       </p>
@@ -86,16 +87,31 @@ const groups: { title: string; rows: Row[] }[] = [
 </Base>
 
 <style>
-  /* Co nejmenší: drobné písmo, jeden řádek na položku, bez čar. */
-  .z { max-width: 46rem; font-size: .9rem; line-height: 1.5; }
+  /* Malé karty po tématech: hodnota jako štítek vpravo, pod ní zdroj se šipkou a datum. */
+  .z { max-width: 60rem; margin-inline: auto; font-size: .88rem; line-height: 1.45; }
   .z h1 { margin-bottom: .3rem; font-size: clamp(1.5rem, 3cqw, 1.9rem); }
-  .z-lead { margin: 0; color: var(--muted); }
-  .z h2 { margin: 1.3rem 0 .3rem; font-size: .95rem; letter-spacing: 0; }
+  .z-lead { margin: 0 0 1.4rem; color: var(--muted); }
+  .z > * { max-width: none; }
+  .z-grid { display: grid; gap: .7rem; }
+  @media (min-width: 760px) { .z-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+  .z-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1rem .4rem; }
+  .z-card h2 {
+    display: flex; align-items: center; justify-content: space-between; margin: 0 0 .3rem;
+    font-family: var(--font-body); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .z-card h2 span { display: grid; place-items: center; min-width: 1.4rem; height: 1.4rem; border-radius: 99px; background: var(--bg-alt); color: var(--navy); font-size: .75rem; letter-spacing: 0; }
   .z ul { list-style: none; margin: 0; padding: 0; }
-  .z li { padding: .15rem 0; }
-  .z li b { color: var(--navy); font-weight: 600; }
-  .z li small, .z li small a, .z-credit, .z-credit a { color: var(--muted); }
-  .z li small { font-size: .8rem; }
-  .z li small a { display: inline-block; padding: .3rem 0; margin: -.3rem 0; }
-  .z-credit { margin: 1.5rem 0 0; font-size: .78rem; }
+  .z li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .8rem; row-gap: .1rem; align-items: center;
+    padding: .55rem 0; border-top: 1px solid var(--bg-alt);
+  }
+  .z li:first-child { border-top: 0; }
+  .z-what { color: var(--text); }
+  .z-val { justify-self: end; padding: .15rem .55rem; border-radius: 99px; background: var(--navy); color: #fff; font-weight: 600; font-size: .8rem; white-space: nowrap; }
+  .z-src { font-size: .76rem; color: var(--muted); text-decoration: none; padding: .25rem 0; margin: -.25rem 0; }
+  .z-src:hover { color: var(--navy); text-decoration: underline; }
+  .z li time { justify-self: end; font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .z-foot { margin: 1rem 0 0; font-size: .78rem; color: var(--muted); }
+  .z-foot b { color: var(--text); font-weight: 600; }
+  .z-foot a { color: var(--muted); }
 </style>
