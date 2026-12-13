@@ -1,5 +1,5 @@
 ---
-// Odkud to víme: všechna čísla a pravidla z webu v jedné tabulce podle témat (co, kolik, zdroj, kdy ověřeno),
+// Zdroje: všechna čísla a pravidla z webu podle témat (co, kolik, zdroj, kdy ověřeno),
 // zvlášť co zatím nepočítáme. Hodnoty se berou z konfigurace (src/data/calculator.ts).
 import Base from '../layouts/Base.astro';
 import { ahvIvEo, alv, alvCeiling, unverifiedItems, withholdingTax, PERMIT_FREE_MONTHS } from '../data/calculator';
@@ -51,78 +51,51 @@ const groups: { title: string; rows: Row[] }[] = [
 ];
 ---
 
-<Base title="Odkud to víme – Wayvya" description="Všechna čísla a pravidla na webu, jejich oficiální zdroje a datum ověření.">
-  <header class="z-hero panel">
-    <div class="wrap z-col">
-      <h1>Odkud to víme</h1>
-      <p>Každé číslo na webu má oficiální zdroj a datum, kdy jsme ho ověřili. Když něco nevíme jistě, napíšeme to.</p>
-    </div>
-  </header>
+<Base title="Zdroje – Wayvya" description="Odkud bereme čísla a pravidla na webu a kdy jsme je ověřili.">
+  <section class="page">
+    <div class="wrap z">
+      <h1>Zdroje</h1>
+      <p class="z-lead">Čísla a pravidla na webu bereme z oficiálních stránek. U každého je datum, kdy jsme ho ověřili.</p>
 
-  <div class="wrap z-col z-body">
-    {groups.map((g) => (
-      <section class="z-group" aria-label={g.title}>
-        <h2>{g.title}</h2>
-        <ul class="z-rows">
-          {g.rows.map((r) => (
-            <li>
-              <span class="z-what">{r.what}</span>
-              <b class="z-val">{r.value}</b>
-              <span class="z-src"><a href={r.url} target="_blank" rel="noopener">{r.src}</a><small>ověřeno {d(r.date)}</small></span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
+      {groups.map((g) => (
+        <>
+          <h2>{g.title}</h2>
+          <ul>
+            {g.rows.map((r) => (
+              <li>
+                {r.what}: <b>{r.value}</b>
+                <small><a href={r.url} target="_blank" rel="noopener">{r.src}</a>, ověřeno {d(r.date)}</small>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
 
-    <section class="z-group z-not" aria-label="Co zatím nepočítáme">
       <h2>Co zatím nepočítáme</h2>
       <ul>
         {unverifiedItems.map((i) => (
-          <li><b>{i.label}.</b> {i.note}</li>
+          <li>{i.label}. <small>{i.note}</small></li>
         ))}
       </ul>
-    </section>
 
-
-    <p class="z-credit">
-      Mapa regionů: obrysy z dat swisstopo ve zpracování Interactive Things
-      (<a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">swiss-maps</a>, licence BSD-3-Clause), zjednodušené.
-    </p>
-  </div>
+      <p class="z-credit">
+        Mapa regionů: obrysy z dat swisstopo ve zpracování Interactive Things
+        (<a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">swiss-maps</a>, licence BSD-3-Clause), zjednodušené.
+      </p>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .z-col { max-width: calc(46rem + 2.5rem); }
-  .z-hero { position: relative; z-index: 0; color: #fff; padding: clamp(2.4rem, 5.5cqw, 4rem) 0 clamp(2rem, 4.5cqw, 3rem);
-    background: var(--navy); }
-  .z-hero h1 { margin: 0; color: #fff; font-size: clamp(1.8rem, 4.3cqw, 2.8rem); line-height: 1.06; letter-spacing: -.03em; }
-  .z-hero p { margin: 1rem 0 0; max-width: 44ch; font-size: 1.08rem; line-height: 1.6; color: #c3cfdc; }
-
-  .z-body { padding-top: clamp(1.8rem, 4cqw, 2.8rem); padding-bottom: 4rem; }
-  .z-group { padding: 0; }
-  .z-group { margin-bottom: 2.4rem; }
-  .z-group h2 { margin: 0 0 .4rem; font-size: 1.25rem; letter-spacing: -.015em; }
-  .z-rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
-  .z-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .9rem 0; border-bottom: 1px solid #dfe5ee; }
-  .z-what { color: #2a323c; }
-  .z-val { font-family: var(--font-display); font-weight: 750; color: var(--navy); text-align: right; white-space: nowrap; }
-  .z-src { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .1rem .7rem; font-size: .84rem; }
-  .z-src a { color: var(--navy-2); font-weight: 600; text-decoration: none; }
-  .z-src a:hover { text-decoration: underline; }
-  .z-src small { font-size: .84rem; color: #8a94a2; }
-  @media (min-width: 760px) {
-    .z-rows li { grid-template-columns: minmax(0, 1.2fr) 9rem minmax(0, 1fr); align-items: baseline; }
-    .z-val { text-align: left; }
-    .z-src { grid-column: auto; flex-direction: column; }
-  }
-
-  .z-not ul { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--navy); }
-  .z-not li { padding: .9rem 0; border-bottom: 1px solid #dfe5ee; color: #4a5563; line-height: 1.6; }
-  .z-not li b { color: var(--navy); }
-
-    background: var(--navy); }
-
-  .z-credit { margin: 2rem 0 0; font-size: .82rem; line-height: 1.6; color: var(--muted); }
+  /* Obyčejná textová stránka: nadpis, krátké seznamy, odkaz na zdroj a datum menším písmem. */
+  .z h1 { margin-bottom: .6rem; }
+  .z-lead { color: var(--muted); }
+  .z h2 { margin: 2.2rem 0 .5rem; font-size: 1.15rem; letter-spacing: -.01em; }
+  .z ul { list-style: none; margin: 0; padding: 0; }
+  .z li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+  .z li b { color: var(--navy); }
+  .z li small { display: block; margin-top: .1rem; font-size: .84rem; color: var(--muted); }
+  .z li small a { color: var(--muted); }
+  .z-credit { margin: 2.5rem 0 0; font-size: .82rem; color: var(--muted); }
   .z-credit a { color: var(--muted); }
 </style>
