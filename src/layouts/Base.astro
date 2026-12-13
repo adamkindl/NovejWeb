@@ -52,6 +52,20 @@ import ChatWidget from '../components/ChatWidget.astro';
     {heroFx && <link rel="preload" as="image" href="/hero-bg.avif" type="image/avif" media="(min-width: 701px)" fetchpriority="high" />}
     {heroFx && <link rel="preload" as="image" href="/hero-bg-m.avif" type="image/avif" media="(max-width: 700px)" fetchpriority="high" />}
     {heroFx && <script is:inline>document.documentElement.classList.add("hero-fx");</script>}
+    <script is:inline>
+      (function () {
+        var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        var reload = nav ? nav.type === "reload" : performance.navigation && performance.navigation.type === 1;
+        if (!reload) return;
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        var top = function () { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
+        top();
+        addEventListener("DOMContentLoaded", top);
+        addEventListener("load", top);
+        addEventListener("pagehide", function () { history.scrollRestoration = "auto"; });
+      })();
+    </script>
   </head>
   <body>
     <a class="skip" href="#obsah">Přeskočit na obsah</a>
