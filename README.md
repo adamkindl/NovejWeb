@@ -29,12 +29,15 @@ Potřebuješ Node.js 18.20+ (doporučeno 20 nebo novější).
 
 ## Napojení e-mailového formuláře
 
-1. Založte účet u MailerLite, Brevo nebo Buttondown a vytvořte formulář.
-2. Zkopírujte `.env.example` jako `.env` a do `PUBLIC_SIGNUP_ACTION` vložte „form action" URL.
-3. Pole se jmenují `email` a `consent`. Pokud služba chce jiné názvy, upravte je v `index.astro`.
-3b. Adresa formuláře je v `src/data/signup.ts` (veřejná „embed“ adresa z Brevo → Marketing → Forms → Share). Jiný formulář nebo službu lze nastavit proměnnou `PUBLIC_SIGNUP_ACTION`.
-4. Ve službě (Brevo, double opt-in) nastavte dvě přesměrování: po odeslání formuláře na `https://<vaše-doména>/zkontroluj-email` a po kliknutí na potvrzovací odkaz na `https://<vaše-doména>/dekujeme`. Tam si člověk checklist stáhne.
-5. Do uvítacího e-mailu dejte odkaz na `https://<vaše-doména>/checklist-wayvya.pdf`.
+Formulář na úvodní stránce posílá adresu na Worker (`/api/signup`, kód v `worker/signup.ts`). Ten hned pošle přes Brevo API e-mail s PDF checklistem v příloze a s tlačítkem „Chci novinky“. Do seznamu pro novinky se adresa přidá až po potvrzení na stránce `/novinky` (double opt-in jen pro novinky).
+
+V Cloudflare (Workers → novejweb → Settings → Variables and Secrets) musí být jako **Secret**:
+
+- `BREVO_API_KEY` – API klíč z Brevo (SMTP & API → API Keys)
+- `BREVO_LIST_ID` – číslo seznamu kontaktů pro novinky (Contacts → Lists)
+- `BREVO_SENDER` – ověřený odesílatel v Brevo, např. `Wayvya <ahoj@wayvya.cz>`
+
+Dokud nejsou nastavené všechny tři, Worker formulář přesměruje do původního Brevo formuláře (`src/data/signup.ts`, double opt-in s přesměrováním na `/zkontroluj-email` a `/dekujeme`).
 
 ## PDF checklist
 
@@ -69,7 +72,7 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 - [ ] Napojit formulář (viz výše)
 - [ ] Doplnit skutečný příběh a fotku v sekci „O nás"
 - [ ] Zásady zpracování osobních údajů: doplnit správce, kontakt, e-mailovou službu a hosting; nechat zkontrolovat
-- [ ] V e-mailové službě nastavit přesměrování na `/dekujeme` a uvítací e-mail s odkazem na PDF
+- [ ] V Cloudflare nastavit `BREVO_API_KEY`, `BREVO_LIST_ID` a `BREVO_SENDER` (viz Napojení e-mailového formuláře)
 - [ ] Doplnit `site` v `astro.config.mjs`
 
 ## Mapa regionů

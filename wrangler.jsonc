@@ -22,6 +22,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskQuota"] }],
   // AI asistent: nejvýš 5 dotazů za minutu z jedné IP adresy.
   "ratelimits": [
-    { "name": "ASK_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+    { "name": "ASK_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    // Checklist e-mailem: nejvýš 3 odeslání formuláře za minutu z jedné IP adresy.
+    { "name": "SIGNUP_LIMITER", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } }
   ]
 }

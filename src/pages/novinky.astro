@@ -1,0 +1,37 @@
+---
+// Potvrzení odběru novinek. Odkaz sem je v e-mailu s checklistem (worker/signup.ts).
+// Potvrzuje se tlačítkem (POST), ne samotným otevřením odkazu: některé schránky odkazy v e-mailech otevírají automaticky.
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Novinky z Wayvya" description="Potvrď odběr novinek." noindex>
+  <section class="page page-center">
+    <div class="wrap" id="potvrdit">
+      <p class="eyebrow">Novinky</p>
+      <h1>Chceš od nás novinky?</h1>
+      <p class="lead">Napíšeme, když přibude něco užitečného k sezóně ve Švýcarsku. Odhlásit se můžeš jedním klikem v každém e-mailu.</p>
+      <form method="post" action="/api/novinky">
+        <input type="hidden" name="e" id="novinky-e" />
+        <input type="hidden" name="t" id="novinky-t" />
+        <button class="btn" type="submit">Potvrdit odběr</button>
+      </form>
+    </div>
+    <div class="wrap" id="chyba" hidden>
+      <p class="eyebrow">Něco se nepovedlo</p>
+      <h1>Odběr se nepodařilo potvrdit</h1>
+      <p class="lead" id="chyba-text">Zkus to prosím za chvíli znovu přes odkaz v e-mailu.</p>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      document.getElementById('novinky-e').value = q.get('e') || '';
+      document.getElementById('novinky-t').value = q.get('t') || '';
+      var c = q.get('chyba') || (!q.get('e') || !q.get('t') ? 'odkaz' : '');
+      if (!c) return;
+      document.getElementById('potvrdit').hidden = true;
+      document.getElementById('chyba').hidden = false;
+      if (c === 'odkaz') document.getElementById('chyba-text').textContent = 'Odkaz je neúplný. Otevři ho prosím znovu přímo z e-mailu s checklistem.';
+    })();
+  </script>
+</Base>

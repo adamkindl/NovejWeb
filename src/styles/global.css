@@ -323,6 +323,7 @@ p { margin: 0 0 1rem; }
 main:has(> .page-center) { display: flex; flex-direction: column; }
 .page-center { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; text-align: center; padding: 3rem 0 4rem; }
 .page-center .wrap { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.page-center .wrap[hidden] { display: none; }
 .page-center .wrap > * { max-width: 36rem; }
 .page-center h1 { max-width: 20ch; }
 .page-center .lead { margin-left: auto; margin-right: auto; }

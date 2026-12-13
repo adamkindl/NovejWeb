@@ -1,0 +1,37 @@
+---
+// Stránka po odeslání formuláře, když checklist posílá náš Worker (worker/signup.ts) rovnou s PDF v příloze.
+// Chybové stavy přijdou v ?chyba=… a přepne je malý skript níž.
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Checklist je na cestě – Wayvya" description="Checklist ti posíláme e-mailem jako PDF." noindex>
+  <section class="page page-center">
+    <div class="wrap" id="odeslano">
+      <span class="status-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></span>
+      <p class="eyebrow">Odesláno</p>
+      <h1>Checklist máš v e-mailu</h1>
+      <p class="lead">Poslali jsme ti ho jako PDF v příloze. Nic nepotvrzuješ, stačí ho otevřít.</p>
+      <p>Zprávu nevidíš? Podívej se do složky Spam nebo Promoce. Přijít může do pár minut.</p>
+      <p>Mezitím si můžeš <a href="/">spočítat, kolik ti zbyde</a>.</p>
+    </div>
+    <div class="wrap" id="chyba" hidden>
+      <p class="eyebrow">Něco se nepovedlo</p>
+      <h1>E-mail se nepodařilo poslat</h1>
+      <p class="lead" id="chyba-text">Zkus to prosím za chvíli znovu.</p>
+      <p><a class="btn" href="/#checklist">Zkusit znovu</a></p>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var c = new URLSearchParams(location.search).get('chyba');
+      if (!c) return;
+      var texts = {
+        adresa: 'Tahle e-mailová adresa nevypadá správně. Zkontroluj ji a zkus to znovu.',
+        limit: 'Z tvého připojení přišlo moc žádostí. Zkus to prosím později.',
+      };
+      document.getElementById('odeslano').hidden = true;
+      document.getElementById('chyba').hidden = false;
+      if (texts[c]) document.getElementById('chyba-text').textContent = texts[c];
+    })();
+  </script>
+</Base>

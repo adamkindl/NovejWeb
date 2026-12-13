@@ -3,8 +3,10 @@
 // Klíč ANTHROPIC_API_KEY je tajná proměnná v Cloudflare, nikdy v kódu.
 import Anthropic from '@anthropic-ai/sdk';
 import { DurableObject } from 'cloudflare:workers';
+import { signup, confirmNews, type SignupEnv } from './signup';
+import { DEFAULT_SIGNUP_ACTION } from '../src/data/signup';
 
-interface Env {
+interface Env extends SignupEnv {
   ASSETS: Fetcher;
   ANTHROPIC_API_KEY?: string;
   /** Jen pro místní testy (mock serveru). V produkci nenastavovat. */
@@ -246,6 +248,8 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/api/ask') return ask(request, env);
+    if (url.pathname === '/api/signup') return signup(request, env, DEFAULT_SIGNUP_ACTION);
+    if (url.pathname === '/api/novinky') return confirmNews(request, env);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;
