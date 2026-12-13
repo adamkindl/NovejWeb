@@ -352,6 +352,9 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
   @keyframes ico-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 }
 @media (max-width: 560px) { .status-ico { width: 62px; height: 62px; } .status-ico svg { width: 30px; height: 30px; } }
+/* Jen čárová ikona bez kruhu a stínu (stránky po odeslání checklistu). */
+.status-ico.status-plain { width: auto; height: auto; margin-bottom: 1rem; border-radius: 0; background: none; box-shadow: none; color: var(--navy); }
+.status-ico.status-plain svg { width: 56px; height: 56px; }
 
 /* Articles and text pages */
 .page .eyebrow a { color: inherit; text-decoration: none; }
