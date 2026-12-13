@@ -6,12 +6,6 @@ const H = page ? 'h1' : 'h2';
 
 const principles = [
   {
-    title: 'Spočítáš si výplatu.',
-    text: 'Kalkulačka ukáže, kolik ti ze mzdy zbyde po srážkách a dani, podle regionu a délky smlouvy.',
-    href: '/',
-    cta: 'Kalkulačka',
-  },
-  {
     title: 'Vzniklo z vlastní zkušenosti.',
     text: 'Sami jsme se chystali na práci do Švýcarska a potřebné informace skládali z mnoha různých míst. Proto jsme vytvořili web, kde jsou všechny dostupné informace na jednom místě.',
   },
@@ -31,17 +25,10 @@ const principles = [
       {principles.map((p) => (
         <li class="rv">
           <h3>{p.title}</h3>
-          <p>
-            {p.text}
-            {p.href && <> <a href={p.href}>{p.cta}&nbsp;<span aria-hidden="true">→</span></a></>}
-          </p>
+          <p>{p.text}</p>
         </li>
       ))}
     </ul>
-    <p class="pr-next">
-      Chystáme nabídky zaměstnavatelů, kalendář náboru, ověřené recenze a průvodce pro ty, kdo chtějí zůstat natrvalo.
-      <a href="/#checklist">Nech nám e-mail a ozveme se.</a>
-    </p>
   </div>
 </section>
 
@@ -52,7 +39,4 @@ const principles = [
   @media (min-width: 760px) { .pr-list li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: baseline; padding: 1.8rem 0; } }
   .pr-list h3 { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.35rem, 2.2cqw, 1.7rem); line-height: 1.2; letter-spacing: -.015em; margin: 0; color: var(--navy); }
   .pr-list p { margin: 0; color: var(--muted); }
-  .pr-list a { font-weight: 700; color: var(--navy); text-underline-offset: 3px; white-space: nowrap; }
-  .pr-next { max-width: 60rem; margin: 2rem auto 0; text-align: center; color: var(--muted); font-size: .95rem; text-wrap: pretty; }
-  .pr-next a { font-weight: 700; color: var(--navy); }
 </style>
