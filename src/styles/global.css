@@ -315,7 +315,7 @@ p { margin: 0 0 1rem; }
 .site-footer a:hover { color: var(--navy); }
 .f-top { display: grid; gap: 2.2rem; }
 @media (min-width: 760px) { .f-top { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 3rem; } }
-.f-logo.f-logo { font-family: "Lexend Variable", var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: -0.04em; color: var(--navy); }
+.f-logo.f-logo { font-family: "Lexend Variable", var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1; letter-spacing: -0.04em; color: var(--navy); }
 .f-logo:hover { text-decoration: none; }
 .f-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
 @media (min-width: 760px) { .f-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
