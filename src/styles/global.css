@@ -1,6 +1,8 @@
 /* Text webu je v písmu Satoshi (Fontshare, licence ITF Free Font License), soubory v public/fonts. */
 @font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-Variable.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
+/* Nadpisy jsou v písmu Cabinet Grotesk (Fontshare, licence ITF Free Font License), soubor v public/fonts. */
+@font-face { font-family: "Cabinet Grotesk"; src: url("/fonts/CabinetGrotesk-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root {
   --navy: #121a24;
   --navy-2: #24384d;
@@ -19,7 +21,7 @@
   --note-line: #c5cfdb;
   --radius: 16px;
   --max: 1120px;
-  --font-display: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Cabinet Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Písmo je součástí webu (ne systémové), takže texty se zalamují stejně na Macu, ve Windows i na telefonu. */
   --font-body: "Satoshi", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -47,8 +49,7 @@ a:hover { color: var(--navy); }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
 section { padding: 4.5rem 0; }
 @media (max-width: 700px) { section { padding: 3rem 0; } }
-/* Plus Jakarta Sans má úzké mezery mezi slovy; v nadpisech je mírně rozšiřujeme. */
-h1, h2, h3 { word-spacing: .09em; font-family: var(--font-display); line-height: 1.1; color: var(--navy); margin: 0 0 .75rem; }
+h1, h2, h3 { word-spacing: .05em; font-family: var(--font-display); line-height: 1.1; color: var(--navy); margin: 0 0 .75rem; }
 h1 { font-size: clamp(2.1rem, 5.2cqw, 3.9rem); letter-spacing: -0.03em; font-weight: 800; }
 h2 { font-size: clamp(1.7rem, 3.8cqw, 2.6rem); letter-spacing: -0.02em; font-weight: 750; }
 h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; }
