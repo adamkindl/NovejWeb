@@ -4,15 +4,17 @@
 const { page = false } = Astro.props as { page?: boolean };
 const H = page ? 'h1' : 'h2';
 
-// Ikony: cesta s cílem (vlastní zkušenost), štít s fajfkou (nejsme agentura). Kreslené čarou jako šipky na webu.
+// Karty podle vzoru z Frameru: velký text nahoře, dole ikona, svislá čára a popisek. Ikony: cesta s cílem (vlastní zkušenost), štít s fajfkou (nejsme agentura). Kreslené čarou jako šipky na webu.
 const principles = [
   {
-    title: 'Vzniklo z vlastní zkušenosti.',
+    title: 'Vzniklo z vlastní zkušenosti',
+    sub: 'Jak web vznikl',
     text: 'Sami jsme se chystali na práci do Švýcarska a potřebné informace skládali z mnoha různých míst. Proto jsme vytvořili web, kde jsou všechny dostupné informace na jednom místě.',
     icon: '<circle cx="6" cy="19" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/><path d="M18 2v6"/><path d="M18 2.5h3.5l-1 1.5 1 1.5H18"/>',
   },
   {
-    title: 'Nejsme agentura.',
+    title: 'Nejsme agentura',
+    sub: 'Nezávislý web',
     text: 'Nebereme provize a nezprostředkováváme práci.',
     icon: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/>',
   },
@@ -26,10 +28,12 @@ const principles = [
     </div>
     <ul class="pr-cards">
       {principles.map((p) => (
-        <li class="rv">
-          <span class="pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={p.icon} /></span>
-          <h3>{p.title}</h3>
-          <p>{p.text}</p>
+        <li>
+          <p class="pr-quote">{p.text}</p>
+          <div class="pr-foot">
+            <span class="pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={p.icon} /></span>
+            <span class="pr-label"><h3>{p.title}</h3><span>{p.sub}</span></span>
+          </div>
         </li>
       ))}
     </ul>
@@ -37,17 +41,26 @@ const principles = [
 </section>
 
 <style>
-  /* Tmavý pás. */
+  /* Tmavý pás, na něm dvě světlé karty: širší bílá a užší modrošedá. */
   .principles { background: var(--navy); color: #fff; }
   .pr-head :is(h1, h2) { font-size: clamp(1.85rem, 4.3cqw, 3rem); color: #fff; }
-  /* Dvě karty vedle sebe (na telefonu pod sebou), každá s ikonou v bílém kruhu. */
-  .pr-cards { list-style: none; margin: 0 auto; padding: 0; max-width: 60rem; display: grid; gap: 1rem; }
-  @media (min-width: 760px) { .pr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+  .pr-cards { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: .8rem; }
+  @media (min-width: 760px) { .pr-cards { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: .8rem; } }
   .pr-cards li {
-    display: flex; flex-direction: column; gap: .7rem; padding: clamp(1.6rem, 3cqw, 2.4rem);
-    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); border-radius: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem;
+    padding: clamp(1.5rem, 3cqw, 2.4rem);
+    background: var(--card); color: var(--navy); border-radius: 14px;
   }
-  .pr-ico { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-bottom: .5rem; border-radius: 50%; background: #fff; color: var(--navy); }
-  .pr-cards h3 { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.35rem, 2.2cqw, 1.6rem); line-height: 1.2; letter-spacing: -.015em; margin: 0; color: #fff; }
-  .pr-cards p { margin: 0; color: #c3cfdc; line-height: 1.65; }
+  @media (min-width: 760px) { .pr-cards li { min-height: clamp(18rem, 30cqw, 24rem); } }
+  .pr-cards li:nth-child(2) { background: var(--bg-alt); }
+  .pr-quote {
+    margin: 0; max-width: 30ch; font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.3rem, 2.5cqw, 1.9rem); line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty;
+  }
+  .pr-foot { display: flex; align-items: center; gap: 1.1rem; }
+  .pr-ico { display: grid; place-items: center; flex: none; color: var(--navy); padding-right: 1.1rem; border-right: 1px solid var(--line); }
+  .pr-cards li:nth-child(2) .pr-ico { border-color: var(--note-line); }
+  .pr-label { display: flex; flex-direction: column; gap: .15rem; }
+  .pr-label h3 { margin: 0; font-family: var(--font-body); font-weight: 700; font-size: 1rem; line-height: 1.3; letter-spacing: 0; color: var(--navy); }
+  .pr-label span { font-size: .95rem; color: var(--muted); }
 </style>
