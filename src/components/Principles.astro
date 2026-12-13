@@ -8,14 +8,16 @@ const H = page ? 'h1' : 'h2';
 const date = new Date(VERIFIED_ON).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/ /g, '\u00a0');
 const principles = [
   {
-    title: 'Každé číslo má zdroj.',
-    text: `Sazby a prémie bereme z úřadů (ESTV, BAG, sociální pojištění). Ověřeno ${date}.`,
-    href: '/zdroje',
-    cta: 'Všechny zdroje',
+    title: 'Spočítáš si výplatu.',
+    text: 'Kalkulačka ukáže, kolik ti ze mzdy zbyde po srážkách a dani, podle regionu a délky smlouvy.',
+    href: '/',
+    cta: 'Kalkulačka',
   },
   {
-    title: 'Co nevíme, napíšeme.',
-    text: 'Penzijní pojištění (BVG) u smluv nad 3 měsíce nepočítáme, určuje ho fond zaměstnavatele.',
+    title: 'Ověřujeme u úřadů.',
+    text: `Sazby bereme ze švýcarských úřadů (ESTV, BAG, sociální pojištění). Naposledy ${date}.`,
+    href: '/zdroje',
+    cta: 'Všechny zdroje',
   },
   {
     title: 'Nejsme agentura.',
@@ -27,16 +29,20 @@ const principles = [
 <section class="principles alt panel" id="o-webu" aria-labelledby="pr-title">
   <div class="wrap pr-grid">
     <div class="pr-head">
-      <H id="pr-title">Web, který jsme sami hledali, když jsme začínali</H>
+      <H id="pr-title">Co je Wayvya</H>
+      <p class="pr-lead">Web pro Čechy, kteří jedou na sezónu do Švýcarska. Všechno důležité na jednom místě, česky a zdarma.</p>
     </div>
     <ul class="pr-list">
-      {principles.map((p) => (
+      {principles.map((p, i) => (
         <li class="rv">
+          <span class="pr-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
           <h3>{p.title}</h3>
           <p>
             {p.text}
             {p.href && <> <a href={p.href}>{p.cta}&nbsp;<span aria-hidden="true">→</span></a></>}
           </p>
+          </div>
         </li>
       ))}
     </ul>
@@ -54,7 +60,10 @@ const principles = [
   @media (min-width: 900px) { .pr-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; align-items: start; } }
   .pr-head :is(h1, h2) { font-size: clamp(1.9rem, 3.6cqw, 2.7rem); line-height: 1.1; letter-spacing: -.025em; margin: 0; max-width: 14ch; text-wrap: balance; }
   .pr-list { list-style: none; margin: 0; padding: 0; }
-  .pr-list li { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+  .pr-list li { display: flex; align-items: baseline; gap: 1.4rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+  .pr-n { flex: none; width: 2rem; font-family: var(--font-body); font-weight: 400; font-size: 1rem; color: var(--muted); }
+  @media (max-width: 599px) { .pr-list li { gap: .9rem; } .pr-n { width: 1.5rem; } }
+  .pr-lead { margin: 1rem 0 0; color: var(--muted); max-width: 34ch; }
   .pr-list li:first-child { border-top: 0; padding-top: .2rem; }
   .pr-list li:last-child { padding-bottom: 0; }
   .pr-list h3 { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.4rem, 2.4cqw, 1.8rem); line-height: 1.2; letter-spacing: -.015em; margin: 0 0 .4rem; color: var(--navy); }
