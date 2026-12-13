@@ -4,14 +4,17 @@
 const { page = false } = Astro.props as { page?: boolean };
 const H = page ? 'h1' : 'h2';
 
+// Ikony: cesta s cílem (vlastní zkušenost), štít s fajfkou (nejsme agentura). Kreslené čarou jako šipky na webu.
 const principles = [
   {
     title: 'Vzniklo z vlastní zkušenosti.',
     text: 'Sami jsme se chystali na práci do Švýcarska a potřebné informace skládali z mnoha různých míst. Proto jsme vytvořili web, kde jsou všechny dostupné informace na jednom místě.',
+    icon: '<circle cx="6" cy="19" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/><path d="M18 2v6"/><path d="M18 2.5h3.5l-1 1.5 1 1.5H18"/>',
   },
   {
     title: 'Nejsme agentura.',
     text: 'Nebereme provize a nezprostředkováváme práci.',
+    icon: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/>',
   },
 ];
 ---
@@ -21,9 +24,10 @@ const principles = [
     <div class="sec-head pr-head">
       <H id="pr-title">O webu</H>
     </div>
-    <ul class="pr-list">
+    <ul class="pr-cards">
       {principles.map((p) => (
         <li class="rv">
+          <span class="pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={p.icon} /></span>
           <h3>{p.title}</h3>
           <p>{p.text}</p>
         </li>
@@ -34,9 +38,15 @@ const principles = [
 
 <style>
   .pr-head :is(h1, h2) { font-size: clamp(2.1rem, 5cqw, 3.6rem); }
-  .pr-list { list-style: none; margin: 0 auto; padding: 0; max-width: 60rem; border-top: 1px solid var(--line); }
-  .pr-list li { display: grid; gap: .4rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-  @media (min-width: 760px) { .pr-list li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: baseline; padding: 1.8rem 0; } }
-  .pr-list h3 { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.35rem, 2.2cqw, 1.7rem); line-height: 1.2; letter-spacing: -.015em; margin: 0; color: var(--navy); }
-  .pr-list p { margin: 0; color: var(--muted); }
+  /* Dvě bílé karty vedle sebe (na telefonu pod sebou), každá s ikonou v tmavém kruhu. */
+  .pr-cards { list-style: none; margin: 0 auto; padding: 0; max-width: 60rem; display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .pr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+  .pr-cards li {
+    display: flex; flex-direction: column; gap: .7rem; padding: clamp(1.6rem, 3cqw, 2.4rem);
+    background: var(--card); border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(18, 26, 36, .05), 0 18px 36px -24px rgba(18, 26, 36, .35);
+  }
+  .pr-ico { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-bottom: .5rem; border-radius: 50%; background: var(--navy); color: #fff; }
+  .pr-cards h3 { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.35rem, 2.2cqw, 1.6rem); line-height: 1.2; letter-spacing: -.015em; margin: 0; color: var(--navy); }
+  .pr-cards p { margin: 0; color: var(--muted); line-height: 1.65; }
 </style>
