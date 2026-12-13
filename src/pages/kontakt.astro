@@ -1,0 +1,94 @@
+---
+// Kontakt: všechny cesty, jak nám napsat, na jednom místě. Odkaz je v patičce.
+import Base from '../layouts/Base.astro';
+
+const ways = [
+  {
+    name: 'E-mail',
+    handle: 'info@wayvya.cz',
+    href: 'mailto:info@wayvya.cz',
+    note: 'Dotazy, nápady a nahlášení chyby na webu.',
+    icon: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  },
+  {
+    name: 'Instagram',
+    handle: '@wayvya.cz',
+    href: 'https://www.instagram.com/wayvya.cz/',
+    note: 'Napiš nám zprávu.',
+    icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+  },
+  {
+    name: 'TikTok',
+    handle: '@wayvya.cz',
+    href: 'https://www.tiktok.com/@wayvya.cz',
+    note: 'Napiš nám zprávu nebo komentář.',
+    icon: '<path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.5"/>',
+  },
+  {
+    name: 'X',
+    handle: '@wayvyaofficial',
+    href: 'https://x.com/wayvyaofficial',
+    note: 'Napiš nám zprávu.',
+    icon: '<path d="M4.5 4.5l15 15"/><path d="M19.5 4.5l-15 15"/>',
+  },
+];
+---
+
+<Base title="Kontakt – Wayvya" description="Jak nám napsat: e-mail, Instagram, TikTok nebo X.">
+  <header class="k-hero panel">
+    <div class="wrap k-col">
+      <h1>Kontakt</h1>
+      <p>Napiš nám, kudy ti to vyhovuje.</p>
+    </div>
+  </header>
+
+  <div class="wrap k-col k-body">
+    <ul class="k-list">
+      {ways.map((w) => (
+        <li>
+          <a href={w.href} {...(w.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+            <span class="k-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={w.icon} /></span>
+            <span class="k-txt">
+              <b>{w.name}</b>
+              <span class="k-handle">{w.handle}</span>
+              <span class="k-note">{w.note}</span>
+            </span>
+            <i aria-hidden="true">→</i>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="k-fine">
+      Nejsme agentura, práci nezprostředkováváme. Na otázky o sezóně ti hned odpoví <a href="/#asistent">AI asistent</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .k-col { max-width: calc(46rem + 2.5rem); }
+  .k-hero { color: #fff; padding: clamp(2.4rem, 5.5cqw, 4rem) 0 clamp(2rem, 4.5cqw, 3rem); background: var(--navy); }
+  .k-hero h1 { margin: 0; color: #fff; font-size: clamp(1.8rem, 4.3cqw, 2.8rem); line-height: 1.06; letter-spacing: -.03em; }
+  .k-hero p { margin: 1rem 0 0; max-width: 44ch; font-size: 1.08rem; line-height: 1.6; color: #c3cfdc; }
+
+  .k-body { padding-top: clamp(1.8rem, 4cqw, 2.8rem); padding-bottom: 4rem; }
+  .k-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  @media (min-width: 640px) { .k-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+  .k-list a {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; height: 100%;
+    padding: 1.2rem 1.3rem; border-radius: 18px; background: var(--card); color: inherit; text-decoration: none;
+    box-shadow: 0 1px 2px rgba(18, 26, 36, .05), 0 14px 30px -22px rgba(18, 26, 36, .35);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  @media (hover: hover) { .k-list a:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(18, 26, 36, .06), 0 20px 36px -22px rgba(18, 26, 36, .45); } }
+  .k-ico { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--navy); color: #fff; }
+  .k-txt { display: flex; flex-direction: column; min-width: 0; }
+  .k-txt b { font-family: var(--font-display); font-size: 1.1rem; color: var(--navy); }
+  .k-handle { font-weight: 600; color: var(--navy-2); overflow-wrap: anywhere; }
+  .k-note { margin-top: .15rem; font-size: .88rem; color: var(--muted); }
+  .k-list i { font-style: normal; font-weight: 700; color: var(--navy); transition: transform .2s ease; }
+  .k-list a:hover i { transform: translateX(3px); }
+  .k-fine { margin: 2rem 0 0; color: var(--muted); font-size: .95rem; }
+  .k-fine a { color: var(--navy); font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .k-list a, .k-list i { transition: none; } .k-list a:hover { transform: none; } }
+</style>

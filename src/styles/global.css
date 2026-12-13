@@ -322,7 +322,8 @@ p { margin: 0 0 1rem; }
 @media (min-width: 760px) { .f-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .f-cols div { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; min-width: 0; }
 /* Odkazy mají na telefonu dost vysokou plochu na klepnutí (aspoň 32 px). */
-.f-cols a { padding: .3rem 0; overflow-wrap: anywhere; }
+.f-cols a { padding: .3rem 0; min-width: 2.75rem; overflow-wrap: anywhere; }
+.f-bottom a { display: inline-block; padding: .3rem 0; }
 .f-h { margin: 0 0 .5rem; font-weight: 700; color: #fff; }
 .f-bottom { display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between; align-items: baseline; margin-top: clamp(2.5rem, 5cqw, 3.5rem); padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .84rem; }
 .f-bottom span { max-width: 60ch; }
