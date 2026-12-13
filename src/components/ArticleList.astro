@@ -14,7 +14,6 @@ const articles = (await getCollection('articles', (a) => a.data.listed)).sort((a
   <div class="wrap">
     <div class="sec-head">
       <H id="clanky-title">Co je dobré vědět předem</H>
-      <p class="lead">Krátce, česky, ověřené.</p>
     </div>
     <ol class="trap-list">
       {articles.map((a) => (
@@ -40,7 +39,6 @@ const articles = (await getCollection('articles', (a) => a.data.listed)).sort((a
   .clanky::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: none; }
   .clanky { min-height: 70vh; }
-  .clanky .lead { color: #c3cfdc; margin: 1rem auto 0; }
   .clanky .sec-head > :is(h1, h2) { font-size: clamp(1.85rem, 4.3cqw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; max-width: 18ch; text-wrap: balance; }
   .soon { display: inline-block; margin-top: .6rem; font-size: .78rem; font-weight: 700; color: #8a5a00; }
   /* Světlé karty na tmavém pásu, střídavě bílá a modrošedá, užší a širší (jako dlaždice). Jen název a hlavní číslo. */
