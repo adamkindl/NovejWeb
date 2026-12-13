@@ -65,19 +65,19 @@ async function brevo(env: SignupEnv, path: string, body: unknown): Promise<Respo
 }
 
 function mailHtml(confirmUrl: string, origin: string): string {
-  return `<!doctype html><html lang="cs"><body style="margin:0;background:#f5f8fc;font-family:Arial,Helvetica,sans-serif;color:#121a24">
+  return `<!doctype html><html lang="cs"><body style="margin:0;background:#f5f8fc;font-family:Arial,Helvetica,sans-serif;color:#021325">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f8fc;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden">
-<tr><td style="background:#121a24;padding:22px 32px;color:#ffffff;font-size:24px;font-weight:bold">Wayvya</td></tr>
+<tr><td style="background:#021325;padding:22px 32px;color:#ffffff;font-size:24px;font-weight:bold">Wayvya</td></tr>
 <tr><td style="padding:32px 32px 8px">
 <h1 style="margin:0 0 14px;font-size:24px;line-height:1.3">Tady je tvůj checklist</h1>
 <p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:#565d66">Ahoj, checklist na sezónu ve Švýcarsku máš v příloze tohohle e-mailu jako PDF. Je to obyčejný dokument, nic se neinstaluje.</p>
 <p style="margin:0 0 22px;font-size:16px;line-height:1.6;color:#565d66">Najdeš v něm, co si ohlídat ve smlouvě, co si vzít s sebou, co vyřídit do 14&nbsp;dnů po příjezdu a co do 3&nbsp;měsíců.</p>
-<p style="margin:0 0 26px;font-size:15px;line-height:1.6;color:#565d66">Příloha se ti nezobrazuje? <a href="${origin}${PDF_PATH}" style="color:#121a24">Stáhni si PDF z webu</a>.</p>
+<p style="margin:0 0 26px;font-size:15px;line-height:1.6;color:#565d66">Příloha se ti nezobrazuje? <a href="${origin}${PDF_PATH}" style="color:#021325">Stáhni si PDF z webu</a>.</p>
 </td></tr>
 <tr><td style="padding:22px 32px 30px;border-top:1px solid #d9dde2">
 <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#565d66">Chceš i novinky? Občas napíšeme, když přibude něco užitečného k sezóně. Bez potvrzení ti nic dalšího neposíláme.</p>
-<a href="${confirmUrl}" style="display:inline-block;background:#121a24;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 26px;border-radius:999px">Chci novinky</a>
+<a href="${confirmUrl}" style="display:inline-block;background:#021325;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 26px;border-radius:999px">Chci novinky</a>
 </td></tr>
 <tr><td style="padding:18px 32px 26px;border-top:1px solid #d9dde2;font-size:13px;line-height:1.6;color:#8a929b">E-mail ti přišel, protože někdo zadal tvou adresu na webu Wayvya. Pokud jsi to nebyl ty, nic nedělej. Bez potvrzení tě nikam nepřidáme a už ti nenapíšeme.</td></tr>
 </table></td></tr></table></body></html>`;

@@ -2,7 +2,7 @@
 @font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-Variable.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
 :root {
-  --navy: #121a24;
+  --navy: #021325;
   --navy-2: #24384d;
   /* Paleta: tmavě modrá, tmavě šedá a bílá. */
   --gray-dark: #262b31;
@@ -283,7 +283,7 @@ p { margin: 0 0 1rem; }
   border: 1.5px solid #cfdbe8; border-radius: 4px; background: transparent; cursor: pointer;
 }
 .consent input[type="checkbox"]:checked {
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23121a24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23021325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
   border-color: #fff;
 }
 .consent input[type="checkbox"]:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
@@ -414,7 +414,7 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 
 /* Zprávy chatu s AI asistentem (sekce na úvodní stránce i plovoucí okno). Vytváří je skript, proto globálně. */
 .ai-msg { margin: 0; max-width: 88%; padding: .65rem .9rem; font-size: .92rem; line-height: 1.5; white-space: pre-line; }
-.ai-msg.bot { align-self: flex-start; border-radius: 16px 16px 16px 4px; background: #fff; color: var(--navy); box-shadow: 0 1px 2px rgba(18, 26, 36, .06); }
+.ai-msg.bot { align-self: flex-start; border-radius: 16px 16px 16px 4px; background: #fff; color: var(--navy); box-shadow: 0 1px 2px rgba(2, 19, 37, .06); }
 .ai-msg.me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--navy); color: #fff; }
 .ai-msg.wait { color: var(--muted); font-style: italic; }
 .ai-msg.err { color: #8a2d22; }
@@ -423,7 +423,7 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 .ai-src a { color: var(--navy); font-weight: 600; text-decoration: none; }
 .ai-src a:hover { color: var(--navy-2); }
 .ai-dots { display: block; margin: .3rem 0 -.2rem; padding: 0 .35rem; min-height: 22px; border: 0; border-radius: 8px; background: none; color: #8a95a3; font: inherit; font-size: 1rem; font-weight: 800; letter-spacing: .08em; line-height: 1; cursor: pointer; }
-.ai-dots:hover, .ai-dots[aria-expanded='true'] { background: rgba(18, 26, 36, .07); color: var(--navy); }
+.ai-dots:hover, .ai-dots[aria-expanded='true'] { background: rgba(2, 19, 37, .07); color: var(--navy); }
 .ai-dots:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 1px; }
 .ai-more { display: flex; flex-wrap: wrap; gap: .4rem; animation: ai-fade .4s ease both; }
 .ai-chip.ai-next { padding: .45rem .75rem; border-radius: 99px; background: #fff; border: 1px solid #d5dde8; font-size: .82rem; }
@@ -447,7 +447,7 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 
 /* Menu „Více“ na mobilu (pod 900 px, kdy se Zdroje a O nás schovají). */
 .site-header .wrap { position: relative; }
-.nav-more { display: none; align-items: center; gap: .25rem; padding: .45rem .7rem; min-height: 40px; border: 0; border-radius: 99px; background: rgba(18, 26, 36, .06); color: var(--text); font: inherit; font-size: 1rem; font-weight: 500; cursor: pointer; }
+.nav-more { display: none; align-items: center; gap: .25rem; padding: .45rem .7rem; min-height: 40px; border: 0; border-radius: 99px; background: rgba(2, 19, 37, .06); color: var(--text); font: inherit; font-size: 1rem; font-weight: 500; cursor: pointer; }
 .nav-more svg { transition: transform .2s ease; }
 .nav-more[aria-expanded='true'] svg { transform: rotate(180deg); }
 .nav-more:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
