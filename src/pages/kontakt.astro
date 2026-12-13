@@ -1,5 +1,5 @@
 ---
-// Kontakt: všechny cesty, jak nám napsat, na jednom místě. Odkaz je v patičce.
+// Kontakt: e-mail a odkaz na AI asistenta. Sociální sítě jsou jen v patičce. Odkaz na stránku je v patičce.
 import Base from '../layouts/Base.astro';
 
 const ways = [
@@ -11,34 +11,19 @@ const ways = [
     icon: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
   },
   {
-    name: 'Instagram',
-    handle: '@wayvya.cz',
-    href: 'https://www.instagram.com/wayvya.cz/',
-    note: 'Napiš nám zprávu.',
-    icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
-  },
-  {
-    name: 'TikTok',
-    handle: '@wayvya.cz',
-    href: 'https://www.tiktok.com/@wayvya.cz',
-    note: 'Napiš nám zprávu nebo komentář.',
-    icon: '<path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.5"/>',
-  },
-  {
-    name: 'X',
-    handle: '@wayvyaofficial',
-    href: 'https://x.com/wayvyaofficial',
-    note: 'Napiš nám zprávu.',
-    icon: '<path d="M4.5 4.5l15 15"/><path d="M19.5 4.5l-15 15"/>',
+    name: 'AI asistent',
+    handle: 'Zeptat se',
+    href: '/#asistent',
+    note: 'Na otázky o sezóně ve Švýcarsku ti odpoví hned, z ověřených zdrojů.',
+    icon: '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
   },
 ];
 ---
 
-<Base title="Kontakt – Wayvya" description="Jak nám napsat: e-mail, Instagram, TikTok nebo X.">
+<Base title="Kontakt – Wayvya" description="Jak nám napsat. Na otázky o sezóně ti hned odpoví AI asistent.">
   <header class="k-hero panel">
     <div class="wrap k-col">
       <h1>Kontakt</h1>
-      <p>Napiš nám, kudy ti to vyhovuje.</p>
     </div>
   </header>
 
@@ -59,9 +44,6 @@ const ways = [
       ))}
     </ul>
 
-    <p class="k-fine">
-      Nejsme agentura, práci nezprostředkováváme. Na otázky o sezóně ti hned odpoví <a href="/#asistent">AI asistent</a>.
-    </p>
   </div>
 </Base>
 
@@ -88,7 +70,5 @@ const ways = [
   .k-note { margin-top: .15rem; font-size: .88rem; color: var(--muted); }
   .k-list i { font-style: normal; font-weight: 700; color: var(--navy); transition: transform .2s ease; }
   .k-list a:hover i { transform: translateX(3px); }
-  .k-fine { margin: 2rem 0 0; color: var(--muted); font-size: .95rem; }
-  .k-fine a { color: var(--navy); font-weight: 700; }
   @media (prefers-reduced-motion: reduce) { .k-list a, .k-list i { transition: none; } .k-list a:hover { transform: none; } }
 </style>
