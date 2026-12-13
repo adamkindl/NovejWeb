@@ -13,7 +13,6 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
 <section class="clanky panel" id="clanky" aria-labelledby="clanky-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Články</p>
       <H id="clanky-title">Co je dobré vědět předem</H>
       <p class="lead">Krátce, česky, ověřené.</p>
     </div>
@@ -37,7 +36,6 @@ const articles = (await getCollection('articles')).sort((a, b) => a.data.order -
 <style>
   .clanky { position: relative; z-index: 0; background: var(--navy); color: #fff; }
   .clanky .sec-head > :is(h1, h2) { color: #fff; }
-  .clanky .eyebrow { color: #9fb6d1; }
   .clanky::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: none; }
   .clanky { min-height: 70vh; }
