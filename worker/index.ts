@@ -46,7 +46,7 @@ async function ipKey(ip: string): Promise<string> {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-const OFF_TOPIC = 'Na tohle neodpovídám. Ptej se mě na sezónu ve Švýcarsku.';
+const OFF_TOPIC = 'Omlouvám se, ale tohle se mě netýká. Ptej se mě na dotazy ohledně Švýcarska.';
 
 /**
  * Levný předfiltr: kód a zjevné pokusy o obejití pokynů odmítneme hned, bez volání modelu
