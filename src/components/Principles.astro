@@ -19,7 +19,7 @@ const principles = [
 ];
 ---
 
-<section class="principles alt panel" id="o-webu" aria-labelledby="pr-title">
+<section class="principles panel" id="o-webu" aria-labelledby="pr-title">
   <div class="wrap">
     <div class="sec-head pr-head">
       <H id="pr-title">O webu</H>
@@ -37,16 +37,17 @@ const principles = [
 </section>
 
 <style>
-  .pr-head :is(h1, h2) { font-size: clamp(2.1rem, 5cqw, 3.6rem); }
-  /* Dvě bílé karty vedle sebe (na telefonu pod sebou), každá s ikonou v tmavém kruhu. */
+  /* Tmavý pás. Nad ním je tmavá sekce AI asistenta, proto jemná linka nahoře. */
+  .principles { background: var(--navy); color: #fff; border-top: 1px solid rgba(255, 255, 255, .1); }
+  .pr-head :is(h1, h2) { font-size: clamp(2.1rem, 5cqw, 3.6rem); color: #fff; }
+  /* Dvě karty vedle sebe (na telefonu pod sebou), každá s ikonou v bílém kruhu. */
   .pr-cards { list-style: none; margin: 0 auto; padding: 0; max-width: 60rem; display: grid; gap: 1rem; }
   @media (min-width: 760px) { .pr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
   .pr-cards li {
     display: flex; flex-direction: column; gap: .7rem; padding: clamp(1.6rem, 3cqw, 2.4rem);
-    background: var(--card); border-radius: 20px;
-    box-shadow: 0 1px 2px rgba(18, 26, 36, .05), 0 18px 36px -24px rgba(18, 26, 36, .35);
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); border-radius: 20px;
   }
-  .pr-ico { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-bottom: .5rem; border-radius: 50%; background: var(--navy); color: #fff; }
-  .pr-cards h3 { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.35rem, 2.2cqw, 1.6rem); line-height: 1.2; letter-spacing: -.015em; margin: 0; color: var(--navy); }
-  .pr-cards p { margin: 0; color: var(--muted); line-height: 1.65; }
+  .pr-ico { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-bottom: .5rem; border-radius: 50%; background: #fff; color: var(--navy); }
+  .pr-cards h3 { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.35rem, 2.2cqw, 1.6rem); line-height: 1.2; letter-spacing: -.015em; margin: 0; color: #fff; }
+  .pr-cards p { margin: 0; color: #c3cfdc; line-height: 1.65; }
 </style>
