@@ -6,7 +6,6 @@ import Payslip from '../components/Payslip.astro';
 import Assistant from '../components/Assistant.astro';
 import Faq from '../components/Faq.astro';
 import ProKoho from '../components/ProKoho.astro';
-import { pdfOutline } from '../data/checklist';
 
 // Formulář jde na náš Worker (/api/signup), ten pošle checklist e-mailem. Viz worker/signup.ts.
 const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
@@ -65,16 +64,12 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
         {!signupAction && <p class="form-note">Formulář zatím není napojený. Doplň PUBLIC_SIGNUP_ACTION v souboru .env.</p>}
       </form>
       </div>
-      <div class="cta-preview" aria-label="Co v checklistu najdeš">
-        <ol>
-          {pdfOutline.map((step) => (
-            <li>
-              <span>{step.when}</span>
-              <strong>{step.title}</strong>
-            </li>
-          ))}
-        </ol>
-        <p class="cta-preview-note">Ověřeno v listopadu 2026 z oficiálních zdrojů.</p>
+      <div class="cta-preview">
+        <span class="cta-pages">
+          <img src="/img/checklist-strana-2.webp" alt="" width="900" height="1274" loading="lazy" decoding="async" />
+          <img src="/img/checklist-strana-1.webp" alt="První strana checklistu: Než podepíšeš smlouvu, Co si zabalit a zařídit" width="900" height="1274" loading="lazy" decoding="async" />
+        </span>
+        <span class="cta-preview-note">Dvě strany A4 k vytištění. Fakta jsme ověřili v listopadu 2026.</span>
       </div>
     </div>
   </section>

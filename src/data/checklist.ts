@@ -145,17 +145,5 @@ export const checklistSources: Source[] = [
   { label: 'Vyhledávání agentur práce (MPSV)', url: 'https://mpsv.gov.cz/hledani-agentur-prace' },
 ];
 
-/**
- * Osnova ručně dodaného PDF (`public/checklist-wayvya.pdf`), ukazuje se u formuláře na úvodní stránce.
- * Když se PDF změní, uprav i tohle.
- */
-export const pdfOutline = [
-  { title: 'Než podepíšeš smlouvu', when: 'Doma' },
-  { title: 'Co si zabalit a zařídit', when: 'Před odjezdem' },
-  { title: 'Prvních čtrnáct dní', when: 'Na místě' },
-  { title: 'Zdravotní pojištění', when: 'Do 3 měsíců' },
-  { title: 'První výplata', when: 'Konec měsíce' },
-];
-
 /** Cesta k PDF v `public/`. */
 export const CHECKLIST_PDF_PATH = '/checklist-wayvya.pdf';
