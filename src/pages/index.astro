@@ -49,7 +49,7 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
     <div class="wrap cta-grid">
       <div>
       <h2 id="checklist-title">Checklist do Švýcarska</h2>
-      <p class="lead">Všechno, co je potřeba vyřídit, od smlouvy po první výplatu. Dvě strany A4 k vytištění, pošleme ti je zdarma e-mailem.</p>
+      <p class="lead">Od smlouvy po první výplatu, krok za krokem. Pošleme ti ho zdarma do e-mailu.</p>
       <form class="signup" action={signupAction || undefined} method="post">
         <label class="sr-only" for="signup-email">Tvůj e-mail</label>
         <input id="signup-email" type="email" name="EMAIL" placeholder="tvuj@email.cz" autocomplete="email" required />
@@ -60,22 +60,21 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
         <button class="btn" type="submit" disabled={!signupAction}>Chci checklist</button>
         <label class="consent">
           <input type="checkbox" required />
-          <span>Souhlasím se zpracováním e-mailu, abyste mi mohli poslat checklist. Novinky jen pokud si je v e-mailu potvrdím. <a href="/zasady-zpracovani-osobnich-udaju">Zásady zpracování osobních údajů</a></span>
+          <span>Souhlasím se zpracováním e-mailu kvůli zaslání checklistu. <a href="/zasady-zpracovani-osobnich-udaju">Zásady</a></span>
         </label>
         {!signupAction && <p class="form-note">Formulář zatím není napojený. Doplň PUBLIC_SIGNUP_ACTION v souboru .env.</p>}
       </form>
       </div>
       <div class="cta-preview" aria-label="Co v checklistu najdeš">
-        <p class="cta-preview-title">Co v něm najdeš</p>
         <ol>
           {pdfOutline.map((step) => (
             <li>
-              <strong>{step.title}</strong>
               <span>{step.when}</span>
+              <strong>{step.title}</strong>
             </li>
           ))}
         </ol>
-        <p class="cta-preview-note">PDF, 2 strany. Fakta jsme ověřili v listopadu 2026 z oficiálních zdrojů.</p>
+        <p class="cta-preview-note">PDF k vytištění · ověřeno v listopadu 2026</p>
       </div>
     </div>
   </section>
