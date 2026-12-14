@@ -492,3 +492,4 @@ input::-webkit-credit-card-auto-fill-button {
 @media (prefers-reduced-motion: reduce) {
   .site-header nav a, .site-footer a, .page .eyebrow a, .ai-src a, .faq-a a { transition: none; }
 }
+.nw { white-space: nowrap; }

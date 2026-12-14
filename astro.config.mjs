@@ -17,10 +17,12 @@ const nbspUnits = () => ({
           else if (e.name.endsWith('.html')) {
             const html = await readFile(p, 'utf8');
             // Mění se jen text mezi značkami. Styly, skripty a atributy (třídy, cesty v SVG) zůstávají beze změny.
-            const out = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]*>)/).map((part, i) => (i % 2 ? part : part
+            const out = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title[\s\S]*?<\/title>|<textarea[\s\S]*?<\/textarea>|<[^>]*>)/).map((part, i) => (i % 2 ? part : part
               .replace(/(\d) (%|CHF|EUR|CZK|Kč|hodin|týdn[ůy]|měsíc[ůe]?|dn[ůí]|let)(?=[\s<.,;:)–-]|$)/g, '$1\u00a0$2')
               // Jednopísmenné předložky a spojky (a, v, k, s, z, o, u, i) nezůstanou na konci řádku.
-              .replace(/(^|[\s(])([aikosuvzAIKOSUVZ]) (?=[^\s<])/g, '$1$2\u00a0'))).join('');
+              .replace(/(^|[\s(])([aikosuvzAIKOSUVZ]) (?=[^\s<])/g, '$1$2\u00a0')
+              // „e-mail“ se nerozdělí za spojovníkem na „e-“ a „mail“.
+              .replace(/(^|[^\w@.-])([eE]-mail\p{L}*)/gu, '$1<span class="nw">$2</span>'))).join('');
             if (out !== html) await writeFile(p, out);
           }
         }
