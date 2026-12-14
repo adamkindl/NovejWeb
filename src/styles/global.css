@@ -267,7 +267,7 @@ p { margin: 0 0 1rem; }
 
 /* Signup */
 .cta { background: var(--navy); color: #fff; }
-.cta h2 { color: #fff; font-family: "Source Serif 4 Variable", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; font-size: clamp(1.9rem, 4cqw, 2.75rem); line-height: 1.15; }
+.cta h2 { color: #fff; font-weight: 500; letter-spacing: -0.015em; }
 .cta .lead { color: #cfdbe8; margin: .9rem 0 0; max-width: 46ch; text-wrap: pretty; }
 .cta :focus-visible { outline-color: #fff; }
 .signup { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; max-width: 540px; }
