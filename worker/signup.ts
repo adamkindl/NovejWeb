@@ -16,7 +16,7 @@ export interface SignupEnv {
 }
 
 const PDF_PATH = '/checklist-wayvya.pdf';
-const PDF_NAME = 'Wayvya-checklist-Svycarsko.pdf';
+const PDF_NAME = 'Wayvya-checklist.pdf';
 /** Kolik e-mailů s checklistem denně na jednu adresu a na jednu IP. Brání tomu, aby někdo zahltil cizí schránku. */
 const PER_EMAIL_DAY = 2;
 const PER_IP_DAY = 10;
@@ -64,34 +64,40 @@ async function brevo(env: SignupEnv, path: string, body: unknown): Promise<Respo
   });
 }
 
+/** Velikost PDF do e-mailu. Při výměně public/checklist-wayvya.pdf ji uprav. */
+const PDF_INFO = 'PDF · 2 strany A4 · 227 kB';
+
 function mailHtml(confirmUrl: string, origin: string): string {
   return `<!doctype html><html lang="cs"><body style="margin:0;background:#f5f8fc;font-family:Arial,Helvetica,sans-serif;color:#021325">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f8fc;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden">
-<tr><td style="background:#021325;padding:22px 32px;color:#ffffff;font-size:24px;font-weight:bold">Wayvya</td></tr>
-<tr><td style="padding:32px 32px 8px">
-<h1 style="margin:0 0 14px;font-size:24px;line-height:1.3">Tady je tvůj checklist</h1>
-<p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:#565d66">Ahoj, checklist na sezónu ve Švýcarsku máš v příloze tohohle e-mailu jako PDF. Je to obyčejný dokument, nic se neinstaluje.</p>
-<p style="margin:0 0 22px;font-size:16px;line-height:1.6;color:#565d66">Najdeš v něm, co si ohlídat ve smlouvě, co si vzít s sebou, co vyřídit do 14&nbsp;dnů po příjezdu a co do 3&nbsp;měsíců.</p>
-<p style="margin:0 0 26px;font-size:15px;line-height:1.6;color:#565d66">Příloha se ti nezobrazuje? <a href="${origin}${PDF_PATH}" style="color:#021325">Stáhni si PDF z webu</a>.</p>
+<tr><td style="background:#021325;padding:20px 28px;color:#ffffff;font-size:22px;font-weight:bold">Wayvya</td></tr>
+<tr><td style="padding:28px 28px 6px">
+<h1 style="margin:0 0 10px;font-size:23px;line-height:1.3">Tady je tvůj checklist</h1>
+<p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#565d66">PDF máš v příloze. Vytiskni si ho a odškrtávej, co máš hotové.</p>
+<a href="${origin}${PDF_PATH}" style="display:block;text-decoration:none;color:#021325;border:1px solid #d9dde2;border-radius:12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td width="56" style="padding:14px 0 14px 14px;vertical-align:middle"><div style="width:42px;height:52px;border-radius:6px;background:#021325;color:#ffffff;font-size:12px;font-weight:bold;line-height:52px;text-align:center">PDF</div></td>
+<td style="padding:14px 14px 14px 12px;vertical-align:middle"><div style="font-size:15px;font-weight:bold;color:#021325">${PDF_NAME}</div><div style="margin-top:3px;font-size:13px;color:#8a929b">${PDF_INFO}</div></td>
+</tr></table></a>
+<p style="margin:10px 0 24px;font-size:13px;line-height:1.5;color:#8a929b">Příloha se nezobrazuje? Klikni na soubor.</p>
 </td></tr>
-<tr><td style="padding:22px 32px 30px;border-top:1px solid #d9dde2">
-<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#565d66">Chceš i novinky? Občas napíšeme, když přibude něco užitečného k sezóně. Bez potvrzení ti nic dalšího neposíláme.</p>
-<a href="${confirmUrl}" style="display:inline-block;background:#021325;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 26px;border-radius:999px">Chci novinky</a>
+<tr><td style="padding:20px 28px 26px;border-top:1px solid #d9dde2">
+<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#565d66">Chceš občas novinky k sezóně?</p>
+<a href="${confirmUrl}" style="display:inline-block;background:#021325;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 24px;border-radius:999px">Chci novinky</a>
 </td></tr>
-<tr><td style="padding:18px 32px 26px;border-top:1px solid #d9dde2;font-size:13px;line-height:1.6;color:#8a929b">E-mail ti přišel, protože někdo zadal tvou adresu na webu Wayvya. Pokud jsi to nebyl ty, nic nedělej. Bez potvrzení tě nikam nepřidáme a už ti nenapíšeme.</td></tr>
+<tr><td style="padding:16px 28px 22px;border-top:1px solid #d9dde2;font-size:12px;line-height:1.6;color:#8a929b">Přišlo ti to, protože někdo zadal tvou adresu na wayvya.cz. Jestli to nebyl ty, nic nedělej, víc ti nenapíšeme.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
 function mailText(confirmUrl: string, origin: string): string {
-  return `Ahoj, checklist na sezónu ve Švýcarsku máš v příloze tohohle e-mailu jako PDF.
+  return `Tady je tvůj checklist. PDF máš v příloze (${PDF_NAME}, ${PDF_INFO}).
 
-Příloha se ti nezobrazuje? Stáhni si ho z webu: ${origin}${PDF_PATH}
+Příloha se nezobrazuje? ${origin}${PDF_PATH}
 
-Chceš i novinky? Potvrď to tady: ${confirmUrl}
-Bez potvrzení ti nic dalšího neposíláme.
+Chceš občas novinky k sezóně? ${confirmUrl}
 
-E-mail ti přišel, protože někdo zadal tvou adresu na webu Wayvya. Pokud jsi to nebyl ty, nic nedělej.`;
+Přišlo ti to, protože někdo zadal tvou adresu na wayvya.cz. Jestli to nebyl ty, nic nedělej.`;
 }
 
 /** POST /api/signup z formuláře na úvodní stránce. */
