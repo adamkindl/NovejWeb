@@ -62,9 +62,9 @@ const articles = (await getCollection('articles', (a) => a.data.listed)).sort((a
   .trap:hover { color: var(--navy); }
   @media (hover: hover) { .trap:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -26px rgba(0, 0, 0, .75); } }
   .trap:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  .trap .trap-title { position: relative; margin: 0; max-width: 22ch; font-family: var(--font-display); font-weight: 650; font-size: clamp(1.35rem, 2.4cqw, 1.85rem); line-height: 1.18; letter-spacing: -.02em; color: var(--navy); text-wrap: balance; }
+  .trap .trap-title { position: relative; margin: 0; max-width: 22ch; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 2.4cqw, 1.85rem); line-height: 1.18; letter-spacing: -.02em; color: var(--navy); text-wrap: balance; }
   .trap-foot { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; margin-top: auto; padding-top: 1.6rem; }
-  .trap-fig { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.15rem, 1.8cqw, 1.4rem); letter-spacing: -.02em; color: var(--navy); white-space: nowrap; padding-right: 1rem; border-right: 1px solid var(--line); }
+  .trap-fig { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.15rem, 1.8cqw, 1.4rem); letter-spacing: -.02em; color: var(--navy); white-space: nowrap; padding-right: 1rem; border-right: 1px solid var(--line); }
   .trap-fignote { font-size: .88rem; line-height: 1.4; color: var(--muted); }
   .trap-go { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--navy); color: #fff; font-style: normal; font-weight: 700; transition: transform .2s ease; }
   .trap:hover .trap-go { transform: translateX(3px); }
