@@ -19,9 +19,7 @@
   --note-line: #c5cfdb;
   --radius: 16px;
   --max: 1120px;
-  /* Nadpisy: patkové Source Serif 4 (stejné jako v PDF checklistu). Úvod s kalkulačkou má dál Figtree, viz .hero. */
-  --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
-  --font-hero: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Písmo je součástí webu (ne systémové), takže texty se zalamují stejně na Macu, ve Windows i na telefonu. */
   --font-body: "Satoshi", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -50,9 +48,9 @@ a:hover { color: var(--navy); }
 section { padding: 4.5rem 0; }
 @media (max-width: 700px) { section { padding: 3rem 0; } }
 h1, h2, h3 { word-spacing: .05em; font-family: var(--font-display); line-height: 1.1; color: var(--navy); margin: 0 0 .75rem; }
-h1 { font-size: clamp(1.9rem, 4.6cqw, 3.4rem); letter-spacing: -0.015em; font-weight: 500; }
-h2 { font-size: clamp(1.6rem, 3.5cqw, 2.4rem); letter-spacing: -0.01em; font-weight: 500; }
-h3 { font-size: 1.25rem; letter-spacing: 0; line-height: 1.25; font-weight: 600; }
+h1 { font-size: clamp(1.9rem, 4.6cqw, 3.4rem); letter-spacing: -0.03em; font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 3.3cqw, 2.25rem); letter-spacing: -0.02em; font-weight: 750; }
+h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; }
 p { margin: 0 0 1rem; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 56ch; }
 .eyebrow {
@@ -114,7 +112,6 @@ p { margin: 0 0 1rem; }
 .hero-grid { display: grid; gap: 1.5rem; }
 /* Velikost nadpisu se řídí šířkou levého sloupce tak, aby delší řádek („ve Švýcarsku?“, asi 7,2× velikost písma)
    zabral skoro celý sloupec (5/11 šířky obsahu). */
-.hero { --font-display: var(--font-hero); }
 .hero h1 { max-width: none; font-weight: 800; font-size: calc((min(100cqw, 1120px) - 88px) * 0.0586); letter-spacing: -0.025em; line-height: 1.08; white-space: nowrap; width: max-content; }
 .hero .lead { margin-bottom: 0; color: #263849; }
 /* Zvýraznění slova „opravdu“: podtržení fixou ve světle modré. */
@@ -233,7 +230,7 @@ p { margin: 0 0 1rem; }
 @media (hover: hover) { .card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15, 42, 67, .06), 0 18px 32px -14px rgba(15, 42, 67, .3); } }
 .card p { color: var(--muted); margin: 0; }
 .card .num {
-  font-family: var(--font-display); font-weight: 500; font-size: 2.4rem; line-height: 1;
+  font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1;
   color: var(--navy-2); margin-bottom: .9rem; display: block;
 }
 .alt { background: var(--bg-alt); }
@@ -251,7 +248,7 @@ p { margin: 0 0 1rem; }
 .source-list li { padding: .9rem 0; border-top: 1px solid var(--line); }
 .source-list li:first-child { border-top: 0; padding-top: 0; }
 .source-list .row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
-.source-list .val { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--navy); white-space: nowrap; }
+.source-list .val { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--navy); white-space: nowrap; }
 .source-list .name { font-weight: 600; color: var(--navy); }
 .source-list small { display: block; color: var(--muted); font-size: .85rem; margin-top: .2rem; }
 .card h3 + .source-list { margin-top: 1rem; }
@@ -270,7 +267,7 @@ p { margin: 0 0 1rem; }
 
 /* Signup */
 .cta { background: var(--navy); color: #fff; }
-.cta h2 { color: #fff; font-weight: 400; font-size: clamp(1.9rem, 4cqw, 2.75rem); line-height: 1.15; }
+.cta h2 { color: #fff; font-family: "Source Serif 4 Variable", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; font-size: clamp(1.9rem, 4cqw, 2.75rem); line-height: 1.15; }
 .cta .lead { color: #cfdbe8; margin: .9rem 0 0; max-width: 46ch; text-wrap: pretty; }
 .cta :focus-visible { outline-color: #fff; }
 .signup { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; max-width: 540px; }
