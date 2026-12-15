@@ -16,9 +16,9 @@ const groups: { title: string; rows: Row[] }[] = [
   {
     title: 'Srážky ze mzdy',
     rows: [
-      { what: 'Sociální pojištění (AHV/IV/EO)', value: pct(ahvIvEo.value!), src: 'Informační centrum AHV/IV', url: ahvIvEo.sources[0].url, date: '2026-11-11' },
-      { what: 'Nezaměstnanost (ALV)', value: pct(alv.value!), src: 'Informační centrum AHV/IV', url: alv.sources[0].url, date: '2026-11-11' },
-      { what: 'Strop mzdy pro ALV', value: `${alvCeiling.value!.toLocaleString('cs-CZ')} CHF/rok`, src: 'Informační centrum AHV/IV', url: alvCeiling.sources[0].url, date: '2026-11-11' },
+      { what: 'Sociální pojištění (AHV/IV/EO)', value: pct(ahvIvEo.value!), src: 'Informační centrum AHV/IV', url: ahvIvEo.sources[0].url, date: '2026-12-15' },
+      { what: 'Nezaměstnanost (ALV)', value: pct(alv.value!), src: 'Informační centrum AHV/IV', url: alv.sources[0].url, date: '2026-12-15' },
+      { what: 'Strop mzdy pro ALV', value: `${alvCeiling.value!.toLocaleString('cs-CZ')} CHF/rok`, src: 'Informační centrum AHV/IV', url: alvCeiling.sources[0].url, date: '2026-12-15' },
       { what: `Srážková daň ${withholdingTax.year}, všech 26 regionů`, value: 'tarif A0', src: 'Federální daňová správa (ESTV)', url: withholdingTax.sources[0].url, date: withholdingTax.downloadedOn },
     ],
   },
@@ -33,7 +33,7 @@ const groups: { title: string; rows: Row[] }[] = [
   {
     title: 'Pobyt a práce',
     rows: [
-      { what: 'Práce bez povolení, jen s ohlášením', value: `do ${PERMIT_FREE_MONTHS} měsíců`, src: 'Státní sekretariát pro migraci (SEM)', url: 'https://www.sem.admin.ch/de/meldeverfahren', date: '2026-11-11' },
+      { what: 'Práce bez povolení, jen s ohlášením', value: `do ${PERMIT_FREE_MONTHS} měsíců`, src: 'Státní sekretariát pro migraci (SEM)', url: 'https://www.sem.admin.ch/de/meldeverfahren', date: '2026-12-15' },
       { what: 'Registrace na obci', value: 'do 14 dnů', src: 'SEM, časté otázky', url: 'https://www.sem.admin.ch/de/faq-personenfreizuegigkeit', date: '2026-11-24' },
       { what: 'Povolení L / B', value: 'pod rok / rok+', src: 'SEM', url: 'https://www.sem.admin.ch/de/ausweis-l-eu-efta-kurzaufenthaltsbewilligung', date: '2026-11-24' },
       { what: 'Příplatek za přesčasy', value: 'aspoň 25 %', src: 'Státní sekretariát pro hospodářství (SECO)', url: 'https://www.seco.admin.ch/seco/de/home/Arbeit/Personenfreizugigkeit_Arbeitsbeziehungen/Arbeitsrecht/FAQ_zum_privaten_Arbeitsrecht/ueberstunden.html', date: '2026-11-24' },
@@ -43,9 +43,9 @@ const groups: { title: string; rows: Row[] }[] = [
   {
     title: 'Agentury',
     rows: [
-      { what: 'Česká agentura smí od tebe chtít', value: 'nic', src: 'Zákon o zaměstnanosti, § 58', url: 'https://www.zakonyprolidi.cz/cs/2004-435', date: '2026-11-11' },
-      { what: 'Švýcarská agentura nejvýš', value: '45 CHF + 5 %', src: 'Vyhláška GebV-AVG, čl. 2 a 3', url: 'https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de', date: '2026-11-11' },
-      { what: 'Pronájem pracovníků ze zahraničí', value: 'zakázaný', src: 'Zákon AVG, čl. 12', url: 'https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de', date: '2026-11-11' },
+      { what: 'Česká agentura smí od tebe chtít', value: 'nic', src: 'Zákon o zaměstnanosti, § 58', url: 'https://www.zakonyprolidi.cz/cs/2004-435', date: '2026-12-15' },
+      { what: 'Švýcarská agentura nejvýš', value: '45 CHF + 5 %', src: 'Vyhláška GebV-AVG, čl. 2 a 3', url: 'https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de', date: '2026-12-15' },
+      { what: 'Pronájem pracovníků ze zahraničí', value: 'zakázaný', src: 'Zákon AVG, čl. 12', url: 'https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de', date: '2026-12-15' },
     ],
   },
 ];
@@ -57,7 +57,7 @@ const groups: { title: string; rows: Row[] }[] = [
     <div class="wrap z">
       <div class="sec-head z-head">
         <h1 class="sr-only">Zdroje</h1>
-        <p class="z-lead">Odkazy na oficiální stránky, ze kterých bereme čísla na webu. Ověřeno v listopadu 2026.</p>
+        <p class="z-lead">Odkazy na oficiální stránky, ze kterých bereme čísla na webu. Ověřeno v listopadu a prosinci 2026.</p>
       </div>
 
       {groups.map((g) => (

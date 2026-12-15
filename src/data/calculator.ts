@@ -28,7 +28,7 @@ export interface ConfigItem {
 }
 
 /** Datum, ke kterému jsou hodnoty naposledy ověřené. */
-export const VERIFIED_ON = '2026-11-11';
+export const VERIFIED_ON = '2026-12-15';
 /** Rok, pro který sazby platí. Pro 2027 se mění tarify srážkové daně – znovu zkontrolovat. */
 export const VALID_FOR_YEAR = 2026;
 
@@ -105,7 +105,7 @@ export const withholdingTax = {
   label: 'Srážková daň (Quellensteuer)',
   year: withholdingTaxMeta.year,
   /** Datum, kdy jsme soubory stáhli z webu ESTV. */
-  downloadedOn: '2026-11-11',
+  downloadedOn: '2026-12-15',
   dataPath: `/data/qst/${withholdingTaxMeta.year}`,
   cantons: withholdingTaxMeta.cantons as Record<string, { fileDate: string; validFrom: string; tariffs: string[] }>,
   sources: [

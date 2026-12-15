@@ -1,4 +1,6 @@
-# Ověřená data pro kalkulačku (stav k 11. 11. 2026)
+# Ověřená data pro kalkulačku (stav k 15. 12. 2026)
+
+Znovu ověřeno 15. 12. 2026: sazby AHV/IV/EO a ALV (Merkblatt 2.01 a 2.08), tarify srážkové daně (soubory ESTV staženy znovu a shodné s daty na webu), zákon o zaměstnanosti § 14, 58 a 60 (znění 1. 7.–31. 12. 2026), AVG čl. 2, 9 a 12 (znění k 1. 1. 2026, novější není), GebV-AVG čl. 2 a 3 (znění k 1. 1. 2014, novější není), SEM Meldeverfahren a úrazové pojištění BU/NBU (Beobachter).
 
 Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ověřeno". Vše z části „Neověřeno" označ `TODO: ověřit` a v kalkulačce zobraz upozornění. U každé hodnoty drž zdroj a datum.
 
@@ -35,7 +37,7 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 
 ## Srážková daň (Quellensteuer) – ověřeno, oficiální tarify ESTV 2026
 
-- **Zdroj:** tarifní soubory pro mzdové systémy, „Schweiz 2026 TXT" (`tar2026txt.zip`, vydáno 4. 3. 2026), staženo 11. 11. 2026 z https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme
+- **Zdroj:** tarifní soubory pro mzdové systémy, „Schweiz 2026 TXT" (`tar2026txt.zip`, vydáno 4. 3. 2026), staženo 11. 11. 2026 a znovu 15. 12. 2026 (beze změny) z https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme
 - **Formát:** dokument ESTV „Aufbau und Recordformate der Quellensteuer-Tarife ab 2025 (Löhne)". Tarify jsou vždy pro měsíční příjem. Pravidlo: daň = mzda × sazba; když vyjde pod minimální daň regionu, platí minimální daň.
 - **Co je na webu:** tarif A0 (svobodný, bez dětí) pro všech 26 regionů, varianta bez církevní daně (A0N) a s církevní daní (A0Y). Regiony GE, NE, TI, VD a VS mají jen A0N, region JU jen A0Y.
 - **Kde:** `public/data/qst/2026/<kanton>.json`, generuje `scripts/build-withholding-tax.mjs`. Data vydání souboru každého regionu jsou v `src/data/withholdingTaxMeta.json`.
@@ -43,7 +45,7 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 - **Co kalkulačka neřeší:** jiné tarify než A0 (ženatí, děti), neúplné měsíce, 13. plat a jiné jednorázové příjmy. Uživatel může zadat vlastní sazbu.
 - **Neověřeno:** jestli se do základu daně počítá ubytování a strava od zaměstnavatele a jak přesně regiony zaokrouhlují.
 
-## Agentury – ověřeno v plném znění zákonů (11. 11. 2026)
+## Agentury – ověřeno v plném znění zákonů (11. 11. 2026, znovu 15. 12. 2026)
 
 Použito v článku `src/content/articles/jak-poznat-neduveryhodnou-agenturu.md`.
 

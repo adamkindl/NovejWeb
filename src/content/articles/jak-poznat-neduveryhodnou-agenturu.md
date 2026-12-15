@@ -2,7 +2,7 @@
 title: Jak poznat nedůvěryhodnou agenturu
 description: Čtyři varovné signály, které se dají opřít o zákon, a pár kontrol, které zvládneš sám před odjezdem.
 order: 0
-verifiedOn: "2026-11-11"
+verifiedOn: "2026-12-15"
 tldr:
   - "Česká agentura za zprostředkování práce nesmí chtít nic."
   - "Švýcarská nejvýš 45 CHF zápisné a 5 % z první roční mzdy, a to až po podpisu smlouvy."
