@@ -1,0 +1,51 @@
+---
+// Přehled regionů: kolik zbyde ze stejné mzdy v každém z 26 kantonů, s odkazy na stránky regionů.
+import Base from '../../layouts/Base.astro';
+import { cantonPages } from '../../data/cantonPages';
+import { leftByRegion } from '../../lib/examples';
+import { VALID_FOR_YEAR } from '../../data/calculator';
+
+const GROSS = 4000;
+const all = leftByRegion(GROSS, 1);
+const ranked = cantonPages.map((c) => ({ ...c, ...all[c.code] })).sort((a, b) => b.left - a.left);
+const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
+const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} %`;
+---
+
+<Base title={`Kolik ti zbyde v jednotlivých regionech Švýcarska (${VALID_FOR_YEAR}) – Wayvya`} description={`Porovnání všech 26 regionů Švýcarska: kolik ti zbyde z ${chf(GROSS)} hrubého po odvodech, srážkové dani a zdravotním pojištění.`}>
+  <section class="panel rl">
+    <div class="wrap rl-col">
+      <h1>Kolik ti zbyde v jednotlivých regionech</h1>
+      <p class="lead">Ze stejné mzdy zbyde v každém regionu jiná částka. Liší se srážková daň i cena zdravotního pojištění. Příklad pro {chf(GROSS)} hrubého za měsíc.</p>
+      <ol class="rl-list">
+        {ranked.map((c, i) => (
+          <li>
+            <a href={`/region/${c.slug}/`}>
+              <span class="rl-n">{i + 1}.</span>
+              <span class="rl-name">{c.short}</span>
+              <span class="rl-meta">daň {pct(c.taxPct)} · pojištění {chf(c.health)}</span>
+              <span class="rl-left">{chf(c.left)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="rl-foot">Počítáme odvody, srážkovou daň (tarif A0, svobodný bez dětí) a průměrnou cenu zdravotního pojištění pro dospělého. Bez ubytování, jídla a cesty. Svou mzdu si spočítáš v <a href="/#kalkulacka">kalkulačce</a>, zdroje najdeš na stránce <a href="/zdroje">Zdroje</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rl { background: var(--card); }
+  .rl-col { max-width: 46rem; }
+  .rl h1 { margin: 0 0 .8rem; font-size: clamp(2rem, 4.6cqw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+  .rl .lead { margin: 0 0 1.6rem; text-wrap: pretty; }
+  .rl-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .rl-list li + li { border-top: 1px solid var(--bg-alt); }
+  .rl-list a { display: grid; grid-template-columns: 2rem 1fr auto; grid-template-areas: 'n name left' 'n meta left'; align-items: center; column-gap: .6rem; padding: .7rem 1rem; color: var(--text); text-decoration: none; }
+  .rl-list a:hover { background: var(--bg); }
+  .rl-n { grid-area: n; font-size: .8rem; color: var(--muted); }
+  .rl-name { grid-area: name; font-weight: 600; }
+  .rl-meta { grid-area: meta; font-size: .8rem; color: var(--muted); }
+  .rl-left { grid-area: left; font-family: var(--font-display); font-weight: 800; color: var(--navy); white-space: nowrap; }
+  .rl-foot { margin: 1.2rem 0 0; font-size: .85rem; color: var(--muted); line-height: 1.6; }
+</style>

@@ -1,0 +1,150 @@
+---
+// Stránka regionu: kolik ze mzdy zbyde v jednom kantonu. Čísla počítá stejná funkce jako kalkulačka
+// (srážková daň z tarifů ESTV, průměrná prémie zdravotního pojištění BAG, odvody AHV/IV/EO a ALV).
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import { cantonPages, type CantonPage } from '../../data/cantonPages';
+import { computeExample, leftByRegion } from '../../lib/examples';
+import { withholdingTax, healthInsurance, ahvIvEo, VERIFIED_ON, VALID_FOR_YEAR } from '../../data/calculator';
+
+export function getStaticPaths() {
+  return cantonPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: CantonPage };
+const GROSS = 4000;
+const ex = computeExample(page.code, GROSS, 1);
+const table = [3500, 4000, 4500, 5000, 5500].map((g) => computeExample(page.code, g, 1));
+
+// Pořadí mezi všemi 26 regiony při stejné mzdě (1. = zbyde nejvíc).
+const all = leftByRegion(GROSS, 1);
+const ranked = cantonPages
+  .map((c) => ({ ...c, left: all[c.code].left }))
+  .sort((a, b) => b.left - a.left);
+const rank = ranked.findIndex((c) => c.code === page.code) + 1;
+
+const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
+const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} %`;
+const date = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+
+const title = `Kolik ti zbyde v regionu ${page.short}? Čistá mzda ${VALID_FOR_YEAR}`;
+const description = `Z ${chf(GROSS)} hrubého ti v regionu ${page.short} zbyde zhruba ${chf(ex.left)} měsíčně. Srážková daň ${pct(ex.taxPct)}, zdravotní pojištění ${chf(ex.healthPerMonth)}. Spočítej si svou mzdu.`;
+---
+
+<Base title={`${title} – Wayvya`} description={description}>
+  <section class="panel r-top">
+    <div class="wrap r-grid">
+      <div class="r-intro">
+        <a class="r-back" href="/region/"><span aria-hidden="true">←</span> Všechny regiony</a>
+        <h1>Kolik ti zbyde v regionu {page.short}?</h1>
+        <p class="lead">Z {chf(GROSS)} hrubého ti tu měsíčně zbyde zhruba <strong class="nb">{chf(ex.left)}</strong>. Ještě před ubytováním, jídlem a cestou.</p>
+        <dl class="r-facts">
+          <div><dt>Srážková daň</dt><dd class="nb">{pct(ex.taxPct)}</dd></div>
+          <div><dt>Zdravotní pojištění</dt><dd class="nb">{chf(ex.healthPerMonth)}</dd></div>
+          <div><dt>Pořadí z 26 regionů</dt><dd class="nb">{rank}. místo</dd></div>
+        </dl>
+        <p class="r-hint">Zadej do kalkulačky svou mzdu ze smlouvy. Region už je vybraný.</p>
+      </div>
+      <div class="r-calc">
+        <Calculator region={page.code} />
+      </div>
+    </div>
+  </section>
+
+  <section class="panel r-body">
+    <div class="wrap r-col">
+      <h2>Kolik zbyde při jiné mzdě</h2>
+      <p class="r-sub">Za jeden měsíc v regionu {page.short}, v CHF.</p>
+      <div class="r-table-wrap">
+        <table class="r-table">
+          <thead>
+            <tr><th scope="col">Hrubá mzda</th><th scope="col" class="r-opt">Odvody</th><th scope="col">Daň</th><th scope="col">Pojištění</th><th scope="col">Zbyde</th></tr>
+          </thead>
+          <tbody>
+            {table.map((r) => (
+              <tr class={r.gross === GROSS ? 'is-ex' : undefined}>
+                <th scope="row" class="nb">{chf(r.gross)}</th>
+                <td class="nb r-opt">{chf(r.ahvPerMonth + r.alvPerMonth)}</td>
+                <td class="nb">{chf(r.taxPerMonth)}</td>
+                <td class="nb">{chf(r.healthPerMonth)}</td>
+                <td class="nb"><strong>{chf(r.left)}</strong></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>S čím počítáme</h2>
+      <ul class="r-notes">
+        <li>Odvody jsou sociální pojištění ({pct(ahvIvEo.value!)}) a pojištění v nezaměstnanosti. Platí stejně v celém Švýcarsku.</li>
+        <li>Srážková daň podle oficiálního tarifu A0 pro rok {withholdingTax.year}, tedy pro svobodného bez dětí{ex.churchOnly ? ', včetně církevní daně. Tarif bez ní tento region nezveřejňuje' : ', bez církevní daně'}.</li>
+        <li>Zdravotní pojištění je průměrná měsíční cena pro dospělého v tomto regionu. Tvoje skutečná cena závisí na pojišťovně a franšíze.</li>
+        <li>Nepočítáme ubytování, jídlo, cestu ani úrazové pojištění. Ty si doplníš v kalkulačce.</li>
+      </ul>
+      <p class="r-src">
+        Zdroje: <a href={withholdingTax.sources[0].url} target="_blank" rel="noopener">ESTV (srážková daň)</a>,
+        <a href={healthInsurance.sources[1].url} target="_blank" rel="noopener">BAG (zdravotní pojištění)</a>,
+        <a href={ahvIvEo.sources[0].url} target="_blank" rel="noopener">AHV/IV (odvody)</a>.
+        Ověřeno {date(VERIFIED_ON)}. Jde o odhad, ne o daňové poradenství.
+      </p>
+
+      <h2>Ostatní regiony</h2>
+      <p class="r-sub">Kolik zbyde z {chf(GROSS)} hrubého za měsíc, od nejvíc po nejmíň.</p>
+      <ol class="r-list">
+        {ranked.map((c) => (
+          <li class={c.code === page.code ? 'is-here' : undefined}>
+            {c.code === page.code
+              ? <span><b>{c.short}</b><i class="nb">{chf(c.left)}</i></span>
+              : <a href={`/region/${c.slug}/`}><b>{c.short}</b><i class="nb">{chf(c.left)}</i></a>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nb { white-space: nowrap; }
+  .r-top { background: var(--bg); }
+  .r-grid { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 900px) { .r-grid { grid-template-columns: 1fr minmax(0, 27rem); gap: 3rem; } }
+  .r-back { display: inline-flex; gap: .4rem; font-size: .9rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .r-back:hover { color: var(--navy); }
+  .r-intro h1 { margin: .9rem 0 .8rem; font-size: clamp(2rem, 4.6cqw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+  .r-intro .lead { margin: 0; text-wrap: pretty; }
+  .r-intro .lead strong { color: var(--navy); }
+  .r-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 1.6rem 0 0; }
+  .r-facts div { padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .r-facts dt { font-size: .78rem; color: var(--muted); }
+  .r-facts dd { margin: .25rem 0 0; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--navy); }
+  .r-hint { margin: 1.2rem 0 0; font-size: .92rem; color: var(--muted); }
+  @media (max-width: 520px) { .r-facts { grid-template-columns: 1fr 1fr; } .r-facts div:last-child { grid-column: span 2; } }
+
+  .r-body { background: var(--card); }
+  .r-col { max-width: 46rem; }
+  .r-col h2 { margin: 2.4rem 0 .3rem; font-size: clamp(1.35rem, 2.6cqw, 1.7rem); letter-spacing: -.02em; }
+  .r-col h2:first-child { margin-top: 0; }
+  .r-sub { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+  .r-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+  .r-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .r-table th, .r-table td { padding: .7rem .85rem; text-align: right; border-top: 1px solid var(--bg-alt); }
+  .r-table thead th { border-top: 0; font-size: .76rem; font-weight: 700; color: var(--muted); background: var(--bg); }
+  .r-table th:first-child, .r-table td:first-child { text-align: left; }
+  .r-table tbody th { font-weight: 600; }
+  .r-table .is-ex { background: var(--bg); }
+  .r-table strong { color: var(--navy); }
+  @media (max-width: 520px) { .r-opt { display: none; } .r-table { font-size: .86rem; } .r-table th, .r-table td { padding: .65rem .6rem; } }
+  .r-notes { margin: .6rem 0 0; padding-left: 1.1rem; color: var(--text); line-height: 1.6; }
+  .r-notes li + li { margin-top: .4rem; }
+  .r-src { margin: 1rem 0 0; font-size: .82rem; color: var(--muted); line-height: 1.6; }
+  .r-src a { color: var(--muted); }
+  .r-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; counter-reset: r; }
+  @media (min-width: 640px) { .r-list { grid-template-columns: 1fr 1fr; column-gap: 1rem; } }
+  .r-list li { counter-increment: r; }
+  .r-list a, .r-list span { display: flex; align-items: baseline; gap: .6rem; padding: .55rem .8rem; border-radius: 10px; text-decoration: none; color: var(--text); }
+  .r-list a::before, .r-list span::before { content: counter(r) '.'; min-width: 1.6rem; font-size: .8rem; color: var(--muted); }
+  .r-list a:hover { background: var(--bg); color: var(--navy); }
+  .r-list .is-here span { background: var(--bg-alt); }
+  .r-list b { font-weight: 600; flex: 1; }
+  .r-list i { font-style: normal; color: var(--muted); font-size: .9rem; }
+</style>

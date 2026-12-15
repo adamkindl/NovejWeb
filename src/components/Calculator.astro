@@ -13,31 +13,27 @@ import {
   withholdingRate,
   healthPremium,
 } from '../data/calculator';
-import { calculate } from '../lib/calc';
-import valaisTariff from '../../public/data/qst/2026/vs.json';
+import { computeExample } from '../lib/examples';
+import { cantonPage } from '../data/cantonPages';
+
+/** Předvybraný region (stránky regionů). Bez něj je ukázka pro Valais a region se vybírá. */
+const { region } = Astro.props as { region?: string };
 
 // Ukázkový výsledek v prázdné kalkulačce, ať je hned vidět, co počítá: 4 000 CHF hrubého, Valais, 1 měsíc.
 // Počítá ho stejná funkce jako kalkulačka z oficiálního tarifu A0 a průměrné prémie zdravotního pojištění
 // kantonu (dospělý 26+). Jakmile člověk cokoli zadá, ukázka zmizí a počítá se jeho zadání.
-const DEMO = { gross: 4000, canton: 'VS', cantonName: 'Valais', months: 1 };
-const demoTariff = (valaisTariff as { tariffs: { A0N: { min: number; bands: [number, number][] } } }).tariffs.A0N;
-const demoLeft = Math.round(calculate({
-  gross: DEMO.gross,
-  months: DEMO.months,
-  taxPct: withholdingRate(demoTariff, DEMO.gross),
-  taxMin: demoTariff.min,
-  nbuPct: 0, housing: 0, food: 0, transport: 0, travel: 0,
-  health: healthPremium(withholdingTax.year, 'adult', DEMO.canton) ?? 0,
-}).leftAfterTravel);
+const DEMO = { gross: 4000, canton: region ?? 'VS', months: 1 };
+const demoLeft = computeExample(DEMO.canton, DEMO.gross, DEMO.months).left;
+const demoName = cantonPage(DEMO.canton)?.short ?? DEMO.canton;
 const demoText = `${demoLeft.toLocaleString('cs-CZ')} CHF`;
-const demoCaption = `Příklad: ${DEMO.gross.toLocaleString('cs-CZ')} CHF hrubého, ${DEMO.cantonName}.`;
+const demoCaption = `Příklad: ${DEMO.gross.toLocaleString('cs-CZ')} CHF hrubého, ${demoName}.`;
 
 const fmtPct = (n: number) => n.toLocaleString('cs-CZ') + ' %';
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const months = Array.from({ length: 12 }, (_, i) => i + 1);
 ---
 
-<form class="calc" id="kalkulacka" aria-labelledby="calc-title" novalidate>
+<form class="calc" id="kalkulacka" aria-labelledby="calc-title" novalidate data-region={region}>
   <h2 id="calc-title" class="sr-only">Kalkulačka: kolik ti zbyde</h2>
 
   <div class="fields main">
@@ -49,7 +45,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <span>Region</span>
       <select id="c-canton">
         <option value="">Vyber</option>
-        {cantons.map((c) => <option value={c.code}>{c.name}</option>)}
+        {cantons.map((c) => <option value={c.code} selected={c.code === region}>{c.name}</option>)}
       </select>
     </label>
     <label class="field">
@@ -866,7 +862,11 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     else update();
     return true;
   }
-  if (!applyParams(new URLSearchParams(location.search))) update();
+  if (!applyParams(new URLSearchParams(location.search))) {
+    update();
+    // Stránka regionu: region je předvybraný, tarif načteme hned (ukázka zůstává, dokud člověk nic nezadá).
+    if (form.dataset.region) loadTariff(form.dataset.region);
+  }
 
   // Mapa regionů: vybere region a, pokud ještě není zadaná mzda, doplní příkladovou, ať je hned vidět výsledek.
   document.addEventListener('wayvya:prefill', (e) => {

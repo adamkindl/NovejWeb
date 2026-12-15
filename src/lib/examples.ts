@@ -22,6 +22,8 @@ export interface Example {
   healthPerMonth: number;
   /** Co zbyde za celý pobyt po odvodech, srážkové dani a zdravotním pojištění. */
   left: number;
+  /** Region má v ESTV jen tarif s církevní daní (JU). */
+  churchOnly: boolean;
   /** Odkaz do kalkulačky s předvyplněnými údaji. */
   href: string;
   query: string;
@@ -29,8 +31,10 @@ export interface Example {
 
 export function computeExample(canton: string, gross: number, months: number): Example {
   const entry = Object.entries(files).find(([path]) => path.endsWith(`/${canton.toLowerCase()}.json`));
-  const tariff = entry?.[1].tariffs.A0N;
-  if (!tariff) throw new Error(`Chybí tarif A0N pro region ${canton}`);
+  // JU má v ESTV jen tarif s církevní daní (A0Y); ostatní bez ní (A0N).
+  const tariffs = entry?.[1].tariffs ?? {};
+  const tariff = tariffs.A0N ?? tariffs.A0Y;
+  if (!tariff) throw new Error(`Chybí tarif A0 pro region ${canton}`);
   const taxPct = withholdingRate(tariff, gross);
   const health = healthPremium(withholdingTax.year, 'adult', canton);
   if (health === undefined) throw new Error(`Chybí prémie zdravotního pojištění pro ${canton}`);
@@ -58,6 +62,7 @@ export function computeExample(canton: string, gross: number, months: number): E
     taxPerMonth: Math.max((gross * taxPct) / 100, tariff.min),
     healthPerMonth: health,
     left: Math.round(r.leftAfterTravel),
+    churchOnly: !tariffs.A0N,
     query,
     href: `/?${query}#kalkulacka`,
   };
