@@ -251,6 +251,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     </div>
   </details>
 
+  <a class="region-link" id="r-region-link" href="/region/" hidden>Víc o regionu <span id="r-region-name"></span> <span aria-hidden="true">→</span></a>
+
   <details class="notes">
     <summary>Orientační odhad pro rok {VALID_FOR_YEAR}, ne poradenství. <u>Co počítáme a co ne</u></summary>
     <ul>
@@ -268,6 +270,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   import { calculate } from '../lib/calc';
   import { withholdingTax, withholdingRate, bvg, cantons, PERMIT_FREE_MONTHS, BVG_FREE_MONTHS, healthPremium } from '../data/calculator';
   import type { WithholdingTariff } from '../data/calculator';
+  import { cantonPage } from '../data/cantonPages';
 
   interface CantonTariffs {
     canton: string;
@@ -423,7 +426,19 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   const demoCaptionText = $('r-state').textContent ?? '';
 
+  /** Odkaz na stránku vybraného regionu (na stránce toho regionu se neukazuje). */
+  function updateRegionLink() {
+    const page = cantonPage($<HTMLSelectElement>('c-canton').value);
+    const link = $<HTMLAnchorElement>('r-region-link');
+    link.hidden = !page || page.code === form.dataset.region;
+    if (page) {
+      link.href = `/region/${page.slug}/`;
+      $('r-region-name').textContent = page.short;
+    }
+  }
+
   function update() {
+    updateRegionLink();
     // Zdravotní pojištění má tři režimy: „avg“ = průměrná prémie regionu (výchozí, protože je povinné
     // i při práci do 3 měsíců), „own“ = vlastní částka, „none“ = nepočítat.
     const hmode = (form.elements.namedItem('hmode') as RadioNodeList).value as 'avg' | 'own' | 'none';
@@ -1159,6 +1174,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     .tile, .tile-value i, .tile small, .seg span, .switch input, .switch input::after, .more, .more > summary::after { transition: none; }
   }
 
+  .region-link { display: inline-flex; gap: .35rem; margin-top: .8rem; font-size: .88rem; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .region-link:hover { text-decoration: underline; }
+  .region-link[hidden] { display: none; }
   .notes { margin-top: .8rem; font-size: .84rem; color: var(--muted); }
   .notes summary { cursor: pointer; padding: .4rem 0; list-style: none; font-size: .8rem; line-height: 1.5; }
   .notes summary::-webkit-details-marker { display: none; }

@@ -59,7 +59,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
     </svg>
 
   </div>
-
+  <a class="rm-all" href="/region/">Porovnat všechny regiony <span aria-hidden="true">→</span></a>
 </figure>
 
 <script>
@@ -124,6 +124,8 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rm-head { display: flex; flex-direction: column; gap: .05rem; margin-bottom: .4rem; }
   .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
   .rm-sub { font-size: .84rem; color: #263849; }
+  .rm-all { display: inline-flex; gap: .35rem; margin-top: .5rem; font-size: .86rem; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .rm-all:hover { text-decoration: underline; }
   .rm-stage { position: relative; }
   .rm-stage::before { content: ''; position: absolute; inset: 6% 2% 4% 2%; border-radius: 40%; background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); pointer-events: none; }
   .rm-stage svg { position: relative; }
