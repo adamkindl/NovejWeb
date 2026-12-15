@@ -5,7 +5,8 @@ import { calculate } from './calc';
 import { ahvIvEo, alv, cantons, healthPremium, withholdingRate, withholdingTax } from '../data/calculator';
 
 type Tariff = { min: number; bands: [number, number][] };
-const files = import.meta.glob('../../public/data/qst/2026/*.json', { eager: true, import: 'default' }) as Record<
+// Všechny roky; bere se ten, pro který platí withholdingTaxMeta.json (přechod na nový rok = jen přegenerovat data).
+const files = import.meta.glob('../../public/data/qst/*/*.json', { eager: true, import: 'default' }) as Record<
   string,
   { tariffs: Record<string, Tariff> }
 >;
@@ -30,7 +31,7 @@ export interface Example {
 }
 
 export function computeExample(canton: string, gross: number, months: number): Example {
-  const entry = Object.entries(files).find(([path]) => path.endsWith(`/${canton.toLowerCase()}.json`));
+  const entry = Object.entries(files).find(([path]) => path.endsWith(`/${withholdingTax.year}/${canton.toLowerCase()}.json`));
   // JU má v ESTV jen tarif s církevní daní (A0Y); ostatní bez ní (A0N).
   const tariffs = entry?.[1].tariffs ?? {};
   const tariff = tariffs.A0N ?? tariffs.A0Y;
@@ -77,7 +78,7 @@ export const MAP_MONTHS = 1;
 export function leftByRegion(gross = MAP_GROSS, months = MAP_MONTHS) {
   const out: Record<string, { left: number; taxPct: number; health: number; churchOnly: boolean }> = {};
   for (const c of cantons) {
-    const entry = Object.entries(files).find(([path]) => path.endsWith(`/${c.code.toLowerCase()}.json`));
+    const entry = Object.entries(files).find(([path]) => path.endsWith(`/${withholdingTax.year}/${c.code.toLowerCase()}.json`));
     const tariffs = entry?.[1].tariffs ?? {};
     // JU má v ESTV jen tarif s církevní daní (A0Y); ostatní bez ní (A0N).
     const tariff = tariffs.A0N ?? tariffs.A0Y;
