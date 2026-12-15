@@ -879,8 +879,9 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
   if (!applyParams(new URLSearchParams(location.search))) {
     update();
-    // Stránka regionu: region je předvybraný, tarif načteme hned (ukázka zůstává, dokud člověk nic nezadá).
-    if (form.dataset.region) loadTariff(form.dataset.region);
+    // Stránka regionu: region je předvybraný a mzda předvyplněná příkladem (4 000 CHF), ať výsledek nezmizí,
+    // když člověk sáhne na náklady. Mzdu si přepíše svou.
+    if (form.dataset.region) applyParams(new URLSearchParams({ region: form.dataset.region, mzda: '4000' }));
   }
 
   // Mapa regionů: vybere region a, pokud ještě není zadaná mzda, doplní příkladovou, ať je hned vidět výsledek.

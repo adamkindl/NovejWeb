@@ -43,7 +43,7 @@ const description = `Z ${chf(GROSS)} hrubého ti v regionu ${page.short} zbyde z
           <div><dt>Zdravotní pojištění</dt><dd class="nb">{chf(ex.healthPerMonth)}</dd></div>
           <div><dt>Pořadí z 26 regionů</dt><dd class="nb">{rank}. místo</dd></div>
         </dl>
-        <p class="r-hint">Zadej do kalkulačky svou mzdu ze smlouvy. Region už je vybraný.</p>
+        <p class="r-hint">V kalkulačce je předvyplněných {chf(GROSS)}. Přepiš je svou mzdou ze smlouvy.</p>
       </div>
       <div class="r-calc">
         <Calculator region={page.code} />
