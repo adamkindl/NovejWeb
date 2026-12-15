@@ -2,7 +2,7 @@
 title: Potřebuješ pracovní povolení?
 description: Kdy jako občan EU nepotřebuješ pracovní povolení, co musí udělat zaměstnavatel a kdy už potřebuješ povolení L.
 order: 3
-verifiedOn: "2026-11-24"
+verifiedOn: "2026-12-15"
 tldr:
   - "Do 3 měsíců v roce povolení nepotřebuješ, zaměstnavatel tě jen nahlásí."
   - "Na déle se do 14 dnů přihlásíš na obci a dostaneš povolení L, nebo B."

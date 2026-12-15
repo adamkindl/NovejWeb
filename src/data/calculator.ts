@@ -137,7 +137,7 @@ export function withholdingRate(tariff: WithholdingTariff, gross: number): numbe
 }
 
 /** Datum, kdy jsme pravidla a prémie zdravotního pojištění ověřili na webu BAG. */
-export const HEALTH_VERIFIED_ON = '2026-11-12';
+export const HEALTH_VERIFIED_ON = '2026-12-15';
 
 export const healthInsurance: ConfigItem = {
   id: 'kvg',

@@ -3,7 +3,7 @@ listed: false
 title: Kolik ti patří za přesčas a dovolenou?
 description: Kolik ti zaměstnavatel musí dát za přesčas a kolik dní dovolené máš ve Švýcarsku ze zákona.
 order: 5
-verifiedOn: "2026-11-24"
+verifiedOn: "2026-12-15"
 sources:
   - label: SECO – přesčasy (Überstunden), čl. 321c OR
     url: https://www.seco.admin.ch/seco/de/home/Arbeit/Personenfreizugigkeit_Arbeitsbeziehungen/Arbeitsrecht/FAQ_zum_privaten_Arbeitsrecht/ueberstunden.html

@@ -25,19 +25,19 @@ const groups: { title: string; rows: Row[] }[] = [
   {
     title: 'Zdravotní pojištění',
     rows: [
-      { what: 'Povinné i při práci do 3 měsíců', value: 'od 1. dne', src: 'Spolkový úřad zdravotnictví (BAG)', url: 'https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz', date: '2026-11-12' },
-      { what: 'Průměrná měsíční cena pro dospělé', value: `${lo}–${hi} CHF`, src: 'BAG, průměrné prémie', url: 'https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich', date: '2026-11-12' },
-      { what: 'Lhůta na uzavření při delším pobytu', value: '3 měsíce', src: 'BAG, časté otázky 2026', url: 'https://www.bag.admin.ch/dam/de/sd-web/bN8mlQd4BiyU/FAQ%20Versicherungspflicht_2026.pdf', date: '2026-11-24' },
+      { what: 'Povinné i při práci do 3 měsíců', value: 'od 1. dne', src: 'Spolkový úřad zdravotnictví (BAG)', url: 'https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz', date: '2026-12-15' },
+      { what: 'Průměrná měsíční cena pro dospělé', value: `${lo}–${hi} CHF`, src: 'BAG, průměrné prémie', url: 'https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich', date: '2026-12-15' },
+      { what: 'Lhůta na uzavření při delším pobytu', value: '3 měsíce', src: 'BAG, časté otázky 2026', url: 'https://www.bag.admin.ch/dam/de/sd-web/bN8mlQd4BiyU/FAQ%20Versicherungspflicht_2026.pdf', date: '2026-12-15' },
     ],
   },
   {
     title: 'Pobyt a práce',
     rows: [
       { what: 'Práce bez povolení, jen s ohlášením', value: `do ${PERMIT_FREE_MONTHS} měsíců`, src: 'Státní sekretariát pro migraci (SEM)', url: 'https://www.sem.admin.ch/de/meldeverfahren', date: '2026-12-15' },
-      { what: 'Registrace na obci', value: 'do 14 dnů', src: 'SEM, časté otázky', url: 'https://www.sem.admin.ch/de/faq-personenfreizuegigkeit', date: '2026-11-24' },
-      { what: 'Povolení L / B', value: 'pod rok / rok+', src: 'SEM', url: 'https://www.sem.admin.ch/de/ausweis-l-eu-efta-kurzaufenthaltsbewilligung', date: '2026-11-24' },
-      { what: 'Příplatek za přesčasy', value: 'aspoň 25 %', src: 'Státní sekretariát pro hospodářství (SECO)', url: 'https://www.seco.admin.ch/seco/de/home/Arbeit/Personenfreizugigkeit_Arbeitsbeziehungen/Arbeitsrecht/FAQ_zum_privaten_Arbeitsrecht/ueberstunden.html', date: '2026-11-24' },
-      { what: 'Dovolená (do 20 let 5 týdnů)', value: '4 týdny', src: 'SECO', url: 'https://www.seco.admin.ch/de/faq-ferien', date: '2026-11-24' },
+      { what: 'Registrace na obci', value: 'do 14 dnů', src: 'SEM, časté otázky', url: 'https://www.sem.admin.ch/de/faq-personenfreizuegigkeit', date: '2026-12-15' },
+      { what: 'Povolení L / B', value: 'pod rok / rok+', src: 'SEM', url: 'https://www.sem.admin.ch/de/ausweis-l-eu-efta-kurzaufenthaltsbewilligung', date: '2026-12-15' },
+      { what: 'Příplatek za přesčasy', value: 'aspoň 25 %', src: 'Státní sekretariát pro hospodářství (SECO)', url: 'https://www.seco.admin.ch/seco/de/home/Arbeit/Personenfreizugigkeit_Arbeitsbeziehungen/Arbeitsrecht/FAQ_zum_privaten_Arbeitsrecht/ueberstunden.html', date: '2026-12-15' },
+      { what: 'Dovolená (do 20 let 5 týdnů)', value: '4 týdny', src: 'SECO', url: 'https://www.seco.admin.ch/de/faq-ferien', date: '2026-12-15' },
     ],
   },
   {
@@ -57,7 +57,7 @@ const groups: { title: string; rows: Row[] }[] = [
     <div class="wrap z">
       <div class="sec-head z-head">
         <h1 class="sr-only">Zdroje</h1>
-        <p class="z-lead">Odkazy na oficiální stránky, ze kterých bereme čísla na webu. Ověřeno v listopadu a prosinci 2026.</p>
+        <p class="z-lead">Odkazy na oficiální stránky, ze kterých bereme čísla na webu. Ověřeno v prosinci 2026.</p>
       </div>
 
       {groups.map((g) => (

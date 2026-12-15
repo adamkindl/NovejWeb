@@ -2,7 +2,7 @@
 title: Co se ti strhne z hrubé mzdy
 description: Sociální pojištění, pojištění v nezaměstnanosti, úraz mimo práci a srážková daň. Které srážky známe přesně a které ještě ověřujeme.
 order: 1
-verifiedOn: "2026-11-24"
+verifiedOn: "2026-12-15"
 tldr:
   - "Vždycky se strhne 5,3 % na sociální pojištění a 1,1 % na nezaměstnanost."
   - "K tomu srážková daň podle regionu a výše mzdy a úraz mimo práci (NBU)."

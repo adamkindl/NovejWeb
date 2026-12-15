@@ -2,7 +2,7 @@
 title: Musíš mít švýcarské zdravotní pojištění?
 description: Kdy je švýcarské zdravotní pojištění povinné, odkdy platí, kolik stojí a co když ho uzavřeš pozdě.
 order: 2
-verifiedOn: "2026-11-24"
+verifiedOn: "2026-12-15"
 tldr:
   - "Ano, i když jedeš jen na pár měsíců, a to od prvního dne práce."
   - "Stojí zhruba 418 až 740 CHF měsíčně podle regionu a na výplatní pásce ho nenajdeš."
