@@ -1,4 +1,4 @@
-// Vygeneruje src/data/switzerlandMap.json: zjednodušené obrysy 26 regionů (bez jezer).
+// Vygeneruje src/data/switzerlandMap.json: zjednodušené obrysy 26 regionů (a větší jezera).
 // Zdroj: balíček swiss-maps (Interactive Things, BSD-3-Clause), data swisstopo. Čísla regionů jsou úřední číslování BFS (1 = ZH … 26 = JU).
 // Použití (mimo projekt, v prázdné složce): npm i swiss-maps@4.7.0 topojson-client topojson-simplify d3-geo
 //   a pak spustit tento skript ze složky, kde jsou nainstalované. Výstup zkopírovat do src/data/.
@@ -28,7 +28,13 @@ for (const f of topo.feature(t, t.objects.cantons).features) {
   const [cx, cy] = path.centroid(f);
   cantons[code] = { d: path(f), cx: +cx.toFixed(1), cy: +cy.toFixed(1), area: Math.round(path.area(f)) };
 }
-const out = { viewBox: `0 0 ${W} ${H}`, width: W, height: H, cantons, source: 'swisstopo přes interactivethings/swiss-maps (BSD-3-Clause), zjednodušeno; bez jezer' };
+// Větší jezera (nad 60 px² plochy v mapě), od největšího. Kreslí se přes regiony barvou pozadí.
+const lakes = topo.feature(t, t.objects.lakes).features
+  .map((f) => ({ d: path(f), area: Math.round(path.area(f)) }))
+  .filter((l) => l.area > 60)
+  .sort((a, b) => b.area - a.area)
+  .map((l) => l.d);
+const out = { lakes, viewBox: `0 0 ${W} ${H}`, width: W, height: H, cantons, source: 'swisstopo přes interactivethings/swiss-maps (BSD-3-Clause), zjednodušeno; jen větší jezera' };
 writeFileSync('map.json', JSON.stringify(out));
 console.log('codes', Object.keys(cantons).length, 'bytes', JSON.stringify(out).length, 'H', H);
 console.log(Object.entries(cantons).map(([k, v]) => `${k}:${v.area}`).join(' '));

@@ -50,6 +50,9 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
           ></path>
         ))}
       </g>
+      <g class="rm-lakes" aria-hidden="true">
+        {mapData.lakes.map((d) => <path d={d}></path>)}
+      </g>
       <path class="rm-hl" id="rm-hl" d=""></path>
       <g class="rm-labels" aria-hidden="true">
         {regions.filter((r) => r.area > 2600).map((r) => (
@@ -131,18 +134,18 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rm-all:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .rm-all-arr { transition: none; } .rm-all:hover .rm-all-arr { transform: none; } }
   .rm-stage { position: relative; }
-  .rm-stage::before { content: ''; position: absolute; inset: 6% 2% 4% 2%; border-radius: 40%; background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); pointer-events: none; }
-  .rm-stage svg { position: relative; }
-  .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 14px 22px rgba(2, 19, 37, .22)); }
+  .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+  /* Jezera barvou pozadí stránky, kliknutí projde na region pod nimi. */
+  .rm-lakes path { fill: var(--bg); pointer-events: none; }
 
   /* Pět stupňů: světlejší = zbyde míň, tmavší = zbyde víc. */
-  .rm-r { stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill .18s ease; }
-  .l0 { fill: #aebfd6; } .l1 { fill: #8aa3c4; } .l2 { fill: #62809f; } .l3 { fill: #3c5878; } .l4 { fill: #17263a; }
+  .rm-r { fill: var(--lf); stroke: #fff; stroke-width: .9; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill .18s ease; }
+  .rm-r.l0 { --lf: #c4d0df; } .rm-r.l1 { --lf: #9aaec6; } .rm-r.l2 { --lf: #6c87a6; } .rm-r.l3 { --lf: #405b7d; } .rm-r.l4 { --lf: #172b45; }
   .rm-r:hover, .rm-r:focus-visible { filter: brightness(.9); }
-  .rm-hl { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
-  .rm-r.sel { stroke: var(--navy); stroke-width: 2; }
+  .rm-hl { fill: none; stroke: var(--navy); stroke-width: 1.8; stroke-linejoin: round; pointer-events: none; }
+  .rm-r.sel { stroke: var(--navy); stroke-width: 1.6; }
 
-  .lab { font-family: var(--font-body); font-size: 14px; font-weight: 800; letter-spacing: .02em; pointer-events: none; }
+  .lab { font-family: var(--font-display); font-size: 12.5px; font-weight: 650; letter-spacing: .06em; pointer-events: none; }
   .lab.l0 { fill: var(--navy); }
   .lab.l1, .lab.l2, .lab.l3, .lab.l4 { fill: #fff; }
 
