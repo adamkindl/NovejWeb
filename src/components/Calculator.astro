@@ -909,7 +909,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     --muted: #3a4a5e;
     --line: #b1c2d7;
     --field-line: #8198b5;
-    --calc-dark: #1c3352;
+    --calc-dark: var(--navy);
+    --calc-panel: #1c3352;
     --calc-soft: #dce5f0;
     --calc-tile-line: #c6d3e3;
     background: var(--calc-dark);
@@ -953,7 +954,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   .result {
     margin-top: .7rem; color: #fff; border-radius: 16px; padding: .8rem .9rem;
-    background: var(--navy);
+    background: var(--calc-panel);
   }
   .result-label { margin: 0 0 .1rem; font-size: .85rem; color: #cfdbe8; font-weight: 600; }
   .result-label[hidden] { display: none; }
@@ -969,8 +970,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .split-bar { display: flex; gap: 2px; height: 6px; transform-origin: left center; animation: split-in .6s cubic-bezier(.2, .7, .2, 1) both; }
   .part { flex: 0 1 0%; min-width: 0; border-radius: 99px; transition: flex-grow .5s cubic-bezier(.2, .7, .2, 1); }
   .part[hidden] { display: none; }
-  .part-ded { background: #8198b5; }
-  .part-cost { background: #c6d3e3; }
+  .part-ded { background: #6f87a8; }
+  .part-cost { background: #b1c2d7; }
   .part-left { background: #ffffff; }
   .split-legend { list-style: none; margin: .45rem 0 0; padding: 0; font-size: .85rem; }
   .split-legend li { display: flex; align-items: center; gap: .5rem; padding: .1rem 0; }
