@@ -59,7 +59,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
     </svg>
 
   </div>
-  <a class="rm-all" href="/region/">Porovnat všechny regiony <span aria-hidden="true">→</span></a>
+  <a class="rm-all" href="/region/"><span>Porovnat všechny regiony</span><span class="rm-all-arr" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </figure>
 
 <script>
@@ -124,8 +124,13 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rm-head { display: flex; flex-direction: column; gap: .05rem; margin-bottom: .4rem; }
   .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
   .rm-sub { font-size: .84rem; color: #263849; }
-  .rm-all { display: inline-flex; gap: .35rem; margin-top: .5rem; font-size: .86rem; font-weight: 700; color: var(--navy); text-decoration: none; }
-  .rm-all:hover { text-decoration: underline; }
+  /* Matné sklo na světlé fotce hor: bílá průsvitná pilulka, šipka v tmavém kolečku. */
+  .rm-all { display: inline-flex; align-items: center; gap: .7rem; margin-top: .7rem; padding: .4rem .4rem .4rem 1.1rem; border-radius: 99px; font-size: .9rem; font-weight: 700; color: var(--navy); text-decoration: none; background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 2px rgba(2, 19, 37, .08), 0 8px 20px -10px rgba(2, 19, 37, .35); transition: background-color .18s ease, box-shadow .18s ease; }
+  .rm-all-arr { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--navy); color: #fff; transition: transform .18s ease; }
+  .rm-all:hover { background: #fff; box-shadow: 0 1px 2px rgba(2, 19, 37, .1), 0 12px 24px -10px rgba(2, 19, 37, .45); }
+  .rm-all:hover .rm-all-arr { transform: translateX(3px); }
+  .rm-all:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .rm-all-arr { transition: none; } .rm-all:hover .rm-all-arr { transform: none; } }
   .rm-stage { position: relative; }
   .rm-stage::before { content: ''; position: absolute; inset: 6% 2% 4% 2%; border-radius: 40%; background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); pointer-events: none; }
   .rm-stage svg { position: relative; }
