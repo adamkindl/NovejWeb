@@ -904,11 +904,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
 <style>
   .calc {
-    /* Plné jemné pozadí (světle modrošedá místo čisté bílé), bez průhlednosti, přechodů a stínů. */
+    /* Mlhavé pozadí: působí průhledně a splývá s fotkou, ale silné rozmazání nenechá hory za kalkulačkou prosvítat. */
     --muted: #36404a;
     --line: #c4ccd4;
-    background: var(--bg);
-    border: 1px solid var(--line);
+    background: rgba(233, 239, 247, .6);
+    -webkit-backdrop-filter: blur(32px);
+    backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, .55);
     border-radius: 22px;
     padding: .9rem;
     max-width: 32rem;
