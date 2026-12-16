@@ -986,8 +986,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     background-repeat: no-repeat; background-position: right .85rem center; background-size: .8rem auto;
   }
   .input input { padding-right: 3.1rem; }
-  input[type='text']:focus-visible, select:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 1px; border-color: var(--navy); }
-  .main input[type='text']:focus-visible, .main select:focus-visible, .rate input:focus-visible { outline-color: #b1c2d7; }
+  /* Pole k vyplnění bez obvodu navíc: aktivní pole pozná člověk podle kurzoru a tmavšího okraje. */
+  input[type='text']:focus-visible, select:focus-visible { outline: none; border-color: var(--navy); }
   .main .wide input { font-size: 1.15rem; font-weight: 700; min-height: 46px; }
   .main .wide input::placeholder { font-size: 1rem; font-weight: 400; color: #6b7682; }
 
@@ -1076,7 +1076,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     background: #fff; border: 1px solid #d3d9df; color: var(--navy); cursor: text;
     transition: background .3s, color .3s, transform .2s;
   }
-  .tile:focus-within { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+  .tile:focus-within { outline: none; border-color: var(--navy); }
   .tile.filled { background: var(--navy); border-color: var(--navy); color: #fff; }
   .tile-label { font-size: .78rem; font-weight: 650; line-height: 1.25; }
   .tile-value { display: flex; align-items: baseline; gap: .3rem; margin-top: auto; padding-top: .35rem; }
@@ -1249,7 +1249,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .rate[hidden] { display: none; }
   .rate-input { position: relative; display: block; }
   .rate-input input { width: 7.5rem; min-height: 38px; padding: .3rem 2.6rem .3rem .65rem; font: inherit; font-size: .95rem; font-weight: 700; color: var(--navy); background: #fff; border: 0; border-radius: 8px; }
-  .rate-input input:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+  .rate-input input:focus-visible { outline: none; }
   .rate-input i { position: absolute; right: .65rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); pointer-events: none; }
   .rate p { flex-basis: 100%; margin: 0; font-size: .8rem; }
   .rate a { color: #fff; }
