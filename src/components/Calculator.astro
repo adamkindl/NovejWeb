@@ -904,13 +904,12 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
 <style>
   .calc {
-    /* Mlhavé pozadí: působí průhledně a splývá s fotkou, ale silné rozmazání nenechá hory za kalkulačkou prosvítat. */
+    /* Plná tmavá jako tlačítko „Získat PDF checklist“ pod kalkulačkou: jedna barva, bez přechodů a okrajů. */
     --muted: #36404a;
     --line: #c4ccd4;
-    background: rgba(233, 239, 247, .35);
-    -webkit-backdrop-filter: blur(32px);
-    backdrop-filter: blur(32px);
-    border: 1px solid transparent;
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid var(--navy);
     border-radius: 22px;
     padding: .9rem;
     max-width: 32rem;
@@ -924,7 +923,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .fields { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .6rem; }
   .field { display: grid; gap: .25rem; align-content: start; min-width: 0; }
   .field.wide { grid-column: 1 / -1; }
-  .field > span:first-child { font-size: .8rem; font-weight: 600; color: var(--navy); }
+  .field > span:first-child { font-size: .8rem; font-weight: 600; color: #fff; }
   .input { position: relative; display: block; }
   .input i {
     position: absolute; right: .8rem; top: 50%; transform: translateY(-50%);
@@ -943,12 +942,13 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
   .input input { padding-right: 3.1rem; }
   input[type='text']:focus-visible, select:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 1px; border-color: var(--navy); }
+  .main input[type='text']:focus-visible, .main select:focus-visible, .rate input:focus-visible { outline-color: #b1c2d7; }
   .main .wide input { font-size: 1.15rem; font-weight: 700; min-height: 46px; }
   .main .wide input::placeholder { font-size: 1rem; font-weight: 400; color: #6b7682; }
 
   .result {
-    margin-top: .7rem; color: #fff; border-radius: 16px; padding: .8rem .9rem;
-    background: var(--navy);
+    margin-top: .7rem; color: #fff; border-radius: 0; padding: .8rem 0 0;
+    background: transparent;
   }
   .result-label { margin: 0 0 .1rem; font-size: .85rem; color: #cfdbe8; font-weight: 600; }
   .result-label[hidden] { display: none; }
@@ -1011,8 +1011,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .rozpis summary::-webkit-details-marker { display: none; }
   .rozpis[open] summary { margin-bottom: .45rem; }
 
-  .more { margin-top: .9rem; border: 1.5px solid var(--line); background: var(--card); border-radius: 18px; padding: 0 1rem; transition: border-color .2s; }
-  .more[open] { padding-bottom: 1rem; border-color: var(--navy); }
+  .more { margin-top: .9rem; border: 1.5px solid var(--card); background: var(--card); border-radius: 18px; padding: 0 1rem; transition: border-color .2s; }
+  .more[open] { padding-bottom: 1rem; }
   .more > summary { cursor: pointer; padding: .85rem 0; min-height: 44px; list-style: none; position: relative; padding-right: 1.6rem; }
   .more > summary::-webkit-details-marker { display: none; }
   .more > summary::after { content: ''; position: absolute; right: .2rem; top: 1.25rem; width: .55rem; height: .55rem; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .25s; }
@@ -1177,17 +1177,18 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     .tile, .tile-value i, .tile small, .seg span, .switch input, .switch input::after, .more, .more > summary::after { transition: none; }
   }
 
-  .region-link { display: inline-flex; gap: .35rem; margin-top: .8rem; font-size: .88rem; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .region-link { display: inline-flex; gap: .35rem; margin-top: .8rem; font-size: .88rem; font-weight: 700; color: #fff; text-decoration: none; }
   .region-link:hover { text-decoration: underline; }
   .region-link[hidden] { display: none; }
-  .notes { margin-top: .8rem; font-size: .84rem; color: var(--muted); }
+  .notes { margin-top: .8rem; font-size: .84rem; color: #c9ced6; }
+  .notes a { color: #fff; }
   .notes summary { cursor: pointer; padding: .4rem 0; list-style: none; font-size: .8rem; line-height: 1.5; }
   .notes summary::-webkit-details-marker { display: none; }
-  .notes summary u { font-weight: 700; color: var(--navy); text-underline-offset: 2px; white-space: nowrap; }
+  .notes summary u { font-weight: 700; color: #fff; text-underline-offset: 2px; white-space: nowrap; }
   .notes ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .45rem; }
   .notes li { padding-left: 1rem; position: relative; line-height: 1.45; }
-  .notes li::before { content: ''; position: absolute; left: 0; top: .6em; width: .35rem; height: .35rem; border-radius: 50%; background: var(--navy-2); }
-  .notes b { color: var(--navy); }
+  .notes li::before { content: ''; position: absolute; left: 0; top: .6em; width: .35rem; height: .35rem; border-radius: 50%; background: #c9ced6; }
+  .notes b { color: #fff; }
   .notes a { margin-left: .25rem; }
 
   .result-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; }
