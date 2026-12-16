@@ -124,8 +124,8 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rm-head { display: flex; flex-direction: column; gap: .05rem; margin-bottom: .4rem; }
   .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
   .rm-sub { font-size: .84rem; color: #263849; }
-  /* Střídmý redakční odkaz: tučný text s tenkou linkou pod ním, šipka se při najetí posune. */
-  .rm-all { display: inline-flex; align-items: baseline; gap: .4rem; margin-top: .8rem; padding-bottom: .2rem; font-size: .92rem; font-weight: 700; color: var(--navy); text-decoration: none; border-bottom: 1.5px solid var(--navy); }
+  /* Střídmý redakční odkaz: tučný text bez podtržení, šipka se při najetí posune. */
+  .rm-all { display: inline-flex; align-items: baseline; gap: .4rem; margin-top: .8rem; font-size: .92rem; font-weight: 700; color: var(--navy); text-decoration: none; }
   .rm-all-arr { transition: transform .18s ease; }
   .rm-all:hover .rm-all-arr { transform: translateX(4px); }
   .rm-all:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
