@@ -87,20 +87,21 @@ const groups: { title: string; rows: Row[] }[] = [
   /* Jen odkazy: tematické skupiny, každý zdroj jako řádek se šipkou. Adresa je schovaná v odkazu. */
   /* Hlavička jako na Častých otázkách: světlý pruh nahoře, pod ním bílý pás s obsahem. */
   .page-panels { padding-top: clamp(1rem, 3cqw, 2rem); }
-  .z-panel { background: var(--bg-alt); }
+  /* Tmavá stránka ve stejném stylu jako tmavé sekce na úvodu (navy pozadí, bílý text). */
+  .z-panel { background: var(--navy); color: #fff; }
   .z-head h1 { font-size: clamp(1.85rem, 4.3cqw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; }
   .z { max-width: 40rem; margin-inline: auto; font-size: .92rem; }
   .z > * { max-width: none; }
-  .z-lead { margin: 0 auto; color: var(--muted); max-width: 46ch; }
-  .z h2 { margin: 1.6rem 0 .45rem; font-family: var(--font-body); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .z-links { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .z-links li + li { border-top: 1px solid var(--line); }
+  .z-lead { margin: 0 auto; color: #c3cfdc; max-width: 46ch; }
+  .z h2 { margin: 1.6rem 0 .45rem; font-family: var(--font-body); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9fb6d1; }
+  .z-links { list-style: none; margin: 0; padding: 0; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; overflow: hidden; }
+  .z-links li + li { border-top: 1px solid rgba(255, 255, 255, .12); }
   .z-links a {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: .75rem 1rem; color: var(--text); text-decoration: none; transition: background .15s;
+    padding: .75rem 1rem; color: #fff; text-decoration: none; transition: background .15s;
   }
-  .z-links a:hover { background: var(--bg); color: var(--navy); }
+  .z-links a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
   .z-links a:focus-visible { outline-offset: -3px; }
-  .z-foot { margin: 1.6rem 0 0; font-size: .78rem; color: var(--muted); }
-  .z-foot a { color: var(--muted); }
+  .z-foot { margin: 1.6rem 0 0; font-size: .78rem; color: #c3cfdc; }
+  .z-foot a { color: #c3cfdc; }
 </style>
