@@ -1,6 +1,6 @@
 ---
 // Přehled kantonů: kolik zbyde ze stejné mzdy v každém z 26 kantonů, s odkazy na stránky kantonů.
-// Kantony jsou rozdělené do tří skupin podle toho, kolik zbyde, aby to nebyl dlouhý seznam pod sebou.
+// Tmavá stránka. Kantony jsou ve třech sloupcích podle toho, kolik zbyde, aby to nebyl dlouhý seznam pod sebou.
 import Base from '../../layouts/Base.astro';
 import { cantonPages } from '../../data/cantonPages';
 import { leftByRegion } from '../../lib/examples';
@@ -9,78 +9,91 @@ import { VALID_FOR_YEAR } from '../../data/calculator';
 const GROSS = 4000;
 const all = leftByRegion(GROSS, 1);
 const ranked = cantonPages.map((c) => ({ ...c, ...all[c.code] })).sort((a, b) => b.left - a.left);
-const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
+const best = ranked[0];
+const worst = ranked[ranked.length - 1];
+const num = (n: number) => Math.round(n).toLocaleString('cs-CZ');
+const chf = (n: number) => `${num(n)} CHF`;
 const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} %`;
-const spread = ranked[0].left - ranked[ranked.length - 1].left;
 
 const groups = [
-  { title: `Zbyde přes ${chf(3000)}`, items: ranked.filter((c) => c.left >= 3000) },
-  { title: `Zbyde ${chf(2900).replace(' CHF', '')} až ${chf(3000)}`, items: ranked.filter((c) => c.left >= 2900 && c.left < 3000) },
-  { title: `Zbyde méně než ${chf(2900)}`, items: ranked.filter((c) => c.left < 2900) },
+  { label: 'Zbyde nejvíc', range: `přes ${chf(3000)}`, items: ranked.filter((c) => c.left >= 3000) },
+  { label: 'Uprostřed', range: `${num(2900)} až ${chf(3000)}`, items: ranked.filter((c) => c.left >= 2900 && c.left < 3000) },
+  { label: 'Zbyde nejmíň', range: `pod ${chf(2900)}`, items: ranked.filter((c) => c.left < 2900) },
 ].filter((g) => g.items.length);
 ---
 
 <Base title={`Kolik ti zbyde v jednotlivých kantonech Švýcarska (${VALID_FOR_YEAR}) – Wayvya`} description={`Porovnání všech 26 kantonů Švýcarska: kolik ti zbyde z ${chf(GROSS)} hrubého po odvodech, srážkové dani a zdravotním pojištění.`}>
-  <section class="panel rl">
+  <section class="panel kl">
     <div class="wrap">
-      <header class="rl-intro">
+      <header class="kl-head">
         <h1>Kolik ti zbyde v jednotlivých kantonech</h1>
-        <p class="lead">Ze stejné mzdy zbyde v každém kantonu jiná částka, rozdíl je až <span class="nb">{chf(spread)}</span> za měsíc. Liší se srážková daň i cena zdravotního pojištění. Příklad pro {chf(GROSS)} hrubého za měsíc.</p>
+        <p class="kl-lead">Ze stejné mzdy zbyde v každém kantonu jiná částka. Liší se srážková daň i cena zdravotního pojištění. Příklad pro {chf(GROSS)} hrubého za měsíc.</p>
       </header>
 
-      {groups.map((g) => (
-        <div class="rl-group">
-          <h2>{g.title} <span class="rl-count">{g.items.length}</span></h2>
-          <ul class="rl-grid">
-            {g.items.map((c) => (
-              <li>
-                <a href={`/kanton/${c.slug}/`}>
-                  <span class="rl-name">{c.short}</span>
-                  <span class="rl-left nb">{chf(c.left)}</span>
-                  <span class="rl-meta"><span class="nb">daň {pct(c.taxPct)}</span><span class="rl-dot" aria-hidden="true"> · </span><span class="nb">pojištění {chf(c.health)}</span></span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <dl class="kl-stats">
+        <div><dt>Nejvíc zbyde: {best.short}</dt><dd class="nb">{chf(best.left)}</dd></div>
+        <div><dt>Nejmíň zbyde: {worst.short}</dt><dd class="nb">{chf(worst.left)}</dd></div>
+        <div><dt>Rozdíl za měsíc</dt><dd class="nb">{chf(best.left - worst.left)}</dd></div>
+      </dl>
 
-      <p class="rl-foot">Počítáme odvody, srážkovou daň (tarif A0, svobodný bez dětí) a průměrnou cenu zdravotního pojištění pro dospělého. Bez ubytování, jídla a cesty. Svou mzdu si spočítáš v <a href="/#kalkulacka">kalkulačce</a>, zdroje najdeš na stránce <a href="/zdroje">Zdroje</a>.</p>
+      <div class="kl-cols">
+        {groups.map((g) => (
+          <div class="kl-col">
+            <h2><span>{g.label}</span><small class="nb">{g.range}</small></h2>
+            <ul>
+              {g.items.map((c) => (
+                <li>
+                  <a href={`/kanton/${c.slug}/`} title={`Daň ${pct(c.taxPct)}, pojištění ${chf(c.health)}`}>
+                    <span class="kl-name">{c.short}</span>
+                    <span class="kl-left nb">{chf(c.left)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <p class="kl-foot">Klikni na kanton a uvidíš daň, pojištění a kolik zbyde při jiné mzdě. Počítáme odvody, srážkovou daň (tarif A0, svobodný bez dětí) a průměrnou cenu zdravotního pojištění pro dospělého. Bez ubytování, jídla a cesty. Svou mzdu si spočítáš v <a href="/#kalkulacka">kalkulačce</a>, zdroje najdeš na stránce <a href="/zdroje">Zdroje</a>.</p>
     </div>
   </section>
 </Base>
 
 <style>
+  /* Tmavá stránka ve stejném stylu jako Zdroje (navy pozadí, bílý text). */
   .nb { white-space: nowrap; }
-  .rl { background: var(--bg); }
-  .rl-intro { max-width: 46rem; margin-bottom: 2.6rem; }
-  .rl-intro h1 { margin: 0 0 .8rem; font-size: clamp(2rem, 4.6cqw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
-  .rl-intro .lead { margin: 0; text-wrap: pretty; }
+  .kl { background: var(--navy); color: #fff; }
+  .kl-head { max-width: 46rem; }
+  .kl h1 { margin: 0 0 .9rem; color: #fff; font-size: clamp(2rem, 4.6cqw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+  .kl-lead { margin: 0; color: #c3cfdc; font-size: 1.1rem; max-width: 52ch; text-wrap: pretty; }
 
-  .rl-group + .rl-group { margin-top: 2.4rem; }
-  .rl-group h2 { display: flex; align-items: baseline; gap: .5rem; margin: 0 0 .9rem; font-size: clamp(1.15rem, 2cqw, 1.35rem); letter-spacing: -.01em; }
-  .rl-count { font-family: var(--font-body); font-size: .85rem; font-weight: 500; color: var(--muted); }
+  .kl-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 2.6rem 0 0; border-top: 1px solid rgba(255, 255, 255, .16); border-bottom: 1px solid rgba(255, 255, 255, .16); }
+  .kl-stats div { padding: 1.3rem 1.5rem 1.4rem 0; }
+  .kl-stats div + div { padding-left: 1.5rem; border-left: 1px solid rgba(255, 255, 255, .16); }
+  .kl-stats dt { font-size: .85rem; color: #9fb6d1; }
+  .kl-stats dd { margin: .35rem 0 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 3cqw, 2.2rem); letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
-  .rl-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 700px) { .rl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1000px) { .rl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; } }
-  .rl-grid a {
-    display: flex; flex-direction: column; height: 100%;
-    padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
-    color: var(--text); text-decoration: none; transition: border-color .15s;
+  .kl-cols { display: grid; gap: 1rem; margin-top: 2.6rem; }
+  @media (min-width: 860px) { .kl-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+  .kl-col { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; padding: 1.1rem 1.1rem .6rem; }
+  .kl-col h2 { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; margin: 0 0 .5rem; padding-bottom: .8rem; border-bottom: 1px solid rgba(255, 255, 255, .16); color: #fff; font-size: 1.15rem; letter-spacing: -.01em; }
+  .kl-col h2 small { font-family: var(--font-body); font-size: .82rem; font-weight: 500; color: #9fb6d1; letter-spacing: 0; }
+  .kl-col ul { list-style: none; margin: 0; padding: 0; }
+  .kl-col li + li { border-top: 1px solid rgba(255, 255, 255, .08); }
+  .kl-col a { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; margin: 0 -.5rem; padding: .55rem .5rem; border-radius: 8px; color: #fff; text-decoration: none; transition: background .15s; }
+  .kl-col a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .kl-col a { transition: none; } }
+  .kl-name { font-weight: 500; min-width: 0; }
+  .kl-left { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .kl-foot { margin: 2rem 0 0; font-size: .85rem; color: #c3cfdc; line-height: 1.6; max-width: 46rem; }
+  .kl-foot a { color: #fff; }
+
+  @media (max-width: 640px) {
+    .kl-stats { grid-template-columns: 1fr 1fr; }
+    .kl-stats div { padding: 1rem 1rem 1.1rem 0; }
+    .kl-stats div + div { padding-left: 1rem; }
+    .kl-stats div + div:last-child { grid-column: span 2; padding-left: 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+    .kl-stats dd { font-size: 1.5rem; }
   }
-  .rl-grid a:hover { border-color: var(--navy); color: var(--text); }
-  @media (prefers-reduced-motion: reduce) { .rl-grid a { transition: none; } }
-  .rl-name { font-weight: 600; color: var(--navy); line-height: 1.3; }
-  .rl-left { margin-top: .35rem; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--navy); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-  .rl-meta { margin-top: auto; padding-top: .35rem; font-size: .8rem; color: var(--muted); line-height: 1.45; }
-  @media (max-width: 520px) {
-    .rl-grid a { padding: .8rem .85rem; }
-    .rl-left { font-size: 1.1rem; }
-    .rl-meta { font-size: .76rem; }
-    .rl-meta > span { display: block; }
-    .rl-meta .rl-dot { display: none; }
-  }
-
-  .rl-foot { margin: 2.4rem 0 0; font-size: .85rem; color: var(--muted); line-height: 1.6; max-width: 44rem; }
 </style>
