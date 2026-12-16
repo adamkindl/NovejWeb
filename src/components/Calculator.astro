@@ -49,11 +49,24 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       </select>
     </label>
     <label class="field">
-      <span>Počet měsíců</span>
+      <span>Jak dlouho tam budeš</span>
       <select id="c-months">
-        {months.map((m) => <option value={m} selected={m === 1}>{m}</option>)}
+        {months.map((m) => <option value={m} selected={m === 1}>{m} {m === 1 ? 'měsíc' : m < 5 ? 'měsíce' : 'měsíců'}</option>)}
+        <option value="custom">Vlastní</option>
       </select>
     </label>
+    <!-- Vlastní délka pobytu: dny, týdny nebo měsíce. Přepočítává se poměrně, měsíc = 30 dní. -->
+    <div class="field wide" id="dur-wrap" hidden>
+      <span id="dur-label">Vlastní délka</span>
+      <div class="dur" role="group" aria-labelledby="dur-label">
+        <input id="c-dur" type="text" inputmode="decimal" autocomplete="off" value="2" aria-label="Počet" />
+        <select id="c-dur-unit" aria-label="Jednotka">
+          <option value="day">dny</option>
+          <option value="week" selected>týdny</option>
+          <option value="month">měsíce</option>
+        </select>
+      </div>
+    </div>
   </div>
 
   <div class="result">
@@ -260,7 +273,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <li id="h-nbu"><b>NBU</b> je povinné od 8 hodin týdně. Sazbu najdeš ve smlouvě nebo na výplatní pásce.</li>
       <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého kantonu. V upřesnění můžeš zadat vlastní částku, nebo ho nepočítat, když máš rovnocenné soukromé pojištění. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
       <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
-      <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
+      <li>Kratší pobyt přepočítáváme poměrně, měsíc = 30 dní. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
       <li>Sazby jsou ověřené k {fmtDate(VERIFIED_ON)}. <a href="/zdroje">Odkud čísla bereme</a></li>
     </ul>
   </details>
@@ -291,6 +304,32 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   /** Prázdné pole = null (nezadáno), jinak nezáporné číslo. Bere čárku i tečku a švýcarský zápis
    *  ze smlouvy: „4'300“, „CHF 4300.–“, „Fr. 4300“. U mzdy bere i tisíce s tečkou či čárkou („4.300“). */
+  // Délka pobytu: 1–12 měsíců z nabídky, nebo vlastní počet dní, týdnů či měsíců.
+  // Vše se přepočítá na měsíce poměrně (měsíc = 30 dní, týden = 7 dní), výpočet pak jen násobí měsíční částky.
+  const DAYS_PER_MONTH = 30;
+  const plural = (n: number, one: string, few: string, many: string) => {
+    if (!Number.isInteger(n)) return few === 'měsíce' ? 'měsíce' : few === 'týdny' ? 'týdne' : 'dne';
+    return n === 1 ? one : n >= 2 && n <= 4 ? few : many;
+  };
+  function readDuration(): { months: number; text: string } | null {
+    const pick = $<HTMLSelectElement>('c-months').value;
+    $('dur-wrap').hidden = pick !== 'custom';
+    if (pick !== 'custom') {
+      const m = Number(pick);
+      return { months: m, text: `${m} ${plural(m, 'měsíc', 'měsíce', 'měsíců')}` };
+    }
+    const n = read('c-dur');
+    const unit = $<HTMLSelectElement>('c-dur-unit').value as 'day' | 'week' | 'month';
+    if (n === null || !Number.isFinite(n) || n <= 0) return null;
+    const days = unit === 'day' ? n : unit === 'week' ? n * 7 : n * DAYS_PER_MONTH;
+    if (days > 12 * DAYS_PER_MONTH) return null;
+    const num = n.toLocaleString('cs-CZ');
+    const text = unit === 'day' ? `${num} ${plural(n, 'den', 'dny', 'dní')}`
+      : unit === 'week' ? `${num} ${plural(n, 'týden', 'týdny', 'týdnů')}`
+      : `${num} ${plural(n, 'měsíc', 'měsíce', 'měsíců')}`;
+    return { months: days / DAYS_PER_MONTH, text };
+  }
+
   const read = (id: string): number | null => {
     let raw = $<HTMLInputElement>(id).value
       .replace(/[\s'’‘ʼ`]/g, '')
@@ -467,9 +506,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const has13 = $<HTMLInputElement>('c-13').checked;
     $('h-13').hidden = !has13;
     const gross = baseGross !== null && has13 ? (baseGross * 13) / 12 : baseGross;
-    const months = Number($<HTMLSelectElement>('c-months').value);
-    $('r-label').textContent = `Zbyde ti za ${months} ${months < 5 ? 'měsíce' : 'měsíců'}`;
-    $('r-label').hidden = months === 1;
+    const duration = readDuration();
+    const months = duration?.months ?? 1;
+    $('r-label').textContent = duration ? `Zbyde ti za ${duration.text}` : '';
+    $('r-label').hidden = !duration || duration.text === '1 měsíc';
     const manualTax = read('c-tax');
     const nbu = read('c-nbu');
     const health = read('c-health');
@@ -583,12 +623,14 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     );
 
     const breakdown = $('r-breakdown');
-    if (gross === null || gross === 0) {
+    if (gross === null || gross === 0 || duration === null) {
       cancelAnimationFrame(frame);
       shown = 0;
       big.textContent = '— CHF';
       $('r-sr').textContent = '';
-      $('r-state').textContent = 'Zadej hrubou mzdu a uvidíš výsledek.';
+      $('r-state').textContent = duration === null
+        ? 'Zadej, jak dlouho tam budeš (nejvýš 12 měsíců).'
+        : 'Zadej hrubou mzdu a uvidíš výsledek.';
       $('r-state').hidden = false;
       $('r-split').hidden = true;
       $('r-missing').hidden = true;
@@ -625,7 +667,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('r-state').textContent = stateText;
     $('r-state').hidden = stateText === '';
 
-    const grossLabel = months === 1 ? 'Hrubá mzda' : `Hrubá mzda za ${months} ${months < 5 ? 'měsíce' : 'měsíců'}`;
+    const grossLabel = duration.text === '1 měsíc' ? 'Hrubá mzda' : `Hrubá mzda za ${duration.text}`;
     $('r-gross-label').textContent = has13 ? `${grossLabel} (vč. 13. platu)` : grossLabel;
     $('r-gross').textContent = money(r.grossTotal);
     $('r-ahv').textContent = minus(r.ahvIvEo);
@@ -858,6 +900,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   form.addEventListener('change', (e) => {
     const t = e.target as HTMLInputElement;
     if (t.name === 'hmode' && t.value === 'own') $<HTMLInputElement>('c-health').focus();
+    if (t.id === 'c-months' && (t as unknown as HTMLSelectElement).value === 'custom') $<HTMLInputElement>('c-dur').select();
   });
   // Předvyplnění z odkazu: ?mzda=4000&kanton=VS&mesicu=1 (staré ?region= taky funguje)
   const validRegions = new Set(cantons.map((c) => c.code));
@@ -925,6 +968,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .field.wide { grid-column: 1 / -1; }
   .field > span:first-child { font-size: .8rem; font-weight: 600; color: #fff; }
   .input { position: relative; display: block; }
+  .field[hidden] { display: none; }
+  .dur { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
   .input i {
     position: absolute; right: .8rem; top: 50%; transform: translateY(-50%);
     font-style: normal; font-size: .85rem; font-weight: 700; color: var(--muted); pointer-events: none;
