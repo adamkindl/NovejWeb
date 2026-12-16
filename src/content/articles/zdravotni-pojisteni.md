@@ -5,7 +5,7 @@ order: 2
 verifiedOn: "2026-12-15"
 tldr:
   - "Ano, i když jedeš jen na pár měsíců, a to od prvního dne práce."
-  - "Stojí zhruba 418 až 740 CHF měsíčně podle regionu a na výplatní pásce ho nenajdeš."
+  - "Stojí zhruba 418 až 740 CHF měsíčně podle kantonu a na výplatní pásce ho nenajdeš."
   - "Při delším pobytu ho uzavři do 3 měsíců, jinak platí až od uzavření a s přirážkou."
 sources:
   - label: BAG – zdravotní pojištění při krátké práci ve Švýcarsku
@@ -14,7 +14,7 @@ sources:
     url: https://www.bag.admin.ch/de/krankenversicherung-versicherungspflicht-fuer-in-der-schweiz-wohnhafte-versicherte
   - label: BAG – časté otázky k povinnosti pojištění 2026
     url: https://www.bag.admin.ch/dam/de/sd-web/bN8mlQd4BiyU/FAQ%20Versicherungspflicht_2026.pdf
-  - label: BAG – průměrné prémie podle regionů 2026
+  - label: BAG – průměrné prémie podle kantonů 2026
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
 ---
 
@@ -24,7 +24,7 @@ Ano, musíš. Na výplatní pásce ho ale neuvidíš, tak s ním počítej před
 
 Pojištění musíš mít **od prvního dne práce**.
 
-Výjimka je jen tehdy, když máš soukromé pojištění, které ve Švýcarsku platí stejně. O výjimce rozhoduje region. Jestli stačí české pojištění, se zeptej přímo tam.
+Výjimka je jen tehdy, když máš soukromé pojištění, které ve Švýcarsku platí stejně. O výjimce rozhoduje kanton. Jestli stačí české pojištění, se zeptej přímo tam.
 
 ## Práce delší než 3 měsíce
 
@@ -44,13 +44,13 @@ Nejjednodušší je vyřídit ho hned v prvních týdnech.
 | 26 a víc | 418 až 740 CHF |
 | 19 až 25 | 302 až 544 CHF |
 
-Cena záleží na regionu. Nejlevnější je Zug, nejdražší Ticino a Ženeva. Platíš ho **sám**, ze mzdy se nestrhává.
+Cena záleží na kantonu. Nejlevnější je Zug, nejdražší Ticino a Ženeva. Platíš ho **sám**, ze mzdy se nestrhává.
 
 <a class="a-try" href="/">Spočítej si, kolik ti po pojištění zbyde <span aria-hidden="true">→</span></a>
 
 ## Než odjedeš
 
 - Počítáš s pojištěním od prvního dne práce.
-- Víš, kolik stojí v tvém regionu.
-- Máš soukromé pojištění? Zeptal ses regionu, jestli platí.
+- Víš, kolik stojí v tvém kantonu.
+- Máš soukromé pojištění? Zeptal ses kantonu, jestli platí.
 - [Spočítal sis](/), kolik ti zbyde.

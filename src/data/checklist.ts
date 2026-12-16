@@ -95,8 +95,8 @@ export const checklist: ChecklistSection[] = [
       { text: 'NBU odpovídá sazbě ze smlouvy.' },
       { text: 'Za úraz v práci (BU) se mi nic nestrhává.', note: 'To platí zaměstnavatel.' },
       {
-        text: 'Srážková daň odpovídá tarifu mého regionu.',
-        note: 'Sazbu pro svobodného bez dětí ti po výběru regionu ukáže kalkulačka.',
+        text: 'Srážková daň odpovídá tarifu mého kantonu.',
+        note: 'Sazbu pro svobodného bez dětí ti po výběru kantonu ukáže kalkulačka.',
       },
       { text: 'Srážky za ubytování a stravu sedí se smlouvou.' },
       { text: 'Schovávám si smlouvu a všechny výplatní pásky.' },
@@ -113,7 +113,7 @@ export const checklist: ChecklistSection[] = [
     items: [
       {
         text: 'Zdravotní pojištění: jak ho budeš mít.',
-        note: 'Podle BAG je švýcarské pojištění povinné od začátku práce, i do 3 měsíců. Výjimka je jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku. Zeptej se zaměstnavatele, kdo ho zařídí, a svého regionu, jak se žádá o osvobození.',
+        note: 'Podle BAG je švýcarské pojištění povinné od začátku práce, i do 3 měsíců. Výjimka je jen při rovnocenném soukromém pojištění pro léčbu ve Švýcarsku. Zeptej se zaměstnavatele, kdo ho zařídí, a svého kantonu, jak se žádá o osvobození.',
       },
       {
         text: 'Daně a sociální pojištění v Česku.',

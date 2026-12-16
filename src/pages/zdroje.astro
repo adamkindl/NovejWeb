@@ -19,7 +19,7 @@ const groups: { title: string; rows: Row[] }[] = [
       { what: 'Sociální pojištění (AHV/IV/EO)', value: pct(ahvIvEo.value!), src: 'Informační centrum AHV/IV', url: ahvIvEo.sources[0].url, date: '2026-12-15' },
       { what: 'Nezaměstnanost (ALV)', value: pct(alv.value!), src: 'Informační centrum AHV/IV', url: alv.sources[0].url, date: '2026-12-15' },
       { what: 'Strop mzdy pro ALV', value: `${alvCeiling.value!.toLocaleString('cs-CZ')} CHF/rok`, src: 'Informační centrum AHV/IV', url: alvCeiling.sources[0].url, date: '2026-12-15' },
-      { what: `Srážková daň ${withholdingTax.year}, všech 26 regionů`, value: 'tarif A0', src: 'Federální daňová správa (ESTV)', url: withholdingTax.sources[0].url, date: withholdingTax.downloadedOn },
+      { what: `Srážková daň ${withholdingTax.year}, všech 26 kantonů`, value: 'tarif A0', src: 'Federální daňová správa (ESTV)', url: withholdingTax.sources[0].url, date: withholdingTax.downloadedOn },
     ],
   },
   {
@@ -76,7 +76,7 @@ const groups: { title: string; rows: Row[] }[] = [
       ))}
 
       <p class="z-foot">
-        Mapa regionů: <a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">swiss-maps</a> (swisstopo, Interactive Things, BSD-3-Clause).
+        Mapa kantonů: <a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">swiss-maps</a> (swisstopo, Interactive Things, BSD-3-Clause).
       </p>
     </div>
   </section>

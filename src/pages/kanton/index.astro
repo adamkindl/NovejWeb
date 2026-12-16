@@ -1,6 +1,6 @@
 ---
-// Přehled regionů: kolik zbyde ze stejné mzdy v každém z 26 kantonů, s odkazy na stránky regionů.
-// Regiony jsou rozdělené do tří skupin podle toho, kolik zbyde, aby to nebyl dlouhý seznam pod sebou.
+// Přehled kantonů: kolik zbyde ze stejné mzdy v každém z 26 kantonů, s odkazy na stránky kantonů.
+// Kantony jsou rozdělené do tří skupin podle toho, kolik zbyde, aby to nebyl dlouhý seznam pod sebou.
 import Base from '../../layouts/Base.astro';
 import { cantonPages } from '../../data/cantonPages';
 import { leftByRegion } from '../../lib/examples';
@@ -20,12 +20,12 @@ const groups = [
 ].filter((g) => g.items.length);
 ---
 
-<Base title={`Kolik ti zbyde v jednotlivých regionech Švýcarska (${VALID_FOR_YEAR}) – Wayvya`} description={`Porovnání všech 26 regionů Švýcarska: kolik ti zbyde z ${chf(GROSS)} hrubého po odvodech, srážkové dani a zdravotním pojištění.`}>
+<Base title={`Kolik ti zbyde v jednotlivých kantonech Švýcarska (${VALID_FOR_YEAR}) – Wayvya`} description={`Porovnání všech 26 kantonů Švýcarska: kolik ti zbyde z ${chf(GROSS)} hrubého po odvodech, srážkové dani a zdravotním pojištění.`}>
   <section class="panel rl">
     <div class="wrap">
       <header class="rl-intro">
-        <h1>Kolik ti zbyde v jednotlivých regionech</h1>
-        <p class="lead">Ze stejné mzdy zbyde v každém regionu jiná částka, rozdíl je až <span class="nb">{chf(spread)}</span> za měsíc. Liší se srážková daň i cena zdravotního pojištění. Příklad pro {chf(GROSS)} hrubého za měsíc.</p>
+        <h1>Kolik ti zbyde v jednotlivých kantonech</h1>
+        <p class="lead">Ze stejné mzdy zbyde v každém kantonu jiná částka, rozdíl je až <span class="nb">{chf(spread)}</span> za měsíc. Liší se srážková daň i cena zdravotního pojištění. Příklad pro {chf(GROSS)} hrubého za měsíc.</p>
       </header>
 
       {groups.map((g) => (
@@ -34,7 +34,7 @@ const groups = [
           <ul class="rl-grid">
             {g.items.map((c) => (
               <li>
-                <a href={`/region/${c.slug}/`}>
+                <a href={`/kanton/${c.slug}/`}>
                   <span class="rl-name">{c.short}</span>
                   <span class="rl-left nb">{chf(c.left)}</span>
                   <span class="rl-meta"><span class="nb">daň {pct(c.taxPct)}</span><span class="rl-dot" aria-hidden="true"> · </span><span class="nb">pojištění {chf(c.health)}</span></span>

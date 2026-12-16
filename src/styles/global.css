@@ -117,7 +117,7 @@ p { margin: 0 0 1rem; }
 /* Zvýraznění slova „opravdu“: podtržení fixou ve světle modré. */
 .hero h1 .hl { background: linear-gradient(transparent 64%, rgba(104, 150, 204, .42) 64%, rgba(104, 150, 204, .42) 92%, transparent 92%); padding: 0 .06em; margin: 0 -.06em; border-radius: 2px; }
 @media (max-width: 899px) {
-  /* Mapa regionů jde na užší obrazovce až pod kalkulačku, ať je kalkulačka pořád první. */
+  /* Mapa kantonů jde na užší obrazovce až pod kalkulačku, ať je kalkulačka pořád první. */
   .hero-copy { display: contents; }
   .hero-copy .rmap { order: 1; }
   .hero h1 { font-size: min(4.2rem, calc((100cqw - 40px) / 7.5)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }

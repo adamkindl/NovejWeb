@@ -1,5 +1,5 @@
-// Vygeneruje src/data/switzerlandMap.json: zjednodušené obrysy 26 regionů (bez jezer).
-// Zdroj: balíček swiss-maps (Interactive Things, BSD-3-Clause), data swisstopo. Čísla regionů jsou úřední číslování BFS (1 = ZH … 26 = JU).
+// Vygeneruje src/data/switzerlandMap.json: zjednodušené obrysy 26 kantonů (bez jezer).
+// Zdroj: balíček swiss-maps (Interactive Things, BSD-3-Clause), data swisstopo. Čísla kantonů jsou úřední číslování BFS (1 = ZH … 26 = JU).
 // Použití (mimo projekt, v prázdné složce): npm i swiss-maps@4.7.0 topojson-client topojson-simplify d3-geo
 //   a pak spustit tento skript ze složky, kde jsou nainstalované. Výstup zkopírovat do src/data/.
 import { createRequire } from 'node:module';

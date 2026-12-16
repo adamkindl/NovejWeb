@@ -16,7 +16,7 @@ import {
 import { computeExample } from '../lib/examples';
 import { cantonPage } from '../data/cantonPages';
 
-/** Předvybraný region (stránky regionů). Bez něj je ukázka pro Valais a region se vybírá. */
+/** Předvybraný kanton (stránky kantonů). Bez něj je ukázka pro Valais a kanton se vybírá. */
 const { region } = Astro.props as { region?: string };
 
 // Ukázkový výsledek v prázdné kalkulačce, ať je hned vidět, co počítá: 4 000 CHF hrubého, Valais, 1 měsíc.
@@ -42,7 +42,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" /><i>CHF</i></span>
     </label>
     <label class="field">
-      <span>Region</span>
+      <span>Kanton</span>
       <select id="c-canton">
         <option value="">Vyber</option>
         {cantons.map((c) => <option value={c.code} selected={c.code === region}>{c.name}</option>)}
@@ -187,7 +187,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
     <div class="tab-panel" id="tp-ins" role="tabpanel" aria-labelledby="tab-ins" hidden>
 
-      <!-- Zdravotní pojištění: jedna karta, tři způsoby výpočtu. Výchozí je průměr regionu, protože je povinné i do 3 měsíců. -->
+      <!-- Zdravotní pojištění: jedna karta, tři způsoby výpočtu. Výchozí je průměr kantonu, protože je povinné i do 3 měsíců. -->
       <div class="ins">
         <div class="ins-head">
           <span class="ins-title">Zdravotní pojištění</span>
@@ -195,7 +195,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
         </div>
         <fieldset class="modes">
           <legend class="sr-only">Jak počítat zdravotní pojištění</legend>
-          <label><input type="radio" name="hmode" value="avg" checked /><span>Průměr regionu</span></label>
+          <label><input type="radio" name="hmode" value="avg" checked /><span>Průměr kantonu</span></label>
           <label><input type="radio" name="hmode" value="own" /><span>Vlastní částka</span></label>
           <label><input type="radio" name="hmode" value="none" /><span>Nepočítat</span></label>
         </fieldset>
@@ -205,7 +205,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
             <label><input type="radio" name="age" value="young" /><span>19–25</span></label>
             <label><input type="radio" name="age" value="adult" checked /><span>26+</span></label>
           </fieldset>
-          <p class="hint" id="hauto-info">Vyber nahoře region a částku doplníme.</p>
+          <p class="hint" id="hauto-info">Vyber nahoře kanton a částku doplníme.</p>
         </div>
         <label class="ins-row" id="hm-own" hidden>
           <span class="ins-text">Za měsíc platím</span>
@@ -232,7 +232,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       <p class="hint" id="h-13" hidden>Počítáme 1/12 mzdy navíc za každý měsíc. Jak se vyplácí, najdeš ve smlouvě.</p>
       <div class="adv">
         <p class="adv-title">Srážková daň</p>
-        <p class="hint" id="h-tax"><span id="tax-info">Srážkovou daň spočítáme podle regionu.</span></p>
+        <p class="hint" id="h-tax"><span id="tax-info">Srážkovou daň spočítáme podle kantonu.</span></p>
         <label class="switch" id="church-wrap" hidden>
           <input type="checkbox" id="c-church" />
           <span>Počítat tarif s církevní daní</span>
@@ -251,14 +251,14 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     </div>
   </details>
 
-  <a class="region-link" id="r-region-link" href="/region/" hidden>Víc o regionu <span id="r-region-name"></span> <span aria-hidden="true">→</span></a>
+  <a class="region-link" id="r-region-link" href="/kanton/" hidden>Víc o kantonu <span id="r-region-name"></span> <span aria-hidden="true">→</span></a>
 
   <details class="notes">
     <summary>Orientační odhad pro rok {VALID_FOR_YEAR}, ne poradenství. <u>Co počítáme a co ne</u></summary>
     <ul>
-      <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj region a mzdu. Jiná situace: zadej vlastní sazbu. {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">ESTV</a>)}</li>
+      <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj kanton a mzdu. Jiná situace: zadej vlastní sazbu. {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">ESTV</a>)}</li>
       <li id="h-nbu"><b>NBU</b> je povinné od 8 hodin týdně. Sazbu najdeš ve smlouvě nebo na výplatní pásce.</li>
-      <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého regionu. V upřesnění můžeš zadat vlastní částku, nebo ho nepočítat, když máš rovnocenné soukromé pojištění. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
+      <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého kantonu. V upřesnění můžeš zadat vlastní částku, nebo ho nepočítat, když máš rovnocenné soukromé pojištění. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
       <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
       <li>Počítáme s celými měsíci. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
       <li>Sazby jsou ověřené k {fmtDate(VERIFIED_ON)}. <a href="/zdroje">Odkud čísla bereme</a></li>
@@ -281,7 +281,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   /** Potvrzené vlastní náklady (částky v CHF). */
   const extras: Extra[] = [];
   const tariffCache = new Map<string, CantonTariffs | null>();
-  /** Regiony, jejichž tarif se právě stahuje (víc najednou při rychlém klikání na mapu). */
+  /** Kantony, jejichž tarif se právě stahuje (víc najednou při rychlém klikání na mapu). */
   const loadingCantons = new Set<string>();
   /** Vlastní částka zdravotního pojištění, kterou člověk zadal v režimu „Vlastní částka“. */
   let ownHealth = '';
@@ -426,20 +426,20 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
   const demoCaptionText = $('r-state').textContent ?? '';
 
-  /** Odkaz na stránku vybraného regionu (na stránce toho regionu se neukazuje). */
+  /** Odkaz na stránku vybraného kantonu (na stránce toho kantonu se neukazuje). */
   function updateRegionLink() {
     const page = cantonPage($<HTMLSelectElement>('c-canton').value);
     const link = $<HTMLAnchorElement>('r-region-link');
     link.hidden = !page || page.code === form.dataset.region;
     if (page) {
-      link.href = `/region/${page.slug}/`;
+      link.href = `/kanton/${page.slug}/`;
       $('r-region-name').textContent = page.short;
     }
   }
 
   function update() {
     updateRegionLink();
-    // Zdravotní pojištění má tři režimy: „avg“ = průměrná prémie regionu (výchozí, protože je povinné
+    // Zdravotní pojištění má tři režimy: „avg“ = průměrná prémie kantonu (výchozí, protože je povinné
     // i při práci do 3 měsíců), „own“ = vlastní částka, „none“ = nepočítat.
     const hmode = (form.elements.namedItem('hmode') as RadioNodeList).value as 'avg' | 'own' | 'none';
     const healthInput = $<HTMLInputElement>('c-health');
@@ -454,8 +454,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
       healthInput.value = premium !== undefined ? String(premium).replace('.', ',') : '';
       autoPremium = premium;
       $('hauto-info').textContent = premium === undefined
-        ? 'Vyber nahoře region a částku doplníme.'
-        : `Průměr pojišťoven v regionu pro rok ${withholdingTax.year} podle BAG. Tvoje cena se může lišit.`;
+        ? 'Vyber nahoře kanton a částku doplníme.'
+        : `Průměr pojišťoven v kantonu pro rok ${withholdingTax.year} podle BAG. Tvoje cena se může lišit.`;
     } else if (hmode === 'own') {
       if (healthInput.value !== ownHealth) healthInput.value = ownHealth;
       healthInput.placeholder = premium !== undefined ? `průměr ${Math.round(premium)}` : '0';
@@ -523,7 +523,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const taxInput = $<HTMLInputElement>('c-tax');
     taxInput.placeholder = tariffRate !== null ? `${tariffRate.toLocaleString('cs-CZ')} (tarif)` : '';
 
-    let taxInfo = 'Srážkovou daň spočítáme podle regionu.';
+    let taxInfo = 'Srážkovou daň spočítáme podle kantonu.';
     if (manualTax !== null) taxInfo = 'Počítáš s vlastní sazbou.';
     else if (cantonCode && data === undefined) taxInfo = 'Načítám tarif…';
     else if (cantonCode && data === null) taxInfo = 'Tarif se nenačetl. Zkus to znovu nebo zadej sazbu ručně.';
@@ -564,7 +564,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     // Částka v hlavičce karty zdravotního pojištění (v měně výsledku).
     $('hv').textContent = hmode === 'none' ? 'nepočítá se'
       : health !== null ? `${money(health)} / měs.`
-      : hmode === 'avg' ? 'vyber region' : '—';
+      : hmode === 'avg' ? 'vyber kanton' : '—';
     $('open-more').hidden = nbu !== null && health !== null;
 
     const warnings: string[] = [];
@@ -618,7 +618,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $('more-live').hidden = false;
     updateSplit(r.grossTotal, r.grossTotal - r.netTotal, r.costsTotal + r.travel, r.leftAfterTravel);
     const stateText = tax === null
-      ? (cantonCode && data === null ? 'Tarif regionu se nenačetl. Zkus region vybrat znovu.' : 'Vyber region, ať se spočítá srážková daň.')
+      ? (cantonCode && data === null ? 'Tarif kantonu se nenačetl. Zkus kanton vybrat znovu.' : 'Vyber kanton, ať se spočítá srážková daň.')
       : rateMissing
         ? (rates === undefined ? 'Načítám kurz…' : `Zadej kurz CHF → ${currency}.`)
         : '';
@@ -655,10 +655,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   // Tarif kantonu se stahuje až po výběru kantonu (každý soubor má pár desítek kB).
   async function loadTariff(code: string) {
     if (!code) return;
-    // Dřív nepovedené načtení (null) zkusíme znovu, ať region nezůstane „rozbitý“ do konce návštěvy.
+    // Dřív nepovedené načtení (null) zkusíme znovu, ať kanton nezůstane „rozbitý“ do konce návštěvy.
     if (tariffCache.get(code) === null) tariffCache.delete(code);
     // Tarif už je načtený (region byl vybraný dřív): jen přepočítat. Bez tohohle se po výběru už navštíveného
-    // regionu (např. kliknutím na mapu) změnil jen výběr a číslo zůstalo z předchozího regionu.
+    // kantonu (např. kliknutím na mapu) změnil jen výběr a číslo zůstalo z předchozího kantonu.
     if (tariffCache.has(code)) {
       update();
       return;
@@ -824,7 +824,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     $<HTMLDetailsElement>('more').open = true;
     showTab($<HTMLButtonElement>('tab-ins'));
     const hmode = (form.elements.namedItem('hmode') as RadioNodeList).value;
-    // Chybí-li NBU, skočí na něj; jinak na to, čím se doplní zdravotní pojištění (region, nebo vlastní částka).
+    // Chybí-li NBU, skočí na něj; jinak na to, čím se doplní zdravotní pojištění (kanton, nebo vlastní částka).
     const target = read('c-nbu') === null ? 'c-nbu' : hmode === 'own' ? 'c-health' : hmode === 'avg' ? 'c-canton' : 'c-nbu';
     $<HTMLInputElement>(target).focus();
   });
@@ -859,11 +859,11 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const t = e.target as HTMLInputElement;
     if (t.name === 'hmode' && t.value === 'own') $<HTMLInputElement>('c-health').focus();
   });
-  // Předvyplnění z odkazu: ?mzda=4000&region=VS&mesicu=1
+  // Předvyplnění z odkazu: ?mzda=4000&kanton=VS&mesicu=1 (staré ?region= taky funguje)
   const validRegions = new Set(cantons.map((c) => c.code));
   function applyParams(params: URLSearchParams): boolean {
     const gross = (params.get('mzda') ?? '').trim();
-    const region = (params.get('region') ?? '').toUpperCase();
+    const region = (params.get('kanton') ?? params.get('region') ?? '').toUpperCase();
     const months = params.get('mesicu') ?? '';
     const okGross = /^\d{3,6}([.,]\d{1,2})?$/.test(gross);
     const okRegion = validRegions.has(region);
@@ -879,12 +879,12 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
   if (!applyParams(new URLSearchParams(location.search))) {
     update();
-    // Stránka regionu: region je předvybraný a mzda předvyplněná příkladem (4 000 CHF), ať výsledek nezmizí,
+    // Stránka kantonu: kanton je předvybraný a mzda předvyplněná příkladem (4 000 CHF), ať výsledek nezmizí,
     // když člověk sáhne na náklady. Mzdu si přepíše svou.
     if (form.dataset.region) applyParams(new URLSearchParams({ region: form.dataset.region, mzda: '4000' }));
   }
 
-  // Mapa regionů: vybere region a, pokud ještě není zadaná mzda, doplní příkladovou, ať je hned vidět výsledek.
+  // Mapa kantonů: vybere kanton a, pokud ještě není zadaná mzda, doplní příkladovou, ať je hned vidět výsledek.
   document.addEventListener('wayvya:prefill', (e) => {
     const { region, gross } = (e as CustomEvent<{ region: string; gross: string }>).detail;
     const params = new URLSearchParams({ region });

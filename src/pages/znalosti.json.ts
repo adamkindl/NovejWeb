@@ -43,7 +43,7 @@ export async function GET() {
     const young = healthPremium(withholdingTax.year, 'young', c.code);
     if (adult !== undefined) lines.push(`- ${c.name}: ${fmt(Math.round(adult))} / ${young !== undefined ? fmt(Math.round(young)) : '?'}`);
   }
-  lines.push('', 'Srážkovou daň přesně pro konkrétní mzdu a region spočítá kalkulačka na webu (tarif A0 z ESTV).');
+  lines.push('', 'Srážkovou daň přesně pro konkrétní mzdu a kanton spočítá kalkulačka na webu (tarif A0 z ESTV).');
   docs.push({ title: 'Data kalkulačky a ověřené sazby', url: '/zdroje', text: lines.join('\n') });
 
   const cl: string[] = [];

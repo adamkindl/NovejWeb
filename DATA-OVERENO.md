@@ -14,8 +14,8 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 | Úrazové pojištění mimo práci (NBU) | povinné od průměrně 8 hodin týdně u jednoho zaměstnavatele; prémie se odečítá zaměstnanci ze mzdy, výše závisí na odvětví a pojišťovně | https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468 |
 | Práce do 3 měsíců (90 dní) v roce, občan EU/EFTA | bez povolení, ale zaměstnavatel musí práci nahlásit (Meldeverfahren), nejpozději den před nástupem | https://www.ch.ch/de/arbeit/als-auslander-in-der-schweiz-arbeiten/ a SEM: https://www.sem.admin.ch/de/meldeverfahren |
 | Práce déle než 3 měsíce, méně než rok | povolení L (Kurzaufenthaltsbewilligung) | https://www.weka.ch/themen/personal/arbeitsvertraege-und-reglemente/arbeitsbewilligungen/article/kurzaufenthaltsbewilligung-euefta-die-bestimmungen-der-l-bewilligung/ |
-| Zdravotní pojištění (KVG), práce do 3 měsíců | občané EU/EFTA pracující ≤ 3 měsíce (Meldeverfahren) jsou pojištěni povinně od začátku pracovního poměru, ledaže mají rovnocenné soukromé pojištění pro léčbu ve Švýcarsku; o osvobození rozhoduje region. Pojištění končí koncem práce, nejpozději odjezdem. Ověřeno 12. 11. 2026 a znovu 15. 12. 2026 přímo na stránce BAG. | BAG: https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz |
-| Průměrné měsíční prémie OKP podle regionu | tabulka BAG „Kantonale monatliche Durchschnittsprämien 2026/2027“, dospělí 26+ a mladí dospělí 19–25, franšíza 300 s úrazem, zveřejněno 29. 9. 2026. V repu v `src/data/healthPremiums.json` (generuje `scripts/build-health-premiums.mjs`). Je to průměr regionu, skutečná cena závisí na pojišťovně, franšíze a modelu. | BAG: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich |
+| Zdravotní pojištění (KVG), práce do 3 měsíců | občané EU/EFTA pracující ≤ 3 měsíce (Meldeverfahren) jsou pojištěni povinně od začátku pracovního poměru, ledaže mají rovnocenné soukromé pojištění pro léčbu ve Švýcarsku; o osvobození rozhoduje kanton. Pojištění končí koncem práce, nejpozději odjezdem. Ověřeno 12. 11. 2026 a znovu 15. 12. 2026 přímo na stránce BAG. | BAG: https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz |
+| Průměrné měsíční prémie OKP podle kantonu | tabulka BAG „Kantonale monatliche Durchschnittsprämien 2026/2027“, dospělí 26+ a mladí dospělí 19–25, franšíza 300 s úrazem, zveřejněno 29. 9. 2026. V repu v `src/data/healthPremiums.json` (generuje `scripts/build-health-premiums.mjs`). Je to průměr kantonu, skutečná cena závisí na pojišťovně, franšíze a modelu. | BAG: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich |
 
 | Přesčasy (Überstunden) | Ze zákona mzda + příplatek aspoň 25 %, nebo se souhlasem obou volno aspoň stejně dlouhé (bez příplatku). Smlouvou (písemně), NAV nebo GAV jde upravit jinak. Ověřeno 24. 11. 2026, znovu 15. 12. 2026. | SECO FAQ, čl. 321c OR: https://www.seco.admin.ch/seco/de/home/Arbeit/Personenfreizugigkeit_Arbeitsbeziehungen/Arbeitsrecht/FAQ_zum_privaten_Arbeitsrecht/ueberstunden.html |
 | Dovolená | Aspoň 4 týdny ročně, do dovršení 20 let 5 týdnů (čl. 329a OR). Kratší nejde sjednat. Ověřeno 24. 11. 2026, znovu 15. 12. 2026. | SECO FAQ Ferien: https://www.seco.admin.ch/de/faq-ferien ; ch.ch: https://www.ch.ch/de/arbeit/arbeitszeit/ferien--feiertage-und-arbeitsabwesenheiten/ |
@@ -29,7 +29,7 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 - **Pojištění u cizinců s povolením:** zda 3měsíční lhůta běží od registrace na obci (starší výklad), nebo od vzniku pobytu, neověřeno proti aktuální KVV.
 - **Bankovní účet:** že je k němu potřeba potvrzení o registraci, neověřeno.
 
-- **Zdravotní pojištění:** pravidlo i průměrné prémie jsou ověřené (viz výše). Neověřeno zůstává, co přesně BAG považuje za „rovnocenné soukromé pojištění“ (zda stačí české pojištění s EHIC) a jak se u krátkého pobytu účtují neúplné měsíce. Zeptat se příslušného regionu (seznam: https://www.bag.admin.ch/dam/de/sd-web/viK3gYRu2XFy/kantonale%20Stellen%20Befreiung%20OKP%202026%20(d).pdf).
+- **Zdravotní pojištění:** pravidlo i průměrné prémie jsou ověřené (viz výše). Neověřeno zůstává, co přesně BAG považuje za „rovnocenné soukromé pojištění“ (zda stačí české pojištění s EHIC) a jak se u krátkého pobytu účtují neúplné měsíce. Zeptat se příslušného kantonu (seznam: https://www.bag.admin.ch/dam/de/sd-web/viK3gYRu2XFy/kantonale%20Stellen%20Befreiung%20OKP%202026%20(d).pdf).
 - **Důchodové pojištění (BVG):** pravidlo je dohledané 18. 11. 2026: smlouva nejvýš na 3 měsíce se nepojišťuje (BVV 2, čl. 1j), delší ano, pokud roční mzda přesáhne 22 680 CHF (BSV, glosář „Eintrittsschwelle“). Neověřeno zůstává, kolik se strhává: sazbu určuje pensijní fond zaměstnavatele, proto se nepočítá. Znění čl. 1j zkontrolovat přímo na fedlex.admin.ch.
 - **Výše NBU:** není pevná, závisí na zaměstnavateli (odhady 0,5–1,5 % jsou z neoficiálních zdrojů). Do kalkulačky dát jako zadatelné pole.
 - **Česká strana:** daňová rezidence, hlášení pojišťovně, formulář A1 / potvrzení o sociálním pojištění, vyplacení daně v ČR. Nezkoumáno.
@@ -38,12 +38,12 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 ## Srážková daň (Quellensteuer) – ověřeno, oficiální tarify ESTV 2026
 
 - **Zdroj:** tarifní soubory pro mzdové systémy, „Schweiz 2026 TXT" (`tar2026txt.zip`, vydáno 4. 3. 2026), staženo 11. 11. 2026 a znovu 15. 12. 2026 (beze změny) z https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme
-- **Formát:** dokument ESTV „Aufbau und Recordformate der Quellensteuer-Tarife ab 2025 (Löhne)". Tarify jsou vždy pro měsíční příjem. Pravidlo: daň = mzda × sazba; když vyjde pod minimální daň regionu, platí minimální daň.
-- **Co je na webu:** tarif A0 (svobodný, bez dětí) pro všech 26 regionů, varianta bez církevní daně (A0N) a s církevní daní (A0Y). Regiony GE, NE, TI, VD a VS mají jen A0N, region JU jen A0Y.
-- **Kde:** `public/data/qst/2026/<kanton>.json`, generuje `scripts/build-withholding-tax.mjs`. Data vydání souboru každého regionu jsou v `src/data/withholdingTaxMeta.json`.
+- **Formát:** dokument ESTV „Aufbau und Recordformate der Quellensteuer-Tarife ab 2025 (Löhne)". Tarify jsou vždy pro měsíční příjem. Pravidlo: daň = mzda × sazba; když vyjde pod minimální daň kantonu, platí minimální daň.
+- **Co je na webu:** tarif A0 (svobodný, bez dětí) pro všech 26 kantonů, varianta bez církevní daně (A0N) a s církevní daní (A0Y). Kantony GE, NE, TI, VD a VS mají jen A0N, kanton JU jen A0Y.
+- **Kde:** `public/data/qst/2026/<kanton>.json`, generuje `scripts/build-withholding-tax.mjs`. Data vydání souboru každého kantonu jsou v `src/data/withholdingTaxMeta.json`.
 - **Kontrola:** 9 náhodných případů (ZH, LU, JU, GE, VS, GR, BE, TI) porovnáno s řádky surových souborů, kalkulačka vychází stejně.
 - **Co kalkulačka neřeší:** jiné tarify než A0 (ženatí, děti), neúplné měsíce, 13. plat a jiné jednorázové příjmy. Uživatel může zadat vlastní sazbu.
-- **Neověřeno:** jestli se do základu daně počítá ubytování a strava od zaměstnavatele a jak přesně regiony zaokrouhlují.
+- **Neověřeno:** jestli se do základu daně počítá ubytování a strava od zaměstnavatele a jak přesně kantony zaokrouhlují.
 
 ## Agentury – ověřeno v plném znění zákonů (11. 11. 2026, znovu 15. 12. 2026)
 
@@ -61,7 +61,7 @@ Použito v článku `src/content/articles/jak-poznat-neduveryhodnou-agenturu.md`
 | CH: zápisné nejvýš 45 CHF, jen jednou za zakázku (tuzemské i zahraniční zprostředkování) | GebV-AVG (SR 823.113) čl. 2 odst. 1, stav k 1. 1. 2014 (poslední konsolidované znění): https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de |
 | CH: provize nejvýš 5 % z první hrubé roční mzdy; DPH lze přičíst nad strop | GebV-AVG čl. 3 odst. 1 a čl. 3a |
 | ČR: MPSV má na webu „Hledání agentur práce, které mají oprávnění zprostředkovat zaměstnání v ČR, případně zaměstnání pro české občany v zahraničí" | https://mpsv.gov.cz/agentury-prace → https://mpsv.gov.cz/hledani-agentur-prace |
-| CH: SECO vede s regiony elektronický seznam agentur s povolením (VZAVG) | https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih |
+| CH: SECO vede s kantony elektronický seznam agentur s povolením (VZAVG) | https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih |
 
 Ještě chybí:
 - **Rozsudek NSS o obcházení zákazu úhrady** (poplatek formálně za jiné služby, kulturně výměnný program). Nalezen jen vyhledáváním, ne přečten: https://sbirka.nssoud.cz/cz/zamestnanost-zprostredkovani-zamestnani-uhrada-za-zprostredkovani-zamestnani-kulturne-vymenny-program.p4092.html. Do článku dát až po přečtení.

@@ -23,7 +23,7 @@ export interface Example {
   healthPerMonth: number;
   /** Co zbyde za celý pobyt po odvodech, srážkové dani a zdravotním pojištění. */
   left: number;
-  /** Region má v ESTV jen tarif s církevní daní (JU). */
+  /** Kanton má v ESTV jen tarif s církevní daní (JU). */
   churchOnly: boolean;
   /** Odkaz do kalkulačky s předvyplněnými údaji. */
   href: string;
@@ -35,7 +35,7 @@ export function computeExample(canton: string, gross: number, months: number): E
   // JU má v ESTV jen tarif s církevní daní (A0Y); ostatní bez ní (A0N).
   const tariffs = entry?.[1].tariffs ?? {};
   const tariff = tariffs.A0N ?? tariffs.A0Y;
-  if (!tariff) throw new Error(`Chybí tarif A0 pro region ${canton}`);
+  if (!tariff) throw new Error(`Chybí tarif A0 pro kanton ${canton}`);
   const taxPct = withholdingRate(tariff, gross);
   const health = healthPremium(withholdingTax.year, 'adult', canton);
   if (health === undefined) throw new Error(`Chybí prémie zdravotního pojištění pro ${canton}`);
@@ -51,7 +51,7 @@ export function computeExample(canton: string, gross: number, months: number): E
     travel: 0,
     health,
   });
-  const query = `mzda=${gross}&region=${canton}&mesicu=${months}`;
+  const query = `mzda=${gross}&kanton=${canton}&mesicu=${months}`;
   return {
     canton,
     cantonName: cantons.find((c) => c.code === canton)?.name ?? canton,
@@ -72,7 +72,7 @@ export function computeExample(canton: string, gross: number, months: number): E
 // Ukázka pro výplatní pásku: jeden měsíc ve Valais.
 export const EXAMPLES: Example[] = [computeExample('VS', 4000, 1)];
 
-/** Kolik zbyde při dané mzdě v každém regionu (srážková daň + zdravotní pojištění 26+; bez ubytování, jídla a cesty). */
+/** Kolik zbyde při dané mzdě v každém kantonu (srážková daň + zdravotní pojištění 26+; bez ubytování, jídla a cesty). */
 export const MAP_GROSS = 4000;
 export const MAP_MONTHS = 1;
 export function leftByRegion(gross = MAP_GROSS, months = MAP_MONTHS) {

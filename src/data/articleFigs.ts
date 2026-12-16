@@ -6,7 +6,7 @@ const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
 
 export const articleFigs: Record<string, { fig: string; figNote: string }> = {
   'jak-poznat-neduveryhodnou-agenturu': { fig: '45 CHF + 5 %', figNote: 'víc si švýcarská agentura vzít nesmí' },
-  'co-se-ti-strhne-ze-mzdy': { fig: `${pct(ahvIvEo.value!)} + ${pct(alv.value!)}`, figNote: 'na pojištění, k tomu daň podle regionu' },
+  'co-se-ti-strhne-ze-mzdy': { fig: `${pct(ahvIvEo.value!)} + ${pct(alv.value!)}`, figNote: 'na pojištění, k tomu daň podle kantonu' },
   'prace-do-3-mesicu-ohlaseni': { fig: `${PERMIT_FREE_MONTHS} měsíce`, figNote: 'v roce můžeš pracovat bez povolení' },
   'zdravotni-pojisteni': { fig: 'Ano, od 1. dne', figNote: 'i na pár měsíců, zhruba 418–740 CHF měsíčně' },
   'prescasy-a-dovolena': { fig: '+25 %', figNote: 'za přesčas, k tomu aspoň 4 týdny dovolené' },

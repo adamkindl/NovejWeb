@@ -2,3 +2,6 @@
 /o-nas/ /o-webu 301
 /jak-pracujeme /o-webu 301
 /jak-pracujeme/ /o-webu 301
+/region /kanton/ 301
+/region/ /kanton/ 301
+/region/* /kanton/:splat 301

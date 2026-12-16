@@ -1,6 +1,6 @@
 ---
-// Interaktivní mapa Švýcarska: barva regionu = kolik ti při příkladové mzdě zbyde (tmavší = víc).
-// Klik na region předvyplní kalkulačku. Obrysy jsou z dat swisstopo (viz scripts/build-switzerland-map.mjs).
+// Interaktivní mapa Švýcarska: barva kantonu = kolik ti při příkladové mzdě zbyde (tmavší = víc).
+// Klik na kanton předvyplní kalkulačku. Obrysy jsou z dat swisstopo (viz scripts/build-switzerland-map.mjs).
 import mapData from '../data/switzerlandMap.json';
 import { leftByRegion, MAP_GROSS, MAP_MONTHS } from '../lib/examples';
 import { cantons } from '../data/calculator';
@@ -32,7 +32,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   </figcaption>
 
   <div class="rm-stage">
-    <svg viewBox={mapData.viewBox} role="group" aria-label="Mapa regionů Švýcarska">
+    <svg viewBox={mapData.viewBox} role="group" aria-label="Mapa kantonů Švýcarska">
       <g class="rm-regions">
         {regions.map((r) => (
           <path
@@ -60,14 +60,14 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
         ))}
       </g>
     </svg>
-    <!-- Štítek u regionu pod kurzorem: název a kolik zbyde. -->
+    <!-- Štítek u kantonu pod kurzorem: název a kolik zbyde. -->
     <div class="rm-tip" id="rm-tip" aria-hidden="true"><b></b><span></span></div>
   </div>
-  <a class="rm-all" href="/region/">Porovnat všechny regiony <span class="rm-all-arr" aria-hidden="true">→</span></a>
+  <a class="rm-all" href="/kanton/">Porovnat všechny kantony <span class="rm-all-arr" aria-hidden="true">→</span></a>
 </figure>
 
 <script>
-  // Kliknutí na region předvyplní kalkulačku: vybere region a pokud ještě nic nezadal, doplní příkladovou mzdu,
+  // Kliknutí na kanton předvyplní kalkulačku: vybere kanton a pokud ještě nic nezadal, doplní příkladovou mzdu,
   // ať je hned vidět výsledek. Už zadanou mzdu nepřepisuje.
   const fig = document.querySelector<HTMLElement>('.rmap');
   if (fig) {
@@ -75,13 +75,13 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
     const hl = document.getElementById('rm-hl') as unknown as SVGPathElement;
     let selected: SVGPathElement | null = null;
 
-    // Najetí zvýrazní obrys regionu; po odjetí zůstane zvýrazněný vybraný region.
+    // Najetí zvýrazní obrys kantonu; po odjetí zůstane zvýrazněný vybraný kanton.
     const tip = document.getElementById('rm-tip') as HTMLElement;
     const svg = fig.querySelector('svg') as SVGSVGElement;
     const [tipName, tipVal] = [...tip.children] as HTMLElement[];
     const vb = svg.viewBox.baseVal;
     const labels = [...fig.querySelectorAll<SVGTextElement>('.lab')];
-    // Zkratka regionu na tmavé výplni zbělá.
+    // Zkratka kantonu na tmavé výplni zbělá.
     const mark = (el: SVGPathElement | null) => {
       for (const l of labels) l.classList.toggle('on', l.dataset.code === el?.dataset.code || l.dataset.code === selected?.dataset.code);
     };
@@ -90,7 +90,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
       if (!el) return tip.classList.remove('on');
       tipName.textContent = el.dataset.name ?? '';
       tipVal.textContent = `zbyde ${el.dataset.month}`;
-      // Štítek nad těžištěm regionu, v procentech šířky, ať sedí na každé velikosti.
+      // Štítek nad těžištěm kantonu, v procentech šířky, ať sedí na každé velikosti.
       const x = (Number(el.dataset.cx) / vb.width) * 100;
       const y = (Number(el.dataset.cy) / vb.height) * 100;
       tip.style.left = `${Math.min(84, Math.max(16, x))}%`;
@@ -135,7 +135,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
         }
       });
     }
-    // Když člověk vybere region v kalkulačce, mapa to ukáže.
+    // Když člověk vybere kanton v kalkulačce, mapa to ukáže.
     document.getElementById('c-canton')?.addEventListener('change', (e) => {
       const code = (e.target as HTMLSelectElement).value;
       const el = regions.find((r) => r.dataset.code === code) ?? null;
@@ -165,7 +165,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rm-stage { position: relative; }
   .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-  /* Regiony jako dlaždice: mezi nimi úzká mezera barvy pozadí. Pět odstínů modré, tmavší = zbyde víc. */
+  /* Kantony jako dlaždice: mezi nimi úzká mezera barvy pozadí. Pět odstínů modré, tmavší = zbyde víc. */
   .rm-r { stroke: var(--bg); stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; cursor: pointer; outline: none; transition: fill .15s ease; }
   .rm-r.l0 { fill: #d7e0eb; } .rm-r.l1 { fill: #b1c2d7; } .rm-r.l2 { fill: #8198b5; } .rm-r.l3 { fill: #4d6688; } .rm-r.l4 { fill: #1c3352; }
   .rm-r:hover, .rm-r:focus-visible { fill: var(--navy); }

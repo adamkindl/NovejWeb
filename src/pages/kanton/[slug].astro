@@ -1,5 +1,5 @@
 ---
-// Stránka regionu: kolik ze mzdy zbyde v jednom kantonu. Čísla počítá stejná funkce jako kalkulačka
+// Stránka kantonu: kolik ze mzdy zbyde v jednom kantonu. Čísla počítá stejná funkce jako kalkulačka
 // (srážková daň z tarifů ESTV, průměrná prémie zdravotního pojištění BAG, odvody AHV/IV/EO a ALV).
 import Base from '../../layouts/Base.astro';
 import Calculator from '../../components/Calculator.astro';
@@ -16,7 +16,7 @@ const GROSS = 4000;
 const ex = computeExample(page.code, GROSS, 1);
 const table = [3500, 4000, 4500, 5000, 5500].map((g) => computeExample(page.code, g, 1));
 
-// Pořadí mezi všemi 26 regiony při stejné mzdě (1. = zbyde nejvíc).
+// Pořadí mezi všemi 26 kantony při stejné mzdě (1. = zbyde nejvíc).
 const all = leftByRegion(GROSS, 1);
 const ranked = cantonPages
   .map((c) => ({ ...c, left: all[c.code].left }))
@@ -27,21 +27,21 @@ const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
 const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} %`;
 const date = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 
-const title = `Kolik ti zbyde v regionu ${page.short}? Čistá mzda ${VALID_FOR_YEAR}`;
-const description = `Z ${chf(GROSS)} hrubého ti v regionu ${page.short} zbyde zhruba ${chf(ex.left)} měsíčně. Srážková daň ${pct(ex.taxPct)}, zdravotní pojištění ${chf(ex.healthPerMonth)}. Spočítej si svou mzdu.`;
+const title = `Kolik ti zbyde v kantonu ${page.short}? Čistá mzda ${VALID_FOR_YEAR}`;
+const description = `Z ${chf(GROSS)} hrubého ti v kantonu ${page.short} zbyde zhruba ${chf(ex.left)} měsíčně. Srážková daň ${pct(ex.taxPct)}, zdravotní pojištění ${chf(ex.healthPerMonth)}. Spočítej si svou mzdu.`;
 ---
 
 <Base title={`${title} – Wayvya`} description={description}>
   <section class="panel r-top">
     <div class="wrap r-grid">
       <div class="r-intro">
-        <a class="r-back" href="/region/"><span aria-hidden="true">←</span> Všechny regiony</a>
-        <h1>Kolik ti zbyde v regionu {page.short}?</h1>
+        <a class="r-back" href="/kanton/"><span aria-hidden="true">←</span> Všechny kantony</a>
+        <h1>Kolik ti zbyde v kantonu {page.short}?</h1>
         <p class="lead">Z {chf(GROSS)} hrubého ti tu měsíčně zbyde zhruba <strong class="nb">{chf(ex.left)}</strong>. Ještě před ubytováním, jídlem a cestou.</p>
         <dl class="r-facts">
           <div><dt>Srážková daň</dt><dd class="nb">{pct(ex.taxPct)}</dd></div>
           <div><dt>Zdravotní pojištění</dt><dd class="nb">{chf(ex.healthPerMonth)}</dd></div>
-          <div><dt>Pořadí z 26 regionů</dt><dd class="nb">{rank}. místo</dd></div>
+          <div><dt>Pořadí z 26 kantonů</dt><dd class="nb">{rank}. místo</dd></div>
         </dl>
         <p class="r-hint">V kalkulačce je předvyplněných {chf(GROSS)}. Přepiš je svou mzdou ze smlouvy.</p>
       </div>
@@ -54,7 +54,7 @@ const description = `Z ${chf(GROSS)} hrubého ti v regionu ${page.short} zbyde z
   <section class="panel r-body">
     <div class="wrap r-col">
       <h2>Kolik zbyde při jiné mzdě</h2>
-      <p class="r-sub">Za jeden měsíc v regionu {page.short}, v CHF.</p>
+      <p class="r-sub">Za jeden měsíc v kantonu {page.short}, v CHF.</p>
       <div class="r-table-wrap">
         <table class="r-table">
           <thead>
@@ -77,8 +77,8 @@ const description = `Z ${chf(GROSS)} hrubého ti v regionu ${page.short} zbyde z
       <h2>S čím počítáme</h2>
       <ul class="r-notes">
         <li>Odvody jsou sociální pojištění ({pct(ahvIvEo.value!)}) a pojištění v nezaměstnanosti. Platí stejně v celém Švýcarsku.</li>
-        <li>Srážková daň podle oficiálního tarifu A0 pro rok {withholdingTax.year}, tedy pro svobodného bez dětí{ex.churchOnly ? ', včetně církevní daně. Tarif bez ní tento region nezveřejňuje' : ', bez církevní daně'}.</li>
-        <li>Zdravotní pojištění je průměrná měsíční cena pro dospělého v tomto regionu. Tvoje skutečná cena závisí na pojišťovně a franšíze.</li>
+        <li>Srážková daň podle oficiálního tarifu A0 pro rok {withholdingTax.year}, tedy pro svobodného bez dětí{ex.churchOnly ? ', včetně církevní daně. Tarif bez ní tento kanton nezveřejňuje' : ', bez církevní daně'}.</li>
+        <li>Zdravotní pojištění je průměrná měsíční cena pro dospělého v tomto kantonu. Tvoje skutečná cena závisí na pojišťovně a franšíze.</li>
         <li>Nepočítáme ubytování, jídlo, cestu ani úrazové pojištění. Ty si doplníš v kalkulačce.</li>
       </ul>
       <p class="r-src">
@@ -88,14 +88,14 @@ const description = `Z ${chf(GROSS)} hrubého ti v regionu ${page.short} zbyde z
         Ověřeno {date(VERIFIED_ON)}. Jde o odhad, ne o daňové poradenství.
       </p>
 
-      <h2>Ostatní regiony</h2>
+      <h2>Ostatní kantony</h2>
       <p class="r-sub">Kolik zbyde z {chf(GROSS)} hrubého za měsíc, od nejvíc po nejmíň.</p>
       <ol class="r-list">
         {ranked.map((c) => (
           <li class={c.code === page.code ? 'is-here' : undefined}>
             {c.code === page.code
               ? <span><b>{c.short}</b><i class="nb">{chf(c.left)}</i></span>
-              : <a href={`/region/${c.slug}/`}><b>{c.short}</b><i class="nb">{chf(c.left)}</i></a>}
+              : <a href={`/kanton/${c.slug}/`}><b>{c.short}</b><i class="nb">{chf(c.left)}</i></a>}
           </li>
         ))}
       </ol>

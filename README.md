@@ -53,7 +53,7 @@ Dokud nejsou nastavené všechny tři, Worker formulář přesměruje do původn
 
 ## Tarify srážkové daně
 
-Kalkulačka počítá srážkovou daň z oficiálních tarifů ESTV (tarif A0). Soubory pro regiony jsou v `public/data/qst/<rok>/`. Tarify se mění každý rok. Aktualizace:
+Kalkulačka počítá srážkovou daň z oficiálních tarifů ESTV (tarif A0). Soubory pro kantony jsou v `public/data/qst/<rok>/`. Tarify se mění každý rok. Aktualizace:
 
 1. Ze stránky [ESTV](https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme) stáhni „Schweiz <rok> TXT" a rozbal.
 2. Spusť `node scripts/build-withholding-tax.mjs <složka se soubory> <rok>`.
@@ -75,9 +75,9 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 - [ ] V Cloudflare nastavit `BREVO_API_KEY`, `BREVO_LIST_ID` a `BREVO_SENDER` (viz Napojení e-mailového formuláře)
 - [ ] Doplnit `site` v `astro.config.mjs`
 
-## Mapa regionů
+## Mapa kantonů
 
-Úvodní stránka má interaktivní mapu (`src/components/RegionMap.astro`). Obrysy jsou v `src/data/switzerlandMap.json`, generuje je `scripts/build-switzerland-map.mjs` z balíčku `swiss-maps` (Interactive Things, BSD-3-Clause, data swisstopo; licence je v `licenses/`), bez jezer. Barva regionu = kolik zbyde při 4 000 CHF na 3 měsíce (srážková daň + zdravotní pojištění 26+), počítá se při buildu stejnou funkcí jako kalkulačka. Ročně při aktualizaci tarifů se přepočítá samo.
+Úvodní stránka má interaktivní mapu (`src/components/RegionMap.astro`). Obrysy jsou v `src/data/switzerlandMap.json`, generuje je `scripts/build-switzerland-map.mjs` z balíčku `swiss-maps` (Interactive Things, BSD-3-Clause, data swisstopo; licence je v `licenses/`), bez jezer. Barva kantonu = kolik zbyde při 4 000 CHF na 3 měsíce (srážková daň + zdravotní pojištění 26+), počítá se při buildu stejnou funkcí jako kalkulačka. Ročně při aktualizaci tarifů se přepočítá samo.
 
 ## AI asistent
 

@@ -1,8 +1,8 @@
-// Stránky regionů (/region/<slug>): adresa a krátký název pro nadpisy. Kódy odpovídají `cantons` v calculator.ts.
+// Stránky kantonů (/kanton/<slug>): adresa a krátký název pro nadpisy. Kódy odpovídají `cantons` v calculator.ts.
 export interface CantonPage {
   code: string;
   slug: string;
-  /** Krátký název do vět a nadpisů („Kolik ti zbyde v regionu Valais?“). */
+  /** Krátký název do vět a nadpisů („Kolik ti zbyde v kantonu Valais?“). */
   short: string;
 }
 
