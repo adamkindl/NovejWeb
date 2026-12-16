@@ -28,7 +28,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 <figure class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS} data-months={MAP_MONTHS}>
   <figcaption class="rm-head">
     <span class="rm-title" id="rm-title">Kde ti zbyde nejvíc</span>
-    <span class="rm-sub">Při {chf(MAP_GROSS)} hrubého měsíčně. Klikni na region.</span>
+    <span class="rm-sub">Při {chf(MAP_GROSS)} hrubého měsíčně. Čím tmavší, tím víc.</span>
   </figcaption>
 
   <div class="rm-stage">
@@ -41,26 +41,27 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
             data-code={r.code}
             data-name={r.name}
             data-left={r.left}
+            data-month={chf(Math.round(r.left / MAP_MONTHS))}
             data-tax={r.taxPct}
             data-health={Math.round(r.health)}
             data-church={r.churchOnly ? '1' : '0'}
+            data-cx={r.cx}
+            data-cy={r.cy}
             tabindex="0"
             role="button"
             aria-label={`${r.name}: z ${chf(MAP_GROSS)} měsíčně zbyde ${chf(Math.round(r.left / MAP_MONTHS))}. Předvyplnit kalkulačku.`}
           ></path>
         ))}
       </g>
-      <g class="rm-lakes" aria-hidden="true">
-        {mapData.lakes.map((d) => <path d={d}></path>)}
-      </g>
       <path class="rm-hl" id="rm-hl" d=""></path>
       <g class="rm-labels" aria-hidden="true">
         {regions.filter((r) => r.area > 2600).map((r) => (
-          <text x={r.cx} y={r.cy} class={`lab l${r.level}`} text-anchor="middle" dominant-baseline="central">{r.code}</text>
+          <text x={r.cx} y={r.cy} class={`lab l${r.level}`} data-code={r.code} text-anchor="middle" dominant-baseline="central">{r.code}</text>
         ))}
       </g>
     </svg>
-
+    <!-- Štítek u regionu pod kurzorem: název a kolik zbyde. -->
+    <div class="rm-tip" id="rm-tip" aria-hidden="true"><b></b><span></span></div>
   </div>
   <a class="rm-all" href="/region/">Porovnat všechny regiony <span class="rm-all-arr" aria-hidden="true">→</span></a>
 </figure>
@@ -75,8 +76,35 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
     let selected: SVGPathElement | null = null;
 
     // Najetí zvýrazní obrys regionu; po odjetí zůstane zvýrazněný vybraný region.
-    const show = (el: SVGPathElement) => hl.setAttribute('d', el.getAttribute('d') ?? '');
-    const hide = () => hl.setAttribute('d', selected?.getAttribute('d') ?? '');
+    const tip = document.getElementById('rm-tip') as HTMLElement;
+    const svg = fig.querySelector('svg') as SVGSVGElement;
+    const [tipName, tipVal] = [...tip.children] as HTMLElement[];
+    const vb = svg.viewBox.baseVal;
+    const labels = [...fig.querySelectorAll<SVGTextElement>('.lab')];
+    // Zkratka regionu na tmavé výplni zbělá.
+    const mark = (el: SVGPathElement | null) => {
+      for (const l of labels) l.classList.toggle('on', l.dataset.code === el?.dataset.code || l.dataset.code === selected?.dataset.code);
+    };
+    const tipAt = (el: SVGPathElement | null) => {
+      mark(el);
+      if (!el) return tip.classList.remove('on');
+      tipName.textContent = el.dataset.name ?? '';
+      tipVal.textContent = `zbyde ${el.dataset.month}`;
+      // Štítek nad těžištěm regionu, v procentech šířky, ať sedí na každé velikosti.
+      const x = (Number(el.dataset.cx) / vb.width) * 100;
+      const y = (Number(el.dataset.cy) / vb.height) * 100;
+      tip.style.left = `${Math.min(84, Math.max(16, x))}%`;
+      tip.style.top = `${y}%`;
+      tip.classList.add('on');
+    };
+    const show = (el: SVGPathElement) => {
+      hl.setAttribute('d', el.getAttribute('d') ?? '');
+      tipAt(el);
+    };
+    const hide = () => {
+      hl.setAttribute('d', selected?.getAttribute('d') ?? '');
+      tipAt(null);
+    };
     const pick = (el: SVGPathElement) => {
       selected?.classList.remove('sel');
       selected = el;
@@ -121,33 +149,37 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 </script>
 
 <style>
-  .rmap { margin: 1.4rem 0 0; max-width: 26rem; }
+  .rmap { margin: 1.4rem 0 0; max-width: 27rem; }
   /* Pod kalkulačkou na telefonu a tabletu: přes celou šířku sloupce. */
   @media (max-width: 899px) { .rmap { margin: .6rem 0 0; max-width: none; } }
-  .rm-head { display: flex; flex-direction: column; gap: .05rem; margin-bottom: .4rem; }
+  .rm-head { display: flex; flex-direction: column; gap: .1rem; margin-bottom: .9rem; }
   .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
-  .rm-sub { font-size: .84rem; color: #263849; }
+  .rm-sub { font-size: .84rem; color: var(--muted); }
   /* Střídmý redakční odkaz: tučný text bez podtržení, šipka se při najetí posune. */
-  .rm-all { display: inline-flex; align-items: baseline; gap: .4rem; margin-top: .8rem; font-size: .92rem; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .rm-all { display: inline-flex; align-items: baseline; gap: .4rem; margin-top: 1rem; font-size: .92rem; font-weight: 700; color: var(--navy); text-decoration: none; }
   .rm-all-arr { transition: transform .18s ease; }
   .rm-all:hover .rm-all-arr { transform: translateX(4px); }
   .rm-all:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .rm-all-arr { transition: none; } .rm-all:hover .rm-all-arr { transform: none; } }
+
   .rm-stage { position: relative; }
   .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
-  /* Jezera barvou pozadí stránky, kliknutí projde na region pod nimi. */
-  .rm-lakes path { fill: var(--bg); pointer-events: none; }
 
-  /* Pět stupňů: světlejší = zbyde míň, tmavší = zbyde víc. */
-  .rm-r { fill: var(--lf); stroke: #fff; stroke-width: .9; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill .18s ease; }
-  .rm-r.l0 { --lf: #c4d0df; } .rm-r.l1 { --lf: #9aaec6; } .rm-r.l2 { --lf: #6c87a6; } .rm-r.l3 { --lf: #405b7d; } .rm-r.l4 { --lf: #172b45; }
-  .rm-r:hover, .rm-r:focus-visible { filter: brightness(.9); }
-  .rm-hl { fill: none; stroke: var(--navy); stroke-width: 1.8; stroke-linejoin: round; pointer-events: none; }
-  .rm-r.sel { stroke: var(--navy); stroke-width: 1.6; }
+  /* Regiony jako dlaždice: mezi nimi úzká mezera barvy pozadí. Pět odstínů modré, tmavší = zbyde víc. */
+  .rm-r { stroke: var(--bg); stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; cursor: pointer; outline: none; transition: fill .15s ease; }
+  .rm-r.l0 { fill: #d7e0eb; } .rm-r.l1 { fill: #b1c2d7; } .rm-r.l2 { fill: #8198b5; } .rm-r.l3 { fill: #4d6688; } .rm-r.l4 { fill: #1c3352; }
+  .rm-r:hover, .rm-r:focus-visible { fill: var(--navy); }
+  .rm-r.sel { fill: var(--navy); }
+  .rm-hl { fill: none; stroke: var(--navy); stroke-width: 1.4; stroke-linejoin: round; pointer-events: none; }
 
-  .lab { font-family: var(--font-display); font-size: 12.5px; font-weight: 650; letter-spacing: .06em; pointer-events: none; }
-  .lab.l0 { fill: var(--navy); }
-  .lab.l1, .lab.l2, .lab.l3, .lab.l4 { fill: #fff; }
+  .lab { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: .08em; pointer-events: none; }
+  .lab.l0, .lab.l1 { fill: var(--navy); opacity: .62; }
+  .lab.l2, .lab.l3, .lab.l4, .lab.on { fill: #fff; opacity: .9; }
+
+  /* Štítek: bílý, tenký okraj, bez stínu. Jen na zařízeních s kurzorem, na telefonu kliknutí rovnou předvyplní kalkulačku. */
+  .rm-tip { position: absolute; transform: translate(-50%, calc(-100% - 14px)); display: none; flex-direction: column; padding: .4rem .6rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-size: .8rem; line-height: 1.3; color: var(--text); white-space: nowrap; pointer-events: none; }
+  .rm-tip b { color: var(--navy); font-weight: 700; }
+  @media (hover: hover) { .rm-tip.on { display: flex; } }
 
   @media (prefers-reduced-motion: reduce) { .rm-r { transition: none; } }
   @media print { .rmap { display: none; } }
