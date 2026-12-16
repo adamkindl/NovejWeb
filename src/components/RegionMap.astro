@@ -23,9 +23,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   ...data[code],
   level: shade(data[code].left),
 }));
-const perMonth = (left: number) => Math.round(left / MAP_MONTHS);
-const best = regions.reduce((a, b) => (b.left > a.left ? b : a));
-const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} %`;
 ---
 
 <figure class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS} data-months={MAP_MONTHS}>
@@ -33,13 +30,6 @@ const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits:
     <span class="rm-title" id="rm-title">Kde ti zbyde nejvíc</span>
     <span class="rm-sub">Při {chf(MAP_GROSS)} hrubého měsíčně. Klikni na region.</span>
   </figcaption>
-
-  <!-- Údaje o regionu pod kurzorem. Bez najetí ukazuje region, kde zbyde nejvíc. -->
-  <p class="rm-read" aria-live="polite" data-default-name={`Nejvíc: ${best.name}`} data-default-val={chf(perMonth(best.left))} data-default-meta={`daň ${pct(best.taxPct)}`}>
-    <span class="rm-read-name">Nejvíc: {best.name}</span>
-    <span class="rm-read-val">{chf(perMonth(best.left))}</span>
-    <span class="rm-read-meta">daň {pct(best.taxPct)}</span>
-  </p>
 
   <div class="rm-stage">
     <svg viewBox={mapData.viewBox} role="group" aria-label="Mapa regionů Švýcarska">
@@ -51,8 +41,6 @@ const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits:
             data-code={r.code}
             data-name={r.name}
             data-left={r.left}
-            data-month={chf(perMonth(r.left))}
-            data-taxpct={pct(r.taxPct)}
             data-tax={r.taxPct}
             data-health={Math.round(r.health)}
             data-church={r.churchOnly ? '1' : '0'}
@@ -71,11 +59,6 @@ const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits:
     </svg>
 
   </div>
-  <div class="rm-legend" aria-hidden="true">
-    <span>{chf(perMonth(min))}</span>
-    <span class="rm-scale">{[0, 1, 2, 3, 4].map((l) => <i class={`l${l}`}></i>)}</span>
-    <span>{chf(perMonth(max))}</span>
-  </div>
   <a class="rm-all" href="/region/">Porovnat všechny regiony <span class="rm-all-arr" aria-hidden="true">→</span></a>
 </figure>
 
@@ -89,24 +72,8 @@ const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits:
     let selected: SVGPathElement | null = null;
 
     // Najetí zvýrazní obrys regionu; po odjetí zůstane zvýrazněný vybraný region.
-    const read = fig.querySelector<HTMLElement>('.rm-read')!;
-    const [rName, rVal, rMeta] = [...read.children] as HTMLElement[];
-    const tell = (el: SVGPathElement | null) => {
-      const d = el?.dataset ?? read.dataset;
-      rName.textContent = el ? (d.name ?? '') : (d.defaultName ?? '');
-      rVal.textContent = el ? (d.month ?? '') : (d.defaultVal ?? '');
-      rMeta.textContent = el
-        ? `daň ${d.taxpct}${d.church === '1' ? ' vč. církevní' : ''}`
-        : (d.defaultMeta ?? '');
-    };
-    const show = (el: SVGPathElement) => {
-      hl.setAttribute('d', el.getAttribute('d') ?? '');
-      tell(el);
-    };
-    const hide = () => {
-      hl.setAttribute('d', selected?.getAttribute('d') ?? '');
-      tell(selected);
-    };
+    const show = (el: SVGPathElement) => hl.setAttribute('d', el.getAttribute('d') ?? '');
+    const hide = () => hl.setAttribute('d', selected?.getAttribute('d') ?? '');
     const pick = (el: SVGPathElement) => {
       selected?.classList.remove('sel');
       selected = el;
@@ -164,23 +131,14 @@ const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits:
   .rm-all:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .rm-all-arr { transition: none; } .rm-all:hover .rm-all-arr { transform: none; } }
   .rm-stage { position: relative; }
-  .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
-
-  /* Řádek s údaji o regionu: pevná výška, ať mapa při najetí neposkakuje. */
-  .rm-read { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .6rem; min-height: 1.6rem; margin: .5rem 0 .7rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); font-size: .9rem; color: var(--text); }
-  .rm-read-name { font-weight: 700; color: var(--navy); }
-  .rm-read-val { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
-  .rm-read-meta { margin-left: auto; color: var(--muted); font-size: .84rem; }
-
-  .rm-legend { display: flex; align-items: center; gap: .55rem; margin-top: .6rem; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .rm-scale { display: flex; }
-  .rm-scale i { width: 1.6rem; height: .45rem; }
-  .rm-scale i.l0 { background: #aebfd6; } .rm-scale i.l1 { background: #8aa3c4; } .rm-scale i.l2 { background: #62809f; } .rm-scale i.l3 { background: #3c5878; } .rm-scale i.l4 { background: #17263a; }
+  .rm-stage::before { content: ''; position: absolute; inset: 6% 2% 4% 2%; border-radius: 40%; background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); pointer-events: none; }
+  .rm-stage svg { position: relative; }
+  .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 14px 22px rgba(2, 19, 37, .22)); }
 
   /* Pět stupňů: světlejší = zbyde míň, tmavší = zbyde víc. */
   .rm-r { stroke: #fff; stroke-width: 1.3; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill .18s ease; }
   .l0 { fill: #aebfd6; } .l1 { fill: #8aa3c4; } .l2 { fill: #62809f; } .l3 { fill: #3c5878; } .l4 { fill: #17263a; }
-  .rm-r:hover, .rm-r:focus-visible { filter: brightness(.92); }
+  .rm-r:hover, .rm-r:focus-visible { filter: brightness(.9); }
   .rm-hl { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
   .rm-r.sel { stroke: var(--navy); stroke-width: 2; }
 
