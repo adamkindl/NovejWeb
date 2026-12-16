@@ -43,6 +43,8 @@ img, svg { max-width: 100%; }
 a { color: var(--navy-2); text-underline-offset: 2px; }
 a:hover { color: var(--navy); }
 :focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; border-radius: 4px; }
+/* Pole k vyplnění (e-mail, chat, kalkulačka) bez obvodu navíc: aktivní pole je poznat podle kurzoru. Zaškrtávací políčka a tlačítka obvod při ovládání klávesnicí mají dál. */
+input:not([type="checkbox"]):not([type="radio"]):focus, input:not([type="checkbox"]):not([type="radio"]):focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible { outline: none; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
 section { padding: 4.5rem 0; }
