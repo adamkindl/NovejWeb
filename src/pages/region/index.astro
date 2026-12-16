@@ -1,5 +1,6 @@
 ---
 // Přehled regionů: kolik zbyde ze stejné mzdy v každém z 26 kantonů, s odkazy na stránky regionů.
+// Regiony jsou rozdělené do tří skupin podle toho, kolik zbyde, aby to nebyl dlouhý seznam pod sebou.
 import Base from '../../layouts/Base.astro';
 import { cantonPages } from '../../data/cantonPages';
 import { leftByRegion } from '../../lib/examples';
@@ -8,51 +9,42 @@ import { VALID_FOR_YEAR } from '../../data/calculator';
 const GROSS = 4000;
 const all = leftByRegion(GROSS, 1);
 const ranked = cantonPages.map((c) => ({ ...c, ...all[c.code] })).sort((a, b) => b.left - a.left);
-const best = ranked[0];
-const worst = ranked[ranked.length - 1];
 const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
 const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits: 2 })} %`;
-const diff = (n: number) => (Math.round(n) === 0 ? '–' : `−${Math.round(n).toLocaleString('cs-CZ')} CHF`);
+const spread = ranked[0].left - ranked[ranked.length - 1].left;
+
+const groups = [
+  { title: `Zbyde přes ${chf(3000)}`, items: ranked.filter((c) => c.left >= 3000) },
+  { title: `Zbyde ${chf(2900).replace(' CHF', '')} až ${chf(3000)}`, items: ranked.filter((c) => c.left >= 2900 && c.left < 3000) },
+  { title: `Zbyde méně než ${chf(2900)}`, items: ranked.filter((c) => c.left < 2900) },
+].filter((g) => g.items.length);
 ---
 
 <Base title={`Kolik ti zbyde v jednotlivých regionech Švýcarska (${VALID_FOR_YEAR}) – Wayvya`} description={`Porovnání všech 26 regionů Švýcarska: kolik ti zbyde z ${chf(GROSS)} hrubého po odvodech, srážkové dani a zdravotním pojištění.`}>
-  <section class="panel rl-top">
-    <div class="wrap rl-col">
-      <h1>Kolik ti zbyde v jednotlivých regionech</h1>
-      <p class="lead">Ze stejné mzdy zbyde v každém regionu jiná částka. Liší se srážková daň i cena zdravotního pojištění. Příklad pro {chf(GROSS)} hrubého za měsíc.</p>
-      <dl class="rl-facts">
-        <div><dt>Nejvíc zbyde</dt><dd><span class="nb">{chf(best.left)}</span><small>{best.short}</small></dd></div>
-        <div><dt>Nejmíň zbyde</dt><dd><span class="nb">{chf(worst.left)}</span><small>{worst.short}</small></dd></div>
-        <div><dt>Rozdíl za měsíc</dt><dd><span class="nb">{chf(best.left - worst.left)}</span><small>mezi krajními regiony</small></dd></div>
-      </dl>
-    </div>
-  </section>
-
   <section class="panel rl">
-    <div class="wrap rl-col">
-      <div class="rl-table" role="table" aria-label={`Kolik zbyde z ${chf(GROSS)} hrubého v jednotlivých regionech`}>
-        <div class="rl-head" role="row">
-          <span role="columnheader" class="c-n">#</span>
-          <span role="columnheader" class="c-name">Region</span>
-          <span role="columnheader" class="c-tax">Daň</span>
-          <span role="columnheader" class="c-health">Pojištění</span>
-          <span role="columnheader" class="c-diff">Rozdíl</span>
-          <span role="columnheader" class="c-left">Zbyde</span>
+    <div class="wrap">
+      <header class="rl-intro">
+        <h1>Kolik ti zbyde v jednotlivých regionech</h1>
+        <p class="lead">Ze stejné mzdy zbyde v každém regionu jiná částka, rozdíl je až <span class="nb">{chf(spread)}</span> za měsíc. Liší se srážková daň i cena zdravotního pojištění. Příklad pro {chf(GROSS)} hrubého za měsíc.</p>
+      </header>
+
+      {groups.map((g) => (
+        <div class="rl-group">
+          <h2>{g.title} <span class="rl-count">{g.items.length}</span></h2>
+          <ul class="rl-grid">
+            {g.items.map((c) => (
+              <li>
+                <a href={`/region/${c.slug}/`}>
+                  <span class="rl-name">{c.short}</span>
+                  <span class="rl-left nb">{chf(c.left)}</span>
+                  <span class="rl-meta"><span class="nb">daň {pct(c.taxPct)}</span><span class="rl-dot" aria-hidden="true"> · </span><span class="nb">pojištění {chf(c.health)}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        {ranked.map((c, i) => (
-          <a class="rl-row" role="row" href={`/region/${c.slug}/`}>
-            <span role="cell" class="c-n">{i + 1}</span>
-            <span role="cell" class="c-name">
-              <b>{c.short}</b>
-              <small class="nb">daň {pct(c.taxPct)} · pojištění {chf(c.health)}</small>
-            </span>
-            <span role="cell" class="c-tax nb">{pct(c.taxPct)}</span>
-            <span role="cell" class="c-health nb">{chf(c.health)}</span>
-            <span role="cell" class="c-diff nb">{diff(best.left - c.left)}</span>
-            <span role="cell" class="c-left nb">{chf(c.left)}<span class="c-arr" aria-hidden="true">→</span></span>
-          </a>
-        ))}
-      </div>
+      ))}
+
       <p class="rl-foot">Počítáme odvody, srážkovou daň (tarif A0, svobodný bez dětí) a průměrnou cenu zdravotního pojištění pro dospělého. Bez ubytování, jídla a cesty. Svou mzdu si spočítáš v <a href="/#kalkulacka">kalkulačce</a>, zdroje najdeš na stránce <a href="/zdroje">Zdroje</a>.</p>
     </div>
   </section>
@@ -60,49 +52,35 @@ const diff = (n: number) => (Math.round(n) === 0 ? '–' : `−${Math.round(n).t
 
 <style>
   .nb { white-space: nowrap; }
-  .rl-col { max-width: 52rem; }
+  .rl { background: var(--bg); }
+  .rl-intro { max-width: 46rem; margin-bottom: 2.6rem; }
+  .rl-intro h1 { margin: 0 0 .8rem; font-size: clamp(2rem, 4.6cqw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+  .rl-intro .lead { margin: 0; text-wrap: pretty; }
 
-  .rl-top { background: var(--bg); padding-bottom: 3rem; }
-  .rl-top h1 { margin: 0 0 .8rem; font-size: clamp(2rem, 4.6cqw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
-  .rl-top .lead { margin: 0; text-wrap: pretty; }
-  .rl-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 2rem 0 0; }
-  .rl-facts div { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-  .rl-facts dt { font-size: .78rem; color: var(--muted); }
-  .rl-facts dd { margin: .3rem 0 0; display: flex; flex-direction: column; gap: .1rem; }
-  .rl-facts dd > span { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--navy); letter-spacing: -.01em; }
-  .rl-facts small { font-size: .85rem; color: var(--muted); }
-  @media (max-width: 560px) { .rl-facts { grid-template-columns: 1fr 1fr; } .rl-facts div:last-child { grid-column: span 2; } }
+  .rl-group + .rl-group { margin-top: 2.4rem; }
+  .rl-group h2 { display: flex; align-items: baseline; gap: .5rem; margin: 0 0 .9rem; font-size: clamp(1.15rem, 2cqw, 1.35rem); letter-spacing: -.01em; }
+  .rl-count { font-family: var(--font-body); font-size: .85rem; font-weight: 500; color: var(--muted); }
 
-  .rl { background: var(--card); padding-top: 3rem; }
-  .rl-table { font-variant-numeric: tabular-nums; }
-  .rl-head, .rl-row {
-    display: grid; align-items: center; column-gap: 1rem;
-    grid-template-columns: 2rem minmax(0, 1fr) 5rem 6.5rem 6rem 7.5rem;
+  .rl-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 700px) { .rl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .rl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; } }
+  .rl-grid a {
+    display: flex; flex-direction: column; height: 100%;
+    padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    color: var(--text); text-decoration: none; transition: border-color .15s;
   }
-  .rl-head { padding: 0 .75rem .6rem; border-bottom: 1px solid var(--navy); font-size: .76rem; font-weight: 700; color: var(--muted); }
-  .rl-row { padding: .85rem .75rem; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; transition: background-color .15s; }
-  .rl-row:hover { background: var(--bg); color: var(--text); }
-  .c-n { font-size: .85rem; color: var(--muted); }
-  .c-name b { font-weight: 600; color: var(--navy); }
-  .c-name small { display: none; }
-  .c-tax, .c-health, .c-diff, .c-left { text-align: right; }
-  .rl-row .c-tax, .rl-row .c-health { font-size: .92rem; }
-  .rl-row .c-diff { font-size: .92rem; color: var(--muted); }
-  .rl-row .c-left { font-family: var(--font-display); font-weight: 800; color: var(--navy); }
-  .c-arr { display: inline-block; margin-left: .5rem; color: var(--muted); transition: transform .15s, color .15s; }
-  .rl-head .c-left { padding-right: 1.15rem; }
-  .rl-row:hover .c-arr { transform: translateX(3px); color: var(--navy); }
-  @media (prefers-reduced-motion: reduce) { .rl-row, .c-arr { transition: none; } }
-
-  @media (max-width: 700px) {
-    .rl-head, .rl-row { grid-template-columns: 1.6rem minmax(0, 1fr) auto; column-gap: .6rem; }
-    .c-tax, .c-health, .c-diff { display: none; }
-    .rl-head { padding: 0 .25rem .5rem; }
-    .rl-row { padding: .8rem .25rem; }
-    .c-name small { display: block; margin-top: .1rem; font-size: .8rem; color: var(--muted); }
-    .c-arr { display: none; }
-    .rl-head .c-left { padding-right: 0; }
+  .rl-grid a:hover { border-color: var(--navy); color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .rl-grid a { transition: none; } }
+  .rl-name { font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .rl-left { margin-top: .35rem; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--navy); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .rl-meta { margin-top: auto; padding-top: .35rem; font-size: .8rem; color: var(--muted); line-height: 1.45; }
+  @media (max-width: 520px) {
+    .rl-grid a { padding: .8rem .85rem; }
+    .rl-left { font-size: 1.1rem; }
+    .rl-meta { font-size: .76rem; }
+    .rl-meta > span { display: block; }
+    .rl-meta .rl-dot { display: none; }
   }
 
-  .rl-foot { margin: 1.4rem 0 0; font-size: .85rem; color: var(--muted); line-height: 1.6; max-width: 44rem; }
+  .rl-foot { margin: 2.4rem 0 0; font-size: .85rem; color: var(--muted); line-height: 1.6; max-width: 44rem; }
 </style>
