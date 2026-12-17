@@ -85,7 +85,7 @@ const rows = [
       <p class="k-facts"><span>{rank}. místo z 26 kantonů</span><span>Mluví se: {page.langs.map((l) => langNames[l]).join(', ')}</span></p>
 
       <div class="k-actions">
-        <a class="k-btn" id="k-calc" href={v.href}>Spočítat s mou mzdou</a>
+        <a class="k-btn" id="k-calc" href={v.href}>Kalkulačka<svg class="k-btn-arr" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="k-link" href="/kanton/">Porovnat všechny kantony</a>
       </div>
 
@@ -194,8 +194,11 @@ const rows = [
   .k-facts { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin: 1.8rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .92rem; color: var(--text); }
 
   .k-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-top: 1.6rem; }
-  .k-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.3rem; border-radius: 99px; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; }
+  .k-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 46px; padding: 0 1.2rem 0 1.4rem; border-radius: 99px; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; }
   .k-btn:hover { color: #fff; background: var(--navy-2); }
+  .k-btn-arr { transition: transform .2s ease; }
+  .k-btn:hover .k-btn-arr { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { .k-btn-arr { transition: none; } }
   .k-link { font-weight: 600; color: var(--navy); text-decoration: none; }
 
   .k-note { margin: 2rem 0 0; font-size: .8rem; color: var(--muted); line-height: 1.6; }
