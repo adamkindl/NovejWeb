@@ -54,7 +54,7 @@ Když tam není, nic neřeš a jdi jinam.
 
 ## Neví nic o ohlášení
 
-Pracuješ do 3 měsíců? Zaměstnavatel tě musí nahlásit úřadům **den před nástupem**. Když o tom neví, je to špatné znamení. Víc v článku [Potřebuješ pracovní povolení?](/clanky/prace-do-3-mesicu-ohlaseni)
+Pracuješ do 3 měsíců? Zaměstnavatel tě musí nahlásit úřadům **nejpozději den před nástupem**. Když o tom neví, je to špatné znamení. Víc v článku [Potřebuješ pracovní povolení?](/clanky/prace-do-3-mesicu-ohlaseni)
 
 ## Než pošleš první e-mail
 

@@ -25,7 +25,7 @@ Záleží na tom, jak dlouho tam budeš.
 
 Povolení **nepotřebuješ**.
 
-Zaměstnavatel tě ale musí **nahlásit úřadům den před nástupem**. To je jeho práce, ne tvoje. Zeptej se ho, jestli to udělal.
+Zaměstnavatel tě ale musí **nahlásit úřadům nejpozději den před nástupem**. To je jeho práce, ne tvoje. Zeptej se ho, jestli to udělal.
 
 ## Déle než 3 měsíce
 

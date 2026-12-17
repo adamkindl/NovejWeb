@@ -6,7 +6,7 @@ order: 5
 verifiedOn: "2026-12-15"
 sources:
   - label: SECO – přesčasy (Überstunden), čl. 321c OR
-    url: https://www.seco.admin.ch/seco/de/home/Arbeit/Personenfreizugigkeit_Arbeitsbeziehungen/Arbeitsrecht/FAQ_zum_privaten_Arbeitsrecht/ueberstunden.html
+    url: https://www.seco.admin.ch/de/faq-ueberstunden
   - label: SECO – dovolená (Ferien), čl. 329a OR
     url: https://www.seco.admin.ch/de/faq-ferien
   - label: ch.ch – dovolená, svátky a nepřítomnost v práci

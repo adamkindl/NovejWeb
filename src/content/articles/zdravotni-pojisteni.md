@@ -39,12 +39,14 @@ Nejjednodušší je vyřídit ho hned v prvních týdnech.
 
 ## Kolik stojí
 
-| Věk | Za měsíc |
-|---|---|
-| 26 a víc | 418 až 740 CHF |
-| 19 až 25 | 302 až 544 CHF |
+Průměr za měsíc podle kantonu:
 
-Cena záleží na kantonu. Nejlevnější je Zug, nejdražší Ticino a Ženeva. Platíš ho **sám**, ze mzdy se nestrhává.
+| Věk | 2026 | 2027 |
+|---|---|---|
+| 26+ | 418–740 CHF | 434–765 CHF |
+| 19–25 | 302–544 CHF | 311–566 CHF |
+
+Jsou to průměry kantonů. Nejlevnější je Zug, nejdražší Ticino a Ženeva. Kolik zaplatíš ty, záleží na pojišťovně, spoluúčasti (franšíze) a modelu pojištění. Platíš ho **sám**, ze mzdy se nestrhává.
 
 <a class="a-try" href="/">Spočítej si, kolik ti po pojištění zbyde <span aria-hidden="true">→</span></a>
 
@@ -53,4 +55,4 @@ Cena záleží na kantonu. Nejlevnější je Zug, nejdražší Ticino a Ženeva.
 - Počítáš s pojištěním od prvního dne práce.
 - Víš, kolik stojí v tvém kantonu.
 - Máš soukromé pojištění? Zeptal ses kantonu, jestli platí.
-- [Spočítal sis](/), kolik ti zbyde.
+- Spočítal sis, kolik ti zbyde.

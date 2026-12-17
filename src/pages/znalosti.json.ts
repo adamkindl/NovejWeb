@@ -53,7 +53,7 @@ export async function GET() {
     for (const it of s.items) cl.push(`- ${it.text}${it.note ? ` ${it.note}` : ''}`);
     cl.push('');
   }
-  docs.push({ title: 'Checklist před sezónou', url: '/#checklist', text: cl.join('\n') });
+  docs.push({ title: 'Checklist do Švýcarska', url: '/#checklist', text: cl.join('\n') });
 
   return new Response(JSON.stringify({ docs }), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }

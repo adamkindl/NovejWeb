@@ -175,7 +175,7 @@ export const bvg: ConfigItem = {
   verified: false,
   verifiedOn: null,
   sources: [
-    { label: 'BSV – Eintrittsschwelle', url: 'https://www.bsv.admin.ch/bsv/de/home/glossar/eintrittsschwelle.html' },
+    { label: 'BSV – berufliche Vorsorge (Eintrittsschwelle)', url: 'https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge' },
     { label: 'BVV 2, čl. 1j (fedlex)', url: 'https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de' },
   ],
   note: 'Smlouva nejvýš na 3 měsíce se do BVG nepojišťuje. Delší smlouva ano (při roční mzdě nad 22 680 CHF), výši srážky ale určuje fond zaměstnavatele, proto ji kalkulačka nepočítá.',
