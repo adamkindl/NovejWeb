@@ -1,153 +1,98 @@
 ---
-// Přehled kantonů: kolik zbyde ze stejné mzdy v každém z 26 kantonů a jakým jazykem se tam mluví.
-// Nahoře výběr jazyka, pod ním věta s nejlepším a nejhorším kantonem a seřazený seznam ve dvou sloupcích.
+// Přehled kantonů: kolik zbyde ze stejné mzdy v každém z 26 kantonů. Pruh ukazuje, kam jde mzda
+// (zbyde, pojištění, daň, odvody). Výběr podle jazyka (úřední jazyky kantonů, ověřeno EDA).
 import Base from '../../layouts/Base.astro';
 import { cantonPages, langNames, type Lang } from '../../data/cantonPages';
-import { leftByRegion } from '../../lib/examples';
+import { computeExample } from '../../lib/examples';
 import { VALID_FOR_YEAR } from '../../data/calculator';
 
 const GROSS = 4000;
-const all = leftByRegion(GROSS, 1);
-const ranked = cantonPages.map((c) => ({ ...c, ...all[c.code] })).sort((a, b) => b.left - a.left);
+const rows = cantonPages
+  .map((c) => ({ ...c, ex: computeExample(c.code, GROSS, 1) }))
+  .sort((a, b) => b.ex.left - a.ex.left);
 const num = (n: number) => Math.round(n).toLocaleString('cs-CZ');
 const chf = (n: number) => `${num(n)} CHF`;
 const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} %`;
-
+const langText = (l: Lang[]) => l.map((x) => langNames[x]).join(', ');
 const filters: { key: '' | Lang; label: string }[] = [
-  { key: '', label: 'Všechny' },
-  { key: 'de', label: 'Německy' },
-  { key: 'fr', label: 'Francouzsky' },
-  { key: 'it', label: 'Italsky' },
+  { key: '', label: 'Všechny' }, { key: 'de', label: 'Německy' }, { key: 'fr', label: 'Francouzsky' }, { key: 'it', label: 'Italsky' },
 ];
-const count = (key: string) => ranked.filter((c) => !key || c.langs.includes(key as Lang)).length;
-const best = ranked[0];
-const worst = ranked[ranked.length - 1];
+const count = (k: string) => rows.filter((r) => !k || r.langs.includes(k as Lang)).length;
+const w = (n: number) => `${((n / GROSS) * 100).toFixed(2)}%`;
 ---
-
 <Base title={`Kolik ti zbyde v jednotlivých kantonech Švýcarska (${VALID_FOR_YEAR}) – Wayvya`} description={`Porovnání všech 26 kantonů Švýcarska: kolik ti zbyde z ${chf(GROSS)} hrubého po odvodech, srážkové dani a zdravotním pojištění, a jakým jazykem se tam mluví.`}>
-  <section class="panel kl">
+  <section class="panel a">
     <div class="wrap">
-      <header class="kl-head">
-        <h1>Kolik ti zbyde v jednotlivých kantonech</h1>
-        <p class="kl-lead">Ze stejné mzdy zbyde v každém kantonu jiná částka, protože se liší srážková daň a cena zdravotního pojištění. Počítáme s {chf(GROSS)} hrubého za měsíc.</p>
-      </header>
+      <h1>Kolik ti zbyde v jednotlivých kantonech</h1>
+      <p class="lead">Ze stejné mzdy zbyde v každém kantonu jiná částka. Na pruhu vidíš, kam jde každý frank z {chf(GROSS)} hrubého za měsíc.</p>
 
-      <div class="kl-pick">
-        <p class="kl-q" id="kl-q">Jakým jazykem se domluvíš?</p>
-        <div class="kl-tabs" role="group" aria-labelledby="kl-q">
-          {filters.map((f, i) => (
-            <button type="button" data-lang={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
-              {f.label}<span class="kl-tab-n">{count(f.key)}</span>
-            </button>
-          ))}
+      <div class="a-bar">
+        <div class="a-seg" role="group" aria-label="Jazyk">
+          {filters.map((f, i) => <button type="button" data-lang={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label} <span>{count(f.key)}</span></button>)}
         </div>
+        <ul class="a-legend">
+          <li><i class="s-left"></i>Zbyde ti</li>
+          <li><i class="s-health"></i>Zdravotní pojištění</li>
+          <li><i class="s-tax"></i>Srážková daň</li>
+          <li><i class="s-ahv"></i>Odvody</li>
+        </ul>
       </div>
 
-      <p class="kl-sum" aria-live="polite">
-        Nejvíc ti zbyde v kantonu <a id="kl-best" href={`/kanton/${best.slug}/`}>{best.short}</a>, <span id="kl-best-v" class="nb">{chf(best.left)}</span>.
-        <span class="kl-sum-2">Nejmíň v kantonu <a id="kl-worst" href={`/kanton/${worst.slug}/`}>{worst.short}</a>, <span id="kl-worst-v" class="nb">{chf(worst.left)}</span>.</span>
-      </p>
-
-      <p class="kl-how">Seřazeno od kantonu, kde ti zbyde nejvíc. Klikni na kanton a uvidíš podrobnosti a jinou výši mzdy.</p>
-
-      <ol class="kl-list">
-        {ranked.map((c) => (
-          <li data-langs={c.langs.join(' ')} data-name={c.short} data-slug={c.slug} data-left={chf(c.left)}>
-            <a href={`/kanton/${c.slug}/`}>
-              <span class="kl-name">{c.short}</span>
-              <span class="kl-left nb">{chf(c.left)}</span>
-              <span class="kl-meta">{c.langs.map((l) => langNames[l]).join(', ')} · <span class="nb">daň {pct(c.taxPct)}</span> · <span class="nb">pojištění {chf(c.health)}</span></span>
+      <ol class="a-chart">
+        {rows.map((r) => (
+          <li data-langs={r.langs.join(' ')}>
+            <a href={`/kanton/${r.slug}/`}>
+              <span class="a-name"><b>{r.short}</b><small>{langText(r.langs)}</small></span>
+              <span class="a-track" title={`Daň ${pct(r.ex.taxPct)}, pojištění ${chf(r.ex.healthPerMonth)}`}>
+                <i class="s-left" style={`width:${w(r.ex.left)}`}></i><i class="s-health" style={`width:${w(r.ex.healthPerMonth)}`}></i><i class="s-tax" style={`width:${w(r.ex.taxPerMonth)}`}></i><i class="s-ahv" style={`width:${w(r.ex.ahvPerMonth + r.ex.alvPerMonth)}`}></i>
+              </span>
+              <span class="a-left">{chf(r.ex.left)}</span>
             </a>
           </li>
         ))}
       </ol>
-
-      <p class="kl-foot">Počítáme odvody, srážkovou daň (tarif A0, svobodný bez dětí) a průměrnou cenu zdravotního pojištění pro dospělého. Ubytování, jídlo a cestu si doplň v <a href="/#kalkulacka">kalkulačce</a>. Zdroje najdeš na stránce <a href="/zdroje">Zdroje</a>.</p>
+      <p class="a-foot">Seřazeno od kantonu, kde ti zbyde nejvíc. Klikni na kanton a uvidíš podrobnosti. Počítáme odvody, srážkovou daň (tarif A0, svobodný bez dětí) a průměrnou cenu zdravotního pojištění pro dospělého. Ubytování, jídlo a cestu si doplň v <a href="/#kalkulacka">kalkulačce</a>. Zdroje najdeš na stránce <a href="/zdroje">Zdroje</a>.</p>
     </div>
   </section>
 </Base>
-
 <script>
-  // Výběr jazyka: nechá jen kantony, kde se daným jazykem úředně mluví, a přepíše větu nad seznamem.
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.kl-tabs button');
-  const items = [...document.querySelectorAll<HTMLLIElement>('.kl-list li')];
-  const set = (id: string, text: string, href?: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = text;
-    if (href) el.setAttribute('href', href);
-  };
-  buttons.forEach((btn) => btn.addEventListener('click', () => {
-    const lang = btn.dataset.lang || '';
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    const shown = items.filter((li) => {
-      const ok = !lang || (li.dataset.langs || '').split(' ').includes(lang);
-      li.hidden = !ok;
-      return ok;
-    });
-    const first = shown[0];
-    const last = shown[shown.length - 1];
-    set('kl-best', first.dataset.name!, `/kanton/${first.dataset.slug}/`);
-    set('kl-best-v', first.dataset.left!);
-    set('kl-worst', last.dataset.name!, `/kanton/${last.dataset.slug}/`);
-    set('kl-worst-v', last.dataset.left!);
+  const bs = document.querySelectorAll<HTMLButtonElement>('[data-lang]');
+  bs.forEach((b) => b.addEventListener('click', () => {
+    const l = b.dataset.lang || '';
+    bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-langs]').forEach((li) => { li.hidden = !!l && !(li.dataset.langs || '').split(' ').includes(l); });
   }));
 </script>
-
 <style>
-  /* Tmavá stránka ve stejném stylu jako Zdroje (navy pozadí, bílý text). Bez karet, jen text a jemné linky. */
-  .nb { white-space: nowrap; }
-  .kl { background: var(--navy); color: #fff; }
-  .kl-head { max-width: 46rem; }
-  .kl h1 { margin: 0 0 .9rem; color: #fff; font-size: clamp(2rem, 4.6cqw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
-  .kl-lead { margin: 0; color: #c3cfdc; font-size: 1.1rem; max-width: 52ch; text-wrap: pretty; }
-
-  .kl-pick { margin-top: 3rem; }
-  .kl-q { margin: 0 0 .6rem; font-size: .9rem; color: #9fb6d1; }
-  .kl-tabs { display: flex; flex-wrap: wrap; gap: .2rem 2rem; border-bottom: 1px solid rgba(255, 255, 255, .16); }
-  .kl-tabs button {
-    position: relative; display: inline-flex; align-items: baseline; gap: .4rem;
-    margin: 0; padding: .55rem 0 .8rem; border: 0; background: none; cursor: pointer;
-    font: inherit; font-family: var(--font-display); font-size: clamp(1.1rem, 2cqw, 1.35rem); font-weight: 700; letter-spacing: -.01em;
-    color: rgba(255, 255, 255, .55); transition: color .15s;
-  }
-  .kl-tabs button:hover { color: #fff; }
-  .kl-tabs button[aria-pressed='true'] { color: #fff; }
-  .kl-tabs button[aria-pressed='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #fff; }
-  .kl-tab-n { font-family: var(--font-body); font-size: .8rem; font-weight: 500; color: #9fb6d1; }
-
-  .kl-sum { margin: 2rem 0 0; max-width: 40ch; font-family: var(--font-display); font-size: clamp(1.35rem, 2.6cqw, 1.9rem); font-weight: 700; line-height: 1.3; letter-spacing: -.015em; color: #fff; text-wrap: pretty; }
-  .kl-sum a { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, .35); }
-  .kl-sum a:hover { text-decoration-color: #fff; color: #fff; }
-  .kl-sum-2 { color: #9fb6d1; }
-  .kl-sum-2 a { color: #9fb6d1; }
-
-  .kl-how { margin: 1.6rem 0 0; font-size: .9rem; color: #9fb6d1; }
-
-  .kl-list { list-style: none; margin: .6rem 0 0; padding: 0; counter-reset: k; }
-  @media (min-width: 860px) { .kl-list { columns: 2; column-gap: 3.5rem; } }
-  .kl-list li { counter-increment: k; break-inside: avoid; border-top: 1px solid rgba(255, 255, 255, .12); }
-  .kl-list li[hidden] { display: none; }
-  .kl-list a {
-    display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; column-gap: .4rem; align-items: baseline;
-    padding: .8rem 0; color: #fff; text-decoration: none;
-  }
-  .kl-list a::before { content: counter(k); grid-row: span 2; font-size: .85rem; color: #9fb6d1; font-variant-numeric: tabular-nums; }
-  .kl-name { font-weight: 600; font-size: 1.05rem; }
-  .kl-left { font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-  .kl-meta { grid-column: 2 / -1; margin-top: .1rem; font-size: .82rem; color: #9fb6d1; }
-  .kl-list a:hover .kl-name { text-decoration: underline; text-underline-offset: 3px; }
-
-  .kl-foot { margin: 2.4rem 0 0; font-size: .85rem; color: #c3cfdc; line-height: 1.6; max-width: 46rem; }
-  .kl-foot a { color: #fff; }
-
+  .a { background: var(--card); }
+  .a h1 { max-width: 20ch; }
+  .a .lead { margin-bottom: 2rem; }
+  .a-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .a-seg { display: inline-flex; padding: 3px; background: var(--bg-alt); border-radius: 10px; }
+  .a-seg button { font: inherit; font-size: .9rem; font-weight: 600; border: 0; background: none; padding: .45rem .9rem; border-radius: 8px; color: var(--muted); cursor: pointer; }
+  .a-seg button span { font-weight: 500; opacity: .7; margin-left: .15rem; }
+  .a-seg button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+  .a-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; list-style: none; margin: 0; padding: 0; font-size: .82rem; color: var(--muted); }
+  .a-legend li { display: inline-flex; align-items: center; gap: .4rem; }
+  .a-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .s-left { background: var(--navy); }
+  .s-health { background: #5a7290; }
+  .s-tax { background: #9fb3c9; }
+  .s-ahv { background: var(--note-line); }
+  .a-chart { list-style: none; margin: 0; padding: 0; }
+  .a-chart li[hidden] { display: none; }
+  .a-chart a { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 6.5rem; align-items: center; gap: 1.2rem; padding: .7rem 0; border-bottom: 1px solid var(--bg-alt); color: var(--text); text-decoration: none; }
+  .a-chart a:hover { background: var(--bg); }
+  .a-name { display: flex; flex-direction: column; line-height: 1.25; }
+  .a-name b { font-weight: 600; color: var(--navy); }
+  .a-name small { font-size: .78rem; color: var(--muted); }
+  .a-track { display: flex; height: 14px; border-radius: 3px; overflow: hidden; gap: 2px; }
+  .a-track i { display: block; height: 100%; }
+  .a-left { text-align: right; font-family: var(--font-display); font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .a-foot { margin-top: 1.2rem; font-size: .85rem; color: var(--muted); line-height: 1.6; max-width: 46rem; }
   @media (max-width: 640px) {
-    .kl-pick { margin-top: 2.2rem; }
-    .kl-tabs { gap: 0 .95rem; }
-    .kl-tabs { flex-wrap: nowrap; justify-content: space-between; }
-    .kl-tabs button { font-size: 1rem; padding: .5rem 0 .7rem; }
-    .kl-tab-n { display: none; }
+    .a-seg { width: 100%; } .a-seg button { flex: 1; padding: .45rem .3rem; font-size: .85rem; } .a-seg button span { display: none; }
+    .a-chart a { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'n l' 't t'; row-gap: .5rem; }
+    .a-name { grid-area: n; } .a-left { grid-area: l; } .a-track { grid-area: t; height: 10px; }
   }
-  @media (max-width: 359px) { .kl-tabs { flex-wrap: wrap; justify-content: flex-start; gap: 0 .9rem; } }
-  @media (prefers-reduced-motion: reduce) { .kl-tabs button { transition: none; } }
 </style>
