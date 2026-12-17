@@ -1,7 +1,7 @@
 ---
 // Stránka kantonu: hned nahoře kolik zbyde a proč (pruh: zbyde, pojištění, daň, odvody).
 // Čísla počítá stejná funkce jako kalkulačka (srážková daň z tarifů ESTV, průměrná prémie BAG, odvody AHV/IV/EO a ALV).
-// Přepínač mzdy přepočítá stránku bez načítání, přesnou mzdu si člověk zadá v kalkulačce.
+// Výchozí mzda 4 000 CHF, nebo si člověk zadá vlastní a stránka se přepočítá v prohlížeči (stejný výpočet jako kalkulačka).
 import Base from '../../layouts/Base.astro';
 import { cantonPages, langNames, type CantonPage } from '../../data/cantonPages';
 import { computeExample, leftByRegion } from '../../lib/examples';
@@ -13,7 +13,8 @@ export function getStaticPaths() {
 
 const { page } = Astro.props as { page: CantonPage };
 const GROSS = 4000;
-const SALARIES = [3500, 4000, 4500, 5000, 5500];
+const SALARIES = [GROSS];
+const HEALTH = computeExample(page.code, GROSS, 1).healthPerMonth;
 const num = (n: number) => Math.round(n).toLocaleString('cs-CZ');
 const chf = (n: number) => `${num(n)} CHF`;
 const pct = (n: number) => `${n.toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} %`;
@@ -52,13 +53,17 @@ const rows = [
       <a class="k-back" href="/kanton/"><span aria-hidden="true">←</span> Všechny kantony</a>
       <h1>Kolik ti zbyde v kantonu {page.short}</h1>
 
-      <div class="k-sal" role="group" aria-label="Hrubá mzda za měsíc">
-        <span class="k-sal-label">Hrubá mzda</span>
-        <div class="k-seg">
-          {variants.map((x) => (
-            <button type="button" aria-pressed={x.gross === GROSS ? 'true' : 'false'} data-v={JSON.stringify(x)}>{num(x.gross)}</button>
-          ))}
+      <div class="k-sal" data-code={page.code} data-year={withholdingTax.year} data-health={HEALTH}>
+        <span class="k-sal-label" id="k-sal-label">Hrubá mzda za měsíc</span>
+        <div class="k-seg" role="group" aria-labelledby="k-sal-label">
+          <button type="button" id="k-default" aria-pressed="true">{chf(GROSS)}</button>
+          <button type="button" id="k-own" aria-pressed="false">Vlastní</button>
         </div>
+        <label class="k-input" id="k-input-wrap" hidden>
+          <span class="sr-only">Tvoje hrubá mzda za měsíc v CHF</span>
+          <input id="k-input" type="text" inputmode="numeric" autocomplete="off" placeholder="např. 4 500" />
+          <span aria-hidden="true">CHF</span>
+        </label>
       </div>
 
       <p class="k-big"><span id="k-left" class="nb">{v.text.left}</span></p>
@@ -93,20 +98,61 @@ const rows = [
 </Base>
 
 <script>
-  // Přepínač mzdy: přepíše částky a šířky pruhu z předpočítaných hodnot.
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.k-seg button');
+  // Vlastní mzda: načte tarif srážkové daně kantonu a přepočítá částky i pruh stejnou funkcí jako kalkulačka.
+  import { calculate } from '../../lib/calc';
+  import { withholdingRate, ahvIvEo, alv, alvCeiling } from '../../data/calculator';
+
+  const root = document.querySelector<HTMLElement>('.k-sal')!;
+  const code = root.dataset.code!.toLowerCase();
+  const year = root.dataset.year!;
+  const health = Number(root.dataset.health);
+  const btnDefault = document.getElementById('k-default') as HTMLButtonElement;
+  const btnOwn = document.getElementById('k-own') as HTMLButtonElement;
+  const wrap = document.getElementById('k-input-wrap')!;
+  const input = document.getElementById('k-input') as HTMLInputElement;
   const track = document.querySelectorAll<HTMLElement>('.k-track i');
   const keys = ['left', 'health', 'tax', 'ahv'] as const;
+  const DEFAULT = 4000;
+  const fmt = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')}\u00a0CHF`;
   const set = (id: string, t: string) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    const v = JSON.parse(b.dataset.v || '{}');
-    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    set('k-left', v.text.left);
-    set('k-gross', v.text.gross);
-    set('k-taxPct', v.text.taxPct);
-    keys.forEach((k, i) => { set(`k-${k}-v`, v.text[k]); track[i].style.width = v.width[k]; });
-    document.getElementById('k-calc')?.setAttribute('href', v.href);
-  }));
+  let tariff: { min: number; bands: [number, number][] } | null = null;
+  const loadTariff = async () => {
+    if (tariff) return tariff;
+    const res = await fetch(`/data/qst/${year}/${code}.json`);
+    const data = await res.json();
+    tariff = data.tariffs.A0N ?? data.tariffs.A0Y;
+    return tariff!;
+  };
+
+  async function render(gross: number) {
+    const t = await loadTariff();
+    const taxPct = withholdingRate(t, gross);
+    const r = calculate({ gross, months: 1, taxPct, taxMin: t.min, nbuPct: 0, housing: 0, food: 0, transport: 0, travel: 0, health });
+    const parts = { left: r.leftAfterTravel, health, tax: r.tax, ahv: r.ahvIvEo + r.alv };
+    set('k-left', fmt(parts.left));
+    set('k-gross', fmt(gross));
+    set('k-taxPct', `${taxPct.toLocaleString('cs-CZ', { maximumFractionDigits: 1 })}\u00a0%`);
+    keys.forEach((k, i) => {
+      set(`k-${k}-v`, fmt(parts[k]));
+      track[i].style.width = `${Math.max(0, (parts[k] / gross) * 100).toFixed(2)}%`;
+    });
+    document.getElementById('k-calc')?.setAttribute('href', `/?mzda=${gross}&kanton=${code.toUpperCase()}&mesicu=1#kalkulacka`);
+  }
+
+  const pick = (own: boolean) => {
+    btnDefault.setAttribute('aria-pressed', String(!own));
+    btnOwn.setAttribute('aria-pressed', String(own));
+    wrap.hidden = !own;
+    if (own) { input.focus(); onInput(); } else render(DEFAULT);
+  };
+  function onInput() {
+    const gross = Number(input.value.replace(/[^0-9]/g, ''));
+    if (gross >= 500 && gross <= 50000) render(gross);
+  }
+  btnDefault.addEventListener('click', () => pick(false));
+  btnOwn.addEventListener('click', () => pick(true));
+  input.addEventListener('input', onInput);
+  void ahvIvEo; void alv; void alvCeiling;
 </script>
 
 <style>
@@ -122,6 +168,11 @@ const rows = [
   .k-seg { display: inline-flex; padding: 3px; background: var(--bg-alt); border-radius: 10px; }
   .k-seg button { font: inherit; font-size: .9rem; font-weight: 600; border: 0; background: none; padding: .45rem .8rem; border-radius: 8px; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
   .k-seg button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+  .k-input { display: inline-flex; align-items: center; gap: .4rem; height: 42px; padding: 0 .8rem; border: 1px solid var(--field-line); border-radius: 10px; background: var(--card); }
+  .k-input[hidden] { display: none; }
+  .k-input input { width: 7.5rem; border: 0; outline: none; background: none; font: inherit; font-size: 1rem; font-weight: 600; color: var(--navy); }
+  .k-input span[aria-hidden] { font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   .k-big { margin: 1.8rem 0 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 8cqw, 4.8rem); line-height: 1; letter-spacing: -.04em; color: var(--navy); font-variant-numeric: tabular-nums; }
   .k-sub { margin: .5rem 0 0; color: var(--muted); font-size: 1.05rem; }
@@ -151,7 +202,7 @@ const rows = [
   .k-note a { color: var(--muted); }
 
   @media (max-width: 640px) {
-    .k-seg { width: 100%; } .k-seg button { flex: 1; padding: .45rem .2rem; font-size: .85rem; }
+    .k-seg button { padding: .45rem 1rem; }
     .k-parts { grid-template-columns: 1fr 1fr; row-gap: .9rem; }
     .k-track { height: 12px; }
   }
