@@ -60,8 +60,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
         ))}
       </g>
     </svg>
-    <!-- Štítek u kantonu pod kurzorem: název a kolik zbyde. -->
-    <div class="rm-tip" id="rm-tip" aria-hidden="true"><b></b><span></span></div>
   </div>
   <a class="rm-all" href="/kanton/">Porovnat všechny kantony <span class="rm-all-arr" aria-hidden="true">→</span></a>
 </figure>
@@ -76,34 +74,18 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
     let selected: SVGPathElement | null = null;
 
     // Najetí zvýrazní obrys kantonu; po odjetí zůstane zvýrazněný vybraný kanton.
-    const tip = document.getElementById('rm-tip') as HTMLElement;
-    const svg = fig.querySelector('svg') as SVGSVGElement;
-    const [tipName, tipVal] = [...tip.children] as HTMLElement[];
-    const vb = svg.viewBox.baseVal;
     const labels = [...fig.querySelectorAll<SVGTextElement>('.lab')];
     // Zkratka kantonu na tmavé výplni zbělá.
     const mark = (el: SVGPathElement | null) => {
       for (const l of labels) l.classList.toggle('on', l.dataset.code === el?.dataset.code || l.dataset.code === selected?.dataset.code);
     };
-    const tipAt = (el: SVGPathElement | null) => {
-      mark(el);
-      if (!el) return tip.classList.remove('on');
-      tipName.textContent = el.dataset.name ?? '';
-      tipVal.textContent = `zbyde ${el.dataset.month}`;
-      // Štítek nad těžištěm kantonu, v procentech šířky, ať sedí na každé velikosti.
-      const x = (Number(el.dataset.cx) / vb.width) * 100;
-      const y = (Number(el.dataset.cy) / vb.height) * 100;
-      tip.style.left = `${Math.min(84, Math.max(16, x))}%`;
-      tip.style.top = `${y}%`;
-      tip.classList.add('on');
-    };
     const show = (el: SVGPathElement) => {
       hl.setAttribute('d', el.getAttribute('d') ?? '');
-      tipAt(el);
+      mark(el);
     };
     const hide = () => {
       hl.setAttribute('d', selected?.getAttribute('d') ?? '');
-      tipAt(null);
+      mark(null);
     };
     const pick = (el: SVGPathElement) => {
       selected?.classList.remove('sel');
@@ -176,10 +158,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .lab.l0, .lab.l1 { fill: var(--navy); opacity: .62; }
   .lab.l2, .lab.l3, .lab.l4, .lab.on { fill: #fff; opacity: .9; }
 
-  /* Štítek: bílý, tenký okraj, bez stínu. Jen na zařízeních s kurzorem, na telefonu kliknutí rovnou předvyplní kalkulačku. */
-  .rm-tip { position: absolute; transform: translate(-50%, calc(-100% - 14px)); display: none; flex-direction: column; padding: .4rem .6rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-size: .8rem; line-height: 1.3; color: var(--text); white-space: nowrap; pointer-events: none; }
-  .rm-tip b { color: var(--navy); font-weight: 700; }
-  @media (hover: hover) { .rm-tip.on { display: flex; } }
 
   @media (prefers-reduced-motion: reduce) { .rm-r { transition: none; } }
   @media print { .rmap { display: none; } }
