@@ -928,7 +928,29 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }
 
   // Mapa kantonů: vybere kanton a, pokud ještě není zadaná mzda, doplní příkladovou, ať je hned vidět výsledek.
+  // Najetí na kanton v mapě: kalkulačka ho ukáže jen na ukázku. Po odjetí se vrátí, co v ní bylo; kliknutí ho v ní nechá.
+  let preview: { canton: string; gross: string; demo: boolean } | null = null;
+  document.addEventListener('wayvya:preview', (e) => {
+    const { region, gross } = (e as CustomEvent<{ region: string | null; gross: string }>).detail;
+    const cantonEl = $<HTMLSelectElement>('c-canton');
+    const grossEl = $<HTMLInputElement>('c-gross');
+    if (region) {
+      preview ??= { canton: cantonEl.value, gross: grossEl.value, demo: demoMode };
+      const params = new URLSearchParams({ region });
+      if (!preview.gross.trim()) params.set('mzda', gross);
+      applyParams(params);
+    } else if (preview) {
+      cantonEl.value = preview.canton;
+      grossEl.value = preview.gross;
+      demoMode = preview.demo;
+      preview = null;
+      if (cantonEl.value) loadTariff(cantonEl.value);
+      else update();
+    }
+  });
+
   document.addEventListener('wayvya:prefill', (e) => {
+    preview = null;
     const { region, gross } = (e as CustomEvent<{ region: string; gross: string }>).detail;
     const params = new URLSearchParams({ region });
     if (read('c-gross') === null) params.set('mzda', gross);

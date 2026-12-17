@@ -79,6 +79,9 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
     const mark = (el: SVGPathElement | null) => {
       for (const l of labels) l.classList.toggle('on', l.dataset.code === el?.dataset.code || l.dataset.code === selected?.dataset.code);
     };
+    // Při najetí kalkulačka kanton ukáže na ukázku, po odjetí se vrátí. Kliknutí ho v kalkulačce nechá.
+    const preview = (region: string | null) =>
+      document.dispatchEvent(new CustomEvent('wayvya:preview', { detail: { region, gross: fig.dataset.gross ?? '4000' } }));
     const show = (el: SVGPathElement) => {
       hl.setAttribute('d', el.getAttribute('d') ?? '');
       mark(el);
@@ -105,8 +108,15 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
     };
 
     for (const el of regions) {
-      el.addEventListener('pointerenter', () => show(el));
-      el.addEventListener('pointerleave', hide);
+      el.addEventListener('pointerenter', (e) => {
+        show(el);
+        // Jen myš: na dotykovém displeji by náhled jen problikl před kliknutím.
+        if (e.pointerType === 'mouse') preview(el.dataset.code ?? null);
+      });
+      el.addEventListener('pointerleave', (e) => {
+        hide();
+        if (e.pointerType === 'mouse') preview(null);
+      });
       el.addEventListener('focus', () => show(el));
       el.addEventListener('blur', hide);
       el.addEventListener('click', () => pick(el));
