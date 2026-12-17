@@ -151,7 +151,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rm-all { display: inline-flex; align-items: baseline; gap: .4rem; margin-top: 1rem; font-size: .92rem; font-weight: 700; color: var(--navy); text-decoration: none; }
   .rm-all-arr { transition: transform .18s ease; }
   .rm-all:hover .rm-all-arr { transform: translateX(4px); }
-  .rm-all:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+  .rm-all:focus-visible { outline: none; }
   @media (prefers-reduced-motion: reduce) { .rm-all-arr { transition: none; } .rm-all:hover .rm-all-arr { transform: none; } }
 
   .rm-stage { position: relative; }

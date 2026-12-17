@@ -42,8 +42,9 @@ body {
 img, svg { max-width: 100%; }
 a { color: var(--navy-2); text-underline-offset: 2px; }
 a:hover { color: var(--navy); }
-:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; border-radius: 4px; }
-/* Pole k vyplnění (e-mail, chat, kalkulačka) bez obvodu navíc: aktivní pole je poznat podle kurzoru. Zaškrtávací políčka a tlačítka obvod při ovládání klávesnicí mají dál. */
+/* Bez obvodu při ovládání klávesnicí, na přání Chrise (2026-12-17). */
+:focus, :focus-visible { outline: none; }
+/* Pole k vyplnění (e-mail, chat, kalkulačka) taky bez obvodu: aktivní pole je poznat podle kurzoru. */
 input:not([type="checkbox"]):not([type="radio"]):focus, input:not([type="checkbox"]):not([type="radio"]):focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible { outline: none; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
@@ -143,7 +144,7 @@ p { margin: 0 0 1rem; }
   .hero-fx.hero-light .site-header { background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line), 0 8px 20px -14px rgba(15, 42, 67, .35); }
   .hero-fx.hero-light .site-header .logo { color: var(--navy); }
   .hero-fx.hero-light .site-header nav a { color: var(--text); }
-  .hero-fx.hero-light .site-header :focus-visible { outline-color: var(--navy-2); }
+  .hero-fx.hero-light .site-header :focus-visible { outline: none; }
 }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
@@ -192,7 +193,7 @@ p { margin: 0 0 1rem; }
 .calc-cta:active { transform: translateY(0) scale(.985); transition-duration: .08s; }
 .calc-cta:focus-visible .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .calc-cta, .calc-cta-arrow { transition: none; } .calc-cta:hover { transform: none; } }
-.calc-cta:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.calc-cta:focus-visible { outline: none; }
 @media (min-width: 900px) { .calc-cta { margin-left: 0; } }
 @media (max-width: 700px) { .calc-cta { margin-top: calc(8px + 1.1rem); } }
 @media print { .calc-cta { display: none; } }
@@ -288,7 +289,7 @@ p { margin: 0 0 1rem; }
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23021325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
   border-color: #fff;
 }
-.consent input[type="checkbox"]:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.consent input[type="checkbox"]:focus-visible { outline: none; }
 .consent a { color: #fff; }
 .form-note { flex-basis: 100%; font-size: .9rem; color: #fff; margin: 0; }
 .cta-grid { display: grid; gap: 2rem; }
@@ -422,14 +423,14 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 .ai-src a:hover { color: var(--navy-2); }
 .ai-dots { display: block; margin: .3rem 0 -.2rem; padding: 0 .35rem; min-height: 22px; border: 0; border-radius: 8px; background: none; color: #8a95a3; font: inherit; font-size: 1rem; font-weight: 800; letter-spacing: .08em; line-height: 1; cursor: pointer; }
 .ai-dots:hover, .ai-dots[aria-expanded='true'] { background: rgba(2, 19, 37, .07); color: var(--navy); }
-.ai-dots:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 1px; }
+.ai-dots:focus-visible { outline: none; }
 .ai-more { display: flex; flex-wrap: wrap; gap: .4rem; animation: ai-fade .4s ease both; }
 .ai-chip.ai-next { padding: .45rem .75rem; border-radius: 99px; background: #fff; border: 1px solid #d5dde8; font-size: .82rem; }
 .ai-chip.ai-next:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
 .ai-q { display: grid; gap: .5rem; justify-items: end; }
 .ai-chip { max-width: 88%; padding: .6rem .9rem; border: 0; border-radius: 16px 16px 4px 16px; background: #dfe6ef; color: var(--navy); font: inherit; font-size: .88rem; line-height: 1.4; text-align: left; cursor: pointer; transition: background .2s, color .2s; }
 .ai-chip:hover { background: var(--navy); color: #fff; }
-.ai-chip:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+.ai-chip:focus-visible { outline: none; }
 
 /* Plynulé zobrazení zpráv: bublina vyjede, asistent „píše“ (tři tečky), zdroje se objeví nakonec. */
 .ai-msg { animation: ai-in .28s cubic-bezier(.2, .7, .2, 1); }
@@ -448,7 +449,7 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 .nav-more { display: none; align-items: center; gap: .25rem; padding: .45rem .7rem; min-height: 40px; border: 0; border-radius: 99px; background: rgba(2, 19, 37, .06); color: var(--text); font: inherit; font-size: 1rem; font-weight: 500; cursor: pointer; }
 .nav-more svg { transition: transform .2s ease; }
 .nav-more[aria-expanded='true'] svg { transform: rotate(180deg); }
-.nav-more:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+.nav-more:focus-visible { outline: none; }
 .nav-menu { position: absolute; right: 1.25rem; top: calc(100% - .2rem); z-index: 20; display: flex; flex-direction: column; min-width: 13rem; padding: .4rem; border-radius: 16px; background: #fff; border: 1px solid #e3e8ef; box-shadow: 0 4px 10px rgba(15, 42, 67, .08), 0 24px 50px -20px rgba(15, 42, 67, .45); animation: menu-in .18s ease; }
 .nav-menu[hidden] { display: none; }
 .nav-menu a { padding: .75rem .9rem; border-radius: 10px; color: var(--navy); font-weight: 500; text-decoration: none; }

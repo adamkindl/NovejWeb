@@ -1127,7 +1127,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     transition: background .25s, color .25s;
   }
   .seg input:checked + span { background: var(--navy); color: #fff; }
-  .seg input:focus-visible + span { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+  .seg input:focus-visible + span { outline: none; }
 
   .switch { display: flex; align-items: center; gap: .6rem; margin-top: .8rem; font-size: .9rem; font-weight: 600; color: var(--navy); min-height: 32px; cursor: pointer; }
   .switch[hidden] { display: none; }
@@ -1142,7 +1142,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .modes input { position: absolute; opacity: 0; inset: 0; }
   .modes span { display: grid; place-items: center; text-align: center; min-height: 36px; padding: .2rem .35rem; border-radius: 9px; font-size: .78rem; font-weight: 700; line-height: 1.15; color: var(--navy-2); cursor: pointer; transition: background .2s, color .2s; }
   .modes input:checked + span { background: var(--navy); color: #fff; }
-  .modes input:focus-visible + span { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+  .modes input:focus-visible + span { outline: none; }
   .ins .seg { margin: .65rem 0 0; }
   .ins .seg span { background: var(--bg-alt); }
   .ins .seg input:checked + span { background: var(--navy); }
@@ -1166,7 +1166,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
   .switch input:checked { background: var(--navy); }
   .switch input:checked::after { transform: translateX(18px); }
-  .switch input:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+  .switch input:focus-visible { outline: none; }
 
   .extras { display: grid; gap: .5rem; margin-top: .55rem; }
   .extras:empty { display: none; }
@@ -1178,12 +1178,12 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .ex-ok { grid-column: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--navy); color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .15s, transform .1s; }
   .ex-ok:hover { background: var(--navy-2); }
   .ex-ok:active { transform: scale(.92); }
-  .ex-ok:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+  .ex-ok:focus-visible { outline: none; }
   .extra input[aria-invalid='true'] { border-color: #b3261e; box-shadow: 0 0 0 3px rgba(179, 38, 30, .2); }
   .ex-period { grid-column: 2; padding-left: .75rem; padding-right: 2rem; font-size: .88rem; text-overflow: clip; }
   .ex-remove { grid-column: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: var(--navy); font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background .15s, color .15s; }
   .ex-remove:hover { background: var(--navy); color: #fff; }
-  .ex-remove:focus-visible, .add-extra:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 2px; }
+  .ex-remove:focus-visible, .add-extra:focus-visible { outline: none; }
   .ex-amount { position: relative; display: block; min-width: 0; }
   .ex-amount i { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); pointer-events: none; }
   .extra input[type='text'], .extra select { min-height: 40px; font-size: .95rem; border-radius: 99px; padding-left: .9rem; }
@@ -1194,10 +1194,10 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .extra-tile .tile-label { padding-right: 1.6rem; overflow-wrap: anywhere; }
   .tile-num { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .et-edit { position: absolute; inset: 0; border: 0; background: transparent; border-radius: 16px; cursor: pointer; }
-  .et-edit:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+  .et-edit:focus-visible { outline: none; }
   .et-remove { position: absolute; top: .45rem; right: .45rem; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; z-index: 1; transition: background .15s; }
   .et-remove:hover { background: rgba(255, 255, 255, .3); }
-  .et-remove:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+  .et-remove:focus-visible { outline: none; }
   .add-extra {
     margin-top: .6rem; width: 100%; min-height: 44px; border: 1.5px dashed var(--field-line); border-radius: 99px; background: transparent;
     font: inherit; font-size: .9rem; font-weight: 700; color: var(--navy); cursor: pointer; transition: background .2s, border-color .2s;
@@ -1223,7 +1223,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .tabs [role='tab'] { flex: 1; font: inherit; font-size: .88rem; font-weight: 700; color: var(--muted); background: none; border: 0; border-radius: 10px; padding: .55rem .4rem; min-height: 40px; cursor: pointer; transition: background .2s, color .2s; }
   .tabs [role='tab']:hover { color: var(--navy); }
   .tabs [role='tab'][aria-selected='true'] { background: #fff; color: var(--navy); }
-  .tabs [role='tab']:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 1px; }
+  .tabs [role='tab']:focus-visible { outline: none; }
   .tab-panel[hidden] { display: none; }
   .adv .hint { margin-top: 0; }
   .adv .field { margin-top: .6rem; max-width: 14rem; }
@@ -1266,7 +1266,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .cur span { display: grid; place-items: center; min-width: 46px; min-height: 32px; padding: 0 .65rem; border-radius: 99px; font-size: .8rem; font-weight: 700; color: #cfdbe8; cursor: pointer; transition: background .2s, color .2s; }
   @media (max-width: 560px) { .cur span { min-width: 38px; min-height: 30px; padding: 0 .45rem; font-size: .75rem; } }
   .cur input:checked + span { background: #fff; color: var(--navy); }
-  .cur input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+  .cur input:focus-visible + span { outline: none; }
   .rate { margin-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; font-size: .85rem; color: #cfdbe8; }
   .rate[hidden] { display: none; }
   .rate-input { position: relative; display: block; }

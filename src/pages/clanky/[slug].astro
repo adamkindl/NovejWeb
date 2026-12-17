@@ -131,7 +131,7 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
   .a-prose :global(ul:last-child li) { position: relative; margin: 0; padding: .95rem 0 .95rem 2.4rem; border-bottom: 1px solid #dfe5ee; line-height: 1.5; }
   .a-prose :global(ul:last-child li)::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: 1.3rem; height: 1.3rem; border-radius: 6px; border: 2px solid var(--navy); background: #fff; transition: background .15s; }
   .a-prose :global(ul:last-child li.is-check) { cursor: pointer; transition: color .2s; }
-  .a-prose :global(ul:last-child li.is-check:has(> [role='checkbox']:focus-visible)) { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+  .a-prose :global(ul:last-child li.is-check:has(> [role='checkbox']:focus-visible)) { outline: none; }
   .a-prose :global(ul:last-child li.is-on) { color: #8a94a2; text-decoration: line-through; text-decoration-color: #b9c2cd; }
   .a-prose :global(ul:last-child li.is-on)::before { background: var(--navy); }
   .a-prose :global(ul:last-child li.is-on)::after { content: ''; position: absolute; left: .47rem; top: 1.25rem; width: .35rem; height: .65rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
@@ -144,7 +144,7 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
   .a-share-btns { position: relative; display: flex; align-items: center; gap: .45rem; }
   .a-ic { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #dfe5ee; background: #fff; color: var(--navy); cursor: pointer; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
   .a-ic:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .a-ic:focus-visible { outline: 2px solid var(--navy-2); outline-offset: 2px; }
+  .a-ic:focus-visible { outline: none; }
   .a-native { display: inline-flex; width: auto; gap: .45rem; padding: 0 1.1rem; border-radius: 99px; background: var(--navy); border-color: var(--navy); color: #fff; font: inherit; font-weight: 700; font-size: .92rem; }
   .a-native[hidden] { display: none; }
   .has-native .a-net { display: none; }

@@ -61,7 +61,7 @@ const articles = (await getCollection('articles', (a) => a.data.listed)).sort((a
   @media (min-width: 760px) { .trap-list li:nth-child(4n + 2) .trap, .trap-list li:nth-child(4n + 3) .trap { background: var(--trap-blue); } }
   .trap:hover { color: var(--navy); }
   @media (hover: hover) { .trap:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -26px rgba(0, 0, 0, .75); } }
-  .trap:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .trap:focus-visible { outline: none; }
   .trap .trap-title { position: relative; margin: 0; max-width: 22ch; font-family: var(--font-display); font-weight: 650; font-size: clamp(1.35rem, 2.4cqw, 1.85rem); line-height: 1.18; letter-spacing: -.02em; color: var(--navy); text-wrap: balance; }
   .trap-foot { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; margin-top: auto; padding-top: 1.6rem; }
   .trap-fig { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.15rem, 1.8cqw, 1.4rem); letter-spacing: -.02em; color: var(--navy); white-space: nowrap; padding-right: 1rem; border-right: 1px solid var(--line); }
