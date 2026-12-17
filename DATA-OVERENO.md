@@ -72,3 +72,24 @@ Ještě chybí:
 
 ## Důležité upozornění k tarifům
 Pro rok 2027 se mění tarify srážkové daně (např. nové tarify v Ticinu), takže před spuštěním webu v roce 2027 hodnoty znovu zkontrolovat.
+
+## Profese, náklady a návrat – ověřeno 17. 12. 2026
+
+Použito v článcích o číšníkovi, kuchaři, pokojské, instruktorovi lyžování, ubytování a stravě, nákladech na život, podpoře v nezaměstnanosti, práci bez agentury a daních v ČR.
+
+| Tvrzení | Zdroj |
+|---|---|
+| L-GAV pohostinství je závazný pro celé Švýcarsko (AVE, platí do 31. 12. 2027), vztahuje se na podniky, které za úplatu ubytovávají, a na restaurace a bary | SECO, seznam AVE stav k 1. 12. 2026: https://www.seco.admin.ch/dam/de/sd-web/h7cqLISavynZ/ave_bund_Oktober_2026_d.pdf ; GAV-Service: https://www.gav-service.ch/gav/700001 |
+| Minimální mzdy L-GAV od 1. 1. 2026 (sezónní podniky od letní sezóny 2026): Ia 3 713, Ib 3 943, II 4 070, IIIa 4 528, IIIb 4 635, IV 5 293 CHF měsíčně; zaučení až −8 % (Ia/Ib až 12 měsíců, jinak 3); rovnocennost vzdělání posuzuje dozorčí komise | l-gav.ch: https://l-gav.ch/fileadmin/user_upload/Einlageblatt_Art-10_Art-11_2026_DE.pdf |
+| Hodinové minimum při 43,5 h týdně: Ia 19,65, IIIa 23,96 CHF, bez příplatků za dovolenou (10,65 %), svátky (2,27 %) a 13. plat (8,33 %) | HotellerieSuisse 2026: https://www.hotelleriesuisse.ch/de/leistungen-und-support/recht/arbeitsrecht/mindestloehne-mustervertraege/download-30CFBC4B-BBF4-415A-970D-6CB74AAF4FCD.secure |
+| L-GAV: 42 h týdně (sezónní podniky 43,5), 2 dny volna, celý 13. plat, 5 týdnů dovolené (čl. 17), zkušební doba 14 dní (čl. 5), ubytování a strava bez písemné dohody podle sazeb ESTV jen za skutečně využité (čl. 29) | GAV-Service (odkaz výše); Hotel & Gastro Union, text L-GAV: https://www.hotelgastrounion.ch/fileadmin/files/PDF_Dateien/L-GAV_Broschuere_DE.pdf |
+| Sazby ESTV pro stravu a ubytování: snídaně 3,50, oběd 10, večeře 8, pokoj 11,50 CHF denně; vše 33 CHF denně / 990 CHF měsíčně; stejné v AHV Merkblatt 2.01 (stav 1. 1. 2026) | ESTV N2/2007: https://www.estv.admin.ch/dam/estv/fr/dokumente/bundessteuer/merkblaetter/M-N2-2007.pdf.download.pdf/M-N2-2007-d.pdf ; https://www.ahv-iv.ch/p/2.01.d |
+| Instruktor lyžování: povolení kantonu jen mimo oblast, za kterou odpovídá provozovatel lanovek; k tomu diplom uznaný SBFI a pojištění odpovědnosti aspoň 5 mil. CHF; povolení na 4 roky | Kanton Fribourg: https://www.fr.ch/de/sjsd/gepoa/verschiedene-geschaeftstaetigkeiten-taxis-gewerbe-der-reisenden-schausteller-konsumkredite-versteigerungen-pfandleihe-bergfuehrertaetigkeit/bergfuehrerwesen-und-anbieten-weiterer-risikoaktivitaeten ; BASPO (12. 4. 2019): https://www.baspo.admin.ch/dam/de/sd-web/bHe9FwcspWGd/Merkblatt-Schneesportlehrer-EU-EFTA-BASPO-SBFI-SEM_DE.pdf |
+| Cenové hladiny 2025, EU27 = 100 (CH / CZ): spotřeba domácností 174,8 / 89,8; potraviny 157,7 / 89,5; restaurace a ubytování 160,1 / 70,0; bydlení a energie 212,0 / 107,6; osobní doprava 151,3 / 74,0. Staženo 17. 12. 2026 | Eurostat prc_ppp_ind_1: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table |
+| Podpora v nezaměstnanosti ČR od 1. 1. 2026: 12 měsíců pojištění za 2 roky; do 52 let 5 měsíců (80, 80, 50, 50, 40 %); práce v EU/EHP/CH se dokládá U1 | MPSV, základní poučení 1. 1. 2026: https://mpsv.gov.cz/cms/documents/11ceb570-8d64-69cb-f053-86e1405c014b/Z%C3%A1kladn%C3%AD%20pou%C4%8Den%C3%AD%20uchaze%C4%8De%20o%20zam%C4%9Bstn%C3%A1n%C3%AD-podpora%20v%20nezam%C4%9Bstnanosti%201.1.2026.pdf |
+| PD U1 vydává švýcarská Arbeitslosenkasse (v kantonu posledního bydliště v CH, jinak sídla posledního zaměstnavatele) | SECO arbeit.swiss: https://www.arbeit.swiss/secoalv/en/home/menue/stellensuchende/rueckkehr/rueckkehr-in-die-eu-efta.html |
+| Daňový rezident ČR přiznává i zahraniční příjmy; přiznání při příjmech nad 50 000 Kč; lhůta 3 měsíce, elektronicky 4 měsíce | Finanční správa: https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/fyzicke-osoby/obecne-informace |
+| Smlouva ČR–CH: mzdu za práci ve Švýcarsku smí zdanit Švýcarsko (čl. 15), ČR švýcarskou daň započte do výše české daně z tohoto příjmu (čl. 23 odst. 1 a)) | Smlouva č. 281/1996 Sb.: https://www.dauc.cz/predpisy/234/281-1996-sb |
+| EURES na Úřadu práce ČR radí zdarma s prací v EU, EHP a Švýcarsku; Job-Room je podle SECO největší pracovní portál ve Švýcarsku | https://up.gov.cz/eures ; https://www.seco.admin.ch/de/oeffentliche-arbeitsvermittlung |
+
+Neověřeno: jak ÚP počítá výši podpory, když poslední práce byla ve Švýcarsku; jestli v ČR platí u švýcarské mzdy zápočet, nebo vynětí (smlouva v čl. 23 odst. 1 c) připouští vynětí podle českého zákona); minimální mzda instruktorů lyžování; vztah kantonálních minimálních mezd a L-GAV; bankovní účet.
