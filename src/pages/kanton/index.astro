@@ -24,7 +24,7 @@ const w = (n: number) => `${((n / GROSS) * 100).toFixed(2)}%`;
   <section class="panel a">
     <div class="wrap">
       <h1>Kolik ti zbyde v jednotlivých kantonech</h1>
-      <p class="lead">Ze stejné mzdy zbyde v každém kantonu jiná částka. Na pruhu vidíš, kam jde každý frank z {chf(GROSS)} hrubého za měsíc.</p>
+      <p class="lead">Z {chf(GROSS)} hrubého za měsíc.</p>
 
       <div class="a-bar">
         <div class="a-seg" role="group" aria-label="Jazyk">
@@ -32,9 +32,7 @@ const w = (n: number) => `${((n / GROSS) * 100).toFixed(2)}%`;
         </div>
         <ul class="a-legend">
           <li><i class="s-left"></i>Zbyde ti</li>
-          <li><i class="s-health"></i>Zdravotní pojištění</li>
-          <li><i class="s-tax"></i>Srážková daň</li>
-          <li><i class="s-ahv"></i>Odvody</li>
+          <li><i class="s-cut"></i>Daň, pojištění a odvody</li>
         </ul>
       </div>
 
@@ -44,14 +42,14 @@ const w = (n: number) => `${((n / GROSS) * 100).toFixed(2)}%`;
             <a href={`/kanton/${r.slug}/`}>
               <span class="a-name"><b>{r.short}</b><small>{langText(r.langs)}</small></span>
               <span class="a-track" title={`Daň ${pct(r.ex.taxPct)}, pojištění ${chf(r.ex.healthPerMonth)}`}>
-                <i class="s-left" style={`width:${w(r.ex.left)}`}></i><i class="s-health" style={`width:${w(r.ex.healthPerMonth)}`}></i><i class="s-tax" style={`width:${w(r.ex.taxPerMonth)}`}></i><i class="s-ahv" style={`width:${w(r.ex.ahvPerMonth + r.ex.alvPerMonth)}`}></i>
+                <i class="s-left" style={`width:${w(r.ex.left)}`}></i><i class="s-cut"></i>
               </span>
               <span class="a-left">{chf(r.ex.left)}</span>
             </a>
           </li>
         ))}
       </ol>
-      <p class="a-foot">Seřazeno od kantonu, kde ti zbyde nejvíc. Klikni na kanton a uvidíš podrobnosti. Počítáme odvody, srážkovou daň (tarif A0, svobodný bez dětí) a průměrnou cenu zdravotního pojištění pro dospělého. Ubytování, jídlo a cestu si doplň v <a href="/#kalkulacka">kalkulačce</a>. Zdroje najdeš na stránce <a href="/zdroje">Zdroje</a>.</p>
+      <p class="a-foot">Bez ubytování, jídla a cesty. Klikni na kanton pro podrobnosti. <a href="/zdroje">Zdroje</a></p>
     </div>
   </section>
 </Base>
@@ -76,9 +74,7 @@ const w = (n: number) => `${((n / GROSS) * 100).toFixed(2)}%`;
   .a-legend li { display: inline-flex; align-items: center; gap: .4rem; }
   .a-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
   .s-left { background: var(--navy); }
-  .s-health { background: #5a7290; }
-  .s-tax { background: #9fb3c9; }
-  .s-ahv { background: var(--note-line); }
+  .s-cut { background: var(--bg-alt); }
   .a-chart { list-style: none; margin: 0; padding: 0; }
   .a-chart li[hidden] { display: none; }
   .a-chart a { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 6.5rem; align-items: center; gap: 1.2rem; padding: .7rem 0; border-bottom: 1px solid var(--bg-alt); color: var(--text); text-decoration: none; }
@@ -86,8 +82,9 @@ const w = (n: number) => `${((n / GROSS) * 100).toFixed(2)}%`;
   .a-name { display: flex; flex-direction: column; line-height: 1.25; }
   .a-name b { font-weight: 600; color: var(--navy); }
   .a-name small { font-size: .78rem; color: var(--muted); }
-  .a-track { display: flex; height: 14px; border-radius: 3px; overflow: hidden; gap: 2px; }
+  .a-track { display: flex; height: 14px; border-radius: 3px; overflow: hidden; }
   .a-track i { display: block; height: 100%; }
+  .a-track .s-cut { flex: 1; }
   .a-left { text-align: right; font-family: var(--font-display); font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .a-foot { margin-top: 1.2rem; font-size: .85rem; color: var(--muted); line-height: 1.6; max-width: 46rem; }
   @media (max-width: 640px) {
