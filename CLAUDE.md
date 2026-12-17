@@ -13,7 +13,8 @@ Web wayvya.cz pro Čechy, kteří jedou na sezónní práci do Švýcarska. Astr
 
 - Nic si nevymýšlej. Každé číslo, sazba a pravidlo musí mít oficiální zdroj (admin.ch, ch.ch, SECO, ESTV, kantonální úřady) a datum ověření.
 - Ověřená data jsou v `DATA-OVERENO.md` a `src/data/calculator.ts`. Co nejde ověřit, na web nepatří, nebo se napíše, že to nevíme.
-- Web není agentura, nebere provize a neslibuje výdělky. Nic takového nepiš.
+- Web není agentura, nebere nic od agentur ani zaměstnavatelů a neslibuje výdělky. Nic takového nepiš.
+- Partnerské (affiliate) odkazy jsou jen v `src/data/partners.ts`, jen skutečné odkazy z partnerských programů (ne „pozvi kamaráda“), vždy označené „Reklama“ a s `rel="sponsored nofollow"`. Prázdný odkaz = partner se nezobrazí. Nikdy nedávej na web zkušební ani vymyšlený odkaz.
 
 ## Jak psát (texty na webu i odpovědi)
 

@@ -1,4 +1,5 @@
 ---
+import { hasPartners } from '../data/partners';
 // Tisková podoba checklistu. Z téhle stránky vzniká `public/checklist-wayvya.pdf`
 // (příkaz `npm run checklist:pdf`). Obsah je v `src/data/checklist.ts`.
 import '@fontsource-variable/plus-jakarta-sans';
@@ -67,7 +68,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
           ))}
         </p>
         <p>
-          Orientační přehled, ne právní ani daňové poradenství. Wayvya není agentura a nebere provize.
+          Orientační přehled, ne právní ani daňové poradenství. {hasPartners ? 'Wayvya není agentura.' : 'Wayvya není agentura a nebere provize.'}
           {site && <> Kalkulačka a články: <strong>{site}</strong></>}
         </p>
       </footer>

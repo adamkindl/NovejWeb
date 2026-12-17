@@ -1,0 +1,51 @@
+---
+// Partnerské odkazy na konci článku. Zobrazí se jen partneři se skutečným odkazem (src/data/partners.ts).
+// Označení „Reklama“ je nahoře a je vidět vždy: skrytá reklama je podle zákona o regulaci reklamy
+// (40/1995 Sb., § 1 odst. 4) a zákona o ochraně spotřebitele zakázaná.
+import { activePartners } from '../data/partners';
+
+const { ids = [] } = Astro.props as { ids?: string[] };
+const list = activePartners(ids);
+const fmt = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+---
+
+{list.length > 0 && (
+  <aside class="pt" aria-labelledby="pt-title">
+    <p class="pt-tag">Reklama</p>
+    <h2 id="pt-title" class="pt-title">Co se může hodit</h2>
+    <ul class="pt-list">
+      {list.map((p) => (
+        <li>
+          <div class="pt-text">
+            <b>{p.name}</b>
+            <span>{`${p.what} ${p.facts}`}</span>
+            <small>Ověřeno {fmt(p.verifiedOn)}: {p.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.label}</a></>)}</small>
+          </div>
+          <a class="pt-go" href={p.url} target="_blank" rel="sponsored nofollow noopener">{p.name} <span aria-hidden="true">↗</span></a>
+        </li>
+      ))}
+    </ul>
+    <p class="pt-note">Jde o partnerské odkazy. Když přes ně něco založíš nebo koupíš, můžeme dostat odměnu. Cenu pro tebe to nezvyšuje a o tom, co tu píšeme, to nerozhoduje. <a href="/o-webu#reklama">Jak to funguje</a></p>
+  </aside>
+)}
+
+<style>
+  .pt { margin-top: 2.8rem; padding-top: 1.4rem; border-top: 1px solid #dfe5ee; }
+  .pt-tag { display: inline-block; margin: 0 0 .5rem; padding: .15rem .55rem; border: 1px solid var(--field-line); border-radius: 6px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .pt-title { margin: 0 0 .9rem; font-size: clamp(1.2rem, 2.4cqw, 1.4rem); line-height: 1.2; letter-spacing: -.02em; }
+  .pt-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #dfe5ee; }
+  .pt-list li { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1.4rem; padding: 1rem 0; border-bottom: 1px solid #dfe5ee; }
+  .pt-text { min-width: 0; }
+  .pt-text b { display: block; font-family: var(--font-display); font-size: 1.08rem; color: var(--navy); }
+  .pt-text span { display: block; margin-top: .2rem; line-height: 1.6; color: #2a323c; }
+  .pt-text small { display: block; margin-top: .35rem; font-size: .8rem; color: var(--muted); }
+  .pt-text small a { color: var(--muted); }
+  .pt-go { flex: none; display: inline-flex; align-items: center; gap: .4rem; min-height: 42px; padding: 0 1.1rem; border-radius: 99px; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 700; font-size: .95rem; text-decoration: none; transition: background .2s, color .2s; }
+  .pt-go:hover { background: var(--navy); color: #fff; }
+  .pt-note { margin: .9rem 0 0; font-size: .86rem; line-height: 1.6; color: var(--muted); }
+  .pt-note a { color: var(--navy); font-weight: 600; }
+  @media (max-width: 560px) {
+    .pt-list li { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pt-go { transition: none; } }
+</style>

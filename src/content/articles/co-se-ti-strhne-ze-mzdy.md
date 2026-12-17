@@ -7,6 +7,7 @@ tldr:
   - "Vždycky se strhne 5,3 % na sociální pojištění a 1,1 % na nezaměstnanost."
   - "K tomu srážková daň podle kantonu a výše mzdy a úraz mimo práci (NBU)."
   - "Zdravotní pojištění na pásce nebude, platíš ho zvlášť."
+partners: [wise, revolut]
 sources:
   - label: ahv-iv.ch – Merkblatt 2.01, sazby k 1. 1. 2026
     url: https://www.ahv-iv.ch/p/2.01.d

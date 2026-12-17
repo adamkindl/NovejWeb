@@ -5,6 +5,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { articleFigs } from '../../data/articleFigs';
+import Partners from '../../components/Partners.astro';
 
 export async function getStaticPaths() {
   const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
@@ -18,7 +19,7 @@ export async function getStaticPaths() {
 
 const { article, next, index, total } = Astro.props;
 const { Content } = await render(article);
-const { title, description, verifiedOn, status, sources } = article.data;
+const { title, description, verifiedOn, status, sources, partners = [] } = article.data;
 const verifiedDate = new Date(verifiedOn).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const fig = articleFigs[article.id];
 const url = `https://wayvya.cz/clanky/${article.id}`;
@@ -46,6 +47,8 @@ const url = `https://wayvya.cz/clanky/${article.id}`;
       <div class="prose a-prose">
         <Content />
       </div>
+
+      <Partners ids={partners} />
 
       <div class="a-end">
         <div class="a-share" data-url={url} data-title={title}>

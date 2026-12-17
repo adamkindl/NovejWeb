@@ -21,6 +21,8 @@ const articles = defineCollection({
     status: z.enum(['verified', 'review']).default('verified'),
     /** 2–3 věty „ve zkratce“ nahoře v článku. Jen ověřená tvrzení z textu článku. */
     tldr: z.array(z.string()).optional(),
+    /** Partnerské odkazy na konci článku (klíče z src/data/partners.ts). Zobrazí se jen ty se skutečným odkazem. */
+    partners: z.array(z.string()).optional(),
     sources: z.array(z.object({ label: z.string(), url: z.string().url() })),
   }),
 });

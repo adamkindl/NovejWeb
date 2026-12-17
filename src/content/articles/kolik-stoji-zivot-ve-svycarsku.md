@@ -6,6 +6,7 @@ verifiedOn: "2026-12-17"
 tldr:
   - "Běžné věci jsou ve Švýcarsku zhruba dvakrát dražší než v Česku."
   - "Největší položky jsou zdravotní pojištění, bydlení a jídlo."
+partners: [wise, revolut, airalo]
 sources:
   - label: Eurostat – cenové hladiny 2025 (prc_ppp_ind_1), staženo 17. 12. 2026
     url: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table

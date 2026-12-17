@@ -1,6 +1,8 @@
 ---
 // Stránka O webu: web je zatím anonymní, takže důvěra stojí na tom, jak pracuje, ne na tom, kdo ho dělá.
 
+import { hasPartners } from '../data/partners';
+
 const { page = false } = Astro.props as { page?: boolean };
 const H = page ? 'h1' : 'h2';
 
@@ -15,7 +17,9 @@ const principles = [
   {
     title: 'Nejsme agentura',
     sub: 'Nezávislý web',
-    text: 'Nebereme provize a nezprostředkováváme práci.',
+    text: hasPartners
+      ? 'Nezprostředkováváme práci a od agentur ani zaměstnavatelů nic nebereme.'
+      : 'Nebereme provize a nezprostředkováváme práci.',
     icon: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/>',
   },
 ];

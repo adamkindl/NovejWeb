@@ -16,13 +16,14 @@ interface Props {
 
 const {
   title = 'Wayvya – kolik si vyděláš ve Švýcarsku',
-  description = 'Spočítej si, kolik ti ze mzdy ve Švýcarsku zbyde. Ověřené informace o povolení, pojištění a agenturách se zdroji. Nejsme agentura, nebereme provize.',
+  description = 'Spočítej si, kolik ti ze mzdy ve Švýcarsku zbyde. Ověřené informace o povolení, pojištění a agenturách se zdroji. ' + (hasPartners ? 'Nejsme agentura.' : 'Nejsme agentura, nebereme provize.'),
   noindex = false,
   image = '/share/home.png',
   heroFx = false,
 } = Astro.props;
 const year = new Date().getFullYear();
 import ChatWidget from '../components/ChatWidget.astro';
+import { hasPartners, independenceShort } from '../data/partners';
 ---
 
 <!doctype html>
@@ -131,7 +132,7 @@ import ChatWidget from '../components/ChatWidget.astro';
           </nav>
         </div>
         <div class="f-bottom">
-          <span>© {year} Wayvya. Nejsme agentura a nebereme provize. Informace jsou orientační, nejde o právní ani daňové poradenství.</span>
+          <span>© {year} Wayvya. {independenceShort} Informace jsou orientační, nejde o právní ani daňové poradenství.</span>
           <a href="/zasady-zpracovani-osobnich-udaju">Zásady ochrany údajů</a>
         </div>
       </div>
