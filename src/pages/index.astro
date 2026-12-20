@@ -8,10 +8,25 @@ import Faq from '../components/Faq.astro';
 import ProKoho from '../components/ProKoho.astro';
 
 // Formulář jde na náš Worker (/api/signup), ten pošle checklist e-mailem. Viz worker/signup.ts.
+// Kdo jsme pro vyhledávače a AI: název, adresa, profily na sítích.
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Wayvya',
+    url: 'https://wayvya.cz/',
+    logo: 'https://wayvya.cz/favicon-512.png',
+    description: 'Ověřené informace pro Čechy, kteří jedou pracovat do Švýcarska: kalkulačka čisté mzdy, povolení, pojištění a daně se zdroji z úřadů. Nejsme agentura.',
+    sameAs: ['https://www.instagram.com/wayvya.cz/', 'https://www.tiktok.com/@wayvya.cz', 'https://x.com/wayvyaofficial'],
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Wayvya', url: 'https://wayvya.cz/', inLanguage: 'cs' },
+];
+
 const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
 ---
 
 <Base heroFx>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <!-- 1. Hero s kalkulačkou -->
   <section class="hero">
     <!-- Pozadí přes celou šířku; při scrollování se stáhne do karty za kalkulačkou (skript dole). -->

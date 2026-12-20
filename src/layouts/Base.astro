@@ -72,6 +72,8 @@ import { hasPartners, independenceShort } from '../data/partners';
         addEventListener("pagehide", function () { history.scrollRestoration = "auto"; });
       })();
     </script>
+    <!-- Strukturovaná data (JSON-LD) jednotlivých stránek. -->
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#obsah">Přeskočit na obsah</a>
