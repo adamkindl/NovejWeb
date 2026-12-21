@@ -1,5 +1,13 @@
 # Ověřená data pro kalkulačku (stav k 17. 12. 2026)
 
+21. 12. 2026: znovu ověřena fakta v PDF checklistu (`design-source/checklist-pdf/checklist.html`).
+- Přesčasy: písemnou dohodou jde příplatek 25 % snížit nebo úplně vyloučit (SECO: https://www.seco.admin.ch/de/faq-ueberstunden).
+- 13. plat: závisí na smlouvě nebo GAV (čl. 322 OR); L-GAV čl. 12 dává celý 13. plat, čl. 17 pět týdnů dovolené (https://www.gav-service.ch/gav/700001).
+- Zdravotní pojištění: při včasném uzavření se zpětně platí i pojistné, přirážka je jen při neomluveném zpoždění (BAG FAQ 2026, body 8 a 9). U povolení L uvádí BAG začátek povinnosti dnem přihlášení na obci, v PDF necháváme bezpečnější „od začátku pobytu“.
+- Srážková daň: platí ji zahraniční zaměstnanci bez povolení C, ne když má manžel/ka povolení C nebo švýcarský pas (https://www.ch.ch/de/steuern-und-finanzen/steuerarten/quellensteuer/).
+- NBU: od 8 hodin týdně u jednoho zaměstnavatele (https://www.ahv-iv.ch/p/6.05.d). BVG: ne u smlouvy nejvýš na 3 měsíce (https://www.ahv-iv.ch/p/6.06.d).
+- Tarify srážkové daně 2027 už ESTV zveřejnila (Schweiz 2027 TXT, 18. 12. 2026). Web je zatím nepoužívá.
+
 17. 12. 2026: zkontrolovány všechny zdrojové odkazy na webu. Přesměrovaný odkaz SECO na přesčasy nahrazen novým (https://www.seco.admin.ch/de/faq-ueberstunden), zrušený glosář BSV nahrazen stránkou BSV o BVG. Tarify srážkové daně 2027 ESTV zatím nezveřejnila (stránka nabízí jen 2026), kalkulačka proto dál počítá s rokem 2026.
 
 Znovu ověřeno 15. 12. 2026: sazby AHV/IV/EO a ALV (Merkblatt 2.01 a 2.08), tarify srážkové daně (soubory ESTV staženy znovu a shodné s daty na webu), zákon o zaměstnanosti § 14, 58 a 60 (znění 1. 7.–31. 12. 2026), AVG čl. 2, 9 a 12 (znění k 1. 1. 2026, novější není), GebV-AVG čl. 2 a 3 (znění k 1. 1. 2014, novější není), SEM Meldeverfahren a úrazové pojištění BU/NBU (Beobachter). Dále přesčasy (SECO, čl. 321c OR), dovolená (SECO, čl. 329a OR), registrace na obci a povolení L/B (SEM FAQ, SEM Ausweis L), zdravotní pojištění při práci do 3 měsíců a lhůta 3 měsíců s přirážkou (BAG, FAQ 2026) a tabulka průměrných prémií 2026/2027 (BAG, zveřejněno 29. 9. 2026, stále aktuální). Pozor: od 1. 1. 2027 platí prémie 2027 a nové tarify srážkové daně, web zatím počítá s rokem 2026.

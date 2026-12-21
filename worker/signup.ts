@@ -65,7 +65,7 @@ async function brevo(env: SignupEnv, path: string, body: unknown): Promise<Respo
 }
 
 /** Velikost PDF do e-mailu. Při výměně public/checklist-wayvya.pdf ji uprav. */
-const PDF_INFO = 'PDF · 2 strany A4 · 227 kB';
+const PDF_INFO = 'PDF · 2 strany A4 · 218 kB';
 
 function mailHtml(confirmUrl: string, origin: string): string {
   return `<!doctype html><html lang="cs"><body style="margin:0;background:#f5f8fc;font-family:Arial,Helvetica,sans-serif;color:#021325">

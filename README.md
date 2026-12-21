@@ -55,9 +55,9 @@ Dokud nejsou nastavené všechny tři, Worker formulář přesměruje do původn
 
 ## PDF checklist
 
-- Obsah je v `src/data/checklist.ts`. Platí stejné pravidlo jako všude: jen ověřená fakta, zbytek do sekce „Na co se ještě zeptat".
+- Obsah PDF je v `design-source/checklist-pdf/checklist.html`. Platí stejné pravidlo jako všude: jen ověřená fakta (`DATA-OVERENO.md`). `src/data/checklist.ts` používá stará tisková stránka a AI asistent.
 - Hotové PDF je `public/checklist-wayvya.pdf`. Jeho zdroj je `design-source/checklist-pdf/checklist.html`; nové PDF vyrobíš příkazem `node design-source/checklist-pdf/build-pdf.cjs "$PWD/design-source/checklist-pdf"` a výsledek `Wayvya_checklist_Svycarsko.pdf` zkopíruješ do `public/checklist-wayvya.pdf`. (Stránka `/checklist-tisk` je starší podoba, PDF z ní už nevzniká.)
-- Po změně obsahu PDF přegenerujte: `npm run checklist:pdf` (potřebuje Playwright, návod je v `scripts/build-checklist-pdf.mjs`). Jde to i ručně: otevřít `/checklist-tisk` a dát Tisk → Uložit jako PDF.
+- `npm run checklist:pdf` nespouštějte, přepsal by PDF starší podobou. Po změně PDF přegenerujte náhledy `public/img/checklist-strana-*.webp` a `public/img/checklist-email.jpg` a upravte velikost v `worker/signup.ts` (`PDF_INFO`).
 
 ## Animace
 
