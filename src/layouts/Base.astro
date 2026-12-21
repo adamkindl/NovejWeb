@@ -35,6 +35,8 @@ import { hasPartners, independenceShort } from '../data/partners';
     <meta name="description" content={description} />
     <!-- Ověření webu pro partnerský program Impact (Airalo), 2026-12-17. Klidně tu zůstane i po ověření. -->
     <meta name="impact-site-verification" content="2bf75d39-f238-44c6-9d48-6a392cfa8190" />
+    <!-- Ověření webu v Bing Webmaster Tools, 2026-12-21. Nemazat, jinak ověření zanikne. -->
+    <meta name="msvalidate.01" content="FA16058E21821AD0420C0FCAB303C547" />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} />}
     <!-- Písmo textu se načte hned s HTML, ne až po stylech: text se dřív ukáže ve správném písmu. -->
