@@ -393,7 +393,7 @@ main:has(> .page-center) { display: flex; flex-direction: column; }
 .btn { transition: background-color .15s ease, transform .15s ease; }
 .btn:active:not([disabled]) { transform: scale(.97); }
 .article-list a { transition: border-color .15s ease, transform .2s ease; }
-.article-list a:hover { transform: translateY(-2px); }
+@media (hover: hover) { .article-list a:hover { transform: translateY(-2px); } }
 
 /* Kdo má v systému vypnuté animace, nedostane žádnou. Při tisku taky ne. */
 @media (prefers-reduced-motion: reduce) {

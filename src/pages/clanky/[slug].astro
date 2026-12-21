@@ -114,7 +114,7 @@ const ld = {
   .a-col { max-width: calc(42rem + 2.5rem); }
   .a-back { display: inline-flex; gap: .4rem; margin-bottom: 1.3rem; font-size: .92rem; font-weight: 600; color: #9fb6d1; text-decoration: none; }
   .a-back span { transition: transform .2s; }
-  .a-back:hover span { transform: translateX(-3px); }
+  @media (hover: hover) { .a-back:hover span { transform: translateX(-3px); } }
   .a-back:hover { color: #fff; }
   .a-hero h1 { color: #fff; font-size: clamp(1.8rem, 4.3cqw, 2.8rem); line-height: 1.06; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
   .a-answer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .14); }
@@ -136,9 +136,10 @@ const ld = {
   .a-prose :global(a) { color: var(--navy); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
   /* Tlačítko do kalkulačky přímo v textu (předvyplněné podle příkladu). */
   .a-prose :global(a.a-try) { display: inline-flex; align-items: center; gap: .5rem; min-height: 46px; padding: 0 1.3rem; border-radius: 99px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 10px 22px -14px rgba(2, 19, 37, .6); transition: transform .2s; }
-  .a-prose :global(a.a-try:hover) { color: #fff; transform: translateY(-2px); }
+  .a-prose :global(a.a-try:hover) { color: #fff; }
+  @media (hover: hover) { .a-prose :global(a.a-try:hover) { transform: translateY(-2px); } }
   .a-prose :global(a.a-try span) { transition: transform .2s; }
-  .a-prose :global(a.a-try:hover span) { transform: translateX(3px); }
+  @media (hover: hover) { .a-prose :global(a.a-try:hover span) { transform: translateX(3px); } }
   .a-prose :global(table) { margin: 1.4rem 0 1.6rem; border-top: 2px solid var(--navy); font-size: 1rem; }
   .a-prose :global(th) { padding: .7rem .8rem .7rem 0; background: none; font-size: .74rem; letter-spacing: .1em; color: var(--muted); }
   .a-prose :global(td) { padding: .85rem .8rem .85rem 0; }
@@ -172,12 +173,13 @@ const ld = {
 
   .a-next { position: relative; display: block; margin: 2rem 0 1.4rem; padding: 1.6rem 4rem 1.6rem 1.6rem; border-radius: 20px; color: #fff; text-decoration: none;
     background: var(--navy); transition: transform .2s ease; }
-  .a-next:hover { color: #fff; transform: translateY(-2px); }
+  .a-next:hover { color: #fff; }
+  @media (hover: hover) { .a-next:hover { transform: translateY(-2px); } }
   .a-next-k { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fb6d1; }
   .a-next b { display: block; margin-top: .5rem; font-family: var(--font-display); font-size: clamp(1.3rem, 2.8cqw, 1.7rem); line-height: 1.2; letter-spacing: -.02em; }
   .a-next-fig { display: block; margin-top: .4rem; font-weight: 700; color: #9fb6d1; }
   .a-next i { position: absolute; right: 1.6rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 1.6rem; transition: transform .2s; }
-  .a-next:hover i { transform: translate(4px, -50%); }
+  @media (hover: hover) { .a-next:hover i { transform: translate(4px, -50%); } }
 
   .a-sources summary { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; list-style: none; font-size: .84rem; color: var(--muted); padding: .3rem 0; }
   .a-sources summary::-webkit-details-marker { display: none; }
