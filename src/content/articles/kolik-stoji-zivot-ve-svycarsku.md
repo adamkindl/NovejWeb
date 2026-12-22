@@ -13,7 +13,7 @@ sources:
   - label: BAG – průměrné prémie zdravotního pojištění podle kantonů
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
   - label: ESTV – hodnota stravy a ubytování od zaměstnavatele (N2/2007)
-    url: https://www.estv.admin.ch/dam/estv/fr/dokumente/bundessteuer/merkblaetter/M-N2-2007.pdf.download.pdf/M-N2-2007-d.pdf
+    url: https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf
 ---
 
 Vyděláš víc než doma, ale i utratíš víc. Tady je, o kolik.

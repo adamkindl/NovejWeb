@@ -3,13 +3,21 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Zdroje, které se přestěhovaly. Přepisují se až po buildu, protože stejné řádky v článcích mění připravená větev s čísly 2027.
+// Po jejím sloučení (1. 1. 2027) tu nejsou potřeba, smazat.
+const MOVED = [
+  ['https://www.hotelleriesuisse.ch/de/leistungen-und-support/recht/arbeitsrecht/mindestloehne-mustervertraege/', 'https://my.hotelleriesuisse.ch/de/recht-und-l-gav/arbeitsrecht-l-gav/'],
+  ['https://www.estv.admin.ch/dam/estv/fr/dokumente/bundessteuer/merkblaetter/M-N2-2007.pdf.download.pdf/M-N2-2007-d.pdf', 'https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf'],
+];
+
 // Číslo a jednotka (25 %, 45 CHF) ani předložka a slovo za ní se nesmí rozdělit na dva řádky. Po buildu se mezi ně v HTML dá pevná mezera,
 // ať na to nemusíme myslet v každém textu a článku.
 const nbspUnits = () => ({
   name: 'nbsp-units',
   hooks: {
-    'astro:build:done': async ({ dir }) => {
+    'astro:build:done': async ({ dir, pages: built }) => {
       const root = fileURLToPath(dir);
+      const pages = new Set(built.map((b) => `/${b.pathname.replace(/\/$/, '')}`));
       const walk = async (d) => {
         for (const e of await readdir(d, { withFileTypes: true })) {
           const p = join(d, e.name);
@@ -23,7 +31,10 @@ const nbspUnits = () => ({
               .replace(/(^|[\s(])([aikosuvzAIKOSUVZ]) (?=[^\s<])/g, '$1$2\u00a0')
               // „e-mail“ se nerozdělí za spojovníkem na „e-“ a „mail“.
               .replace(/(^|[^\w@.-])([eE]-mail\p{L}*)/gu, '$1<span class="nw">$2</span>'))).join('');
-            if (out !== html) await writeFile(p, out);
+            // Odkazy na vlastní stránky dostanou lomítko na konec (/faq → /faq/), jinak by je Cloudflare pokaždé přesměroval.
+            const linked = out.replace(/(<a\b[^>]*?\shref=")(\/[a-z0-9][a-z0-9/-]*[a-z0-9])(?=["#?])/g, (m, pre, path) => (pages.has(path) ? `${pre}${path}/` : m));
+            const final = MOVED.reduce((h, [from, to]) => h.replaceAll(from, to), linked);
+            if (final !== html) await writeFile(p, final);
           }
         }
       };

@@ -25,7 +25,7 @@ export async function GET() {
   const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
   for (const a of articles) {
     const note = a.data.status === 'review' ? '\n\n(Pracovní verze: část tvrzení ještě čeká na kontrolu.)' : '';
-    docs.push({ title: a.data.title, url: `/clanky/${a.id}`, text: `${a.data.description}\n\n${a.body ?? ''}${note}` });
+    docs.push({ title: a.data.title, url: `/clanky/${a.id}/`, text: `${a.data.description}\n\n${a.body ?? ''}${note}` });
   }
 
   const lines: string[] = [];
@@ -44,7 +44,7 @@ export async function GET() {
     if (adult !== undefined) lines.push(`- ${c.name}: ${fmt(Math.round(adult))} / ${young !== undefined ? fmt(Math.round(young)) : '?'}`);
   }
   lines.push('', 'Srážkovou daň přesně pro konkrétní mzdu a kanton spočítá kalkulačka na webu (tarif A0 z ESTV).');
-  docs.push({ title: 'Data kalkulačky a ověřené sazby', url: '/zdroje', text: lines.join('\n') });
+  docs.push({ title: 'Data kalkulačky a ověřené sazby', url: '/zdroje/', text: lines.join('\n') });
 
   const cl: string[] = [];
   for (const s of checklist) {

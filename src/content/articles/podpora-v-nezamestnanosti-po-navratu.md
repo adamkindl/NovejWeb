@@ -11,7 +11,7 @@ sources:
   - label: MPSV – základní poučení uchazeče o zaměstnání, podpora v nezaměstnanosti (od 1. 1. 2026)
     url: https://mpsv.gov.cz/cms/documents/11ceb570-8d64-69cb-f053-86e1405c014b/Z%C3%A1kladn%C3%AD%20pou%C4%8Den%C3%AD%20uchaze%C4%8De%20o%20zam%C4%9Bstn%C3%A1n%C3%AD-podpora%20v%20nezam%C4%9Bstnanosti%201.1.2026.pdf
   - label: SECO (arbeit.swiss) – návrat do EU/EFTA, formulář PD U1
-    url: https://www.arbeit.swiss/secoalv/en/home/menue/stellensuchende/rueckkehr/rueckkehr-in-die-eu-efta.html
+    url: https://www.arbeit.swiss/en/jobseekers/returning-to-switzerland
   - label: Úřad práce ČR – žádosti o formuláře U1 a U2
     url: https://up.gov.cz/zadost-o-formulare-u1-a-u2
   - label: MZV – dávky v nezaměstnanosti pro Čechy v zahraničí
