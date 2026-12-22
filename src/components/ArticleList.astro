@@ -47,6 +47,8 @@ const articles = (await getCollection('articles', (a) => a.data.listed)).sort((a
     .trap-list li { grid-column: span 6; }
     .trap-list li:nth-child(4n + 1), .trap-list li:nth-child(4n + 4) { grid-column: span 5; }
     .trap-list li:nth-child(4n + 2), .trap-list li:nth-child(4n + 3) { grid-column: span 7; }
+    /* Lichý počet článků: poslední karta vyplní celý řádek, ať vedle ní není prázdné místo. */
+    .trap-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   .trap-list li { display: flex; }
   .trap {
