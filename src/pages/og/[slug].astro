@@ -10,7 +10,7 @@ export async function getStaticPaths() {
   const articles = await getCollection('articles');
   return [
     ...articles.map((a) => ({ params: { slug: a.id }, props: { title: a.data.title, fig: articleFigs[a.id]?.fig ?? '', note: articleFigs[a.id]?.figNote ?? '' } })),
-    { params: { slug: 'home' }, props: { title: 'Kolik si vyděláš ve Švýcarsku?', fig: 'Kalkulačka čisté mzdy', note: 'ověřené sazby 2026, srážky, daň i pojištění' } },
+    { params: { slug: 'home' }, props: { title: 'Kolik si vyděláš ve Švýcarsku?', fig: 'Kalkulačka čisté mzdy', note: 'ověřené sazby 2027, srážky, daň i pojištění' } },
   ];
 }
 const { title, fig, note } = Astro.props;

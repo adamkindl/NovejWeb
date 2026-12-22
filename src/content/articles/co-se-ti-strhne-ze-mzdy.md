@@ -2,18 +2,20 @@
 title: Co se ti strhne z hrubé mzdy
 description: Sociální pojištění, pojištění v nezaměstnanosti, úraz mimo práci a srážková daň. Které srážky jsou pevné a které záleží na smlouvě.
 order: 1
-verifiedOn: "2026-12-15"
+verifiedOn: "2026-12-22"
 tldr:
   - "Vždycky se strhne 5,3 % na sociální pojištění a 1,1 % na nezaměstnanost."
   - "K tomu srážková daň podle kantonu a výše mzdy a úraz mimo práci (NBU)."
   - "Zdravotní pojištění na pásce nebude, platíš ho zvlášť."
 partners: [wise, revolut]
 sources:
-  - label: ahv-iv.ch – Merkblatt 2.01, sazby k 1. 1. 2026
+  - label: ahv-iv.ch – Merkblatt 2.01 (sazby)
     url: https://www.ahv-iv.ch/p/2.01.d
+  - label: ahv-iv.ch – Merkblatt 1.2027, změny od 1. 1. 2027
+    url: https://www.ahv-iv.ch/p/1.2027.d
   - label: ahv-iv.ch – Merkblatt 2.08 (ALV)
     url: https://www.ahv-iv.ch/p/2.08.d
-  - label: ESTV – tarify srážkové daně 2026
+  - label: ESTV – tarify srážkové daně 2027
     url: https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme
   - label: BAG – zdravotní pojištění při krátké práci
     url: https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz
@@ -40,7 +42,7 @@ Sociální pojištění je na důchod a pro případ invalidity.
 
 Daň se ti strhne rovnou z výplaty. Kolik, záleží na **kantonu** a na **výši mzdy**.
 
-Příklad: v Curychu při mzdě 4 500 CHF je to asi 219 CHF měsíčně. Jinde to může být víc i míň.
+Příklad: v Curychu při mzdě 4 500 CHF je to asi 210 CHF měsíčně. Jinde to může být víc i míň.
 
 <a class="a-try" href="/?mzda=4500&amp;kanton=ZH">Vyzkoušej si to v kalkulačce <span aria-hidden="true">→</span></a>
 
@@ -51,7 +53,7 @@ Pracuješ aspoň **8 hodin týdně**? Pak se ti strhává i pojištění úrazu 
 ## Co se ti nestrhne
 
 - **Zdravotní pojištění.** Je povinné, ale platíš ho sám. Víc v článku [Musíš mít švýcarské zdravotní pojištění?](/clanky/zdravotni-pojisteni)
-- **Penzijní pojištění (BVG)**, když máš smlouvu nejvýš na 3 měsíce. U delší smlouvy se strhává, když roční mzda přesáhne 22 680 CHF (od roku 2027 23 040 CHF). Kolik, určuje penzijní fond zaměstnavatele.
+- **Penzijní pojištění (BVG)**, když máš smlouvu nejvýš na 3 měsíce. U delší smlouvy se strhává, když roční mzda přesáhne 23 040 CHF. Kolik, určuje penzijní fond zaměstnavatele.
 
 ## Než podepíšeš smlouvu
 

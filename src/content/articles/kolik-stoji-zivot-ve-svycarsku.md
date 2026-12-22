@@ -2,7 +2,7 @@
 title: Kolik stojí život ve Švýcarsku
 description: O kolik je Švýcarsko dražší než Česko podle Eurostatu, kolik stojí pojištění a kolik zaplatíš za pokoj a jídlo od zaměstnavatele.
 order: 7
-verifiedOn: "2026-12-17"
+verifiedOn: "2026-12-22"
 tldr:
   - "Běžné věci jsou ve Švýcarsku zhruba dvakrát dražší než v Česku."
   - "Největší položky jsou zdravotní pojištění, bydlení a jídlo."
@@ -13,7 +13,7 @@ sources:
   - label: BAG – průměrné prémie zdravotního pojištění podle kantonů
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
   - label: ESTV – hodnota stravy a ubytování od zaměstnavatele (N2/2007)
-    url: https://www.estv.admin.ch/dam/estv/fr/dokumente/bundessteuer/merkblaetter/M-N2-2007.pdf.download.pdf/M-N2-2007-d.pdf
+    url: https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf
 ---
 
 Vyděláš víc než doma, ale i utratíš víc. Tady je, o kolik.
@@ -34,7 +34,7 @@ Je to průměr za celou zemi. Ve městech a v turistických střediscích to mů
 
 ## Co tě bude stát nejvíc
 
-**Zdravotní pojištění.** Je povinné a platíš ho sám. Pro dospělé od 26 let je to podle kantonu průměrně 418 až 740 CHF měsíčně, v roce 2027 434 až 765 CHF. Víc v článku [Musíš mít švýcarské zdravotní pojištění?](/clanky/zdravotni-pojisteni)
+**Zdravotní pojištění.** Je povinné a platíš ho sám. Pro dospělé od 26 let je to podle kantonu v roce 2027 průměrně 434 až 765 CHF měsíčně. Víc v článku [Musíš mít švýcarské zdravotní pojištění?](/clanky/zdravotni-pojisteni)
 
 **Bydlení a jídlo.** Když ti je dává zaměstnavatel v restauraci nebo hotelu, smí ti bez písemné dohody strhnout nejvýš 990 CHF měsíčně za pokoj a celou stravu. Víc v článku [Ubytování a strava od zaměstnavatele](/clanky/ubytovani-a-strava).
 

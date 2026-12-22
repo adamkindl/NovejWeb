@@ -81,7 +81,7 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 
 - [ ] Ověřit a doplnit do `src/data/calculator.ts`: BVG, NBU
 - [ ] Každý podzim: nové prémie BAG (`node scripts/build-health-premiums.mjs`, postup v záhlaví skriptu)
-- [ ] Před rokem 2027 aktualizovat tarify srážkové daně (viz níže)
+- [ ] Každý prosinec: nové tarify srážkové daně (viz výše) a minimální mzdy L-GAV
 - [ ] Další články (cíl 5–8)
 - [ ] Napojit formulář (viz výše)
 - [ ] Doplnit skutečný příběh a fotku v sekci „O nás"

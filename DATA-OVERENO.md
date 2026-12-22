@@ -1,4 +1,20 @@
-# Ověřená data pro kalkulačku (stav k 17. 12. 2026)
+# Ověřená data pro kalkulačku (stav k 22. 12. 2026, čísla pro rok 2027)
+
+22. 12. 2026: přechod na rok 2027. Starší oddíly níž popisují rok 2026, u těchto položek platí tohle:
+
+| Položka | Od 1. 1. 2027 | Zdroj |
+|---|---|---|
+| Srážková daň | tarify 2027, A0, všech 26 kantonů (JU dál jen A0Y; GE, NE, TI, VD, VS jen A0N) | ESTV „Schweiz 2027 TXT“: https://www.estv2.admin.ch/qst/2027/loehne/tar2027txt.zip |
+| AHV/IV/EO 5,3 %, ALV 1,1 %, strop ALV 148 200 CHF | beze změny; Merkblatt 1.2027 vypisuje všechny změny a tyhle mezi nimi nejsou | https://www.ahv-iv.ch/p/1.2027.d |
+| BVG, vstupní hranice mzdy | 23 040 CHF ročně (2026: 22 680) | Merkblatt 1.2027, bod 14; BSV: https://www.bsv.admin.ch/dam/de/sd-web/7b0mzel2zpRw/d_neue-Betraege-2027_bf.pdf |
+| Průměrné prémie zdravotního pojištění | 26+: 434–765 CHF, 19–25: 311–566 CHF | BAG, tabulka 2026/2027 (`src/data/healthPremiums.json`) |
+| Minimální mzdy L-GAV | Ia 3 735, Ib 3 967, II 4 094, IIIa 4 555, IIIb 4 663, IV 5 325 CHF | l-gav.ch, 28. 9. 2026: https://l-gav.ch/fileadmin/user_upload/20260928-mi-mindestl%C3%B6hne-2027-l-gav-gastgewerbe-DE.pdf ; text smlouvy: https://l-gav.ch/fileadmin/user_upload/Brosch%C3%BCre_deu_L%C3%B6hne_2027.pdf |
+| L-GAV se sezónní smlouvou (Saisonarbeitsvertrag, čl. 34) | nové mzdy až od 1. 5. 2027, do 30. 4. 2027 platí mzdy 2026 | tamtéž |
+| L-GAV hodinově při 43,5 h | Ia 19,76, IIIa 24,10 CHF; po snížení o 8 %: Ia 3 436,20, IIIa 4 190,60 CHF měsíčně | GastroSuisse, září 2026: https://gastrosuisse.ch/assets/de/recht/l-gav/gastgewerbliche-loehne/gastrosuisse-merkblatt-tabelle-mindestloehne-l-gav-2027.pdf |
+| Strava a ubytování | beze změny, 990 CHF měsíčně (ESTV N2/2007 je dál nejnovější) | https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf |
+
+Beze změny v textech: povolení a ohlášení, přesčasy, dovolená, povinnost zdravotního pojištění, úrazové pojištění.
+Neověřeno: jak se minimální mzda města Curych (23,90 CHF za hodinu od 1. 1. 2027, zaměstnavatelé mají čas do 31. 12. 2027) a kantonální minimální mzdy mají k L-GAV. Na webu proto nejsou.
 
 21. 12. 2026: znovu ověřena fakta v PDF checklistu (`design-source/checklist-pdf/checklist.html`).
 - Přesčasy: písemnou dohodou jde příplatek 25 % snížit nebo úplně vyloučit (SECO: https://www.seco.admin.ch/de/faq-ueberstunden).
@@ -91,7 +107,7 @@ Použito v článcích o číšníkovi, kuchaři, pokojské, instruktorovi lyžo
 | Minimální mzdy L-GAV od 1. 1. 2026 (sezónní podniky od letní sezóny 2026): Ia 3 713, Ib 3 943, II 4 070, IIIa 4 528, IIIb 4 635, IV 5 293 CHF měsíčně; zaučení až −8 % (Ia/Ib až 12 měsíců, jinak 3); rovnocennost vzdělání posuzuje dozorčí komise | l-gav.ch: https://l-gav.ch/fileadmin/user_upload/Einlageblatt_Art-10_Art-11_2026_DE.pdf |
 | Hodinové minimum při 43,5 h týdně: Ia 19,65, IIIa 23,96 CHF, bez příplatků za dovolenou (10,65 %), svátky (2,27 %) a 13. plat (8,33 %) | HotellerieSuisse 2026: https://www.hotelleriesuisse.ch/de/leistungen-und-support/recht/arbeitsrecht/mindestloehne-mustervertraege/download-30CFBC4B-BBF4-415A-970D-6CB74AAF4FCD.secure |
 | L-GAV: 42 h týdně (sezónní podniky 43,5), 2 dny volna, celý 13. plat, 5 týdnů dovolené (čl. 17), zkušební doba 14 dní (čl. 5), ubytování a strava bez písemné dohody podle sazeb ESTV jen za skutečně využité (čl. 29) | GAV-Service (odkaz výše); Hotel & Gastro Union, text L-GAV: https://www.hotelgastrounion.ch/fileadmin/files/PDF_Dateien/L-GAV_Broschuere_DE.pdf |
-| Sazby ESTV pro stravu a ubytování: snídaně 3,50, oběd 10, večeře 8, pokoj 11,50 CHF denně; vše 33 CHF denně / 990 CHF měsíčně; stejné v AHV Merkblatt 2.01 (stav 1. 1. 2026) | ESTV N2/2007: https://www.estv.admin.ch/dam/estv/fr/dokumente/bundessteuer/merkblaetter/M-N2-2007.pdf.download.pdf/M-N2-2007-d.pdf ; https://www.ahv-iv.ch/p/2.01.d |
+| Sazby ESTV pro stravu a ubytování: snídaně 3,50, oběd 10, večeře 8, pokoj 11,50 CHF denně; vše 33 CHF denně / 990 CHF měsíčně; stejné v AHV Merkblatt 2.01 (stav 1. 1. 2026) | ESTV N2/2007: https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf ; https://www.ahv-iv.ch/p/2.01.d |
 | Instruktor lyžování: povolení kantonu jen mimo oblast, za kterou odpovídá provozovatel lanovek; k tomu diplom uznaný SBFI a pojištění odpovědnosti aspoň 5 mil. CHF; povolení na 4 roky | Kanton Fribourg: https://www.fr.ch/de/sjsd/gepoa/verschiedene-geschaeftstaetigkeiten-taxis-gewerbe-der-reisenden-schausteller-konsumkredite-versteigerungen-pfandleihe-bergfuehrertaetigkeit/bergfuehrerwesen-und-anbieten-weiterer-risikoaktivitaeten ; BASPO (12. 4. 2019): https://www.baspo.admin.ch/dam/de/sd-web/bHe9FwcspWGd/Merkblatt-Schneesportlehrer-EU-EFTA-BASPO-SBFI-SEM_DE.pdf |
 | Cenové hladiny 2025, EU27 = 100 (CH / CZ): spotřeba domácností 174,8 / 89,8; potraviny 157,7 / 89,5; restaurace a ubytování 160,1 / 70,0; bydlení a energie 212,0 / 107,6; osobní doprava 151,3 / 74,0. Staženo 17. 12. 2026 | Eurostat prc_ppp_ind_1: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table |
 | Podpora v nezaměstnanosti ČR od 1. 1. 2026: 12 měsíců pojištění za 2 roky; do 52 let 5 měsíců (80, 80, 50, 50, 40 %); práce v EU/EHP/CH se dokládá U1 | MPSV, základní poučení 1. 1. 2026: https://mpsv.gov.cz/cms/documents/11ceb570-8d64-69cb-f053-86e1405c014b/Z%C3%A1kladn%C3%AD%20pou%C4%8Den%C3%AD%20uchaze%C4%8De%20o%20zam%C4%9Bstn%C3%A1n%C3%AD-podpora%20v%20nezam%C4%9Bstnanosti%201.1.2026.pdf |
