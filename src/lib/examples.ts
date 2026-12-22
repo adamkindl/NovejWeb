@@ -2,7 +2,7 @@
 // tarifů srážkové daně a průměrné prémie zdravotního pojištění (dospělý 26+). Mzdy jsou jen vstup příkladu,
 // netvrdíme, že jsou typické. Bez ubytování, jídla a cesty (ty zadává člověk v kalkulačce sám).
 import { calculate } from './calc';
-import { ahvIvEo, alv, cantons, healthPremium, withholdingRate, withholdingTax } from '../data/calculator';
+import { ahvIvEo, alv, alvCeiling, cantons, healthPremium, withholdingRate, withholdingTax } from '../data/calculator';
 
 type Tariff = { min: number; bands: [number, number][] };
 // Všechny roky; bere se ten, pro který platí withholdingTaxMeta.json (přechod na nový rok = jen přegenerovat data).
@@ -59,7 +59,7 @@ export function computeExample(canton: string, gross: number, months: number): E
     months,
     taxPct,
     ahvPerMonth: (gross * ahvIvEo.value!) / 100,
-    alvPerMonth: (Math.min(gross, 148200 / 12) * alv.value!) / 100,
+    alvPerMonth: (Math.min(gross, alvCeiling.value! / 12) * alv.value!) / 100,
     taxPerMonth: Math.max((gross * taxPct) / 100, tariff.min),
     healthPerMonth: health,
     left: Math.round(r.leftAfterTravel),

@@ -45,7 +45,10 @@ export function mountChat(root: HTMLElement) {
   };
 
   /** Vypíše odpověď plynule slovo po slově (celkem nejvýš ~1,5 s), pak ukáže zdroje. */
-  const typeOut = (p: HTMLElement, text: string, done: () => void) => {
+  const typeOut = (p: HTMLElement, text: string, finish: () => void) => {
+    // Čtečka obrazovky počká na celou odpověď, jinak by hlásila každé slovo zvlášť.
+    log.setAttribute('aria-busy', 'true');
+    const done = () => { finish(); log.removeAttribute('aria-busy'); };
     if (still.matches) { p.textContent = text; done(); return; }
     const words = text.split(/(\s+)/);
     const step = Math.max(12, Math.min(40, 1500 / Math.max(1, words.length / 2)));
@@ -72,9 +75,13 @@ export function mountChat(root: HTMLElement) {
     return p;
   };
 
+  /** Když odpověď nepřijde, vrátíme otázku do pole, ať ji člověk nemusí psát znovu. */
+  const giveBack = (question: string) => { if (!input.value) input.value = question; };
+
   const ask = async (raw: string) => {
     const question = raw.trim();
     if (!question || send.disabled) return;
+    if (question.length < 3) { add('bot err', ERRORS.bad_question); return; }
     log.querySelectorAll('.ai-q, .ai-more').forEach((el) => el.remove());
     add('me', question);
     input.value = '';
@@ -90,6 +97,7 @@ export function mountChat(root: HTMLElement) {
       wait.remove();
       if (!res.ok || !data.answer) {
         add('bot err', ERRORS[data.error ?? ''] ?? 'Něco se pokazilo. Zkus to prosím znovu.');
+        giveBack(question);
       } else {
         const p = add('bot', '');
         const sources = data.sources ?? [];
@@ -142,6 +150,7 @@ export function mountChat(root: HTMLElement) {
     } catch {
       wait.remove();
       add('bot err', 'Nepodařilo se spojit. Zkontroluj připojení a zkus to znovu.');
+      giveBack(question);
     }
     send.disabled = false;
     log.scrollTop = log.scrollHeight;

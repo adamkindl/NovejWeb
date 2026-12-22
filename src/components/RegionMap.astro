@@ -25,7 +25,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 }));
 ---
 
-<figure class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS} data-months={MAP_MONTHS}>
+<figure class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS}>
   <figcaption class="rm-head">
     <span class="rm-title" id="rm-title">Kde ti zbyde nejvíc</span>
     <span class="rm-sub">Při {chf(MAP_GROSS)} hrubého měsíčně. Čím tmavší, tím víc.</span>
@@ -39,14 +39,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
             class={`rm-r l${r.level}`}
             d={r.d}
             data-code={r.code}
-            data-name={r.name}
-            data-left={r.left}
-            data-month={chf(Math.round(r.left / MAP_MONTHS))}
-            data-tax={r.taxPct}
-            data-health={Math.round(r.health)}
-            data-church={r.churchOnly ? '1' : '0'}
-            data-cx={r.cx}
-            data-cy={r.cy}
             tabindex="0"
             role="button"
             aria-label={`${r.name}: z ${chf(MAP_GROSS)} měsíčně zbyde ${chf(Math.round(r.left / MAP_MONTHS))}. Předvyplnit kalkulačku.`}

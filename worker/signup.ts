@@ -111,18 +111,18 @@ export async function signup(request: Request, env: SignupEnv, fallbackAction: s
   const email = String(form?.get('EMAIL') ?? '').trim().toLowerCase();
   const trap = String(form?.get('email_address_check') ?? '');
   // Robot vyplnil skryté pole: tváříme se, že je vše v pořádku.
-  if (trap) return redirect(origin, '/checklist-odeslan');
-  if (!EMAIL_RE.test(email) || email.length > 200) return redirect(origin, '/checklist-odeslan?chyba=adresa');
+  if (trap) return redirect(origin, '/checklist-odeslan/');
+  if (!EMAIL_RE.test(email) || email.length > 200) return redirect(origin, '/checklist-odeslan/?chyba=adresa');
 
   const ip = request.headers.get('CF-Connecting-IP') ?? 'local';
   if (env.SIGNUP_LIMITER && !(await env.SIGNUP_LIMITER.limit({ key: await sha256(`signup:${ip}`) })).success) {
-    return redirect(origin, '/checklist-odeslan?chyba=limit');
+    return redirect(origin, '/checklist-odeslan/?chyba=limit');
   }
-  if (!(await quota(env, `signup-ip:${await sha256(ip)}`, PER_IP_DAY))) return redirect(origin, '/checklist-odeslan?chyba=limit');
+  if (!(await quota(env, `signup-ip:${await sha256(ip)}`, PER_IP_DAY))) return redirect(origin, '/checklist-odeslan/?chyba=limit');
   // Stejná adresa víckrát za den: e-mail už neposíláme, ale člověku to nedáváme najevo.
-  if (!(await quota(env, `signup-mail:${await sha256(email)}`, PER_EMAIL_DAY))) return redirect(origin, '/checklist-odeslan');
+  if (!(await quota(env, `signup-mail:${await sha256(email)}`, PER_EMAIL_DAY))) return redirect(origin, '/checklist-odeslan/');
 
-  const confirmUrl = `${origin}/novinky?e=${encodeURIComponent(email)}&t=${await sign(email, env)}`;
+  const confirmUrl = `${origin}/novinky/?e=${encodeURIComponent(email)}&t=${await sign(email, env)}`;
   const res = await brevo(env, '/smtp/email', {
     sender: parseSender(env.BREVO_SENDER!),
     to: [{ email }],
@@ -134,9 +134,9 @@ export async function signup(request: Request, env: SignupEnv, fallbackAction: s
   });
   if (!res.ok) {
     console.error('brevo smtp', res.status, (await res.text()).slice(0, 300));
-    return redirect(origin, '/checklist-odeslan?chyba=odeslani');
+    return redirect(origin, '/checklist-odeslan/?chyba=odeslani');
   }
-  return redirect(origin, '/checklist-odeslan');
+  return redirect(origin, '/checklist-odeslan/');
 }
 
 /** POST /api/novinky ze stránky /novinky (tlačítko „Potvrdit odběr“). Teprve tady přidáme adresu do seznamu. */
@@ -146,7 +146,7 @@ export async function confirmNews(request: Request, env: SignupEnv): Promise<Res
   const form = await request.formData().catch(() => null);
   const email = String(form?.get('e') ?? '').trim().toLowerCase();
   const token = String(form?.get('t') ?? '');
-  if (!EMAIL_RE.test(email) || token !== (await sign(email, env))) return redirect(origin, '/novinky?chyba=odkaz');
+  if (!EMAIL_RE.test(email) || token !== (await sign(email, env))) return redirect(origin, '/novinky/?chyba=odkaz');
 
   const res = await brevo(env, '/contacts', {
     email,
@@ -155,7 +155,7 @@ export async function confirmNews(request: Request, env: SignupEnv): Promise<Res
   });
   if (!res.ok && res.status !== 204) {
     console.error('brevo contacts', res.status, (await res.text()).slice(0, 300));
-    return redirect(origin, '/novinky?chyba=odeslani');
+    return redirect(origin, '/novinky/?chyba=odeslani');
   }
-  return redirect(origin, '/dekujeme');
+  return redirect(origin, '/dekujeme/');
 }

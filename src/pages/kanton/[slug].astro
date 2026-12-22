@@ -99,7 +99,7 @@ const rows = [
 <script>
   // Vlastní mzda: načte tarif srážkové daně kantonu a přepočítá částky i pruh stejnou funkcí jako kalkulačka.
   import { calculate } from '../../lib/calc';
-  import { withholdingRate, ahvIvEo, alv, alvCeiling } from '../../data/calculator';
+  import { withholdingRate } from '../../data/calculator';
 
   const root = document.querySelector<HTMLElement>('.k-sal')!;
   const code = root.dataset.code!.toLowerCase();
@@ -114,17 +114,18 @@ const rows = [
   const DEFAULT = 4000;
   const fmt = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')}\u00a0CHF`;
   const set = (id: string, t: string) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-  let tariff: { min: number; bands: [number, number][] } | null = null;
-  const loadTariff = async () => {
-    if (tariff) return tariff;
-    const res = await fetch(`/data/qst/${year}/${code}.json`);
-    const data = await res.json();
-    tariff = data.tariffs.A0N ?? data.tariffs.A0Y;
-    return tariff!;
-  };
+  // Tarif se stáhne jednou, při prvním přepočtu. Když se stažení nepovede, zkusí se to při dalším znovu.
+  type Tariff = { min: number; bands: [number, number][] };
+  let tariff: Promise<Tariff | null> | null = null;
+  const loadTariff = () =>
+    (tariff ??= fetch(`/data/qst/${year}/${code}.json`)
+      .then((res) => res.json())
+      .then((data): Tariff => data.tariffs.A0N ?? data.tariffs.A0Y)
+      .catch(() => { tariff = null; return null; }));
 
   async function render(gross: number) {
     const t = await loadTariff();
+    if (!t) return;
     const taxPct = withholdingRate(t, gross);
     const r = calculate({ gross, months: 1, taxPct, taxMin: t.min, nbuPct: 0, housing: 0, food: 0, transport: 0, travel: 0, health });
     const parts = { left: r.leftAfterTravel, health, tax: r.tax, ahv: r.ahvIvEo + r.alv };
@@ -151,7 +152,6 @@ const rows = [
   btnDefault.addEventListener('click', () => pick(false));
   btnOwn.addEventListener('click', () => pick(true));
   input.addEventListener('input', onInput);
-  void ahvIvEo; void alv; void alvCeiling;
 </script>
 
 <style>

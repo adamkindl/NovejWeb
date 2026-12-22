@@ -91,6 +91,17 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
 </Base>
 
 <script>
+  // Odeslání checklistu: dvojí klepnutí nepošle formulář dvakrát. Po chvíli jde odeslat znovu
+  // (výpadek spojení, návrat zpět).
+  const signup = document.querySelector<HTMLFormElement>('.signup');
+  let sent = false;
+  signup?.addEventListener('submit', (e) => {
+    if (sent) { e.preventDefault(); return; }
+    sent = true;
+    window.setTimeout(() => { sent = false; }, 5000);
+  });
+  window.addEventListener('pageshow', () => { sent = false; });
+
   // Efekt úvodní sekce: tmavé pozadí přes celou šířku se při scrollování stáhne do zaoblené karty
   // za kalkulačkou a text se přebarví přesně na hraně pozadí. Bez JavaScriptu zůstává světlá verze,
   // s vypnutými animacemi tmavé pozadí bez pohybu.
