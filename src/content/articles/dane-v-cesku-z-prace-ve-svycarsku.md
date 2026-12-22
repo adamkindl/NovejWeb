@@ -2,7 +2,7 @@
 title: Musíš v Česku přiznat příjem ze Švýcarska?
 description: Kdy musíš v Česku podat daňové přiznání ze švýcarské mzdy, proč nezaplatíš daň dvakrát a co si schovat.
 order: 14
-verifiedOn: "2026-12-17"
+verifiedOn: "2026-12-22"
 tldr:
   - "Když máš domov v Česku, přiznáváš tu i příjmy ze Švýcarska."
   - "Daň zaplacenou ve Švýcarsku si v Česku započteš, dvakrát ji neplatíš."
@@ -10,6 +10,8 @@ tldr:
 sources:
   - label: Finanční správa – daň z příjmů fyzických osob, obecné informace
     url: https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/fyzicke-osoby/obecne-informace
+  - label: Zákon č. 180/2026 Sb. – vyšší hranice pro přiznání od roku 2027 (§ 38g zákona o daních z příjmů)
+    url: https://www.zakonyprolidi.cz/cs/2026-180
   - label: Smlouva mezi ČR a Švýcarskem o zamezení dvojího zdanění (č. 281/1996 Sb.), čl. 15 a 23
     url: https://www.dauc.cz/predpisy/234/281-1996-sb
   - label: Ministerstvo financí – přehled platných smluv o zamezení dvojího zdanění
@@ -22,7 +24,14 @@ Ve Švýcarsku ti daň strhnou rovnou z výplaty. Tím to ale nemusí skončit.
 
 Když máš v Česku **bydliště**, nebo se tu **obvykle zdržuješ**, jsi český daňový rezident. Pak přiznáváš v Česku všechny příjmy, i ty ze zahraničí.
 
-Přiznání musíš podat, když tvoje roční příjmy přesáhnou **50 000 Kč**. Se švýcarskou mzdou to platí skoro vždycky.
+Přiznání musíš podat, když tvoje roční příjmy přesáhnou:
+
+| Za rok | Hranice |
+|---|---|
+| 2026 (podáváš na jaře 2027) | 50 000 Kč |
+| 2027 (podáváš na jaře 2028) | 100 000 Kč |
+
+Se švýcarskou mzdou ji přesáhneš skoro vždycky.
 
 ## Dvakrát neplatíš
 

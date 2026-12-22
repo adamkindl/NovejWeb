@@ -12,6 +12,7 @@
 | L-GAV se sezónní smlouvou (Saisonarbeitsvertrag, čl. 34) | nové mzdy až od 1. 5. 2027, do 30. 4. 2027 platí mzdy 2026 | tamtéž |
 | L-GAV hodinově při 43,5 h | Ia 19,76, IIIa 24,10 CHF; po snížení o 8 %: Ia 3 436,20, IIIa 4 190,60 CHF měsíčně | GastroSuisse, září 2026: https://gastrosuisse.ch/assets/de/recht/l-gav/gastgewerbliche-loehne/gastrosuisse-merkblatt-tabelle-mindestloehne-l-gav-2027.pdf |
 | Strava a ubytování | beze změny, 990 CHF měsíčně (ESTV N2/2007 je dál nejnovější) | https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf |
+| ČR: hranice příjmů pro daňové přiznání | 100 000 Kč, poprvé za rok 2027 (přiznání na jaře 2028); za rok 2026 dál 50 000 Kč. Vedlejší příjmy zaměstnanců (§ 38g odst. 2) 40 000 místo 20 000 Kč, na webu není | zákon č. 180/2026 Sb., § 30 body 21 a 22, přechodné ustanovení § 31 bod 1: https://www.zakonyprolidi.cz/cs/2026-180 |
 
 Beze změny v textech: povolení a ohlášení, přesčasy, dovolená, povinnost zdravotního pojištění, úrazové pojištění.
 Neověřeno: jak se minimální mzda města Curych (23,90 CHF za hodinu od 1. 1. 2027, zaměstnavatelé mají čas do 31. 12. 2027) a kantonální minimální mzdy mají k L-GAV. Na webu proto nejsou.
