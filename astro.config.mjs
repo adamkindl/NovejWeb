@@ -27,6 +27,8 @@ const nbspUnits = () => ({
             // Mění se jen text mezi značkami. Styly, skripty a atributy (třídy, cesty v SVG) zůstávají beze změny.
             const out = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title[\s\S]*?<\/title>|<textarea[\s\S]*?<\/textarea>|<[^>]*>)/).map((part, i) => (i % 2 ? part : part
               .replace(/(\d) (%|CHF|EUR|CZK|Kč|hodin|týdn[ůy]|měsíc[ůe]?|dn[ůí]|let)(?=[\s<.,;:)–-]|$)/g, '$1\u00a0$2')
+              // Tisíce v čísle (3 415,95) zůstanou pohromadě.
+              .replace(/(?<=(?<!\d)\d{1,3}) (?=\d{3}(?!\d))/g, '\u00a0')
               // Jednopísmenné předložky a spojky (a, v, k, s, z, o, u, i) nezůstanou na konci řádku.
               .replace(/(^|[\s(])([aikosuvzAIKOSUVZ]) (?=[^\s<])/g, '$1$2\u00a0')
               // „e-mail“ se nerozdělí za spojovníkem na „e-“ a „mail“.
