@@ -1,5 +1,7 @@
-// Vyfotí náhledové obrázky pro sdílení: stránky dist/og/<slug>/ → public/share/<slug>.png (1200×630).
+// Vyfotí náhledové obrázky pro sdílení: stránky dist/og/<slug>/ → public/share/v2/<slug>.jpg (1200×630).
 // Stránky servíruje přes malý lokální server, aby se správně načetla písma z /_astro/.
+// Složka v2: aplikace (Discord, WhatsApp) si obrázek pamatují podle adresy. Po změně vzhledu zvyš číslo tady,
+// v Base.astro a v clanky/[slug].astro.
 // Použití: npm run og
 const { chromium } = require('playwright');
 const http = require('http');
@@ -8,8 +10,8 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
-const out = path.join(root, 'public', 'share');
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const out = path.join(root, 'public', 'share', 'v2');
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 
 const server = http.createServer((req, res) => {
   let p = path.join(dist, decodeURIComponent(req.url.split('?')[0]));
@@ -30,7 +32,7 @@ server.listen(0, async () => {
     await p.goto(`http://127.0.0.1:${port}/og/${slug}/`);
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(200);
-    await p.screenshot({ path: path.join(out, slug + '.png') });
+    await p.screenshot({ path: path.join(out, slug + '.jpg'), type: 'jpeg', quality: 88 });
     console.log('og', slug);
   }
   await b.close();

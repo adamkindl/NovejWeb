@@ -32,7 +32,7 @@ const ld = {
   inLanguage: 'cs',
   url: url,
   mainEntityOfPage: url,
-  image: `https://wayvya.cz/share/${article.id}.png`,
+  image: `https://wayvya.cz/share/v2/${article.id}.jpg`,
   dateModified: verifiedOn,
   author: { '@type': 'Organization', name: 'Wayvya', url: 'https://wayvya.cz/' },
   publisher: { '@type': 'Organization', name: 'Wayvya', url: 'https://wayvya.cz/', logo: { '@type': 'ImageObject', url: 'https://wayvya.cz/favicon-512.png' } },
@@ -40,7 +40,7 @@ const ld = {
 };
 ---
 
-<Base title={`${title} – Wayvya`} description={description} image={`/share/${article.id}.png`}>
+<Base title={`${title} – Wayvya`} description={description} image={`/share/v2/${article.id}.jpg`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <header class="a-hero panel">
     <div class="wrap a-col">

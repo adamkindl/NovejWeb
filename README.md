@@ -106,6 +106,6 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 
 ## Náhledy pro sdílení
 
-- Každý článek má náhledový obrázek (1200×630) v `public/share/<slug>.png`, úvodní stránka `public/share/home.png`.
+- Každý článek má náhledový obrázek (1200×630) v `public/share/v2/<slug>.jpg`, úvodní stránka `public/share/v2/home.jpg`.
 - Šablona je stránka `src/pages/og/[slug].astro`, čísla se berou z `src/data/articleFigs.ts`.
 - Po přidání nebo přejmenování článku spusť `npm run og` a nové obrázky commitni.
