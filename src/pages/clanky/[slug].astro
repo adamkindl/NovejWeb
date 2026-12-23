@@ -44,7 +44,7 @@ const ld = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <header class="a-hero panel">
     <div class="wrap a-col">
-      <a class="a-back" href="/clanky"><span aria-hidden="true">←</span> Všechny články</a>
+      <a class="a-back" href="/clanky" aria-label="Zpět na všechny články"><span aria-hidden="true">←</span></a>
       <h1>{title}</h1>
       {fig && (
         <p class="a-answer"><b>{fig.fig}</b><span>{fig.figNote}</span></p>
@@ -112,7 +112,7 @@ const ld = {
     background: var(--navy); }
   /* Jeden sloupec: nadpis i text začínají na stejném místě. */
   .a-col { max-width: calc(42rem + 2.5rem); }
-  .a-back { display: inline-flex; gap: .4rem; margin-bottom: 1.3rem; font-size: .92rem; font-weight: 600; color: #9fb6d1; text-decoration: none; }
+  .a-back { display: inline-flex; padding: .7rem; margin: -.7rem -.7rem .4rem; font-size: 1.4rem; line-height: 1; color: #9fb6d1; text-decoration: none; }
   .a-back span { transition: transform .2s; }
   @media (hover: hover) { .a-back:hover span { transform: translateX(-3px); } }
   .a-back:hover { color: #fff; }

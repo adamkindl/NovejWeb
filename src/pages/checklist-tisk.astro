@@ -29,7 +29,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
   </head>
   <body>
     <div class="toolbar">
-      <a href="/">← Zpět na web</a>
+      <a href="/" aria-label="Zpět na web"><span aria-hidden="true">←</span></a>
       <button class="btn" type="button" onclick="window.print()">Vytisknout nebo uložit jako PDF</button>
     </div>
 
@@ -84,7 +84,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '');
     max-width: 210mm; margin: 0 auto; padding: 1rem 1.25rem;
     display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between;
   }
-  .toolbar a { font-weight: 600; }
+  .toolbar a { display: inline-flex; padding: .7rem; margin: -.7rem; font-size: 1.4rem; line-height: 1; text-decoration: none; }
   .sheet {
     max-width: 210mm; margin: 0 auto 3rem; background: #fff; padding: clamp(1.25rem, 5vw, 15mm);
     box-shadow: 0 18px 40px -24px rgba(15, 42, 67, .35);
