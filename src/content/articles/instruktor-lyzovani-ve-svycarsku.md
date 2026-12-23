@@ -17,39 +17,38 @@ sources:
     url: https://www.gav-service.ch/gav/700001
 ---
 
-Záleží na tom, kde budeš učit a jestli budeš zaměstnaný, nebo na sebe.
+Na sjezdovce můžeš učit bez zvláštního povolení. Mimo ni ho potřebuješ.
 
-## Na sjezdovce, nebo mimo ni
+## Kde budeš učit
 
-Výuka na sjezdovkách, za které odpovídá provozovatel lanovky, **zvláštní povolení nepotřebuje**.
+| Kde | Povolení kantonu |
+|---|---|
+| Na sjezdovce | ne |
+| Mimo sjezdovku | ano |
 
-Když vedeš lidi **mimo sjezdovky**, je to podle švýcarského zákona riziková aktivita. Potřebuješ na ni:
+<details>
+<summary>Co potřebuješ mimo sjezdovku?</summary>
 
-- povolení kantonu,
-- diplom, který uzná švýcarský úřad SBFI,
-- pojištění odpovědnosti aspoň na 5 milionů CHF.
+Povolení kantonu, diplom, který uzná švýcarský úřad SBFI, a pojištění odpovědnosti aspoň na 5 milionů CHF.
 
 S uznaným diplomem dostaneš povolení na 4 roky a platí v celém Švýcarsku.
 
-## Když tě zaměstná lyžařská škola
+</details>
 
-Do 3 měsíců v roce povolení k pobytu nepotřebuješ. Škola tě ale musí nahlásit úřadům **nejpozději den před nástupem**. Na déle potřebuješ povolení L. Víc v článku [Potřebuješ pracovní povolení?](/clanky/prace-do-3-mesicu-ohlaseni)
+## Pobyt a ohlášení
 
-## Když učíš na sebe
+Do 3 měsíců v roce povolení k pobytu nepotřebuješ. Lyžařská škola tě jen musí nahlásit úřadům **nejpozději den před nástupem**. Na déle [potřebuješ povolení](/clanky/prace-do-3-mesicu-ohlaseni).
 
-Když nejsi zaměstnaný, platí pro tebe jiný postup ohlášení. Než začneš, zeptej se kantonu, kde chceš učit.
+Učíš na sebe? Pak je postup jiný. Zeptej se předem kantonu.
 
 ## Kolik vyděláš
 
-Pevnou minimální mzdu pro instruktory lyžování jsme v oficiálních zdrojích nenašli. Kolektivní smlouva pro restaurace a hotely (L-GAV) se na lyžařské školy nevztahuje. Mzda je tak hlavně věc dohody se školou.
-
-Ze mzdy se ti strhnou stejné odvody a daň jako jinde. Zdravotní pojištění platíš zvlášť.
+Minimální mzdu pro instruktory jsme v oficiálních zdrojích nenašli. Smlouva L-GAV pro restaurace a hotely se na lyžařské školy nevztahuje. Záleží na tom, jak se se školou dohodneš.
 
 <a class="a-try" href="/">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
 ## Než podepíšeš smlouvu
 
 - Víš, jestli budeš učit jen na sjezdovkách.
-- Když i mimo ně, máš povolení kantonu a uznaný diplom.
-- Víš, jestli tě platí za hodinu, za den, nebo měsíčně, a jestli platí i dny bez klientů.
+- Víš, jestli tě platí za hodinu, za den, nebo měsíčně, a jestli i za dny bez klientů.
 - Škola ti potvrdila, že tě nahlásila.

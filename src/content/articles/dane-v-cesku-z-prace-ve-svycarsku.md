@@ -16,26 +16,29 @@ sources:
     url: https://mf.gov.cz/cs/zahranici-a-eu/smlouvy-o-zamezeni-dvojiho-zdaneni/prehled-platnych-smluv
 ---
 
-Ve Švýcarsku ti daň strhnou rovnou z výplaty. Tím to ale nemusí skončit.
+Když máš domov v Česku, přiznáváš tu i mzdu ze Švýcarska. Daň ale **neplatíš dvakrát**.
 
 ## Kdo přiznává
 
-Když máš v Česku **bydliště**, nebo se tu **obvykle zdržuješ**, jsi český daňový rezident. Pak přiznáváš v Česku všechny příjmy, i ty ze zahraničí.
+Kdo má v Česku **bydliště** nebo se tu **obvykle zdržuje** a za rok vydělal víc než **50 000 Kč**. Se švýcarskou mzdou to platí skoro vždycky.
 
-Přiznání musíš podat, když tvoje roční příjmy přesáhnou **50 000 Kč**. Se švýcarskou mzdou to platí skoro vždycky.
+## Kolik doplatíš
 
-## Dvakrát neplatíš
+Daň zaplacenou ve Švýcarsku ti Česko **započte**. Doplatíš nejvýš rozdíl. Když je švýcarská daň vyšší, nedoplácíš nic.
 
-Česko a Švýcarsko mají smlouvu o zamezení dvojího zdanění. Za práci ve Švýcarsku smí daň vybrat Švýcarsko. Česko ti pak daň zaplacenou ve Švýcarsku **započte**. V Česku tak doplácíš nejvýš rozdíl, a když je švýcarská daň vyšší, nic.
+Záleží i na tvých dalších příjmech. Když si nevíš rady, zeptej se na finančním úřadě.
 
-Přesný výpočet záleží na tvých dalších příjmech. Když si nevíš rady, zeptej se na finančním úřadě.
+## Do kdy
 
-## Kdy přiznání podat
+| Jak | Kdy |
+|---|---|
+| Na papíře | obvykle do 1. dubna |
+| Elektronicky | začátkem května |
 
-Na papíře do **3 měsíců** po konci roku, obvykle do 1. dubna. Elektronicky do **4 měsíců**, tedy začátkem května.
+Přesně to jsou 3 měsíce po konci roku na papíře a 4 měsíce elektronicky.
 
 ## Co si schovat
 
 - Všechny výplatní pásky.
-- Potvrzení o mzdě a srážkové dani za rok (Lohnausweis). Vyžádej si ho od zaměstnavatele.
+- Roční potvrzení o mzdě a dani (Lohnausweis). Vyžádej si ho od zaměstnavatele.
 - Pracovní smlouvu.

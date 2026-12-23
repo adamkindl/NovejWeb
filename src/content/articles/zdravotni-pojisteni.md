@@ -18,41 +18,38 @@ sources:
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
 ---
 
-Ano, musíš. Na výplatní pásce ho ale neuvidíš, tak s ním počítej předem.
-
-## Práce do 3 měsíců
-
-Pojištění musíš mít **od prvního dne práce**.
-
-Výjimka je jen tehdy, když máš soukromé pojištění, které ve Švýcarsku platí stejně. O výjimce rozhoduje kanton. Jestli stačí české pojištění, se zeptej přímo tam.
-
-## Práce delší než 3 měsíce
-
-Na uzavření pojištění máš **3 měsíce od příjezdu**.
-
-Například: přijedeš 1. prosince. Pojištění si musíš sjednat **nejpozději do 1. března**.
-
-- **Stihneš to?** Pojištění platí zpětně už od 1. prosince. Jsi krytý i za dobu, kdy jsi ho ještě neměl.
-- **Nestihneš to?** Pojištění platí až ode dne, kdy ho uzavřeš. A k ceně ti připočtou přirážku.
-
-Nejjednodušší je vyřídit ho hned v prvních týdnech.
+Ano, musíš. Platíš ho **sám**, na výplatní pásce ho neuvidíš.
 
 ## Kolik stojí
 
-Průměr za měsíc podle kantonu:
+Průměr za měsíc, podle kantonu:
 
 | Věk | 2026 | 2027 |
 |---|---|---|
 | 26+ | 418–740 CHF | 434–765 CHF |
 | 19–25 | 302–544 CHF | 311–566 CHF |
 
-Jsou to průměry kantonů. Nejlevnější je Zug, nejdražší Ticino a Ženeva. Kolik zaplatíš ty, záleží na pojišťovně, spoluúčasti (franšíze) a modelu pojištění. Platíš ho **sám**, ze mzdy se nestrhává.
+Nejlevnější je Zug, nejdražší Ticino a Ženeva. Tvoje cena záleží i na pojišťovně, spoluúčasti (franšíze) a modelu pojištění.
 
-<a class="a-try" href="/">Spočítej si, kolik ti po pojištění zbyde <span aria-hidden="true">→</span></a>
+<a class="a-try" href="/">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
+
+## Odkdy ho musíš mít
+
+**Práce do 3 měsíců:** od prvního dne práce.
+
+**Práce delší než 3 měsíce:** uzavři ho do 3 měsíců od příjezdu. Platí pak zpětně ode dne, kdy jsi přijel. Když to nestihneš, platí až od uzavření a připočtou ti přirážku.
+
+Přijedeš třeba 1. prosince? Máš čas nejpozději do 1. března.
+
+<details>
+<summary>Stačí mi české nebo soukromé pojištění?</summary>
+
+O výjimce rozhoduje kanton. Při práci do 3 měsíců ji můžeš dostat, jen když máš soukromé pojištění, které ve Švýcarsku platí stejně. Jestli stačí české pojištění, se zeptej přímo tam.
+
+</details>
 
 ## Než odjedeš
 
 - Počítáš s pojištěním od prvního dne práce.
 - Víš, kolik stojí v tvém kantonu.
 - Máš soukromé pojištění? Zeptal ses kantonu, jestli platí.
-- Spočítal sis, kolik ti zbyde.

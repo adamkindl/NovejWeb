@@ -19,47 +19,47 @@ sources:
     url: https://www.estv.admin.ch/dam/estv/fr/dokumente/bundessteuer/merkblaetter/M-N2-2007.pdf.download.pdf/M-N2-2007-d.pdf
 ---
 
-Hotely spadají pod kolektivní smlouvu **L-GAV** stejně jako restaurace. Platí pro každý podnik, který za peníze ubytovává hosty. Minimální mzda tak platí i pro pokojské.
+V každém hotelu ve Švýcarsku platí minimální mzda. Určuje ji kolektivní smlouva **L-GAV**, stejná jako pro restaurace.
 
 ## Kolik nejmíň dostaneš
-
-Hrubé částky za měsíc na plný úvazek, platí od 1. ledna 2026 (v sezónních podnicích od letní sezóny 2026).
 
 | Kdo jsi | Hrubě za měsíc |
 |---|---|
 | Bez vyučení | 3 713 CHF |
-| Bez vyučení, ale s kurzem Progresso | 3 943 CHF |
-| Vyučená v oboru (švýcarský EFZ nebo rovnocenný) | 4 528 CHF |
+| Bez vyučení, s kurzem Progresso | 3 943 CHF |
+| Vyučená v oboru | 4 528 CHF |
 
-Když jsi v hotelu nebo restauraci ještě nepracovala aspoň 4 měsíce, smí ti mzdu na začátku snížit nejvýš o 8 %, jen písemně a nejdéle na 12 měsíců. Pak je to nejmíň 3 415,95 CHF.
-
-## Hodinová mzda
-
-Hodně nabídek pro pokojské je na hodiny. V sezónním hotelu (43,5 hodiny týdně) je minimum **19,65 CHF za hodinu**. K tomu se ještě připočítává dovolená, svátky a 13. plat.
-
-## Ubytování a jídlo
-
-Hotel ti často nabídne pokoj a stravu a strhne si za ně ze mzdy. Když nemáte písemnou dohodu, smí si vzít nejvýš:
-
-| Co | Za měsíc |
-|---|---|
-| Pokoj | 345 CHF |
-| Snídaně, oběd a večeře | 645 CHF |
-| Všechno dohromady | 990 CHF |
-
-Platí to jen za to, co opravdu využiješ. Víc v článku [Ubytování a strava od zaměstnavatele](/clanky/ubytovani-a-strava).
-
-## Co k tomu máš
-
-- **13. plat**, celý.
-- **5 týdnů dovolené** ročně.
-- **42 hodin** týdně, v sezónním hotelu 43,5.
-- **2 dny volna** v týdnu.
+Hodně nabídek je na hodiny. V sezónním hotelu je to nejmíň **19,65 CHF za hodinu**. K tomu ještě dovolená, svátky a 13. plat.
 
 <a class="a-try" href="/?mzda=3713">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
+<details>
+<summary>Kdy může být mzda na začátku nižší?</summary>
+
+Když jsi v hotelu nebo restauraci ještě nepracovala aspoň 4 měsíce. Smí ti ji snížit nejvýš o **8 %**, jen písemně a nejdéle na 12 měsíců. Pak je to nejmíň 3 415,95 CHF.
+
+</details>
+
+<details>
+<summary>Uznají mi české vyučení?</summary>
+
+Musí být rovnocenné se švýcarským (EFZ). Dohodni se předem a nech si to napsat do smlouvy.
+
+</details>
+
+## Kolik ti strhnou za pokoj a jídlo
+
+Bez písemné dohody nejvýš **990 CHF měsíčně**: 345 CHF za pokoj a 645 CHF za snídaně, obědy a večeře. Platíš jen to, co opravdu využiješ. Víc v článku [Ubytování a strava od zaměstnavatele](/clanky/ubytovani-a-strava).
+
+## Co k tomu máš
+
+- Celý **13. plat**.
+- **5 týdnů dovolené** ročně.
+- **2 dny volna** v týdnu.
+- **42 hodin** práce týdně, v sezónním hotelu 43,5.
+
 ## Než podepíšeš smlouvu
 
-- Mzda ve smlouvě je aspoň 3 713 CHF měsíčně, nebo 19,65 CHF za hodinu bez příplatků.
+- Mzda je aspoň 3 713 CHF měsíčně, nebo 19,65 CHF za hodinu bez příplatků.
 - Víš, kolik hodin týdně budeš pracovat.
 - Víš, kolik ti strhnou za pokoj a jídlo.

@@ -18,30 +18,26 @@ sources:
     url: https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de
 ---
 
-Agentura není povinná. Jako občan EU se můžeš ucházet o práci přímo u švýcarské firmy, stejně jako doma.
+Agenturu nepotřebuješ. Jako občan EU můžeš napsat přímo švýcarské firmě.
 
 ## Kde hledat
 
-**Job-Room.** Podle švýcarského úřadu SECO je to největší pracovní portál v zemi. Najdeš ho na [job-room.ch](https://www.job-room.ch).
-
-**EURES.** Evropský portál s nabídkami z celé EU, EHP a Švýcarska. Odkaz najdeš na [stránce úřadu práce](https://up.gov.cz/eures).
-
-**Přímo u firmy.** Hotely, restaurace a lyžařské školy mají často nabídky na vlastním webu. Napiš jim i bez nabídky.
+- **[Job-Room](https://www.job-room.ch)** je podle úřadu SECO největší pracovní portál ve Švýcarsku.
+- **[EURES](https://up.gov.cz/eures)** má nabídky z EU, EHP a Švýcarska.
+- **Weby hotelů, restaurací a lyžařských škol.** Napiš jim, i když nabídku nemají.
 
 ## Kdo ti zdarma poradí
 
-Na českém úřadu práce jsou **poradci EURES**. Poradí ti s prací v EU, EHP i ve Švýcarsku a je to zdarma. Kontakty najdeš na [up.gov.cz](https://up.gov.cz/kontakty-na-poradce-eures-a-specialisty).
+[Poradci EURES](https://up.gov.cz/kontakty-na-poradce-eures-a-specialisty) na českém úřadu práce.
 
-## Co udělá zaměstnavatel
+## Co je jinak než s agenturou
 
-Když pracuješ do 3 měsíců v roce, zaměstnavatel tě musí nahlásit úřadům **nejpozději den před nástupem**. Na déle potřebuješ povolení L. Víc v článku [Potřebuješ pracovní povolení?](/clanky/prace-do-3-mesicu-ohlaseni)
+Za zprostředkování nikomu nic neplatíš. [Švýcarská agentura si peníze vzít smí](/clanky/jak-poznat-neduveryhodnou-agenturu).
 
-## Bez agentury nic neplatíš
-
-Když si práci najdeš sám, nikomu za zprostředkování nic nedáváš. Švýcarská agentura si smí vzít zápisné a provizi. Víc v článku [Jak poznat nedůvěryhodnou agenturu](/clanky/jak-poznat-neduveryhodnou-agenturu).
+Do 3 měsíců v roce tě zaměstnavatel musí nahlásit úřadům **nejpozději den před nástupem**. Na déle [potřebuješ povolení](/clanky/prace-do-3-mesicu-ohlaseni).
 
 ## Než pošleš životopis
 
-- Máš životopis v němčině, francouzštině nebo italštině podle kantonu.
+- Máš ho v němčině, francouzštině nebo italštině, podle kantonu.
 - Víš, jestli chceš práci na 3 měsíce, nebo déle.
-- Víš, jaká je pro tvou práci minimální mzda. Pro gastro je v článcích o [číšníkovi](/clanky/cisnik-ve-svycarsku), [kuchaři](/clanky/kuchar-ve-svycarsku) a [pokojské](/clanky/pokojska-ve-svycarsku).
+- Víš, jaká je minimální mzda pro [číšníka](/clanky/cisnik-ve-svycarsku), [kuchaře](/clanky/kuchar-ve-svycarsku) nebo [pokojskou](/clanky/pokojska-ve-svycarsku).

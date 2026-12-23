@@ -17,35 +17,37 @@ sources:
     url: https://www.hotelgastrounion.ch/fileadmin/files/PDF_Dateien/L-GAV_Broschuere_DE.pdf
 ---
 
-V horských hotelech a restauracích ti zaměstnavatel často dá pokoj i jídlo. Zadarmo to ale většinou není, strhne si to ze mzdy.
+Hotel nebo restaurace ti často dá pokoj i jídlo. Většinou si to ale strhne ze mzdy.
 
-## Kolik ti smí strhnout v gastru
+## Kolik ti smí strhnout
 
-V restauracích a hotelech platí kolektivní smlouva L-GAV. Když nemáte nic písemně, smí ti zaměstnavatel strhnout nejvýš tyhle částky:
+V restauracích a hotelech bez písemné dohody nejvýš:
 
 | Co | Za den | Za měsíc |
 |---|---|---|
+| Pokoj | 11,50 CHF | 345 CHF |
 | Snídaně | 3,50 CHF | 105 CHF |
 | Oběd | 10 CHF | 300 CHF |
 | Večeře | 8 CHF | 240 CHF |
-| Pokoj | 11,50 CHF | 345 CHF |
-| Všechno dohromady | 33 CHF | 990 CHF |
+| Dohromady | 33 CHF | 990 CHF |
 
-Jsou to sazby švýcarské daňové správy. Stejné částky se používají i pro odvody.
-
-## Platíš jen to, co využiješ
-
-Bez písemné dohody ti smí strhnout jen za jídlo a pokoj, které **opravdu využiješ**. Když třeba nejsi na obědě, nemá ti ho počítat. Když jsi nemocný, platíš jídlo jen tehdy, když ho dostáváš.
-
-Ubytování a strava končí s koncem práce, pokud se nedohodnete jinak.
+Platíš jen to, co **opravdu využiješ**. Když nejsi na obědě, nemají ti ho počítat.
 
 ## Když máte písemnou dohodu
 
-Ve smlouvě si můžete domluvit i jiné částky. Proto si ji před podpisem přečti. Za pokoj pro víc lidí se podle L-GAV zpravidla platí míň.
+Ve smlouvě můžou být i jiné částky. Přečti si ji, než ji podepíšeš.
+
+<details>
+<summary>Co když jsem nemocný, bydlím s někým nebo skončím?</summary>
+
+Když jsi nemocný, platíš jídlo jen tehdy, když ho dostáváš. Za pokoj pro víc lidí se zpravidla platí míň. Ubytování a strava končí s koncem práce, pokud se nedohodnete jinak.
+
+Všechno to platí v restauracích a hotelech podle kolektivní smlouvy L-GAV. Částky v tabulce jsou sazby švýcarské daňové správy a používají se i pro odvody.
+
+</details>
 
 ## Na co se zeptat předem
 
-- Kolik ti strhnou za pokoj a kolik za jídlo, každé zvlášť.
+- Kolik strhnou za pokoj a kolik za jídlo, každé zvlášť.
 - Jestli bydlíš sám, nebo s někým.
 - Jestli jídlo dostaneš i ve dny volna.
-- Kolik ti po srážkách zbyde. [Spočítej si to v kalkulačce](/).

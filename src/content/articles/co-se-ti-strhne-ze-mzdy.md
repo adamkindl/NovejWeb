@@ -25,38 +25,36 @@ sources:
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
 
-Ve smlouvě máš třeba 4 000 CHF. Na účet ti přijde míň. Tady je proč.
+Ve smlouvě je hrubá mzda. Na účet ti přijde míň.
 
-## Co se strhne vždycky
+## Co se strhává
 
-| Za co | Kolik | Ze 4 000 CHF |
-|---|---|---|
-| Sociální pojištění | 5,3 % | 212 CHF |
-| Nezaměstnanost | 1,1 % | 44 CHF |
+| Za co | Kolik |
+|---|---|
+| Sociální pojištění | 5,3 % |
+| Nezaměstnanost | 1,1 % |
+| Daň | podle kantonu a mzdy |
+| Úraz mimo práci | podle smlouvy |
 
-Sociální pojištění je na důchod a pro případ invalidity.
+Ze 4 000 CHF je to 212 CHF na sociální pojištění a 44 CHF na nezaměstnanost. Daň je třeba v Curychu při mzdě 4 500 CHF asi 219 CHF měsíčně.
 
-## Daň
-
-Daň se ti strhne rovnou z výplaty. Kolik, záleží na **kantonu** a na **výši mzdy**.
-
-Příklad: v Curychu při mzdě 4 500 CHF je to asi 219 CHF měsíčně. Jinde to může být víc i míň.
+Úraz mimo práci se strhává, když pracuješ aspoň **8 hodin týdně**.
 
 <a class="a-try" href="/?mzda=4500&amp;kanton=ZH">Vyzkoušej si to v kalkulačce <span aria-hidden="true">→</span></a>
 
-## Úraz mimo práci
+<details>
+<summary>Co když mám smlouvu na víc než 3 měsíce?</summary>
 
-Pracuješ aspoň **8 hodin týdně**? Pak se ti strhává i pojištění úrazu mimo práci. Kolik, najdeš ve smlouvě nebo na výplatní pásce.
+Pak se ti strhává i penzijní pojištění (BVG), když roční mzda přesáhne 22 680 CHF (od roku 2027 23 040 CHF). Kolik, určuje penzijní fond zaměstnavatele. U smlouvy nejvýš na 3 měsíce se nestrhává.
 
-## Co se ti nestrhne
+</details>
 
-- **Zdravotní pojištění.** Je povinné, ale platíš ho sám. Víc v článku [Musíš mít švýcarské zdravotní pojištění?](/clanky/zdravotni-pojisteni)
-- **Penzijní pojištění (BVG)**, když máš smlouvu nejvýš na 3 měsíce. U delší smlouvy se strhává, když roční mzda přesáhne 22 680 CHF (od roku 2027 23 040 CHF). Kolik, určuje penzijní fond zaměstnavatele.
+## Co na pásce nenajdeš
+
+**Zdravotní pojištění.** Je povinné, ale [platíš ho sám](/clanky/zdravotni-pojisteni).
 
 ## Než podepíšeš smlouvu
 
-- Víš, že ve smlouvě je hrubá mzda.
 - Víš, kolik ti strhnou za úraz mimo práci.
 - Víš, kolik ti strhnou za ubytování a jídlo.
-- Smlouva na víc než 3 měsíce? Víš, kolik ti strhnou na penzijní fond.
-- [Spočítal sis](/), kolik ti zbyde.
+- Smlouva na víc než 3 měsíce? Víš, kolik půjde na penzijní fond.

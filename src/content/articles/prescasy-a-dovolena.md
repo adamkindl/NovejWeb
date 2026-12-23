@@ -13,26 +13,20 @@ sources:
     url: https://www.ch.ch/de/arbeit/arbeitszeit/ferien--feiertage-und-arbeitsabwesenheiten/
 ---
 
-Co ti ze zákona patří, když pracuješ déle, a kolik máš volna.
+Tohle ti patří ze zákona.
 
 ## Přesčas
-
-Pracuješ déle, než máš ve smlouvě? Zákon ti dává dvě možnosti:
 
 | Jak | Kolik |
 |---|---|
 | Peníze | mzda + aspoň **25 %** navíc |
 | Volno | stejně dlouhé, jako byl přesčas |
 
-Volno místo peněz jen tehdy, když s tím **oba souhlasíte**.
-
-Písemná smlouva nebo kolektivní smlouva pro obor to ale může upravit jinak. Podívej se, co máš ve smlouvě.
+Volno místo peněz jen tehdy, když s tím **oba souhlasíte**. Smlouva to ale může upravit jinak, tak si ji přečti.
 
 ## Dovolená
 
-Máš nárok aspoň na **4 týdny** dovolené za rok. Do 20 let na **5 týdnů**.
-
-Míň se sjednat nedá.
+Aspoň **4 týdny** za rok, do 20 let **5 týdnů**. Míň se sjednat nedá.
 
 ## Než podepíšeš smlouvu
 

@@ -20,34 +20,32 @@ sources:
     url: https://europa.eu/youreurope/citizens/work/social-security-and-benefits/unemployment/indexamp_cs.htm
 ---
 
-Vrátíš se a hned nemáš práci? Podporu v Česku dostat můžeš. Švýcarská práce se ti započítá, ale musíš ji doložit.
-
-## Kde žádat
-
-Když jsi měl celou dobu domov v Česku a vrátil ses, žádáš o podporu **na úřadu práce podle bydliště v Česku**. Zaregistruj se jako uchazeč o zaměstnání.
+Práce ve Švýcarsku se ti v Česku započítá. Musíš ji ale doložit formulářem **U1**.
 
 ## Kdy máš nárok
 
-Za poslední **2 roky** před registrací musíš mít aspoň **12 měsíců** důchodového pojištění z práce. Započítá se i práce ve Švýcarsku.
+Za poslední **2 roky** potřebuješ aspoň **12 měsíců** důchodového pojištění z práce. Počítá se české i švýcarské dohromady.
 
-## Formulář U1
+Když jsi měl celou dobu domov v Česku, žádáš na **úřadu práce podle bydliště**.
 
-Švýcarskou práci doložíš formulářem **U1** (ve Švýcarsku PD U1). Je v něm, jak dlouho jsi tam byl pojištěný.
+## Jak získat U1
 
-Vydá ti ho švýcarská pokladna pojištění v nezaměstnanosti (Arbeitslosenkasse). Když jsi ve Švýcarsku bydlel, vyber si pokladnu v kantonu, kde jsi bydlel naposledy. Když ne, v kantonu, kde sídlil tvůj poslední zaměstnavatel.
+Požádej o něj hned, jak práce skončí. Vydá ti ho švýcarská pokladna pojištění v nezaměstnanosti (Arbeitslosenkasse).
 
-K žádosti přilož:
+<details>
+<summary>Kterou pokladnu vybrat a co přiložit?</summary>
 
-- švýcarské číslo sociálního pojištění (AHV),
-- pracovní smlouvu,
-- výplatní pásky,
-- potvrzení o skončení práce.
+Když jsi ve Švýcarsku bydlel, vyber pokladnu v kantonu, kde jsi bydlel naposledy. Když ne, v kantonu, kde sídlil tvůj poslední zaměstnavatel.
 
-Úřad práce si údaje může vyžádat i sám. S formulářem to ale jde rychleji. Požádej o něj hned, jak práce skončí.
+Přilož švýcarské číslo sociálního pojištění (AHV), pracovní smlouvu, výplatní pásky a potvrzení o skončení práce. Formulář se ve Švýcarsku jmenuje PD U1.
+
+Úřad práce si údaje může vyžádat i sám, s formulářem to ale jde rychleji.
+
+</details>
 
 ## Kolik dostaneš
 
-Do 52 let dostáváš podporu 5 měsíců:
+Do 52 let ji dostáváš 5 měsíců, ve vyšším věku déle.
 
 | Kdy | Kolik z čistého výdělku |
 |---|---|
@@ -55,11 +53,11 @@ Do 52 let dostáváš podporu 5 měsíců:
 | 3. a 4. měsíc | 50 % |
 | 5. měsíc | 40 % |
 
-Ve vyšším věku je podpora delší. Jak úřad spočítá výdělek, když jsi naposledy pracoval ve Švýcarsku, jsme v oficiálních zdrojích nenašli. Zeptej se přímo na úřadu práce.
+Jak úřad počítá výdělek ze Švýcarska, jsme v oficiálních zdrojích nenašli. Zeptej se na úřadu práce.
 
 ## Než odjedeš ze Švýcarska
 
-- Máš u sebe pracovní smlouvu a všechny výplatní pásky.
+- Máš smlouvu a všechny výplatní pásky.
 - Máš potvrzení, že práce skončila.
 - Požádal jsi o formulář U1.
 - Víš své švýcarské číslo AHV.

@@ -146,6 +146,18 @@ const ld = {
   .a-prose :global(td:last-child), .a-prose :global(th:last-child) { padding-right: 0; }
   .a-prose :global(td:nth-child(2)) { font-family: var(--font-display); font-weight: 750; }
 
+  /* Podrobnosti, které nepotřebuje každý: schované pod otázkou. */
+  .a-prose :global(details) { border-top: 1px solid #dfe5ee; }
+  .a-prose :global(details + details) { margin-top: 0; }
+  .a-prose :global(:not(details) + details) { margin-top: 1.6rem; }
+  .a-prose :global(details:not(:has(+ details))) { border-bottom: 1px solid #dfe5ee; }
+  .a-prose :global(details + h2) { border-top: 0; padding-top: 0; }
+  .a-prose :global(summary) { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem .3rem .95rem 0; cursor: pointer; list-style: none; font-weight: 650; line-height: 1.4; color: var(--navy); }
+  .a-prose :global(summary::-webkit-details-marker) { display: none; }
+  .a-prose :global(summary::after) { content: ''; flex: none; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; }
+  .a-prose :global(details[open] > summary::after) { transform: rotate(-135deg) translate(-2px, -2px); }
+  .a-prose :global(details > p) { margin: 0 0 1rem; }
+
   /* Závěrečný seznam: odškrtávací řádky oddělené linkami */
   .a-prose :global(ul:last-child) { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid #dfe5ee; }
   .a-prose :global(ul:last-child li) { position: relative; margin: 0; padding: .95rem 0 .95rem 2.4rem; border-bottom: 1px solid #dfe5ee; line-height: 1.5; }
@@ -215,7 +227,7 @@ const ld = {
   // Závěrečný seznam jde odškrtávat; stav si pamatuje jen tenhle prohlížeč.
   const list = document.querySelector<HTMLUListElement>('.a-prose ul:last-child');
   if (list) {
-    const key = `wayvya:check:${location.pathname}`;
+    const key = `wayvya:check2:${location.pathname}`;
     let saved: number[] = [];
     try { saved = JSON.parse(localStorage.getItem(key) ?? '[]'); } catch { saved = []; }
     const items = [...list.querySelectorAll<HTMLLIElement>(':scope > li')];

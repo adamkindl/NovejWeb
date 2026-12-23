@@ -22,43 +22,32 @@ sources:
     url: https://www.sem.admin.ch/de/meldeverfahren
 ---
 
-Na tyhle čtyři věci si dej pozor dřív, než agentuře cokoli pošleš.
+Než agentuře cokoli pošleš, projdi si tyhle čtyři věci.
 
 ## Chce peníze předem
 
-**Česká agentura** od tebe nesmí chtít nic. Žádný poplatek, žádnou srážku ze mzdy.
-
-**Švýcarská agentura** smí chtít jen tohle:
-
-| Co | Kolik nejvýš |
+| Agentura | Kolik smí chtít |
 |---|---|
-| Zápisné | 45 CHF |
-| Provize | 5 % z první roční mzdy |
+| Česká | nic |
+| Švýcarská: zápisné | nejvýš 45 CHF |
+| Švýcarská: provize | nejvýš 5 % |
 
-Provizi platíš **až po podpisu smlouvy**. Kdo chce peníze dřív, porušuje zákon.
-
-## Chce tě „půjčit“ švýcarské firmě
-
-Česká firma tě zaměstná a pošle pracovat do Švýcarska? To švýcarský zákon **nedovoluje**.
-
-Smlouvu máš mít se **švýcarským zaměstnavatelem**, nebo se **švýcarskou agenturou**.
+Provize se počítá z první roční mzdy. Platíš ji **až po podpisu smlouvy**. Kdo ji chce dřív, porušuje zákon.
 
 ## Nemá povolení
 
-Ověříš to za dvě minuty:
+Švýcarskou agenturu si najdi v [seznamu SECO](https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih#Verzeichnis-VZAVG), českou ve [vyhledávání MPSV](https://mpsv.gov.cz/hledani-agentur-prace). Když tam není, jdi jinam.
 
-- Švýcarskou agenturu najdeš v [seznamu SECO](https://www.seco.admin.ch/de/private-arbeitsvermittlung-und-personalverleih#Verzeichnis-VZAVG).
-- Českou agenturu najdeš ve [vyhledávání MPSV](https://mpsv.gov.cz/hledani-agentur-prace).
+## Chce tě „půjčit“ do Švýcarska
 
-Když tam není, nic neřeš a jdi jinam.
+Česká agentura tě nesmí zaměstnat a půjčit švýcarské firmě. Smlouvu máš mít se **švýcarským zaměstnavatelem**, nebo se **švýcarskou agenturou**.
 
 ## Neví nic o ohlášení
 
-Pracuješ do 3 měsíců? Zaměstnavatel tě musí nahlásit úřadům **nejpozději den před nástupem**. Když o tom neví, je to špatné znamení. Víc v článku [Potřebuješ pracovní povolení?](/clanky/prace-do-3-mesicu-ohlaseni)
+Když pracuješ do 3 měsíců, zaměstnavatel tě musí nahlásit úřadům **nejpozději den před nástupem**. Víc v článku [Potřebuješ pracovní povolení?](/clanky/prace-do-3-mesicu-ohlaseni)
 
 ## Než pošleš první e-mail
 
 - Znáš přesný název a adresu zaměstnavatele.
 - Agenturu jsi našel v seznamu SECO nebo MPSV.
-- Máš smlouvu s hrubou mzdou, pracovní dobou a srážkami za ubytování a jídlo.
 - Nikomu neposíláš peníze předem ani originály dokladů.

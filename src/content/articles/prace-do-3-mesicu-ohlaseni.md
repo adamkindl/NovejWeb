@@ -21,33 +21,24 @@ sources:
 
 Záleží na tom, jak dlouho tam budeš.
 
+| Jak dlouho | Co potřebuješ |
+|---|---|
+| Do 3 měsíců v roce | jen ohlášení |
+| Déle, smlouva kratší než rok | povolení L |
+| Smlouva na rok a víc | povolení B |
+
 ## Do 3 měsíců v roce
 
-Povolení **nepotřebuješ**.
-
-Zaměstnavatel tě ale musí **nahlásit úřadům nejpozději den před nástupem**. To je jeho práce, ne tvoje. Zeptej se ho, jestli to udělal.
+Zaměstnavatel tě musí **nahlásit úřadům nejpozději den před nástupem**. To je jeho práce, ne tvoje. Zeptej se ho, jestli to udělal.
 
 ## Déle než 3 měsíce
 
-Potřebuješ povolení:
+Do **14 dnů od příjezdu**, a ještě **před prvním dnem v práci**, zajdi na obecní úřad, kde bydlíš. Tam o povolení požádáš.
 
-| Smlouva | Povolení |
-|---|---|
-| kratší než rok | L |
-| rok a víc | B |
-
-Do **14 dnů od příjezdu** zajdi na obecní úřad, kde bydlíš. Musíš to stihnout ještě **před prvním dnem v práci**. Tam o povolení požádáš.
-
-Vezmi si s sebou:
-
-- pas nebo občanku,
-- pracovní smlouvu.
-
-Obec může chtít i něco dalšího. Zeptej se předem.
+Vezmi si pas nebo občanku a pracovní smlouvu. Obec může chtít i něco dalšího, zeptej se předem.
 
 ## Než nastoupíš
 
-- Víš, jestli budeš pracovat do 3 měsíců, nebo déle.
 - Do 3 měsíců: zaměstnavatel ti potvrdil, že tě nahlásil.
 - Déle: víš, kdy půjdeš na obecní úřad.
 - Máš s sebou pas nebo občanku a smlouvu.
