@@ -2,7 +2,7 @@
 // Zdroje: všechna čísla a pravidla z webu podle témat (co, kolik, zdroj, kdy ověřeno),
 // zvlášť co zatím nepočítáme. Hodnoty se berou z konfigurace (src/data/calculator.ts).
 import Base from '../layouts/Base.astro';
-import { ahvIvEo, alv, alvCeiling, withholdingTax, PERMIT_FREE_MONTHS } from '../data/calculator';
+import { ahvIvEo, alv, alvCeiling, withholdingTax, PERMIT_FREE_MONTHS, VERIFIED_ON } from '../data/calculator';
 import healthPremiums from '../data/healthPremiums.json';
 
 const d = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
@@ -16,9 +16,9 @@ const groups: { title: string; rows: Row[] }[] = [
   {
     title: 'Srážky ze mzdy',
     rows: [
-      { what: 'Sociální pojištění (AHV/IV/EO)', value: pct(ahvIvEo.value!), src: 'Informační centrum AHV/IV', url: ahvIvEo.sources[0].url, date: '2026-12-15' },
-      { what: 'Nezaměstnanost (ALV)', value: pct(alv.value!), src: 'Informační centrum AHV/IV', url: alv.sources[0].url, date: '2026-12-15' },
-      { what: 'Strop mzdy pro ALV', value: `${alvCeiling.value!.toLocaleString('cs-CZ')} CHF/rok`, src: 'Informační centrum AHV/IV', url: alvCeiling.sources[0].url, date: '2026-12-15' },
+      { what: 'Sociální pojištění (AHV/IV/EO)', value: pct(ahvIvEo.value!), src: 'Informační centrum AHV/IV', url: ahvIvEo.sources[0].url, date: VERIFIED_ON },
+      { what: 'Nezaměstnanost (ALV)', value: pct(alv.value!), src: 'Informační centrum AHV/IV', url: alv.sources[0].url, date: VERIFIED_ON },
+      { what: 'Strop mzdy pro ALV', value: `${alvCeiling.value!.toLocaleString('cs-CZ')} CHF/rok`, src: 'Informační centrum AHV/IV', url: alvCeiling.sources[0].url, date: VERIFIED_ON },
       { what: `Srážková daň ${withholdingTax.year}, všech 26 kantonů`, value: 'tarif A0', src: 'Federální daňová správa (ESTV)', url: withholdingTax.sources[0].url, date: withholdingTax.downloadedOn },
     ],
   },
