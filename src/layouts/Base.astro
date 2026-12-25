@@ -11,6 +11,8 @@ interface Props {
   image?: string;
   /** Úvodní stránka: tmavé pozadí přes celou šířku, které se při scrollování stáhne do karty za kalkulačkou. */
   heroFx?: boolean;
+  /** Celá stránka včetně horní lišty tmavě modrá (články). Patička zůstává světlá. */
+  dark?: boolean;
 }
 
 const {
@@ -19,6 +21,7 @@ const {
   noindex = false,
   image = '/share/v2/home.jpg',
   heroFx = false,
+  dark = false,
 } = Astro.props;
 const year = new Date().getFullYear();
 import ChatWidget from '../components/ChatWidget.astro';
@@ -26,7 +29,7 @@ import { hasPartners, independenceShort } from '../data/partners';
 ---
 
 <!doctype html>
-<html lang="cs">
+<html lang="cs" class:list={{ dark }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,7 +52,7 @@ import { hasPartners, independenceShort } from '../data/partners';
     <meta property="og:image:height" content="630" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content={dark ? '#021325' : '#ffffff'} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />

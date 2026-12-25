@@ -45,9 +45,28 @@ const nbspUnits = () => ({
   },
 });
 
+// Články: text pod každým nadpisem h2 se zabalí do kapitoly (<section class="kap">), ať může být na počítači název vlevo a text vpravo.
+const kapitoly = () => (tree) => {
+  const box = (tagName, className, children) => ({ type: 'element', tagName, properties: { className }, children });
+  const out = [];
+  let text = null;
+  for (const node of tree.children) {
+    const h2 = node.type === 'element' && node.tagName === 'h2';
+    if (h2 || !text) {
+      if (!h2 && node.type === 'text' && !node.value.trim()) continue;
+      text = box('div', ['kap-text'], []);
+      out.push(box('section', h2 ? ['kap'] : ['kap', 'kap-uvod'], h2 ? [node, text] : [text]));
+      if (h2) continue;
+    }
+    text.children.push(node);
+  }
+  tree.children = out;
+};
+
 export default defineConfig({
   site: 'https://wayvya.cz',
   // Styly přímo v HTML: stránka se vykreslí bez čekání na další soubory (styly mají jen pár kB).
   build: { inlineStylesheets: 'always' },
+  markdown: { rehypePlugins: [kapitoly] },
   integrations: [nbspUnits()],
 });
