@@ -119,9 +119,9 @@ const ld = {
   .a-back span { transition: transform .2s; }
   @media (hover: hover) { .a-back:hover span { transform: translateX(-3px); } }
   .a-back:hover { color: #fff; }
-  .a-hero h1 { max-width: 17ch; margin: 0; color: #fff; font-size: clamp(min(2.35rem, 10.6cqw), 6.2cqw, 4.6rem); font-weight: 700; line-height: 1.03; letter-spacing: -.035em; text-wrap: balance; }
+  .a-hero h1 { max-width: 17ch; margin: 0; color: #fff; font-size: clamp(min(2.35rem, 10cqw), 6.2cqw, 4.6rem); font-weight: 700; line-height: 1.03; letter-spacing: -.035em; text-wrap: balance; }
   .a-answer { display: grid; gap: .5rem 3rem; margin: clamp(2.2rem, 6cqw, 5rem) 0 0; padding: clamp(1.3rem, 2.4cqw, 1.8rem) 0 clamp(2.4rem, 5.5cqw, 4.4rem); border-top: 1px solid var(--a-line); }
-  .a-answer b { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.1rem, 4.8cqw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; color: #fff; }
+  .a-answer b { word-spacing: .1em; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.1rem, 4.8cqw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; color: #fff; }
   .a-answer span { max-width: 34ch; font-size: 1.1rem; line-height: 1.5; color: var(--a-text); }
 
   /* Kapitoly */
@@ -156,7 +156,7 @@ const ld = {
   .a-prose :global(th) { padding: 0 1rem .7rem 0; background: none; border-color: var(--a-line); font-size: .9rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--a-soft); }
   .a-prose :global(td) { padding: 1rem 1rem 1rem 0; border-color: var(--a-line); vertical-align: baseline; line-height: 1.35; }
   .a-prose :global(td:last-child), .a-prose :global(th:last-child) { padding-right: 0; }
-  .a-prose :global(td:nth-child(2)) { font-family: var(--font-display); font-weight: 650; font-size: 1.15rem; letter-spacing: -.015em; color: #fff; }
+  .a-prose :global(td:nth-child(2)) { word-spacing: .1em; font-family: var(--font-display); font-weight: 650; font-size: 1.15rem; letter-spacing: -.015em; color: #fff; }
   /* Dva sloupce: hodnota je hlavní, proto větší. */
   .a-prose :global(td:nth-child(2):last-child) { width: 52%; font-size: clamp(1.3rem, 2.5cqw, 1.75rem); line-height: 1.2; white-space: normal; }
   @media (max-width: 560px) { .a-prose :global(td:nth-child(2):not(:last-child)) { font-size: 1rem; white-space: normal; } .a-prose :global(td), .a-prose :global(th) { padding-right: .8rem; } }
