@@ -66,14 +66,13 @@ const w = (n: number) => `${((n / GROSS) * 100).toFixed(2)}%`;
   .a h1 { max-width: 20ch; }
   .a .lead { margin-bottom: 2rem; }
   .a-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-  .a-seg { display: inline-flex; border: 1px solid #b4c0ce; }
-  .a-seg button { font: inherit; font-size: .9rem; font-weight: 500; border: 0; background: none; min-height: 40px; padding: .45rem .9rem; color: var(--navy); cursor: pointer; transition: background .3s ease-out, color .3s ease-out; }
-  .a-seg button + button { border-left: 1px solid #b4c0ce; }
+  .a-seg { display: inline-flex; padding: 3px; background: var(--bg-alt); border-radius: 10px; }
+  .a-seg button { font: inherit; font-size: .9rem; font-weight: 600; border: 0; background: none; padding: .45rem .9rem; border-radius: 8px; color: var(--muted); cursor: pointer; }
   .a-seg button span { font-weight: 500; opacity: .9; margin-left: .15rem; }
   .a-seg button[aria-pressed='true'] { background: var(--navy); color: #fff; }
   .a-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; list-style: none; margin: 0; padding: 0; font-size: .82rem; color: var(--muted); }
   .a-legend li { display: inline-flex; align-items: center; gap: .4rem; }
-  .a-legend i { width: 10px; height: 10px; display: inline-block; }
+  .a-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
   .s-left { background: var(--navy); }
   .s-cut { background: var(--bg-alt); }
   .a-chart { list-style: none; margin: 0; padding: 0; }
@@ -83,7 +82,7 @@ const w = (n: number) => `${((n / GROSS) * 100).toFixed(2)}%`;
   .a-name { display: flex; flex-direction: column; line-height: 1.25; }
   .a-name b { font-weight: 600; color: var(--navy); }
   .a-name small { font-size: .78rem; color: var(--muted); }
-  .a-track { display: flex; height: 14px; overflow: hidden; }
+  .a-track { display: flex; height: 14px; border-radius: 3px; overflow: hidden; }
   .a-track i { display: block; height: 100%; }
   .a-track .s-cut { flex: 1; }
   .a-left { text-align: right; word-spacing: .1em; font-family: var(--font-display); font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }

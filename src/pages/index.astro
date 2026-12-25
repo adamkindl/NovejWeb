@@ -147,7 +147,7 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
       const right = Math.max(0, b.right - c.right - pad) * p;
       const bottom = Math.max(0, b.bottom - c.bottom - pad) * p;
       root.classList.toggle('hero-light', top > 14);
-      bg.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px)`;
+      bg.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${36 * p}px)`;
     };
 
     // Animace běží sama v čase (ne podle toho, o kolik se scrolluje): první pohyb dolů ji spustí,

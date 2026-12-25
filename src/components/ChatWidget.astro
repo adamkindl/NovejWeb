@@ -94,10 +94,10 @@ const questions = ['Kolik mi strhnou za ubytování a jídlo?', 'Musím mít šv
 <style>
   .cw-btn {
     position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; place-items: center; width: 56px; height: 56px;
-    border: 1px solid var(--navy); background: var(--navy); color: #fff; cursor: pointer;
-    transition: transform .2s ease, background .2s ease;
+    border: 0; border-radius: 50%; background: var(--navy); color: #fff; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 42, 67, .25), 0 14px 30px -10px rgba(15, 42, 67, .6); transition: transform .2s ease, background .2s ease;
   }
-  @media (hover: hover) { .cw-btn:hover { background: #fff; color: var(--navy); } .cw-btn.cw-on-dark:hover { background: var(--bg-alt); } }
+  @media (hover: hover) { .cw-btn:hover { transform: translateY(-2px); } }
   .cw-btn.cw-away { opacity: 0; transform: scale(.7); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
   .cw-btn:focus-visible { outline: none; }
   .cw-btn svg { grid-area: 1 / 1; transition: opacity .2s ease, transform .25s ease; }
@@ -108,32 +108,32 @@ const questions = ['Kolik mi strhnou za ubytování a jídlo?', 'Musím mít šv
 
   .cw-panel {
     position: fixed; right: 20px; bottom: 88px; z-index: 60; display: flex; flex-direction: column;
-    width: 360px; height: min(520px, calc(100dvh - 120px)); background: #fff; overflow: hidden;
-    border: 1px solid var(--navy); box-shadow: 0 24px 60px -24px rgba(15, 42, 67, .4);
+    width: 360px; height: min(520px, calc(100dvh - 120px)); border-radius: 20px; background: #fff; overflow: hidden;
+    border: 1px solid #e3e8ef; box-shadow: 0 4px 10px rgba(15, 42, 67, .08), 0 30px 70px -20px rgba(15, 42, 67, .45);
     transform-origin: bottom right; animation: cw-in .22s cubic-bezier(.2, .7, .2, 1);
   }
   .cw-panel[hidden] { display: none; }
   @keyframes cw-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
 
   .cw-head { display: flex; align-items: center; gap: .7rem; padding: .8rem .8rem .8rem 1rem; border-bottom: 1px solid #edf0f5; }
-  .cw-ava { display: block; flex: none; width: 36px; height: 36px; }
+  .cw-ava { display: block; flex: none; width: 36px; height: 36px; border-radius: 10px; }
   .cw-who { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
   .cw-who strong { font-size: .95rem; color: var(--navy); }
   .cw-who span { display: inline-flex; align-items: center; gap: .35rem; font-size: .76rem; color: var(--muted); }
   .cw-dot { width: .45rem; height: .45rem; border-radius: 50%; background: #3bb273; }
-  .cw-x { margin-left: auto; display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .cw-x { margin-left: auto; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
   .cw-x:hover { background: #f1f4f8; color: var(--navy); }
 
   .cw-log { flex: 1; display: flex; flex-direction: column; gap: .55rem; padding: 1rem; overflow-y: auto; overscroll-behavior: contain; background: #fafbfd; }
   .cw-log :global(.ai-msg) { font-size: .9rem; }
-  .cw-log :global(.ai-msg.bot) { background: #fff; }
+  .cw-log :global(.ai-msg.bot) { background: #f0f3f7; box-shadow: none; }
   .cw-meta { margin: -.2rem 0 .3rem .2rem; font-size: .72rem; color: #8a95a3; }
 
-  .cw-form { display: flex; align-items: center; border-top: 1px solid #c5cfdb; background: #fff; }
-  .cw-form input { flex: 1; min-width: 0; height: 50px; padding: 0 1rem; border: 0; background: none; font: inherit; font-size: 1rem; color: var(--navy); outline: none; -webkit-appearance: none; appearance: none; }
-  .cw-form button { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border: 0; background: var(--navy); color: #fff; cursor: pointer; }
+  .cw-form { display: flex; align-items: center; gap: .5rem; margin: .7rem .8rem 0; padding: .35rem .35rem .35rem .9rem; border: 1px solid #dfe5ee; border-radius: 16px; background: #fff; }
+  .cw-form input { flex: 1; min-width: 0; height: 36px; border: 0; background: none; font: inherit; font-size: 1rem; color: var(--navy); outline: none; -webkit-appearance: none; appearance: none; }
+  .cw-form button { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--navy); color: #fff; cursor: pointer; }
   .cw-form button:disabled { background: #c7d0db; cursor: default; }
-  .cw-fine { margin: 0; padding: .5rem .9rem .6rem; border-top: 1px solid #edf0f5; font-size: .7rem; color: #6f7a87; text-align: center; }
+  .cw-fine { margin: .45rem .9rem .7rem; font-size: .7rem; color: #8a95a3; text-align: center; }
   .cw-fine a { color: inherit; }
 
   @media (max-width: 560px) {
