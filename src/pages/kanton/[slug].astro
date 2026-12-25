@@ -164,8 +164,9 @@ const rows = [
 
   .k-sal { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
   .k-sal-label { font-size: .85rem; color: var(--muted); }
-  .k-seg { display: inline-flex; padding: 3px; background: var(--bg-alt); }
-  .k-seg button { font: inherit; font-size: .9rem; font-weight: 600; border: 0; background: none; padding: .45rem .8rem; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .k-seg { display: inline-flex; border: 1px solid #b4c0ce; }
+  .k-seg button { font: inherit; font-size: .9rem; font-weight: 500; border: 0; background: none; min-height: 40px; padding: .45rem .9rem; color: var(--navy); cursor: pointer; font-variant-numeric: tabular-nums; transition: background .3s ease-out, color .3s ease-out; }
+  .k-seg button + button { border-left: 1px solid #b4c0ce; }
   .k-seg button[aria-pressed='true'] { background: var(--navy); color: #fff; }
   .k-input { display: inline-flex; align-items: center; gap: .4rem; height: 42px; padding: 0 .8rem; border: 1px solid var(--field-line); background: var(--card); }
   .k-input[hidden] { display: none; }
@@ -194,8 +195,9 @@ const rows = [
   .k-facts { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin: 1.8rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .92rem; color: var(--text); }
 
   .k-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-top: 1.6rem; }
-  .k-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 46px; padding: 0 1.2rem 0 1.4rem; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; }
-  .k-btn:hover { color: #fff; background: var(--navy-2); }
+  .k-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 46px; padding: 0 1.2rem 0 1.4rem; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-weight: 500; text-decoration: none; transition: background .3s ease-out, color .3s ease-out; }
+  .k-btn:hover { color: #fff; }
+  @media (hover: hover) { .k-btn:hover { background: transparent; color: var(--navy); } }
   .k-btn-arr { transition: transform .2s ease; }
   .k-btn:hover .k-btn-arr { transform: translateX(3px); }
   @media (prefers-reduced-motion: reduce) { .k-btn-arr { transition: none; } }

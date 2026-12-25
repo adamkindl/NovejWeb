@@ -41,9 +41,9 @@ const articles = (await getCollection('articles', (a) => a.data.listed)).sort((a
   .clanky .sec-head > :is(h1, h2) { font-size: clamp(1.85rem, 4.3cqw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; max-width: 18ch; text-wrap: balance; }
   .soon { display: inline-block; margin-top: .6rem; font-size: .78rem; font-weight: 700; color: #8a5a00; }
   /* Světlé karty na tmavém pásu, střídavě bílá a modrošedá, užší a širší (jako dlaždice). Jen název a hlavní číslo. */
-  .trap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .trap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
   @media (min-width: 760px) {
-    .trap-list { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+    .trap-list { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .5rem; }
     .trap-list li { grid-column: span 6; }
     .trap-list li:nth-child(4n + 1), .trap-list li:nth-child(4n + 4) { grid-column: span 5; }
     .trap-list li:nth-child(4n + 2), .trap-list li:nth-child(4n + 3) { grid-column: span 7; }
@@ -54,22 +54,21 @@ const articles = (await getCollection('articles', (a) => a.data.listed)).sort((a
   .trap {
     position: relative; overflow: hidden; display: flex; flex-direction: column; width: 100%; min-height: 11rem;
     padding: clamp(1.4rem, 2.6cqw, 2rem); background: var(--card); color: var(--navy); text-decoration: none;
-    transition: transform .25s ease, box-shadow .25s ease;
+    transition: background .3s ease-out;
   }
   @media (min-width: 760px) { .trap { min-height: 17rem; } }
-  /* Každá druhá karta modrošedá s jemnými kruhy v rohu. */
-  .trap-list { --trap-blue: radial-gradient(circle at 100% 50%, var(--bg-alt) 0 34%, var(--bg) 34.2% 52%, transparent 52.2%), var(--bg-alt); }
+  /* Každá druhá karta modrošedá. */
+  .trap-list { --trap-blue: var(--bg-alt); }
   @media (max-width: 759px) { .trap-list li:nth-child(even) .trap { background: var(--trap-blue); } }
   @media (min-width: 760px) { .trap-list li:nth-child(4n + 2) .trap, .trap-list li:nth-child(4n + 3) .trap { background: var(--trap-blue); } }
   .trap:hover { color: var(--navy); }
-  @media (hover: hover) { .trap:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -26px rgba(0, 0, 0, .75); } }
+  @media (hover: hover) { .trap:hover .trap-go { background: var(--navy); color: #fff; } }
   .trap:focus-visible { outline: none; }
   .trap .trap-title { position: relative; margin: 0; max-width: 22ch; font-family: var(--font-display); font-weight: 650; font-size: clamp(1.35rem, 2.4cqw, 1.85rem); line-height: 1.18; letter-spacing: -.02em; color: var(--navy); text-wrap: balance; }
   .trap-foot { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; margin-top: auto; padding-top: 1.6rem; }
   .trap-fig { word-spacing: .1em; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.15rem, 1.8cqw, 1.4rem); letter-spacing: -.02em; color: var(--navy); white-space: nowrap; padding-right: 1rem; border-right: 1px solid var(--line); }
   .trap-fignote { font-size: .88rem; line-height: 1.4; color: var(--muted); }
-  .trap-go { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; background: var(--navy); color: #fff; font-style: normal; font-weight: 700; transition: transform .2s ease; }
-  .trap:hover .trap-go { transform: translateX(3px); }
+  .trap-go { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid var(--navy); color: var(--navy); font-style: normal; font-weight: 500; transition: background .3s ease-out, color .3s ease-out; }
   @media (max-width: 420px) { .trap-foot { grid-template-columns: minmax(0, 1fr) auto; row-gap: .25rem; } .trap-fig { border-right: 0; padding-right: 0; } .trap-fignote { grid-column: 1; grid-row: 2; } .trap-go { grid-column: 2; grid-row: 1 / 3; } }
-  @media (prefers-reduced-motion: reduce) { .trap, .trap-go { transition: none; } .trap:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .trap, .trap-go { transition: none; } }
 </style>

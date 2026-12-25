@@ -84,14 +84,10 @@ const sections = [
   .p-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     padding: 1.15rem 0; font-family: var(--font-display, inherit); font-weight: 650; font-size: 1.08rem; color: var(--navy); }
   .p-item summary::-webkit-details-marker { display: none; }
-  .p-plus { position: relative; flex: none; width: 1.7rem; height: 1.7rem; background: #eef2f7; transition: transform .25s ease, background .2s; }
-  .p-plus::before, .p-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: .7rem; height: 2px; background: var(--navy); transform: translate(-50%, -50%); }
+  .p-plus { position: relative; flex: none; width: 1rem; height: 1rem; }
+  .p-plus::before, .p-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: .95rem; height: 1.5px; background: var(--navy); transform: translate(-50%, -50%); }
   .p-plus::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s ease; }
-  .p-item[open] .p-plus { background: var(--navy); }
-  .p-item[open] .p-plus::before { background: #fff; }
-  .p-item[open] .p-plus::after { transform: translate(-50%, -50%) rotate(0); background: #fff; }
-  .p-item summary:hover .p-plus { background: #e2e8f0; }
-  .p-item[open] summary:hover .p-plus { background: var(--navy); }
+  .p-item[open] .p-plus::after { transform: translate(-50%, -50%) rotate(0); }
   .p-text { padding: 0 2.7rem 1.2rem 0; }
   .p-text p { margin: 0 0 .6rem; line-height: 1.7; color: #2a323c; }
   .p-text p:last-child { margin-bottom: 0; }

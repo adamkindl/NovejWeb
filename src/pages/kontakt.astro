@@ -59,10 +59,9 @@ const ways = [
   .k-list a {
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; height: 100%;
     padding: 1.2rem 1.3rem; background: var(--card); color: inherit; text-decoration: none;
-    box-shadow: 0 1px 2px rgba(2, 19, 37, .05), 0 14px 30px -22px rgba(2, 19, 37, .35);
-    transition: transform .2s ease, box-shadow .2s ease;
+    border: 1px solid #c5cfdb; transition: border-color .3s ease-out;
   }
-  @media (hover: hover) { .k-list a:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(2, 19, 37, .06), 0 20px 36px -22px rgba(2, 19, 37, .45); } }
+  @media (hover: hover) { .k-list a:hover { border-color: var(--navy); } }
   .k-ico { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; background: var(--navy); color: #fff; }
   .k-txt { display: flex; flex-direction: column; min-width: 0; }
   .k-txt b { font-family: var(--font-display); font-size: 1.1rem; color: var(--navy); }
@@ -70,5 +69,5 @@ const ways = [
   .k-note { margin-top: .15rem; font-size: .88rem; color: var(--muted); }
   .k-list i { font-style: normal; font-weight: 700; color: var(--navy); transition: transform .2s ease; }
   .k-list a:hover i { transform: translateX(3px); }
-  @media (prefers-reduced-motion: reduce) { .k-list a, .k-list i { transition: none; } .k-list a:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .k-list a, .k-list i { transition: none; } }
 </style>

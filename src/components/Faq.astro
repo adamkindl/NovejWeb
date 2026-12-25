@@ -64,22 +64,24 @@ const ld = {
 <style>
   /* Bílý pás mezi tmavým AI asistentem a tmavým checklistem. */
   .faq.alt { background: var(--card); }
-  .faq-list { max-width: 46rem; margin: 0 auto; display: grid; gap: .6rem; }
-  .faq-item { background: #fff; border: 1px solid transparent; box-shadow: 0 1px 2px rgba(2, 19, 37, .05); transition: border-color .2s, box-shadow .2s; }
-  .faq-item[open] { border-color: #d5dde8; box-shadow: 0 14px 30px -20px rgba(2, 19, 37, .35); }
+  /* Řádky oddělené tenkou linkou, bez krabiček. */
+  .faq-list { max-width: 46rem; margin: 0 auto; border-bottom: 1px solid #b4c0ce; }
+  .faq-item { border-top: 1px solid #b4c0ce; }
+
   .faq-item summary {
-    position: relative; list-style: none; cursor: pointer; padding: 1.05rem 3rem 1.05rem 1.25rem;
-    font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--navy);
+    position: relative; list-style: none; cursor: pointer; padding: 1.25rem 3rem 1.25rem 0;
+    font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; line-height: 1.35; letter-spacing: -.01em; color: var(--navy);
   }
   .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::after {
-    content: ''; position: absolute; right: 1.3rem; top: 50%; width: .55rem; height: .55rem; margin-top: -.4rem;
-    border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .25s;
+  /* Plus, které se po otevření změní na minus. */
+  .faq-item summary::before, .faq-item summary::after {
+    content: ''; position: absolute; right: .2rem; top: 50%; width: .95rem; height: 1.5px; background: var(--navy); transition: transform .25s;
   }
-  .faq-item[open] summary::after { transform: rotate(-135deg); margin-top: -.1rem; }
+  .faq-item summary::after { transform: rotate(90deg); }
+  .faq-item[open] summary::after { transform: none; }
   .faq-item summary:focus-visible { outline: none; }
-  .faq-a { padding: 0 1.25rem 1.1rem; }
+  .faq-a { padding: 0 3rem 1.4rem 0; }
   .faq-a p { margin: 0 0 .5rem; color: var(--muted); line-height: 1.6; max-width: 60ch; }
   .faq-a p :global(a) { color: var(--navy); font-weight: 600; }
-  @media (prefers-reduced-motion: reduce) { .faq-item, .faq-item summary::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .faq-item summary::after { transition: none; } }
 </style>

@@ -118,16 +118,15 @@ const notes = [
   .slip-copy .lead { max-width: 42ch; }
 
   .slip-explain {
-    display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; padding: 1rem 1.1rem;
-    min-height: 6.2rem; background: #fff;
-    box-shadow: 0 1px 2px rgba(2, 19, 37, .06), 0 14px 28px -18px rgba(2, 19, 37, .35);
+    display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; padding: 1.1rem 0;
+    min-height: 6.2rem; border-top: 1px solid var(--navy); border-bottom: 1px solid #b4c0ce;
   }
   .slip-explain strong { display: block; color: var(--navy); font-size: 1rem; }
   .slip-explain .ex-d { display: block; color: var(--muted); font-size: .94rem; line-height: 1.5; margin-top: .15rem; }
 
   .pin {
     display: inline-grid; place-items: center; flex: none; width: 1.55rem; height: 1.55rem;
-    background: var(--navy); color: #fff; font-family: var(--font-display); font-size: .78rem; font-weight: 800; line-height: 1;
+    border: 1px solid var(--navy); background: var(--navy); color: #fff; font-family: var(--font-display); font-size: .78rem; font-weight: 600; line-height: 1;
   }
 
   /* Páska leží na hromádce dalších pásek. */
@@ -154,8 +153,8 @@ const notes = [
   .row:hover { background: #f6f1df; }
   .row.on { background: #fdf3c4; }
   .row:focus-visible { outline: none; }
-  .row .pin { transition: transform .2s ease; }
-  .row.on .pin { transform: scale(1.18); }
+  .row:not(.on) .pin { background: none; color: var(--navy); }
+  .row .pin { transition: background .2s ease, color .2s ease; }
   .row .k { min-width: 0; }
   .row .k small { display: block; font-family: var(--font-body); font-size: .76rem; color: #6a6f78; margin-top: .05rem; }
   .row .v { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
@@ -163,5 +162,5 @@ const notes = [
   .row .dots { color: #8a8f98; font-size: .8rem; font-weight: 500; }
   .row.total { border-bottom: 0; border-top: 2px solid #2a2f36; margin-top: .2rem; padding-top: .8rem; font-weight: 800; }
   .row.total .v { font-size: 1.1rem; }
-  @media (prefers-reduced-motion: reduce) { .paper { transform: none; } .row, .row .pin { transition: none; } .row.on .pin { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .paper { transform: none; } .row, .row .pin { transition: none; } }
 </style>

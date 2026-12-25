@@ -145,8 +145,8 @@ const ld = {
   .a-prose :global(li)::marker { color: var(--a-soft); }
 
   /* Tlačítko do kalkulačky přímo v textu (předvyplněné podle příkladu). */
-  .a-prose :global(a.a-try) { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; margin-top: .4rem; padding: 0 1.4rem; background: #fff; color: var(--navy); font-weight: 700; text-decoration: none; transition: background .2s; }
-  .a-prose :global(a.a-try:hover) { background: var(--bg-alt); }
+  .a-prose :global(a.a-try) { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; margin-top: .4rem; padding: 0 1.4rem; border: 1px solid #fff; background: #fff; color: var(--navy); font-weight: 500; text-decoration: none; transition: background .3s ease-out, color .3s ease-out; }
+  @media (hover: hover) { .a-prose :global(a.a-try:hover) { background: transparent; color: #fff; } }
   .a-prose :global(a.a-try span) { transition: transform .2s; }
   @media (hover: hover) { .a-prose :global(a.a-try:hover span) { transform: translateX(3px); } }
 
@@ -175,7 +175,7 @@ const ld = {
   .a-prose :global(.kap:last-child ul:last-child li) { position: relative; margin: 0; padding: 1.05rem 0 1.05rem 2.5rem; border-bottom: 1px solid var(--a-line); line-height: 1.5; color: #fff; }
   .a-prose :global(.kap:last-child ul:last-child li:first-child) { padding-top: .2rem; }
   .a-prose :global(.kap:last-child ul:last-child li:last-child) { border-bottom: 0; }
-  .a-prose :global(.kap:last-child ul:last-child li)::before { content: ''; position: absolute; left: 0; top: 1.2rem; width: 1.35rem; height: 1.35rem; border: 2px solid var(--a-soft); transition: background .15s, border-color .15s; }
+  .a-prose :global(.kap:last-child ul:last-child li)::before { content: ''; position: absolute; left: 0; top: 1.2rem; width: 1.35rem; height: 1.35rem; border: 1px solid var(--a-soft); transition: background .15s, border-color .15s; }
   .a-prose :global(.kap:last-child ul:last-child li:first-child)::before { top: .35rem; }
   .a-prose :global(li.is-check) { cursor: pointer; transition: color .2s; }
   .a-prose :global(.kap:last-child ul:last-child li.is-on) { color: var(--a-soft); text-decoration: line-through; }
