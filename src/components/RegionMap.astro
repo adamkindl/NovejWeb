@@ -53,7 +53,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
       </g>
     </svg>
   </div>
-  <a class="rm-all" href="/kanton/">Porovnat všechny kantony <span class="rm-all-arr" aria-hidden="true">→</span></a>
+  <a class="rm-all go" href="/kanton/"><span>Porovnat všechny kantony</span></a>
 </figure>
 
 <script>
@@ -140,11 +140,7 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
   .rm-sub { font-size: .84rem; color: var(--muted); }
   /* Střídmý redakční odkaz: tučný text bez podtržení, šipka se při najetí posune. */
-  .rm-all { display: inline-flex; align-items: baseline; gap: .4rem; margin-top: 1rem; font-size: .92rem; font-weight: 700; color: var(--navy); text-decoration: none; }
-  .rm-all-arr { transition: transform .18s ease; }
-  .rm-all:hover .rm-all-arr { transform: translateX(4px); }
-  .rm-all:focus-visible { outline: none; }
-  @media (prefers-reduced-motion: reduce) { .rm-all-arr { transition: none; } .rm-all:hover .rm-all-arr { transform: none; } }
+  .rm-all { margin-top: .7rem; }
 
   .rm-stage { position: relative; }
   .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; }

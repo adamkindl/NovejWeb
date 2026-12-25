@@ -52,7 +52,7 @@ const ld = {
           <summary>{f.q}</summary>
           <div class="faq-a">
             <p set:html={f.a} />
-            <a href={f.href}>Víc v článku <span aria-hidden="true">→</span></a>
+            <a class="go" href={f.href}><span>Víc v článku</span></a>
           </div>
         </details>
       ))}
@@ -81,6 +81,5 @@ const ld = {
   .faq-a { padding: 0 1.25rem 1.1rem; }
   .faq-a p { margin: 0 0 .5rem; color: var(--muted); line-height: 1.6; max-width: 60ch; }
   .faq-a p :global(a) { color: var(--navy); font-weight: 600; }
-  .faq-a > a { display: inline-block; padding: .3rem 0; font-weight: 700; font-size: .92rem; color: var(--navy); text-decoration: none; }
   @media (prefers-reduced-motion: reduce) { .faq-item, .faq-item summary::after { transition: none; } }
 </style>

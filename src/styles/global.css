@@ -430,15 +430,15 @@ input::-webkit-credit-card-auto-fill-button {
 @media (max-width: 899px) { #kalkulacka { scroll-margin-top: 72px; } }
 
 /* Podtržení při najetí myší se vysune zleva doprava (menu, patička, drobné odkazy). */
-.site-header nav a:not(.nav-cta), .site-footer a:not(.f-logo), .page .eyebrow a, .ai-src a, .faq-a a {
+.site-header nav a:not(.nav-cta), .site-footer a:not(.f-logo), .page .eyebrow a, .ai-src a, .faq-a p a {
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat content-box;
   transition: background-size .3s ease;
 }
-.site-header nav a:not(.nav-cta):hover, .site-footer a:not(.f-logo):hover, .page .eyebrow a:hover, .ai-src a:hover, .faq-a a:hover,
+.site-header nav a:not(.nav-cta):hover, .site-footer a:not(.f-logo):hover, .page .eyebrow a:hover, .ai-src a:hover, .faq-a p a:hover,
 .site-header nav a:not(.nav-cta):focus-visible, .site-footer a:not(.f-logo):focus-visible { background-size: 100% 1px; }
 @media (prefers-reduced-motion: reduce) {
-  .site-header nav a, .site-footer a, .page .eyebrow a, .ai-src a, .faq-a a { transition: none; }
+  .site-header nav a, .site-footer a, .page .eyebrow a, .ai-src a, .faq-a p a { transition: none; }
 }
 .nw { white-space: nowrap; }
 
@@ -448,3 +448,14 @@ input::-webkit-credit-card-auto-fill-button {
 .dark .site-header nav a.nav-cta, .dark .site-header nav a.nav-cta:hover { background: #fff; color: var(--navy); }
 .dark .site-header nav a.nav-cta:hover { background: var(--bg-alt); }
 .dark .nav-more { background: rgba(255, 255, 255, .12); color: #fff; }
+
+/* Textový odkaz se šipkou: tenká linka pod textem, vedle šikmá šipka (podle vzoru od Chrise, 25. 12. 2026). Text je uvnitř ve <span>. */
+.go { display: inline-flex; align-items: center; gap: .85rem; padding: .3rem 0; font-size: .95rem; font-weight: 500; line-height: 1.3; color: var(--navy); text-decoration: none; }
+.go > span { padding-bottom: .28rem; border-bottom: 1px solid currentColor; }
+.go::after {
+  content: ''; flex: none; width: .78rem; height: .78rem; margin-bottom: .28rem; background: currentColor; transition: transform .2s ease;
+  --go-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 11L10.7 1.3M2.6 1.2h8.2v8.2' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  -webkit-mask: var(--go-arrow) center / contain no-repeat; mask: var(--go-arrow) center / contain no-repeat;
+}
+@media (hover: hover) { .go:hover::after { transform: translate(2px, -2px); } }
+@media (prefers-reduced-motion: reduce) { .go::after { transition: none; } }

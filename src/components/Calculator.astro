@@ -264,7 +264,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     </div>
   </details>
 
-  <a class="region-link" id="r-region-link" href="/kanton/" hidden>Víc o kantonu <span id="r-region-name"></span> <span aria-hidden="true">→</span></a>
+  <a class="region-link go" id="r-region-link" href="/kanton/" hidden><span>Víc o kantonu <span id="r-region-name"></span></span></a>
 
   <details class="notes">
     <summary>Orientační odhad pro rok {VALID_FOR_YEAR}, ne poradenství. <u>Co počítáme a co ne</u></summary>
@@ -1244,8 +1244,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     .tile, .tile-value i, .tile small, .seg span, .switch input, .switch input::after, .more, .more > summary::after { transition: none; }
   }
 
-  .region-link { display: inline-flex; gap: .35rem; margin-top: .8rem; font-size: .88rem; font-weight: 700; color: #fff; text-decoration: none; }
-  .region-link:hover { text-decoration: underline; }
+  .region-link { margin-top: .5rem; color: #fff; }
+  .region-link:hover { color: #fff; }
   .region-link[hidden] { display: none; }
   .notes { margin-top: .8rem; font-size: .84rem; color: #c9ced6; }
   .notes a { color: #fff; }
