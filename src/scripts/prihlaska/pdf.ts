@@ -88,9 +88,14 @@ function kresli(page: PDFPage, koren: HTMLElement, k: number, f: Fonty, obrazky:
       if (po - od > 1 && (rr.length > 1 || px > 20)) { for (let i = od; i < po; i++) kus(i, i + 1); return; }
       const r = rr[0];
       const ucari = r.top + (r.height - vyska) / 2 + nad.fontBoundingBoxAscent;
-      if (mezery) page.pushOperators(setCharacterSpacing(mezery * m));
-      page.drawText(n.data.slice(od, po), { x: X(r.left), y: Y(ucari), size: px * m, font, color });
-      if (mezery) page.pushOperators(setCharacterSpacing(0));
+      // Každý prohlížeč měří písmo trochu jinak (Safari, Linux). Slovo se proto rozestupem písmen srovná přesně na šířku, kterou má na stránce.
+      const text = n.data.slice(od, po);
+      const size = px * m;
+      const rozdil = (r.width * m - font.widthOfTextAtSize(text, size)) / text.length;
+      const rozestup = Math.min(Math.max(rozdil, mezery * m - size * 0.08), mezery * m + size * 0.08);
+      page.pushOperators(setCharacterSpacing(rozestup));
+      page.drawText(text, { x: X(r.left), y: Y(ucari), size, font, color });
+      page.pushOperators(setCharacterSpacing(0));
     };
     for (const w of n.data.matchAll(/[^\s\u00a0]+/g)) kus(w.index, w.index + w[0].length);
   };

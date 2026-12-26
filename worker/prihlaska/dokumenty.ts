@@ -195,6 +195,12 @@ export function email(c: Udaje, j: number, pr: Profese): { predmet: string; telo
   return { predmet: `${d.nadpis}, ${c.jm}`, telo: [d.osloveni, ...PRUVODNI[j], `${d.zaver}\n${c.jm}\n${c.tel}`].join('\n\n') };
 }
 
+/** Česká a slovenská čísla po třech: +420 777 000 111. Ostatní zůstanou, jak je člověk napsal. */
+const telefon = (t: string) => {
+  const x = t.replace(/\s/g, '').replace(/^00/, '+');
+  return /^\+42[01]\d{9}$/.test(x) ? x.replace(/^(.{4})(...)(...)(...)$/, '$1 $2 $3 $4') : t;
+};
+
 const UROVNE = ['', ...Object.keys(UROVEN)];
 /** Zkontroluje a ořízne údaje z prohlížeče. Vrací null, když nejde o vyplněný formulář. */
 export function ocisti(x: unknown): Udaje | null {
@@ -209,7 +215,7 @@ export function ocisti(x: unknown): Udaje | null {
     t: s(r?.t, 12), f: s(r?.f, 60), v: s(r?.v, 4).replace(/\D/g, ''), m: z(r?.m, Object.keys(MISTA)), c: s(r?.c, 40), z: z(r?.z, Object.keys(ZEME)), a: s(r?.a, 9), b: s(r?.b, 9), u: cisla(r?.u, MAX_UKOLU), g: zi(r?.g, MEZERY),
   }));
   return {
-    poz: s(o.poz, 12), rod: z(o.rod, ['z', 'm'] as const), jm: s(o.jm, 50), tel: s(o.tel, 24), em: s(o.em, 70), ul: s(o.ul, 60), psc: s(o.psc, 10), mes: s(o.mes, 40), bz: z(o.bz, Object.keys(ZEME)), nar: s(o.nar, 10), ss: zi(o.ss, STAV),
+    poz: s(o.poz, 12), rod: z(o.rod, ['z', 'm'] as const), jm: s(o.jm, 50), tel: telefon(s(o.tel, 24)), em: s(o.em, 70), ul: s(o.ul, 60), psc: s(o.psc, 10), mes: s(o.mes, 40), bz: z(o.bz, Object.keys(ZEME)), nar: s(o.nar, 10), ss: zi(o.ss, STAV),
     od: s(o.od, 10), do: s(o.do, 10), sez: zi(o.sez, SEZONY), byt: zi(o.byt, BYDLENI), stat: z(o.stat, Object.keys(OBCANSTVI)), pov: z(o.pov, Object.keys(POVOLENI)), rid: z(o.rid, Object.keys(RIDICAK)), foto: o.foto ? '1' : '', bezFotky: o.bezFotky === true,
     p, um: cisla(o.um, MAX_UMIM), pom: vic(o.pom, POMOC_CS), de: z(o.de, UROVNE), en: z(o.en, UROVNE), fr: z(o.fr, UROVNE), it: z(o.it, UROVNE),
     sk: zi(o.sk, SKOLY), sko: s(o.sko, 12), skn: s(o.skn, 60), skm: s(o.skm, 40), skz: z(o.skz, Object.keys(ZEME)), ska: s(o.ska, 9), skr: s(o.skr, 9),
