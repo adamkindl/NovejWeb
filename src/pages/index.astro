@@ -95,6 +95,8 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
 </Base>
 
 <style>
+  /* Asistent a otázky mají stejnou barvu, stačí mezi nimi jedna mezera. */
+  :global(.assistant + .faq) { padding-top: 0; }
   /* Pás s horami mezi otázkami a checklistem, přes celou šířku. */
   .hora-pas { height: clamp(15rem, 36vw, 36rem); }
   .hora-pas :global(img) { object-position: 50% 45%; }
