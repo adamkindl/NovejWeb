@@ -29,25 +29,22 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <!-- 1. Hero s kalkulačkou -->
   <section class="hero">
-    <!-- Večerní Zermatt přes celou šířku. Kalkulačka leží na něm. -->
+    <!-- Večerní Zermatt přes celou šířku. Karta s mapou a kalkulačkou leží na něm. -->
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="hero-intro">
-          <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
-          <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
-        </div>
+      <div class="hero-intro">
+        <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
+        <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
       </div>
-      <div class="calc-col">
+      <!-- Jedna karta: vlevo mapa, vpravo kalkulačka. Na telefonu je kalkulačka první a mapa pod ní. -->
+      <div class="tool">
+        <div class="tool-map"><RegionMap /></div>
         <Calculator />
-        <a class="calc-cta" href="#checklist">Získat PDF checklist <span>zdarma</span><b class="calc-cta-arrow" aria-hidden="true">↓</b></a>
       </div>
+      <a class="calc-cta" href="#checklist">Získat PDF checklist <span>zdarma</span><b class="calc-cta-arrow" aria-hidden="true">↓</b></a>
     </div>
     <p class="wrap hero-credit"><span>© swisstopo</span></p>
   </section>
-
-  <!-- Mapa kantonů: čím světlejší kanton, tím víc zbyde. -->
-  <RegionMap />
 
   <!-- Pro koho je Wayvya (odkaz v menu) -->
   <ProKoho />
