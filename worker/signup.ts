@@ -51,13 +51,13 @@ async function quota(env: SignupEnv, name: string, limit: number): Promise<boole
   return (await stub.hit(limit)).ok;
 }
 
-function parseSender(raw: string): { email: string; name?: string } {
+export function parseSender(raw: string): { email: string; name?: string } {
   const m = raw.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
   return m ? { name: m[1] || 'Wayvya', email: m[2] } : { name: 'Wayvya', email: raw.trim() };
 }
 
-async function brevo(env: SignupEnv, path: string, body: unknown): Promise<Response> {
-  return fetch(`https://api.brevo.com/v3${path}`, {
+export async function brevo(env: SignupEnv, path: string, body: unknown, base = 'https://api.brevo.com/v3'): Promise<Response> {
+  return fetch(`${base}${path}`, {
     method: 'POST',
     headers: { 'api-key': env.BREVO_API_KEY!, 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify(body),

@@ -1,0 +1,40 @@
+---
+// Obchodní podmínky Přihlášky na počkání. NÁVRH: před otevřením prodeje je má zkontrolovat právník.
+// Dokud není prodej otevřený, stránka obsah neukazuje a není ve vyhledávačích.
+import Base from '../layouts/Base.astro';
+import { CENA, DNI, PODMINKY_OD, prodejOtevren, prodejce } from '../data/prodej';
+---
+
+<Base title="Obchodní podmínky – Wayvya" description="Podmínky pro nákup Přihlášky na počkání." noindex>
+  <div class="wrap op">
+    <h1>Obchodní podmínky</h1>
+    {!prodejOtevren ? <p class="lead">Prodej ještě není otevřený. Podmínky tu budou, než půjde cokoli koupit.</p> : (
+      <Fragment>
+        <h2>Kdo prodává</h2>
+        <p>{prodejce.jmeno}, IČO {prodejce.ico}, sídlo {prodejce.sidlo}. Telefon {prodejce.telefon}, e-mail <a href={`mailto:${prodejce.email}`}>{prodejce.email}</a>.</p>
+        <h2>Co kupuješ</h2>
+        <p>Životopis, motivační dopis a text do e-mailu, které si sám vyplníš na webu. Dostaneš je česky, německy, francouzsky, italsky a anglicky a stáhneš si je v PDF. Upravovat a stahovat je můžeš {DNI} dní od zaplacení.</p>
+        <p>Potřebuješ běžný prohlížeč se zapnutým JavaScriptem a program na otevření PDF. Údaje zůstávají v prohlížeči, kde je vyplníš. Když je smažeš nebo otevřeš odkaz jinde, vyplníš je znovu.</p>
+        <p>Nehledáme ti práci a neslibujeme, že tě hotel přijme.</p>
+        <h2>Cena a platba</h2>
+        <p>Cena je {CENA} Kč a je konečná. Platíš jednou, nic se samo neprodlouží. Platba jde přes Stripe, údaje o kartě nevidíme.</p>
+        <h2>Kdy to dostaneš</h2>
+        <p>Hned po zaplacení. Smlouva vzniká zaplacením objednávky. Potvrzení a odkaz ti přijdou e-mailem.</p>
+        <h2>Odstoupení od smlouvy</h2>
+        <p>U nákupu na dálku můžeš běžně odstoupit do 14 dnů. Tady před zaplacením souhlasíš, že chceš obsah hned, a tím to právo ztrácíš, jakmile ti ho zpřístupníme (§ 1837 písm. l) občanského zákoníku).</p>
+        <h2>Když něco nefunguje</h2>
+        <p>Napiš na <a href={`mailto:${prodejce.email}`}>{prodejce.email}</a>, co se stalo. Chybu opravíme bez zbytečného odkladu. Když to nepůjde, můžeš chtít slevu nebo peníze zpátky. Práva z vadného plnění ti dává občanský zákoník.</p>
+        <p>Když se nedohodneme, můžeš se obrátit na <a href="https://adr.coi.cz" target="_blank" rel="noopener">Českou obchodní inspekci</a>, která řeší spory mimo soud.</p>
+        <h2>Osobní údaje</h2>
+        <p>Jak s nimi zacházíme, je v <a href="/zasady-zpracovani-osobnich-udaju">zásadách ochrany údajů</a>.</p>
+        <p class="od">Platné od {PODMINKY_OD}.</p>
+      </Fragment>
+    )}
+  </div>
+</Base>
+
+<style>
+  .op { max-width: calc(42rem + 2.5rem); padding-top: clamp(2.4rem, 5.5cqw, 4rem); padding-bottom: 4rem; }
+  .op h2 { margin-top: 2rem; font-size: 1.3rem; }
+  .op .od { margin-top: 2rem; color: var(--muted); }
+</style>

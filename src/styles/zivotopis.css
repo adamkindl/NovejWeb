@@ -1,0 +1,60 @@
+/* Životopis a dopis. Stránka 794 × 1123 px (A4), na obrazovce se celá zmenšuje, do PDF ji převádí src/scripts/prihlaska/pdf.ts.
+   Písma Inter a Source Serif 4 (OFL), stejné soubory se vkládají i do PDF. */
+@font-face{font-family:"CV Inter";src:url("/fonts/cv/Inter-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"CV Inter";src:url("/fonts/cv/Inter-650.ttf") format("truetype");font-weight:650;font-display:swap}
+@font-face{font-family:"CV Serif";src:url("/fonts/cv/SourceSerif4-400.ttf") format("truetype");font-weight:400;font-display:swap}
+.cv-obal{position:relative;overflow:hidden;background:#fff;box-shadow:0 1px 3px #0213251f,0 12px 32px -14px #02132540}
+.cv-papir{position:relative;aspect-ratio:794/1123;overflow:hidden}
+/* Stránka ve skutečné velikosti, ze které se dělá PDF. Musí být vykreslená, jen ne vidět. */
+.cv-list{position:absolute;left:-9999px;top:0;width:794px;height:1123px}
+/* Bez vyrovnání párů (kerning): PDF ho neumí a slova by se posunula k sobě. Velké nadpisy se kreslí po písmenech, ty ho mít můžou. */
+.cv{position:absolute;left:0;top:0;width:794px;height:1123px;box-sizing:border-box;overflow:hidden;transform-origin:0 0;font:400 13px/1.5 "CV Inter",Arial,sans-serif;font-kerning:none;color:#121a24;padding:60px 68px;background:#fff;text-align:left}
+.cv h4{font:400 47px/1.04 "CV Serif",Georgia,serif;letter-spacing:-.018em;margin:0;overflow-wrap:anywhere;color:inherit;word-spacing:0}
+.cv .ro{font:400 21px/1.3 "CV Serif",Georgia,serif;color:#2c4f7c;margin:5px 0 0}
+.cv h5{letter-spacing:0;color:inherit;font:400 23px/1.2 "CV Serif",Georgia,serif;margin:27px 0 9px}
+.cv dl,.cv dd,.cv ul{margin:0}
+.cv ul{list-style:none;padding:0;margin-top:3px}
+.cv li{position:relative;padding-left:14px}
+.cv li i{position:absolute;left:1px;font-style:normal}
+.cv p{margin:0}
+.cv dt,.cv .d,.cv .m{color:#565d66}
+.cv b{font-weight:650}
+.cv .top{display:flex;justify-content:space-between;gap:36px}
+.cv .con{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin-top:19px}
+.cv .ph{flex:none;width:125px;height:159px;background:#e9edf2;color:#565d66;display:grid;place-items:center}
+.cv img.ph{object-fit:cover;display:block}
+.cv .fk{display:grid;grid-template-columns:1.4fr 1fr 1.15fr .85fr;gap:0 18px;border:solid #121a24;border-width:1px 0;padding:12px 0 13px;margin-top:24px}
+.cv .fk dt{font-size:11.5px}
+.cv .fk dd{font-weight:650;line-height:1.35}
+.cv .r{display:grid;grid-template-columns:144px 1fr;gap:23px;margin-bottom:11px}
+.cv .m{display:block}
+.cv .b2{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+.cv .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 18px}
+.cv.s2{display:grid;grid-template-columns:240px 1fr;padding:0}
+.cv.s2 aside{background:#eaeef3;padding:57px 14px 40px 40px}
+.cv.s2 .hl{padding:57px 58px 40px 42px}
+.cv.s2 aside .ph{width:147px;height:185px;background:#d5dce5}
+.cv.s2 aside dl{display:block}
+.cv.s2 aside dt{font-size:11.5px;margin-top:8px}
+.cv.s2 aside dd{font-size:12px;overflow-wrap:anywhere}
+.cv.s2 aside h5{font-size:19px;margin-bottom:2px}
+.cv.s2 .fk{grid-template-columns:1fr 1fr;gap:9px 18px}
+.cv.s2 .r{display:block}
+.cv.s3{padding:0}
+.cv.s3 .top{background:#021325;color:#fff;padding:54px 68px 48px}
+.cv.s3 .ro,.cv.s3 dt{color:#c3d0e0}
+.cv.s3 .ph{background:#22364d;color:#c3d0e0}
+.cv.s3 .in{padding:0 68px}
+.cv.s3 .fk{border-top:0;margin-top:6px}
+.cv.s3 .in dt{color:#565d66}
+.cv.s4 .top{flex-direction:row-reverse;justify-content:flex-end;align-items:center}
+.cv .um{background:#eaeef3;padding:18px 26px 20px;margin-top:24px}
+.cv .um h5{margin:0 0 6px}
+.cv .um .b2{gap:20px}
+.cv.do{padding:84px 92px;font-size:17px;line-height:1.6}
+.cv.do .odes{display:flex;justify-content:space-between;gap:40px;margin-bottom:56px}
+.cv.do .odes div{overflow-wrap:anywhere}
+.cv.do .odes div:last-child{flex:none;max-width:260px;text-align:right}
+.cv.do h4{font-size:29px;margin-bottom:26px;line-height:1.15}
+.cv.do p{margin:0 0 17px}
+.cv.do .podpis{margin-top:30px}

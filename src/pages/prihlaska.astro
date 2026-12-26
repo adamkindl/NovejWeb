@@ -1,0 +1,120 @@
+---
+// Přihláška na počkání: placený životopis a dopis. Formulář i náhled jsou zdarma, platí se až stažení.
+// Vše se skládá v prohlížeči (src/scripts/prihlaska), server řeší jen platbu (worker/prihlaska.ts).
+// Dokud nejsou údaje prodejce v src/data/prodej.ts, nejde nic koupit a stránka je mimo vyhledávače i mapu webu.
+import Base from '../layouts/Base.astro';
+import '../styles/zivotopis.css';
+import { CENA, DNI, prodejOtevren, prodejce } from '../data/prodej';
+---
+
+<Base title="Životopis a dopis do Švýcarska – Wayvya" description="Odpověz na pár českých otázek a měj životopis i dopis německy, francouzsky, italsky nebo anglicky." noindex={!prodejOtevren}>
+  <div class="wrap" id="prihlaska" data-cena={CENA} data-dni={DNI} data-otevreno={prodejOtevren ? '1' : '0'} data-prodejce={prodejOtevren ? `${prodejce.jmeno}, IČO ${prodejce.ico}` : ''}>
+    <div class="start">
+      <h1>Vyplň česky, pošli německy</h1>
+      <noscript><p>Formulář potřebuje zapnutý JavaScript.</p></noscript>
+    </div>
+  </div>
+  <script>import '../scripts/prihlaska/app';</script>
+</Base>
+
+<style is:global>
+  #prihlaska { min-height: 80vh; padding-bottom: 5rem; }
+  #prihlaska .start { padding-top: 3rem; }
+  /* Kromě textu uvnitř dokumentů, ten má svoje mezery v zivotopis.css. */
+  #prihlaska p:not(.cv p) { margin: 0; }
+  #prihlaska h1, #prihlaska h2 { text-wrap: balance; }
+  #prihlaska .mensi1 { font-size: clamp(1.8rem, 3.8cqw, 2.7rem); }
+  #prihlaska .mensi { font-size: 1.3rem; margin-bottom: .4rem; }
+  #prihlaska .mut { color: var(--muted); }
+  #prihlaska .sm { font-size: .9rem; }
+  #prihlaska .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .6rem 1.5rem; line-height: 1.25; text-align: center; }
+  #prihlaska .btn.lt, #prihlaska .btn.al { box-shadow: none; color: var(--navy); }
+  #prihlaska .btn.lt { background: #fff; }
+  #prihlaska .btn.lt:hover { background: #e3e8ee; }
+  #prihlaska .btn.al { background: var(--bg-alt); }
+  #prihlaska .btn.al:hover { background: #dbe3ee; }
+  #prihlaska .lnk { min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--navy-2); text-decoration: underline; text-underline-offset: 3px; text-align: left; cursor: pointer; }
+  #prihlaska .lnk.v { min-height: 0; padding: .4rem 0; font-size: inherit; }
+  #prihlaska .hla:not(.cv p) { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 12px; background: var(--bg-alt); color: var(--navy); font-weight: 500; }
+  #prihlaska .chy:not(.cv p) { display: block; margin-top: .3rem; font-style: normal; font-size: .9rem; font-weight: 600; color: var(--navy); }
+  #prihlaska .chy:empty:not(.cv p) { display: none; }
+
+  #prihlaska .fl { display: block; margin-bottom: 1rem; min-width: 0; }
+  #prihlaska .fl > span { display: block; margin-bottom: .3rem; font-size: .95rem; font-weight: 600; }
+  #prihlaska input:not([type="checkbox"]):not([type="file"]), #prihlaska select { width: 100%; height: 46px; padding: 0 12px; border: 1px solid #b9c1cb; border-radius: 10px; background: #fff; color: var(--text); font: inherit; font-size: 16px; }
+  #prihlaska input[aria-invalid] { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy); }
+  #prihlaska input[type="date"] { appearance: none; min-width: 0; text-align: left; }
+  #prihlaska input::placeholder { color: #747c86; }
+  #prihlaska select { appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2324384d' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center; }
+  #prihlaska .ck { display: flex; gap: 11px; padding: 9px 0; cursor: pointer; }
+  #prihlaska .ck input { flex: none; width: 21px; height: 21px; margin: 2px 0 0; accent-color: var(--navy); }
+  #prihlaska .g2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; align-items: start; }
+  #prihlaska .seg { display: inline-flex; flex-wrap: wrap; padding: 4px; border-radius: 12px; background: var(--bg-alt); }
+  #prihlaska .seg button { min-height: 40px; padding: 0 13px; border: 0; border-radius: 9px; background: none; color: var(--text); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+  #prihlaska .seg button[aria-pressed="true"] { background: #fff; color: var(--navy); box-shadow: 0 1px 3px #02132526; }
+  #prihlaska fieldset { margin: 0 0 1rem; padding: 0; border: 0; min-width: 0; }
+  #prihlaska legend { padding: 0; margin-bottom: .2rem; font-size: .95rem; font-weight: 600; }
+  #prihlaska .fot { position: relative; overflow: hidden; width: 100%; cursor: pointer; }
+  #prihlaska .fot input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  #prihlaska .pr { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(30px, 6cqw, 88px); align-items: start; padding-top: clamp(1.5rem, 4cqw, 3.2rem); }
+  #prihlaska .pr form { max-width: 560px; }
+  #prihlaska .ld:not(.cv p) { margin-bottom: 1.7rem; max-width: 44ch; font-size: 1.12rem; color: var(--muted); }
+  #prihlaska .vol { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; margin-bottom: 1.8rem; }
+  #prihlaska .vol button { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0; border: 0; border-bottom: 1px solid #b9c1cb; background: none; font: inherit; font-size: 1.08rem; font-weight: 600; line-height: 1.25; color: var(--navy); text-align: left; cursor: pointer; }
+  #prihlaska .vol button:hover, #prihlaska .vol button[aria-pressed="true"] { border-color: var(--navy); box-shadow: 0 1px 0 var(--navy); }
+  #prihlaska .vol button[aria-pressed="true"]::after { content: "✓"; padding-left: .5rem; }
+  #prihlaska .krok { display: flex; gap: 20px; align-items: center; margin: .8rem 0 1rem; }
+  #prihlaska .zpet { width: 44px; height: 44px; margin-left: -10px; border: 0; background: none; font: inherit; font-size: 26px; line-height: 1; color: var(--navy); cursor: pointer; }
+  #prihlaska .prc + .prc { padding-top: .9rem; border-top: 1px solid var(--line); }
+  #prihlaska .prh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  #prihlaska .pap { position: sticky; top: 20px; }
+  #prihlaska .pred { margin-bottom: 14px; }
+
+  #prihlaska .lista { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 1.2rem; }
+  #prihlaska .lista > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+  #prihlaska .hot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 290px; gap: 26px; align-items: start; padding-top: 1.5rem; }
+  #prihlaska .hot > div > h2 { font-size: 1.25rem; }
+  #prihlaska .nah::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-32deg, #0000 0 118px, #02132510 118px 119px); }
+  #prihlaska .nah > i { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 9px 14px; background: var(--navy); color: #fff; font-style: normal; font-size: .88rem; font-weight: 600; text-align: center; }
+  #prihlaska .kup { padding: 24px; border-radius: 16px; background: var(--navy); color: #fff; }
+  #prihlaska .kup h2 { color: #fff; font-size: 1.35rem; line-height: 1.2; }
+  #prihlaska .kup p:not(.cv p) { margin: 10px 0; font-size: .95rem; color: #d5dfeb; }
+  #prihlaska .kup p.tesne:not(.cv p) { margin-top: 0; }
+  #prihlaska .kup .c { display: block; margin: 18px 0 6px; font-family: var(--font-display); font-size: 2.6rem; font-weight: 650; line-height: 1; letter-spacing: -.03em; }
+  #prihlaska .kup .btn { width: 100%; margin-top: 8px; }
+
+  #prihlaska .uz { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: start; max-width: 940px; margin: 0 auto; padding-top: 2.6rem; }
+  #prihlaska .uz h1 { display: flex; align-items: center; gap: 8px; }
+  #prihlaska .plat { margin: 1.2rem 0 .8rem !important; }
+
+  #prihlaska .sta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(28px, 5cqw, 64px); align-items: start; padding-top: 2.2rem; }
+  #prihlaska .sta > div > .mut:not(.cv p) { margin-bottom: 1.3rem; }
+  #prihlaska .sou { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line); }
+  #prihlaska .sou p { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+  #prihlaska .sou b { color: var(--navy); }
+  #prihlaska .dal { margin-top: 1.4rem; padding: 22px 24px; border-radius: 16px; background: var(--bg-alt); }
+  #prihlaska .dal h2 { font-size: 1.35rem; margin-bottom: .35rem; }
+  #prihlaska .dal .g2 { margin-top: 1rem; }
+  #prihlaska .dal .seg { background: #dbe3ee; }
+  #prihlaska .dal .popis:not(.cv p) { margin: .8rem 0 .3rem; font-size: .95rem; font-weight: 600; }
+  #prihlaska .mejl { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow-wrap: anywhere; }
+  #prihlaska .mejl p + p:not(.cv p) { margin-top: 12px; }
+  #prihlaska .mejl .pre { padding-bottom: 12px; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--navy); }
+  #prihlaska .mejl .btn { margin-top: 20px; }
+
+  @media (max-width: 1000px) { #prihlaska .hot { grid-template-columns: 1fr 1fr; } #prihlaska .kup { grid-column: 1 / -1; } }
+  @media (max-width: 760px) {
+    #prihlaska .pr, #prihlaska .sta, #prihlaska .uz { grid-template-columns: minmax(0, 1fr); }
+    #prihlaska .pap { position: static; }
+    #prihlaska .uz { gap: 26px; padding-top: 1.6rem; }
+    #prihlaska .uz .kup { order: -1; grid-column: auto; }
+    #prihlaska .lista { align-items: flex-start; }
+  }
+  @media (max-width: 560px) {
+    #prihlaska .hot { grid-template-columns: minmax(0, 1fr); }
+    #prihlaska .vol { grid-template-columns: 1fr; gap: 2px; }
+    #prihlaska .seg button { padding: 0 10px; }
+    #prihlaska .lista > div { justify-content: flex-start; }
+  }
+</style>

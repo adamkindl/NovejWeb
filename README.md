@@ -109,3 +109,15 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 - Každý článek má náhledový obrázek (1200×630) v `public/share/v2/<slug>.jpg`, úvodní stránka `public/share/v2/home.jpg`.
 - Šablona je stránka `src/pages/og/[slug].astro`, čísla se berou z `src/data/articleFigs.ts`.
 - Po přidání nebo přejmenování článku spusť `npm run og` a nové obrázky commitni.
+
+## Přihláška na počkání (`/prihlaska/`)
+
+Placený životopis a dopis. Formulář, náhled i PDF se skládají v prohlížeči (`src/scripts/prihlaska/`), životopis se na server neposílá. Server řeší jen platbu přes Stripe (`worker/prihlaska.ts`).
+
+Prodej je zavřený, dokud nejsou v `src/data/prodej.ts` vyplněné skutečné údaje prodejce a datum podmínek. Než se otevře:
+
+1. Vyplnit `src/data/prodej.ts` a nechat zkontrolovat `/obchodni-podminky/`.
+2. V Cloudflaru nastavit secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` a `BREVO_*`.
+3. Ve Stripe přidat webhook `https://wayvya.cz/api/prihlaska/stripe` pro `checkout.session.completed` a `checkout.session.async_payment_succeeded`.
+4. Doplnit platby do zásad ochrany osobních údajů (jen po domluvě).
+5. Přidat odkazy v menu, mapu webu a zkusit platbu v testovacím režimu Stripe.
