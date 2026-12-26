@@ -8,11 +8,8 @@
 :root {
   --navy: #021325;
   --navy-2: #24384d;
-  /* Barvy z večerního Zermattu: světlo v oknech, růžová a broskvová obloha, stín na sněhu. Jen na úvodní stránce. */
+  /* Barva z večerního Zermattu: světlo v oknech. Jen na úvodní stránce. */
   --glow: #ffcb74;
-  --sky: #fbd3d6;
-  --peach: #ffe6d2;
-  --dusk: #46415f;
   /* Paleta: tmavě modrá, tmavě šedá a bílá. */
   --gray-dark: #262b31;
   --gray-footer: #23282e;
@@ -138,28 +135,25 @@ p { margin: 0 0 1rem; }
 }
 
 /* Úvod úvodní stránky: večerní Zermatt (public/hero-zermatt.*, vlastní grafika nad daty swisstopo).
-   Obrázek má pevnou výšku --img-h podle okna, takže se nehne, když se kalkulačka rozbalí. Pod ním je noc (--navy),
-   ve které pokračuje další sekce. */
+   Obrázek má pevnou výšku --img-h podle okna, takže se nehne, když se kalkulačka rozbalí. */
 .hero-fx .hero { --img-h: max(56.25cqw, 100svh, 900px); --img-w: calc(var(--img-h) * 1.7778); --img: url(/hero-zermatt.webp); position: relative; background: var(--navy); min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
 @supports (background-image: image-set(url(/hero-zermatt.avif) type("image/avif"))) {
   .hero-fx .hero { --img: image-set(url(/hero-zermatt.avif) type("image/avif"), url(/hero-zermatt.webp) type("image/webp")); }
 }
-.hero-bg {
-  position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden; background-color: var(--navy);
-  background-image: linear-gradient(rgba(2, 19, 37, 0), var(--navy)), var(--img);
-  background-size: 100% 160px, var(--img-w) var(--img-h);
-  background-position: 0 calc(var(--img-h) - 160px), 50% 0;
-  background-repeat: no-repeat;
+/* Bez přechodů: obrázek končí rovnou hranou a pod ním začíná tmavě modrá sekce. */
+.hero-bg { position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden; overflow: clip; background-color: var(--navy); }
+/* Když se kalkulačka rozbalí a úvod je delší než obrázek, obrázek zůstane stát v okně, takže pod ním nevznikne prázdno. */
+.hero-bg::before {
+  content: ""; display: block; position: sticky; top: 0; height: var(--img-h);
+  background: var(--img) 50% 0 / var(--img-w) var(--img-h) no-repeat;
 }
-/* Spodek úvodu vždy dojde do tmavě modré, i když je obrázek vyšší než úvod. */
-.hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: linear-gradient(rgba(2, 19, 37, 0), var(--navy)); }
 /* Telefon a tablet: užší výřez s oblohou protaženou nahoru, ať nadpis leží na obloze a vrchol je vidět pod ním. */
 @media (max-width: 899px) {
   .hero-fx .hero { --img-h: max(109.4cqw, 100svh, 860px); --img-w: calc(var(--img-h) * .9143); --img: url(/hero-zermatt-m.webp); }
   @supports (background-image: image-set(url(/hero-zermatt.avif) type("image/avif"))) {
     .hero-fx .hero { --img: image-set(url(/hero-zermatt-m.avif) type("image/avif"), url(/hero-zermatt-m.webp) type("image/webp")); }
   }
-  .hero-bg { background-position: 0 calc(var(--img-h) - 160px), 40% 0; }
+  .hero-bg::before { background-position: 40% 0; }
   .calc-col { padding-top: 5.5rem; }
 }
 /* Počítač: kalkulačka začíná až u obzoru, takže nad ní zůstane Matterhorn a vlevo pod nadpisem celé město.
@@ -170,16 +164,16 @@ p { margin: 0 0 1rem; }
 .hero-fx .site-header { position: sticky; top: 0; z-index: 5; transition: background-color .25s ease, box-shadow .25s ease; }
 .hero-fx.hero-light .site-header { background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line), 0 8px 20px -14px rgba(15, 42, 67, .35); }
 .hero-fx .hero-grid { position: relative; z-index: 1; }
-.hero-credit { position: absolute; z-index: 1; left: 0; right: 0; bottom: .9rem; margin: 0 auto; font-size: .72rem; line-height: 1.2; color: rgba(255, 255, 255, .7); }
+.hero-credit { position: absolute; z-index: 1; left: 0; right: 0; bottom: .9rem; margin: 0 auto; font-size: .72rem; line-height: 1.2; color: #fff; }
+.hero-credit span { display: inline-block; padding: .2rem .5rem; border-radius: 99px; background: rgba(2, 19, 37, .65); }
 @media (max-width: 899px) { .hero-credit { max-width: calc(32rem + 2.5rem); } }
 @media print { .hero-bg, .hero-credit { display: none; } }
 .calc-col { min-width: 0; }
-/* Tlačítko pod kalkulačkou: vede na e-mailový formulář s PDF. Je průhledné jako sklo, ať nepřebíjí kalkulačku. */
+/* Tlačítko pod kalkulačkou: vede na e-mailový formulář s PDF. Stejná tmavá jako kalkulačka. */
 .calc-cta {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .5rem;
   max-width: 32rem; min-height: 50px; margin: 1rem auto 0; padding: .5rem 1.2rem; border-radius: 99px;
-  background: rgba(2, 19, 37, .5); border: 1px solid rgba(255, 255, 255, .45); color: #fff;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  background: var(--navy); border: 0; color: #fff;
   font-weight: 700; text-decoration: none; text-align: center;
   transition: transform .2s cubic-bezier(.2, .7, .2, 1), background-color .25s, color .25s;
 }
@@ -209,7 +203,7 @@ p { margin: 0 0 1rem; }
 .alt { background: var(--bg-alt); }
 
 /* Signup */
-.cta { background: linear-gradient(var(--dusk), var(--navy)); color: #fff; }
+.cta { background: var(--navy); color: #fff; }
 .cta h2 { color: #fff; }
 .cta .lead { color: #cfdbe8; margin: .9rem 0 0; max-width: 46ch; text-wrap: pretty; }
 .cta :focus-visible { outline-color: #fff; }

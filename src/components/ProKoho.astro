@@ -25,17 +25,20 @@ const items = [
 </section>
 
 <style>
-  /* Barvy oblohy z úvodního obrázku. */
-  .pro-koho { background: linear-gradient(var(--sky), var(--peach)); color: var(--navy); }
+  .pro-koho { background: var(--navy); color: #fff; }
+  /* Nad ní je stejně tmavá mapa kantonů: bez dvojité mezery, předěl dělá jen tenká linka. */
+  .pro-koho.panel { padding-top: 0; }
+  .pro-koho .wrap::before { content: ''; display: block; height: 1px; margin-bottom: clamp(3rem, 6cqw, 5.5rem); background: rgba(255, 255, 255, .16); }
+  .pro-koho .sec-head > h2 { color: #fff; }
   .pk-list { list-style: none; margin: 0 auto; padding: 0; max-width: 64rem; display: grid; }
-  .pk-list li { padding: 1.4rem 0; border-top: 1px solid rgba(2, 19, 37, .18); text-align: center; }
+  .pk-list li { padding: 1.4rem 0; border-top: 1px solid rgba(255, 255, 255, .16); text-align: center; }
   .pk-list li:first-child { border-top: 0; padding-top: 0; }
   @media (min-width: 820px) {
     .pk-list { grid-template-columns: repeat(3, 1fr); }
-    .pk-list li { padding: .4rem 2.2rem; border-top: 0; border-left: 1px solid rgba(2, 19, 37, .18); }
+    .pk-list li { padding: .4rem 2.2rem; border-top: 0; border-left: 1px solid rgba(255, 255, 255, .16); }
     .pk-list li:first-child { border-left: 0; padding-top: .4rem; }
   }
-  .pk-n { display: block; margin-bottom: .9rem; font-family: var(--font-body); font-weight: 400; font-size: 1rem; color: var(--dusk); }
-  .pk-list p { margin: 0 auto; max-width: 18ch; font-family: var(--font-body); font-weight: 700; font-size: clamp(1.35rem, 2.2cqw, 1.7rem); line-height: 1.25; letter-spacing: -.015em; color: var(--navy); text-wrap: balance; }
-  .pk-note { text-align: center; margin: clamp(2.2rem, 4cqw, 3rem) auto 0; color: var(--dusk); }
+  .pk-n { display: block; margin-bottom: .9rem; font-family: var(--font-body); font-weight: 400; font-size: 1rem; color: #9fb6d1; }
+  .pk-list p { margin: 0 auto; max-width: 18ch; font-family: var(--font-body); font-weight: 700; font-size: clamp(1.35rem, 2.2cqw, 1.7rem); line-height: 1.25; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
+  .pk-note { text-align: center; margin: clamp(2.2rem, 4cqw, 3rem) auto 0; color: #c3cfdc; }
 </style>

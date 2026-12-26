@@ -39,7 +39,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   <div class="fields main">
     <label class="field wide">
       <span>Hrubá mzda za měsíc</span>
-      <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="např. 4 000" /><i>CHF</i></span>
+      <span class="input"><input id="c-gross" type="text" inputmode="decimal" autocomplete="off" placeholder="podle smlouvy" /><i>CHF</i></span>
     </label>
     <label class="field">
       <span>Kanton</span>
@@ -947,28 +947,26 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
 
 <style>
   .calc {
-    /* Jedna tmavá karta bez dalších rámečků uvnitř. Svítí na ní jen dvě věci: bílé pole na mzdu, kde se začíná, a žlutý výsledek. */
+    /* Plná tmavá jako tlačítko „Získat PDF checklist“ pod kalkulačkou: jedna barva, bez přechodů a okrajů. */
     --muted: #36404a;
     --line: #c4ccd4;
     background: var(--navy);
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 28px;
-    box-shadow: 0 2px 6px rgba(2, 19, 37, .18), 0 40px 80px -24px rgba(2, 19, 37, .75);
-    padding: 1.1rem;
+    border: 1px solid var(--navy);
+    border-radius: 22px;
+    padding: .9rem;
     max-width: 32rem;
     margin-inline: auto;
     scroll-margin-top: 1rem;
   }
-  @media (min-width: 600px) { .calc { padding: 1.6rem; } }
+  @media (min-width: 600px) { .calc { padding: 1.25rem; } }
   @media (min-width: 900px) { .calc { margin-inline: 0 auto; } }
   .calc-title { font-size: 1.3rem; margin-bottom: .8rem; }
 
-  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem .7rem; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .6rem; }
   .field { display: grid; gap: .25rem; align-content: start; min-width: 0; }
   .field.wide { grid-column: 1 / -1; }
-  .field > span:first-child { font-size: .86rem; font-weight: 500; color: #c3cfdc; }
-  .more .field > span:first-child { color: var(--navy); }
+  .field > span:first-child { font-size: .8rem; font-weight: 600; color: #fff; }
   .input { position: relative; display: block; }
   .field[hidden] { display: none; }
   .dur { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
@@ -977,8 +975,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     font-style: normal; font-size: .85rem; font-weight: 700; color: var(--muted); pointer-events: none;
   }
   input[type='text'], select {
-    width: 100%; min-height: 44px; padding: .35rem .8rem; font: inherit; font-size: .95rem;
-    color: var(--text); background: #fff; border: 1.5px solid #c3cbd5; border-radius: 12px;
+    width: 100%; min-height: 40px; padding: .35rem .7rem; font: inherit; font-size: .95rem;
+    color: var(--text); background: #fff; border: 1.5px solid var(--field-line); border-radius: 10px;
     /* Bez systémového vzhledu: v Safari na Macu a iPhonu by jinak výběry vypadala po svém (malá, hranatá, s dvojitou šipkou). */
     -webkit-appearance: none; appearance: none;
   }
@@ -990,26 +988,20 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .input input { padding-right: 3.1rem; }
   /* Pole k vyplnění bez obvodu navíc: aktivní pole pozná člověk podle kurzoru a tmavšího okraje. */
   input[type='text']:focus-visible, select:focus-visible { outline: none; border-color: var(--navy); }
-  .main .wide .input input { font-size: 1.6rem; font-weight: 700; min-height: 62px; padding-left: 1.1rem; border-color: #fff; border-radius: 16px; }
-  .main .wide .input i { right: 1.1rem; font-size: .95rem; }
-  .main select, .dur input[type='text'] { min-height: 48px; padding-left: 1rem; color: #fff; font-weight: 500; background-color: rgba(255, 255, 255, .1); border-color: transparent; border-radius: 14px; }
-  .main select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-  .main select:hover, .main select:focus-visible, .dur input[type='text']:focus-visible { background-color: rgba(255, 255, 255, .16); border-color: transparent; }
-  @media (max-width: 420px) { .main select { padding-left: .8rem; padding-right: 1.7rem; background-position: right .7rem center; background-size: .7rem auto; } }
-  /* Rozbalená nabídka je ve Windows vykreslená v barvách pole, bílý text by na bílé nebyl vidět. */
-  .main option { color: var(--navy); background: #fff; }
-  .main .wide .input input::placeholder { font-size: 1.3rem; font-weight: 400; color: #6b7682; }
+  .main .wide input { font-size: 1.15rem; font-weight: 700; min-height: 46px; }
+  .main .wide input::placeholder { font-size: 1rem; font-weight: 400; color: #6b7682; }
 
   .result {
-    margin-top: 1.4rem; color: #fff;
+    margin-top: .7rem; color: #fff; border-radius: 0; padding: .8rem 0 0;
+    background: transparent;
   }
   .result-label { margin: 0 0 .1rem; font-size: .85rem; color: #cfdbe8; font-weight: 600; }
   .result-label[hidden] { display: none; }
   .result-big {
     margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; word-spacing: .06em;
-    font-size: clamp(2rem, 9cqw, 3.4rem); line-height: 1.05; color: var(--glow);
+    font-size: clamp(1.7rem, 7.4cqw, 2.5rem); line-height: 1.1; color: #fff;
   }
-  .result-state { margin: .35rem 0 0; font-size: .9rem; color: #c3cfdc; }
+  .result-state { margin: .2rem 0 0; font-size: .9rem; color: #fff; }
   /* Pruh „kam jde hrubá mzda". Barvy dílů jsou ověřené na rozlišitelnost i při poruchách barvocitu. */
   .split { margin-top: .9rem; padding-top: .8rem; border-top: 1px solid rgba(255, 255, 255, .2); }
   .split[hidden] { display: none; }
@@ -1019,7 +1011,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .part[hidden] { display: none; }
   .part-ded { background: #4a86d8; }
   .part-cost { background: #9aa5b1; }
-  .part-left { background: var(--glow); }
+  .part-left { background: #ffffff; }
   .split-legend { list-style: none; margin: .45rem 0 0; padding: 0; font-size: .85rem; }
   .split-legend li { display: flex; align-items: center; gap: .5rem; padding: .1rem 0; }
   .split-legend span { flex: 1; color: #cfdbe8; }
@@ -1064,12 +1056,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .rozpis summary::-webkit-details-marker { display: none; }
   .rozpis[open] summary { margin-bottom: .45rem; }
 
-  .more { margin-top: 1.3rem; background: rgba(255, 255, 255, .1); border-radius: 16px; padding: 0 1rem; transition: background-color .2s; }
-  .more:not([open]):hover { background: rgba(255, 255, 255, .16); }
-  .more:not([open]) .sum-main { color: #fff; }
-  .more:not([open]) > summary::after { border-color: #fff; }
-  .more:not([open]) .count { background: #fff; color: var(--navy); }
-  .more[open] { padding-bottom: 1rem; background: #fff; }
+  .more { margin-top: .9rem; border: 1.5px solid var(--card); background: var(--card); border-radius: 18px; padding: 0 1rem; transition: border-color .2s; }
+  .more[open] { padding-bottom: 1rem; }
   .more > summary { cursor: pointer; padding: .85rem 0; min-height: 44px; list-style: none; position: relative; padding-right: 1.6rem; }
   .more > summary::-webkit-details-marker { display: none; }
   .more > summary::after { content: ''; position: absolute; right: .2rem; top: 1.25rem; width: .55rem; height: .55rem; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .25s; }
@@ -1234,16 +1222,17 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     .tile, .tile-value i, .tile small, .seg span, .switch input, .switch input::after, .more, .more > summary::after { transition: none; }
   }
 
-  .region-link, .region-link:hover { margin-top: .8rem; color: #fff; }
+  .region-link { margin-top: .5rem; color: #fff; }
+  .region-link:hover { color: #fff; }
   .region-link[hidden] { display: none; }
-  .notes { margin-top: .5rem; font-size: .84rem; color: #a9b8c9; }
+  .notes { margin-top: .8rem; font-size: .84rem; color: #c9ced6; }
   .notes a { color: #fff; }
   .notes summary { cursor: pointer; padding: .4rem 0; list-style: none; font-size: .8rem; line-height: 1.5; }
   .notes summary::-webkit-details-marker { display: none; }
   .notes summary u { font-weight: 700; color: #fff; text-underline-offset: 2px; white-space: nowrap; }
   .notes ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .45rem; }
   .notes li { padding-left: 1rem; position: relative; line-height: 1.45; }
-  .notes li::before { content: ''; position: absolute; left: 0; top: .6em; width: .35rem; height: .35rem; border-radius: 50%; background: #a9b8c9; }
+  .notes li::before { content: ''; position: absolute; left: 0; top: .6em; width: .35rem; height: .35rem; border-radius: 50%; background: #c9ced6; }
   .notes b { color: #fff; }
   .notes a { margin-left: .25rem; }
 

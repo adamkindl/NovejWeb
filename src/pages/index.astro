@@ -29,7 +29,7 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <!-- 1. Hero s kalkulačkou -->
   <section class="hero">
-    <!-- Večerní Zermatt přes celou šířku. Nejsvětlejší věc na něm je kalkulačka, na tu má padnout oko první. -->
+    <!-- Večerní Zermatt přes celou šířku. Kalkulačka leží na něm. -->
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -43,7 +43,7 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
         <a class="calc-cta" href="#checklist">Získat PDF checklist <span>zdarma</span><b class="calc-cta-arrow" aria-hidden="true">↓</b></a>
       </div>
     </div>
-    <p class="wrap hero-credit">© swisstopo</p>
+    <p class="wrap hero-credit"><span>© swisstopo</span></p>
   </section>
 
   <!-- Mapa kantonů: noční pokračování obrázku, kantony svítí podle toho, kolik zbyde. -->
