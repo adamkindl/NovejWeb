@@ -20,44 +20,39 @@ sources:
     url: https://europa.eu/youreurope/citizens/work/social-security-and-benefits/unemployment/indexamp_cs.htm
 ---
 
-Práce ve Švýcarsku se ti v Česku započítá. Musíš ji ale doložit formulářem **U1**.
-
-## Kdy máš nárok
-
-Za poslední **2 roky** potřebuješ aspoň **12 měsíců** důchodového pojištění z práce. Počítá se české i švýcarské dohromady.
-
-Když jsi měl celou dobu domov v Česku, žádáš na **úřadu práce podle bydliště**.
-
-## Jak získat U1
-
-Požádej o něj hned, jak práce skončí. Vydá ti ho švýcarská pokladna pojištění v nezaměstnanosti (Arbeitslosenkasse).
-
-<details>
-<summary>Kterou pokladnu vybrat a co přiložit?</summary>
-
-Když jsi ve Švýcarsku bydlel, vyber pokladnu v kantonu, kde jsi bydlel naposledy. Když ne, v kantonu, kde sídlil tvůj poslední zaměstnavatel.
-
-Přilož švýcarské číslo sociálního pojištění (AHV), pracovní smlouvu, výplatní pásky a potvrzení o skončení práce. Formulář se ve Švýcarsku jmenuje PD U1.
-
-Úřad práce si údaje může vyžádat i sám, s formulářem to ale jde rychleji.
-
-</details>
+Podporu dostaneš v Česku, když máš za poslední **2 roky** aspoň **12 měsíců** pojištění z práce. Švýcarsko se počítá, doložíš ho formulářem **U1**.
 
 ## Kolik dostaneš
 
-Do 52 let ji dostáváš 5 měsíců, ve vyšším věku déle.
-
-| Kdy | Kolik z čistého výdělku |
+| Kdy | Z čistého výdělku |
 |---|---|
 | 1. a 2. měsíc | 80 % |
 | 3. a 4. měsíc | 50 % |
 | 5. měsíc | 40 % |
 
+Platí to do 52 let, ve vyšším věku ji dostáváš déle.
+
+<details>
+<summary>Jak získám U1?</summary>
+
+Požádej o něj hned, jak práce skončí. Vydá ti ho švýcarská pokladna pojištění v nezaměstnanosti (Arbeitslosenkasse), ve Švýcarsku se jmenuje PD U1.
+
+Když jsi ve Švýcarsku bydlel, vyber pokladnu v kantonu, kde jsi bydlel naposledy. Když ne, v kantonu, kde sídlil tvůj poslední zaměstnavatel.
+
+Přilož číslo sociálního pojištění (AHV), pracovní smlouvu, výplatní pásky a potvrzení o skončení práce. Měj to všechno u sebe, než odjedeš.
+
+</details>
+
+<details>
+<summary>Kde o podporu požádám?</summary>
+
+Když jsi měl celou dobu domov v Česku, na úřadu práce podle bydliště. Úřad si údaje ze Švýcarska může vyžádat i sám, s U1 to ale jde rychleji.
+
+</details>
+
+<details>
+<summary>Z jaké mzdy se podpora počítá?</summary>
+
 Jak úřad počítá výdělek ze Švýcarska, jsme v oficiálních zdrojích nenašli. Zeptej se na úřadu práce.
 
-## Než odjedeš ze Švýcarska
-
-- Máš smlouvu a všechny výplatní pásky.
-- Máš potvrzení, že práce skončila.
-- Požádal jsi o formulář U1.
-- Víš své švýcarské číslo AHV.
+</details>

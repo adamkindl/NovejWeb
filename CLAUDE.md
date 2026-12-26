@@ -25,7 +25,7 @@ Web wayvya.cz pro Čechy, kteří jedou na sezónní práci do Švýcarska. Astr
 
 ## Vzhled
 
-- Barvy jsou proměnné na začátku `src/styles/global.css` (tmavě modrá `--navy`, modrošedé pozadí, bílá). Písma: Plus Jakarta Sans (nadpisy), Inter (text). Nepřidávej nové barvy ani písma.
+- Barvy jsou proměnné na začátku `src/styles/global.css` (tmavě modrá `--navy`, modrošedé pozadí, bílá). Písma: Switzer (nadpisy), Satoshi (text). Nepřidávej nové barvy ani písma.
 - Než změníš vzhled, rozvržení nebo tón, zeptej se. Opravy chyb udělej rovnou.
 - Kontroluj i mobil (šířka 390 px), nic nesmí přetékat do strany.
 

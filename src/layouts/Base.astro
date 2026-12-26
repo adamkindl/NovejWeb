@@ -1,5 +1,4 @@
 ---
-import '@fontsource-variable/figtree';
 import '../styles/global.css';
 
 interface Props {
@@ -11,6 +10,8 @@ interface Props {
   image?: string;
   /** Úvodní stránka: tmavé pozadí přes celou šířku, které se při scrollování stáhne do karty za kalkulačkou. */
   heroFx?: boolean;
+  /** Celá stránka včetně horní lišty tmavě modrá (články). Patička zůstává světlá. */
+  dark?: boolean;
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   noindex = false,
   image = '/share/v2/home.jpg',
   heroFx = false,
+  dark = false,
 } = Astro.props;
 const year = new Date().getFullYear();
 import ChatWidget from '../components/ChatWidget.astro';
@@ -26,7 +28,7 @@ import { hasPartners, independenceShort } from '../data/partners';
 ---
 
 <!doctype html>
-<html lang="cs">
+<html lang="cs" class:list={{ dark }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,6 +42,7 @@ import { hasPartners, independenceShort } from '../data/partners';
     {!noindex && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} />}
     <!-- Písmo textu se načte hned s HTML, ne až po stylech: text se dřív ukáže ve správném písmu. -->
     <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -49,15 +52,15 @@ import { hasPartners, independenceShort } from '../data/partners';
     <meta property="og:image:height" content="630" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content={dark ? '#021325' : '#ffffff'} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    {heroFx && <link rel="preload" as="image" href="/hero-bg.avif" type="image/avif" media="(min-width: 701px)" fetchpriority="high" />}
-    {heroFx && <link rel="preload" as="image" href="/hero-bg-m.avif" type="image/avif" media="(max-width: 700px)" fetchpriority="high" />}
+    {heroFx && <link rel="preload" as="image" href="/hero-mlha.avif" type="image/avif" media="(min-width: 701px)" fetchpriority="high" />}
+    {heroFx && <link rel="preload" as="image" href="/hero-mlha-m.avif" type="image/avif" media="(max-width: 700px)" fetchpriority="high" />}
     {heroFx && <script is:inline>document.documentElement.classList.add("hero-fx");</script>}
     <script is:inline>
       (function () {

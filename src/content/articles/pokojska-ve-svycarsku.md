@@ -20,26 +20,38 @@ sources:
     url: https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf
 ---
 
-V každém hotelu ve Švýcarsku platí minimální mzda. Určuje ji kolektivní smlouva **L-GAV**, stejná jako pro restaurace.
-
 ## Kolik nejmíň dostaneš
 
-**Máš sezónní smlouvu?** Do 30. dubna 2027 pro tebe platí částky v posledním sloupci.
+**Máš sezónní smlouvu?** Do 30. dubna 2027 pro tebe platí poslední sloupec.
 
 | Kdo jsi | Od 1. 1. 2027 | Sezónní smlouva do 30. 4. 2027 |
 |---|---|---|
 | Bez vyučení | 3 735 CHF | 3 713 CHF |
-| Bez vyučení, s kurzem Progresso | 3 967 CHF | 3 943 CHF |
+| S kurzem Progresso | 3 967 CHF | 3 943 CHF |
 | Vyučená v oboru | 4 555 CHF | 4 528 CHF |
 
-Hodně nabídek je na hodiny. V sezónním hotelu je to nejmíň **19,76 CHF za hodinu**. Se sezónní smlouvou do konce dubna 2027 je to 19,65 CHF. K tomu ještě dovolená, svátky a 13. plat.
+K tomu **13. plat**, **5 týdnů dovolené** a **2 dny volna** v týdnu. Platí to v každém hotelu.
 
 <a class="a-try" href="/?mzda=3735">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
 <details>
-<summary>Kdy může být mzda na začátku nižší?</summary>
+<summary>Kolik je to na hodinu?</summary>
 
-Když jsi v hotelu nebo restauraci ještě nepracovala aspoň 4 měsíce. Smí ti ji snížit nejvýš o **8 %**, jen písemně a nejdéle na 12 měsíců. Pak je to nejmíň 3 436,20 CHF. Do konce dubna 2027 to se sezónní smlouvou je 3 415,95 CHF.
+V sezónním hotelu nejmíň 19,76 CHF bez vyučení. Se sezónní smlouvou do konce dubna 2027 je to 19,65 CHF. K tomu ještě dovolená, svátky a 13. plat. Pracuje se 42 hodin týdně, v sezónním hotelu 43,5.
+
+</details>
+
+<details>
+<summary>Kolik mi strhnou za pokoj a jídlo?</summary>
+
+Bez písemné dohody nejvýš 990 CHF měsíčně: 345 CHF za pokoj a 645 CHF za snídaně, obědy a večeře. Platíš jen to, co opravdu využiješ. [Víc o ubytování a stravě](/clanky/ubytovani-a-strava)
+
+</details>
+
+<details>
+<summary>Může být mzda na začátku nižší?</summary>
+
+Ano, když jsi v hotelu nebo restauraci ještě nepracovala aspoň 4 měsíce. Nejvýš o 8 %, jen písemně a nejdéle na 12 měsíců. Pak je to nejmíň 3 436,20 CHF. Do konce dubna 2027 to se sezónní smlouvou je 3 415,95 CHF.
 
 </details>
 
@@ -49,20 +61,3 @@ Když jsi v hotelu nebo restauraci ještě nepracovala aspoň 4 měsíce. Smí t
 Musí být rovnocenné se švýcarským (EFZ). Dohodni se předem a nech si to napsat do smlouvy.
 
 </details>
-
-## Kolik ti strhnou za pokoj a jídlo
-
-Bez písemné dohody nejvýš **990 CHF měsíčně**: 345 CHF za pokoj a 645 CHF za snídaně, obědy a večeře. Platíš jen to, co opravdu využiješ. Víc v článku [Ubytování a strava od zaměstnavatele](/clanky/ubytovani-a-strava).
-
-## Co k tomu máš
-
-- Celý **13. plat**.
-- **5 týdnů dovolené** ročně.
-- **2 dny volna** v týdnu.
-- **42 hodin** práce týdně, v sezónním hotelu 43,5.
-
-## Než podepíšeš smlouvu
-
-- Mzda je aspoň podle částek nahoře.
-- Víš, kolik hodin týdně budeš pracovat.
-- Víš, kolik ti strhnou za pokoj a jídlo.

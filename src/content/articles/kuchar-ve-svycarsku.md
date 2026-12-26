@@ -20,48 +20,47 @@ sources:
     url: https://www.hotelgastrounion.ch/fileadmin/files/PDF_Dateien/L-GAV_Broschuere_DE.pdf
 ---
 
-V každé restauraci a hotelu ve Švýcarsku platí minimální mzda podle kolektivní smlouvy **L-GAV**. Nerozhoduje pozice, ale **vzdělání**.
-
 ## Kolik nejmíň dostaneš
 
-**Máš sezónní smlouvu?** Do 30. dubna 2027 pro tebe platí částky v posledním sloupci.
+**Máš sezónní smlouvu?** Do 30. dubna 2027 pro tebe platí poslední sloupec.
 
 | Kdo jsi | Od 1. 1. 2027 | Sezónní smlouva do 30. 4. 2027 |
 |---|---|---|
-| Pomocná síla, bez vyučení | 3 735 CHF | 3 713 CHF |
+| Bez vyučení | 3 735 CHF | 3 713 CHF |
 | Dvouletý obor | 4 094 CHF | 4 070 CHF |
 | Vyučený kuchař | 4 555 CHF | 4 528 CHF |
-| Vyučený + 6 dní dalšího školení | 4 663 CHF | 4 635 CHF |
+| Vyučený + 6 dní školení | 4 663 CHF | 4 635 CHF |
 
-Na hodiny je to v sezónním podniku nejmíň **24,10 CHF** pro vyučeného a 19,76 CHF bez vyučení. Se sezónní smlouvou do konce dubna 2027 je to 23,96 a 19,65 CHF. K tomu ještě dovolená, svátky a 13. plat.
+K tomu **13. plat**, **5 týdnů dovolené** a **2 dny volna** v týdnu. Platí to v každé restauraci a hotelu.
 
 <a class="a-try" href="/?mzda=4555">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
 <details>
-<summary>Uznají mi český výuční list?</summary>
+<summary>Kolik je to na hodinu?</summary>
 
-Záleží na podniku. Vyučení musí být rovnocenné se švýcarským (EFZ, u dvouletého oboru EBA). Zeptej se předem a nech si to napsat do smlouvy. Ve sporu rozhoduje dozorčí komise L-GAV.
+V sezónním podniku nejmíň 24,10 CHF pro vyučeného a 19,76 CHF bez vyučení. Se sezónní smlouvou do konce dubna 2027 je to 23,96 a 19,65 CHF. K tomu ještě dovolená, svátky a 13. plat. Pracuje se 42 hodin týdně, v sezónním podniku 43,5.
 
 </details>
 
 <details>
-<summary>Kdy může být mzda na začátku nižší?</summary>
+<summary>Uznají mi český výuční list?</summary>
 
-U první práce v podniku pod L-GAV, nejvýš o **8 %** a jen když je to písemně ve smlouvě. Vyučenému nejdéle na 3 měsíce, bez vyučení až na 12 měsíců.
+Záleží na podniku. Musí být rovnocenný se švýcarským (EFZ, u dvouletého oboru EBA). Zeptej se předem a nech si to napsat do smlouvy. Ve sporu rozhoduje dozorčí komise kolektivní smlouvy L-GAV.
+
+</details>
+
+<details>
+<summary>Může být mzda na začátku nižší?</summary>
+
+Ano, u první práce v podniku pod L-GAV. Nejvýš o 8 % a jen když je to ve smlouvě. Vyučenému nejdéle na 3 měsíce, bez vyučení až na 12 měsíců.
 
 Vyučený kuchař pak dostane nejmíň 4 190,60 CHF. Do konce dubna 2027 to se sezónní smlouvou je 4 165,75 CHF.
 
 </details>
 
-## Co k tomu máš
+<details>
+<summary>Co ještě zjistit před podpisem?</summary>
 
-- Celý **13. plat**.
-- **5 týdnů dovolené** ročně.
-- **2 dny volna** v týdnu.
-- **42 hodin** práce týdně, v sezónním podniku 43,5.
+Kolik ti strhnou za [ubytování a jídlo](/clanky/ubytovani-a-strava).
 
-## Než podepíšeš smlouvu
-
-- Máš výuční list? Ve smlouvě je, že ho uznali.
-- Víš, jestli ti mzdu na začátku snižují a na jak dlouho.
-- Víš, kolik ti strhnou za [ubytování a jídlo](/clanky/ubytovani-a-strava).
+</details>

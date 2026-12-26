@@ -30,7 +30,7 @@ const DAILY_LIMIT = 10;
 
 /**
  * Denní počítadlo otázek pro jednoho člověka. Každá IP adresa (jen jako otisk SHA-256) má svou instanci.
- * Ukládá jen dnešní datum a počet; další den se počítá od nuly.
+ * Ukládá jen dnešní datum a počet; další den se počítá od nuly. Do dvou dnů od poslední otázky se samo smaže.
  */
 export class AskQuota extends DurableObject {
   async hit(limit: number): Promise<{ ok: boolean; left: number }> {
@@ -39,7 +39,13 @@ export class AskQuota extends DurableObject {
     const count = saved.day === today ? saved.count : 0;
     if (count >= limit) return { ok: false, left: 0 };
     await this.ctx.storage.put('q', { day: today, count: count + 1 });
+    await this.ctx.storage.setAlarm(Date.now() + 36 * 3600 * 1000);
     return { ok: true, left: limit - count - 1 };
+  }
+
+  /** Otisk nedržíme déle, než je potřeba (viz zásady ochrany údajů). */
+  async alarm(): Promise<void> {
+    await this.ctx.storage.deleteAll();
   }
 }
 
@@ -244,12 +250,34 @@ async function ask(request: Request, env: Env): Promise<Response> {
   }
 }
 
+/**
+ * Kurz CHF → EUR/CZK (referenční kurzy ECB z api.frankfurter.dev). Ptá se náš server, ne prohlížeč,
+ * takže se IP adresa návštěvníka k cizí službě nedostane. Odpověď se hodinu drží v mezipaměti.
+ */
+async function kurz(request: Request): Promise<Response> {
+  if (request.method !== 'GET') return json({ error: 'method' }, 405);
+  try {
+    const res = await fetch('https://api.frankfurter.dev/v2/rates?base=CHF&quotes=EUR,CZK', {
+      cf: { cacheTtl: 3600, cacheEverything: true },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    return new Response(await res.text(), {
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
+    });
+  } catch (err) {
+    console.error('kurz', err);
+    return json({ error: 'upstream' }, 502);
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/api/ask') return ask(request, env);
     if (url.pathname === '/api/signup') return signup(request, env, DEFAULT_SIGNUP_ACTION);
     if (url.pathname === '/api/novinky') return confirmNews(request, env);
+    if (url.pathname === '/api/kurz') return kurz(request);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

@@ -18,28 +18,22 @@ sources:
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich
 ---
 
-Ano, musíš. Platíš ho **sám**, na výplatní pásce ho neuvidíš.
+## Kolik stojí za měsíc
 
-## Kolik stojí
-
-Průměr za měsíc v roce 2027, podle kantonu:
-
-| Věk | Za měsíc |
+| Věk | Rok 2027 |
 |---|---|
 | 26+ | 434–765 CHF |
 | 19–25 | 311–566 CHF |
 
-Nejlevnější je Zug, nejdražší Ticino a Ženeva. Tvoje cena záleží i na pojišťovně, spoluúčasti (franšíze) a modelu pojištění.
+Průměr podle kantonu. Platíš ho **sám**, na výplatní pásce ho neuvidíš.
 
 <a class="a-try" href="/">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
-## Odkdy ho musíš mít
+## Do kdy ho uzavřít
 
-**Práce do 3 měsíců:** od prvního dne práce.
+**Práce do 3 měsíců:** musíš ho mít od prvního dne práce.
 
-**Práce delší než 3 měsíce:** uzavři ho do 3 měsíců od příjezdu. Platí pak zpětně ode dne, kdy jsi přijel. Když to nestihneš, platí až od uzavření a připočtou ti přirážku.
-
-Přijedeš třeba 1. prosince? Máš čas nejpozději do 1. března.
+**Delší práce:** do 3 měsíců od příjezdu, platí pak zpětně. Když to nestihneš, platí až od uzavření a s přirážkou.
 
 <details>
 <summary>Stačí mi české nebo soukromé pojištění?</summary>
@@ -48,8 +42,9 @@ O výjimce rozhoduje kanton. Při práci do 3 měsíců ji můžeš dostat, jen 
 
 </details>
 
-## Než odjedeš
+<details>
+<summary>Kde je nejlevnější?</summary>
 
-- Počítáš s pojištěním od prvního dne práce.
-- Víš, kolik stojí v tvém kantonu.
-- Máš soukromé pojištění? Zeptal ses kantonu, jestli platí.
+V průměru v Zugu, nejdražší je Ticino a Ženeva. Tvoje cena záleží i na pojišťovně, spoluúčasti (franšíze) a modelu pojištění.
+
+</details>

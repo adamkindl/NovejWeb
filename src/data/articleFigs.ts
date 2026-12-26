@@ -19,5 +19,5 @@ export const articleFigs: Record<string, { fig: string; figNote: string }> = {
   'kolik-stoji-zivot-ve-svycarsku': { fig: 'Asi 2× dráž', figNote: 'než v Česku podle Eurostatu za rok 2025' },
   'podpora-v-nezamestnanosti-po-navratu': { fig: 'Formulář U1', figNote: 'švýcarská práce se ti v Česku započítá' },
   'prace-ve-svycarsku-bez-agentury': { fig: '0 CHF', figNote: 'za zprostředkování, když si práci najdeš sám' },
-  'dane-v-cesku-z-prace-ve-svycarsku': { fig: 'Přiznat ano', figNote: 'dvakrát ale daň neplatíš' },
+  'dane-v-cesku-z-prace-ve-svycarsku': { fig: 'Většinou ne', figNote: 'mzdu zdaněnou ve Švýcarsku Česko už nedaní' },
 };

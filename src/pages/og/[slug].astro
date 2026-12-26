@@ -3,7 +3,6 @@
 // do public/share/v2/<slug>.jpg. Není určená návštěvníkům. Vypadá jako úvod webu: stejná fotka, písma a barvy.
 import { getCollection } from 'astro:content';
 import { articleFigs } from '../../data/articleFigs';
-import '@fontsource-variable/figtree';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -26,18 +25,19 @@ const heading = title.replace(/(^| )(\p{L}{1,2}) /gu, '$1$2\u00a0');
 <meta name="robots" content="noindex" />
 <style>
   @font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Variable.woff2') format('woff2'); font-weight: 300 900; }
+  @font-face { font-family: 'Switzer'; src: url('/fonts/Switzer-Variable.woff2') format('woff2'); font-weight: 100 900; }
   @font-face { font-family: 'Lexend Logo'; src: url('/fonts/Lexend-logo.woff2') format('woff2'); font-weight: 100 900; }
   html, body { margin: 0; }
   .og { width: 1200px; height: 630px; box-sizing: border-box; padding: 60px 72px 64px; display: flex; flex-direction: column; color: #021325;
     font-family: 'Satoshi', sans-serif; -webkit-font-smoothing: antialiased;
     background: radial-gradient(ellipse 720px 260px at 260px 540px, rgba(236, 241, 248, .8) 40%, rgba(236, 241, 248, 0) 100%), linear-gradient(90deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, .42) 45%, rgba(255, 255, 255, 0) 72%), url('/hero-bg.webp') right bottom / 1200px auto #dde3ee; }
   .brand { font-family: 'Lexend Logo', sans-serif; font-weight: 700; font-size: 46px; line-height: 1; letter-spacing: -.01em; }
-  h1 { font-family: 'Figtree Variable', sans-serif; margin: 64px 0 0; font-size: 76px; line-height: 1.06; font-weight: 800; letter-spacing: -.03em; word-spacing: .05em; max-width: 780px; text-wrap: balance; }
+  h1 { font-family: 'Switzer', sans-serif; margin: 64px 0 0; font-size: 76px; line-height: 1.06; font-weight: 700; letter-spacing: -.03em; word-spacing: .05em; max-width: 780px; text-wrap: balance; }
   h1.long { margin-top: 48px; font-size: 66px; }
   .home h1 { margin-top: 92px; font-size: 104px; max-width: none; }
   .hl { background: linear-gradient(transparent 64%, rgba(104, 150, 204, .5) 64%, rgba(104, 150, 204, .5) 92%, transparent 92%); padding: 0 .06em; margin: 0 -.06em; }
   .lead { margin: 30px 0 0; font-size: 38px; font-weight: 500; }
-  .fig { margin-top: auto; font-family: 'Figtree Variable', sans-serif; font-size: 60px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+  .fig { margin-top: auto; font-family: 'Switzer', sans-serif; font-size: 60px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
   .note { margin-top: 10px; font-size: 32px; line-height: 1.25; font-weight: 500; max-width: 680px; text-wrap: balance; }
 </style>
 </head>

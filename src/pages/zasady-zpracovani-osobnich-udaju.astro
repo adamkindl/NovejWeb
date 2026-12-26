@@ -8,8 +8,16 @@ const sections = [
     title: 'Jaké údaje o tobě máme',
     body: [
       'Jen tvůj e-mail, a to jen když nám ho sám necháš u checklistu nebo novinek.',
-      'Kalkulačka počítá v tvém prohlížeči, čísla, která zadáš, se nikam neposílají. Web nepoužívá cookies.',
+      'Když si stránku otevřeš, hosting jako u každého webu zpracuje tvou IP adresu, aby ti ji mohl poslat a chránit web před útoky (oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR).',
+      'Kalkulačka počítá v tvém prohlížeči, čísla, která zadáš, se nikam neposílají.',
       'Návštěvnost měříme přes Cloudflare Web Analytics. Funguje bez cookies a nesleduje tě napříč weby, vidíme jen souhrnná čísla (kolik lidí přišlo, na jaké stránky a odkud).',
+    ],
+  },
+  {
+    title: 'Cookies',
+    body: [
+      'Web nepoužívá cookies, proto tu není ani lišta se souhlasem.',
+      'Když si v článku odškrtneš bod v seznamu, zapamatuje si to jen tvůj prohlížeč (localStorage). K nám se to nedostane a smažeš to vymazáním dat webu v prohlížeči.',
     ],
   },
   {
@@ -17,27 +25,27 @@ const sections = [
     body: [
       'Checklist ti pošleme jednou e-mailem, protože si o něj řekneš (čl. 6 odst. 1 písm. b) GDPR). Do žádného seznamu tě tím nepřidáme.',
       'Novinky ti posíláme, jen když s nimi souhlasíš a potvrdíš to odkazem v e-mailu (čl. 6 odst. 1 písm. a) GDPR). Tvůj e-mail pak máme, dokud se neodhlásíš. Odkaz na odhlášení je v každém e-mailu.',
-      'Aby nikdo nemohl zahltit cizí schránku, počítáme, kolik checklistů se za den pošle na jednu adresu a z jedné IP adresy. Ukládáme jen otisk (hash), ne adresu samotnou.',
+      'Aby nikdo nemohl zahltit cizí schránku, počítáme, kolik checklistů se za den pošle na jednu adresu a z jedné IP adresy. Ukládáme jen otisk (hash), ne adresu samotnou (oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR). Otisky uložené od 26. 12. 2026 se samy smažou do dvou dnů.',
     ],
   },
   {
     title: 'AI asistent',
     body: [
-      'Otázku zpracuje poskytovatel AI modelu a my ji neukládáme. Proti zneužití si počítáme, kolik otázek denně položíš, a to jen podle otisku (hashe) IP adresy, ne adresy samotné.',
+      'Otázku zpracuje poskytovatel AI modelu a my ji neukládáme. Proti zneužití si počítáme, kolik otázek denně položíš, a to jen podle otisku (hashe) IP adresy, ne adresy samotné. Smaže se stejně jako u checklistu.',
       'Do otázek prosím nepiš jméno ani jiné osobní údaje.',
     ],
   },
   {
     title: 'Kdo další k údajům přistupuje',
     body: [
-      'Jen služby, bez kterých web nefunguje: hosting, rozesílka e-mailů, AI asistent a převod měn. Zpracovávají údaje jen podle našich pokynů a nikomu je neprodáváme.',
+      'Jen služby, bez kterých web nefunguje: hosting s měřením návštěvnosti, rozesílka e-mailů a AI asistent. Zpracovávají údaje jen podle našich pokynů a nikomu je neprodáváme.',
       'Některé z nich sídlí mimo EU. Údaje se tam předávají jen se zárukami podle GDPR. Konkrétní seznam ti rádi pošleme.',
     ],
   },
   {
     title: 'Tvoje práva',
     body: [
-      'Můžeš kdykoli odvolat souhlas, zjistit, co o tobě máme, chtít opravu, výmaz, omezení nebo přenos údajů. Stížnost můžeš podat u <a href="https://www.uoou.cz" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů</a>.',
+      'Můžeš kdykoli odvolat souhlas, zjistit, co o tobě máme, chtít opravu, výmaz, omezení nebo přenos údajů. Proti zpracování z oprávněného zájmu můžeš podat námitku. Stačí napsat na <a href="mailto:info@wayvya.cz">info@wayvya.cz</a>. Stížnost můžeš podat u <a href="https://www.uoou.cz" target="_blank" rel="noopener">Úřadu pro ochranu osobních údajů</a>.',
     ],
   },
   {
@@ -51,7 +59,7 @@ const sections = [
   <header class="p-hero panel">
     <div class="wrap p-col">
       <h1>Ochrana osobních údajů</h1>
-      <p>Máme jen tvůj e-mail, a to jen když nám ho dáš. Nikomu ho neprodáváme a odhlásíš se jedním klikem.</p>
+      <p>Ukládáme jen tvůj e-mail, a to jen když nám ho dáš. Nikomu ho neprodáváme a odhlásíš se jedním klikem.</p>
     </div>
   </header>
 
@@ -67,7 +75,7 @@ const sections = [
 
     <p class="p-contact">Na cokoli se zeptej na <a href="mailto:info@wayvya.cz">info@wayvya.cz</a>.</p>
 
-    <p class="p-legal">Platné od 13. 12. 2026.</p>
+    <p class="p-legal">Platné od 26. 12. 2026.</p>
   </div>
 </Base>
 
