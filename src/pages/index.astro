@@ -27,13 +27,19 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
 
 <Base heroFx>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
-  <!-- 1. Večerní Zermatt přes celou obrazovku, na něm jen nadpis a tlačítko ke kalkulačce -->
+  <!-- 1. Večerní Zermatt přes celou obrazovku, na něm jen nadpis a pole na mzdu -->
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-intro">
       <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
       <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
-      <a class="btn hero-btn" href="#kalkulacka">Spočítat, kolik mi zbyde <span aria-hidden="true">↓</span></a>
+      <!-- Mzda zadaná tady se přenese do kalkulačky pod obrázkem. Bez JavaScriptu ji předá adresa (?mzda=). -->
+      <form class="hero-form" id="hero-form" action="/#kalkulacka" method="get">
+        <label class="sr-only" for="h-gross">Hrubá mzda za měsíc v CHF</label>
+        <input id="h-gross" name="mzda" type="text" inputmode="decimal" autocomplete="off" placeholder="Hrubá mzda" />
+        <i aria-hidden="true">CHF</i>
+        <button class="btn" type="submit">Spočítat <span aria-hidden="true">↓</span></button>
+      </form>
     </div>
     <p class="wrap hero-credit"><span>© swisstopo</span></p>
   </section>
@@ -104,6 +110,22 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
     window.setTimeout(() => { sent = false; }, 5000);
   });
   window.addEventListener('pageshow', () => { sent = false; });
+
+  // Pole na obrázku: přenese mzdu do kalkulačky a sjede k ní. Kanton zůstane ten, co je zrovna vyznačený v mapě.
+  // Prázdné pole jen sjede dolů.
+  document.getElementById('hero-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const from = document.getElementById('h-gross') as HTMLInputElement;
+    const calc = document.getElementById('kalkulacka');
+    const map = document.querySelector<HTMLElement>('.rmap');
+    from.blur(); // na telefonu zavře klávesnici
+    if (from.value.trim()) {
+      (document.getElementById('c-gross') as HTMLInputElement).value = from.value.trim();
+      const region = (document.getElementById('c-canton') as HTMLSelectElement).value || map?.dataset.demo;
+      document.dispatchEvent(new CustomEvent('wayvya:prefill', { detail: { region, gross: from.value.trim() } }));
+    }
+    calc?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 
   // Lišta leží nahoře na obrázku; jakmile stránka popojede, dostane světlé pozadí.
   const root = document.documentElement;
