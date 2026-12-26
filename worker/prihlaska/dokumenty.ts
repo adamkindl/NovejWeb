@@ -1,8 +1,9 @@
 // Životopis, dopis a text do e-mailu jako HTML. Stránka má 794 × 1123 px (A4 při 96 dpi), do PDF ji převádí prohlížeč (src/scripts/prihlaska/pdf.ts).
-// Skládá se jen na serveru. Před zaplacením vrací náhled, kde je místo textu šedá linka: skutečný text v odpovědi vůbec není,
+// Skládá se jen na serveru. Rozvržení životopisu je v sablony.ts. Před zaplacením vrací náhled, kde je místo textu šedá linka: skutečný text v odpovědi vůbec není,
 // takže nejde vytáhnout ze stránky ani odmazat vodoznak ze snímku obrazovky.
-import { MAX_PRACI, MAX_UKOLU, VZHLEDY, type Rod, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
-import { BYDLENI, MISTA, OBCANSTVI, RIDICAK, SKOLY, T, ZEME, type Prace } from './slovnik';
+import { KURZY_CS, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, POCITAC_CS, POMOC_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, VOLNO_CS, mesicu, mezera, type Rod, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
+import { sablona, type Radek } from './sablony';
+import { BYDLENI, KURZY, MEZERY, MISTA, OBCANSTVI, POCITAC, POMOC, POVOLENI, PRILOHY, RIDICAK, SEZONY, SKOLY, STAV, T, UROVEN, VELIKOST, VOLNO, ZEME, type Prace, type Texty } from './slovnik';
 
 /** Načtené profese, které se v přihlášce vyskytují. */
 export type Profese = Map<string, Prace>;
@@ -27,39 +28,80 @@ export function datum(iso: string, j: number): string {
 const ukoly = (pr: Profese, x: Zkusenost, j: number) => x.u.map((i) => pr.get(x.t)?.u[i]?.[j]).filter((s): s is string => !!s);
 const znaJazyky = (c: Udaje) => (['de', 'en', 'fr', 'it'] as const).filter((k) => c[k]);
 
+const spoj = (a: string[], i: string) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} ${i} ${a.at(-1)}` : a[0] ?? '');
+const N = '\u00a0';
+const A = ['a', 'und', 'et', 'e', 'and'];
+
+/** „přes 2 roky“, „téměř 3 roky“, „8 měsíců“ */
+function delka(mesicu: number, j: number): string {
+  const cs = (n: number, a: string, b: string, c: string) => (n === 1 ? a : n < 5 ? `${n} ${b}` : `${n} ${c}`);
+  const roku = (n: number) => [cs(n, 'rok', 'roky', 'let'), n === 1 ? '1 Jahr' : `${n} Jahre`, n === 1 ? '1 an' : `${n} ans`, n === 1 ? '1 anno' : `${n} anni`, n === 1 ? '1 year' : `${n} years`][j];
+  const zbytek = mesicu % 12;
+  const let_ = Math.floor(mesicu / 12);
+  if (zbytek >= 10) return `${['téměř', 'fast', 'près de', 'quasi', 'almost'][j]} ${roku(let_ + 1)}`;
+  if (!let_) return [cs(mesicu, '1 měsíc', 'měsíce', 'měsíců'), mesicu === 1 ? '1 Monat' : `${mesicu} Monate`, `${mesicu} mois`, mesicu === 1 ? '1 mese' : `${mesicu} mesi`, mesicu === 1 ? '1 month' : `${mesicu} months`][j];
+  return zbytek ? `${['přes', 'über', 'plus de', 'oltre', 'over'][j]} ${roku(let_)}` : roku(let_);
+}
+const velke = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Krátké představení nahoře. Skládá se jen z vybraných údajů, nic se nedomýšlí. */
+function profil(c: Udaje, j: number, pr: Profese): string {
+  const praxe = new Map<string, number>();
+  for (const x of c.p) if (pr.has(x.t) && mesicu(x)) praxe.set(x.t, (praxe.get(x.t) ?? 0) + mesicu(x));
+  const clen = (s: string) => (/^[aeiou]/i.test(s) ? 'an' : 'a');
+  const casti = [...praxe].slice(0, 2).map(([id, n], i) => {
+    const kdo = nazev(pr, id, c.rod, j);
+    const d = delka(n, j);
+    return [`${male(kdo)} ${d}`, `${d}${i ? '' : ' Erfahrung'} als ${kdo}`, `${d}${i ? '' : ' d’expérience'} comme ${male(kdo)}`, `${d}${i ? '' : ' di esperienza'} come ${male(kdo)}`, `${d}${i ? '' : ' of experience'} as ${clen(kdo)} ${male(kdo)}`][j];
+  });
+  const vety: string[] = [];
+  if (casti.length) vety.push(j ? velke(spoj(casti, A[j])) : `Praxe: ${casti.join(', ')}`);
+  if (c.sez) vety.push(SEZONY[c.sez as keyof typeof SEZONY][j]);
+  const pomoc = c.pom.map((x) => POMOC[x as keyof typeof POMOC][j]);
+  if (pomoc.length) vety.push(`${['Pomůžu i', 'Ich helfe auch', 'Je peux aussi aider', 'Posso aiutare anche', 'I can also help'][j]} ${spoj(pomoc, A[j])}`);
+  return vety.map((v) => `${v}.`).join(' ');
+}
+
+const zaklad = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/** Podnik i s druhem, když z názvu není poznat: „U Lípy (Restaurant)“. */
+function podnik(x: Zkusenost, j: number): string {
+  const druh = MISTA[x.m as keyof typeof MISTA];
+  if (!x.f) return druh[j];
+  const vNazvu = druh.some((d) => zaklad(x.f).includes(zaklad(d).slice(0, 6)));
+  return x.m === 'firma' || vNazvu ? x.f : `${x.f} (${druh[j]})`;
+}
+
+export const adresa = (c: Udaje, j: number) => [c.ul, `${c.psc} ${c.mes}`.trim(), c.ul || c.mes ? ZEME[c.bz as keyof typeof ZEME][j] : ''].filter(Boolean).join(', ');
+const doba = (a: string, b: string) => (a && b && a !== b ? `${a} – ${b}` : a || b);
+
 export function zivotopis(c: Udaje, j: number, vzhled: number, pr: Profese, cele: boolean): string {
-  // Skryje se všechno, co je přeložené. Vidět zůstanou nadpisy, hledaná práce a to, co zákazník sám napsal nahoru.
+  // Skryje se všechno, co je přeložené. Vidět zůstanou nadpisy, hledaná práce, data a to, co zákazník sám napsal nahoru.
   const k = (s: string) => (cele ? esc(s) : s ? linky(s) : '');
-  const t = (k: keyof typeof T) => T[k][j];
-  const h = (k: keyof typeof T) => `<h5>${t(k)}</h5>`;
+  const t = (x: keyof typeof T) => T[x][j];
+  const vyber = (a: string[], z: Record<string, Texty>) => k(a.map((x) => z[x][j]).join(', '));
   const jobs = c.p.filter((x) => pr.has(x.t));
-  const odrazky = (u: string[]) => (u.length ? `<ul>${u.map((y) => `<li><i>•</i>${k(y)}</li>`).join('')}</ul>` : '');
-  const radky = (sUkoly: boolean) =>
-    jobs.map((x) => `<div class="r"><div class="d">${x.a ? `${esc(x.a)} – ${esc(x.b || t('dosud'))}` : esc(x.b)}</div><div><b>${k(nazev(pr, x.t, c.rod, j))}</b><span class="m">${k([x.f || MISTA[x.m as keyof typeof MISTA][j], x.c, ZEME[x.z as keyof typeof ZEME][j]].filter(Boolean).join(', '))}</span>${sUkoly ? odrazky(ukoly(pr, x, j)) : ''}</div></div>`).join('');
-  const dl = (a: string[][], trida: string, f = k) =>
-    `<dl class="${trida}">${a.map(([x, y]) => (trida === 'fk' ? `<div><dt>${x}</dt><dd>${f(y)}</dd></div>` : `<dt>${x}</dt><dd>${f(y)}</dd>`)).join('')}</dl>`;
 
+  const prace = jobs.flatMap((x, i): Radek[] => {
+    const m = x.g ? mezera(jobs, i) : null;
+    const velikost = x.v && x.m in VELIKOST ? `${x.v} ${VELIKOST[x.m as keyof typeof VELIKOST][j]}` : '';
+    return [
+      ...(m ? [{ d: esc(doba(m.od, m.do || t('dosud'))), t: k(MEZERY[x.g as keyof typeof MEZERY][j]), m: '' }] : []),
+      { d: x.a ? `${esc(x.a)} – ${esc(x.b || t('dosud'))}` : esc(x.b), t: k(nazev(pr, x.t, c.rod, j)), m: k([podnik(x, j), velikost, x.c, ZEME[x.z as keyof typeof ZEME][j]].filter(Boolean).join(', ')), u: i < PRACI_S_UKOLY ? ukoly(pr, x, j).map(k) : [] },
+    ];
+  });
   const obor = c.sko ? nazev(pr, c.sko, c.rod, j) : '';
-  const skola = c.sk ? `${h('skola')}<div class="r"><div class="d">${esc(c.skr)}</div><div><b>${k(SKOLY[c.sk as keyof typeof SKOLY][j])}</b>${obor ? `<span class="m">${k(obor)}</span>` : ''}</div></div>` : '';
-  const kontakt = [[t('tel'), c.tel], ['E-mail', c.em], [t('nar'), datum(c.nar, j)]].filter((x) => x[1]);
-  const fakta = dl([[t('od'), datum(c.od, j)], [t('byt'), c.byt ? BYDLENI[c.byt as keyof typeof BYDLENI][j] : ''], [t('stat'), OBCANSTVI[c.stat as keyof typeof OBCANSTVI][j]], [t('rid'), RIDICAK[c.rid as keyof typeof RIDICAK][j]]].filter((x) => x[1]), 'fk');
-  const jazyky = dl([[t(c.stat === 'sk' ? 'slovencina' : 'cestina'), t('M')], ...znaJazyky(c).map((x) => [t(x), c[x]])], 'kv');
-  const dalsi = dl([[t('ref'), t('refv')]], 'kv');
-  const foto = c.bezFotky ? '' : c.foto ? '<img class="ph" data-foto alt="">' : `<div class="ph">${t('foto')}</div>`;
-  const jmeno = `<h4>${esc(c.jm)}</h4><p class="ro">${esc(nazev(pr, c.poz, c.rod, j))}</p>`;
-  const top = `<div class="top"><div>${jmeno}${dl(kontakt, 'con', esc)}</div>${foto}</div>`;
-  const dole = `<div class="b2"><div>${h('jaz')}${jazyky}</div><div>${h('dalsi')}${dalsi}</div></div>`;
-  const praxe = (u: boolean) => (jobs.length ? h('prace') + radky(u) : '');
+  const skola: Radek[] = c.sk ? [{ d: esc(doba(c.ska, c.skr)), t: k(SKOLY[c.sk as keyof typeof SKOLY][j] + (obor ? `${j === 2 ? N : ''}: ${j === 1 ? obor : male(obor)}` : '')), m: c.skn || c.skm ? k([c.skn, c.skm, ZEME[c.skz as keyof typeof ZEME][j]].filter(Boolean).join(', ')) : '' }] : [];
+  const nastup = c.od ? (c.do ? `${datum(c.od, j)} – ${datum(c.do, j)}` : `${t('od')} ${datum(c.od, j)}`) : '';
 
-  if (vzhled === 1) return `<div class="cv s2"><aside>${foto}${h('kon')}${dl(kontakt, '', esc)}${h('jaz')}${jazyky}${h('dalsi')}${dalsi}</aside><div class="hl">${jmeno}${fakta}${praxe(true)}${skola}</div></div>`;
-  if (vzhled === 2) return `<div class="cv s3">${top}<div class="in">${fakta}${praxe(true)}${skola}${dole}</div></div>`;
-  if (vzhled === 3) {
-    // „První práce“: nahoře to, co člověk umí, zkušenosti jen stručně pod tím.
-    const umim = [...new Map(jobs.filter((x) => x.u.length).map((x) => [x.t, x])).values()].slice(0, 2);
-    const blok = umim.length ? `<div class="um">${h('umim')}<div class="b2">${umim.map((x) => `<div><b>${k(nazev(pr, x.t, c.rod, j))}</b>${odrazky(ukoly(pr, x, j))}</div>`).join('')}</div></div>` : '';
-    return `<div class="cv s4">${top}${fakta}${blok}${praxe(false)}${skola}${dole}</div>`;
-  }
-  return `<div class="cv">${top}${fakta}${praxe(true)}${skola}${dole}</div>`;
+  return sablona({
+    jmeno: esc(c.jm), pozice: esc(nazev(pr, c.poz, c.rod, j)), profil: k(profil(c, j, pr)), foto: !!c.foto && !c.bezFotky,
+    kontakt: { tel: esc(c.tel), mail: esc(c.em), adresa: esc(adresa(c, j)), nar: datum(c.nar, j), stav: c.ss ? k(STAV[c.ss as keyof typeof STAV][c.rod][j]) : '' },
+    fakta: { od: k(nastup), byt: c.byt ? k(BYDLENI[c.byt as keyof typeof BYDLENI][j]) : '', stat: k(OBCANSTVI[c.stat as keyof typeof OBCANSTVI][j]), pov: k(POVOLENI[c.pov as keyof typeof POVOLENI][j]), rid: k(RIDICAK[c.rid as keyof typeof RIDICAK][j]) },
+    umim: jobs.length < 2 ? c.um.map((i) => pr.get(c.poz)?.u[i]?.[j]).filter((s): s is string => !!s).map(k) : [],
+    prace, skola,
+    jazyky: [[t(c.stat === 'sk' ? 'slovencina' : 'cestina'), k(t('M'))], ...znaJazyky(c).map((x): [string, string] => [t(x), k(`${c[x]}, ${UROVEN[c[x] as keyof typeof UROVEN][j]}`)])],
+    dalsi: ([[t('kurzy'), vyber(c.kur, KURZY)], [t('poc'), vyber(c.poc, POCITAC)], [t('vol'), vyber(c.vol, VOLNO)], [t('ref'), k(t('refv'))], [t('pri'), vyber(c.pri, PRILOHY)]] as [string, string][]).filter((x) => x[1]),
+  }, j, vzhled);
 }
 
 interface Text { nadpis: string; osloveni: string; vety: string[]; zaver: string }
@@ -71,13 +113,13 @@ function text(c: Udaje, j: number, pr: Profese): Text {
   const ted = !!p && !p.b;
   const m = p?.c ?? '';
   const od = datum(c.od, j);
+  const do_ = c.do ? datum(c.do, j) : '';
   const hotel = c.hotel;
   // Otázka na ubytování, nebo věta, že ho člověk má. Když nic nevybral, v dopise o něm nic není.
   const byt = (hleda: string, ma: string) => (c.byt === 'hledam' ? ` ${hleda}` : c.byt === 'mam' ? ` ${ma}` : '');
-  const spoj = (a: string[], i: string) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} ${i} ${a.at(-1)}` : a[0] ?? '');
   // Jen čárky: v názvech prací už „a“ bývá.
   const u = p ? ukoly(pr, p, j).slice(0, 3).map((x) => (j === 1 ? x : male(x))).join(', ') : '';
-  const jz = spoj(znaJazyky(c).map((k) => `${j === 1 || j === 4 ? T[k][j] : T[k][j].toLowerCase()} (${c[k]})`), ['a', 'und', 'et', 'e', 'and'][j]);
+  const jz = spoj(znaJazyky(c).map((k) => `${j === 1 || j === 4 ? T[k][j] : T[k][j].toLowerCase()} (${c[k]})`), A[j]);
   const samohlaska = /^[aeiouyéèh]/i.test(poz);
   const z = c.rod === 'z';
   const sestav = (nadpis: string, osloveni: string, vety: (string | false)[], zaver: string): Text => ({ nadpis, osloveni, vety: vety.filter((v): v is string => !!v), zaver });
@@ -87,19 +129,19 @@ function text(c: Udaje, j: number, pr: Profese): Text {
       `Ich bewerbe mich als ${poz} in Ihrem Betrieb ${hotel}.`,
       p ? (ted ? `Zurzeit arbeite ich als ${byla} in ${m}.` : `Zuletzt habe ich als ${byla} in ${m} gearbeitet.`) + (u ? ` Meine Aufgaben: ${u}.` : '') : 'Ich habe noch keine Berufserfahrung und möchte diese Arbeit lernen.',
       !!jz && `Meine Sprachkenntnisse: ${jz}.`,
-      `Ich bin ab ${od} verfügbar.${byt('Haben Sie eine Unterkunft für Mitarbeitende?', 'Eine Unterkunft habe ich bereits.')}`,
+      `${do_ ? `Ich bin vom ${od} bis ${do_} verfügbar.` : `Ich bin ab ${od} verfügbar.`}${byt('Haben Sie eine Unterkunft für Mitarbeitende?', 'Eine Unterkunft habe ich bereits.')}`,
       'Meinen Lebenslauf finden Sie im Anhang. Über eine Antwort freue ich mich.'], 'Freundliche Grüsse');
     case 2: return sestav(`Candidature : ${male(poz)}`, 'Bonjour,', [
       `Je vous adresse ma candidature pour le poste ${samohlaska ? 'd’' : 'de '}${male(poz)} dans votre établissement ${hotel}.`,
       p ? (ted ? `Actuellement, je travaille comme ${male(byla)} à ${m}.` : `En dernier lieu, j’ai travaillé comme ${male(byla)} à ${m}.`) + (u ? ` Mes tâches : ${u}.` : '') : 'Je n’ai pas encore d’expérience professionnelle et je souhaite apprendre ce métier.',
       !!jz && `Mes connaissances linguistiques : ${jz}.`,
-      `Je suis disponible dès le ${od}.${byt('Proposez-vous un logement au personnel ?', 'J’ai déjà un logement.')}`,
+      `${do_ ? `Je suis disponible du ${od} au ${do_}.` : `Je suis disponible dès le ${od}.`}${byt('Proposez-vous un logement au personnel ?', 'J’ai déjà un logement.')}`,
       'Vous trouverez mon CV en pièce jointe. Je me réjouis de votre réponse.'], 'Meilleures salutations');
     case 3: return sestav(`Candidatura come ${male(poz)}`, 'Buongiorno,', [
       `mi candido come ${male(poz)} presso la vostra azienda ${hotel}.`,
       p ? (ted ? `Attualmente lavoro come ${male(byla)} a ${m}.` : `In precedenza ho lavorato come ${male(byla)} a ${m}.`) + (u ? ` Le mie mansioni: ${u}.` : '') : 'Non ho ancora esperienza lavorativa e desidero imparare questo lavoro.',
       !!jz && `Le mie conoscenze linguistiche: ${jz}.`,
-      `Sono disponibile dal ${od}.${byt('Offrite un alloggio al personale?', 'Ho già un alloggio.')}`,
+      `${do_ ? `Sono disponibile dal ${od} al ${do_}.` : `Sono disponibile dal ${od}.`}${byt('Offrite un alloggio al personale?', 'Ho già un alloggio.')}`,
       'In allegato trovate il mio curriculum. Resto in attesa di una vostra risposta.'], 'Cordiali saluti');
     case 4: {
       const clen = (s: string) => (/^[aeiou]/i.test(s) ? 'an' : 'a');
@@ -107,21 +149,21 @@ function text(c: Udaje, j: number, pr: Profese): Text {
         `I would like to apply for the position of ${male(poz)} at ${hotel}.`,
         p ? (ted ? `I currently work as ${clen(byla)} ${male(byla)} in ${m}.` : `Most recently I worked as ${clen(byla)} ${male(byla)} in ${m}.`) + (u ? ` My duties: ${u}.` : '') : 'I have no work experience yet and I would like to learn this job.',
         !!jz && `My languages: ${jz}.`,
-        `I am available from ${od}.${byt('Do you offer staff accommodation?', 'I already have accommodation.')}`,
+        `I am available from ${od}${do_ ? ` to ${do_}` : ''}.${byt('Do you offer staff accommodation?', 'I already have accommodation.')}`,
         'Please find my CV attached. I look forward to hearing from you.'], 'Kind regards');
     }
     default: return sestav(`Žádost o místo: ${male(poz)}`, 'Dobrý den,', [
       `ucházím se o místo ve vašem podniku ${hotel}. Pozice: ${male(poz)}.`,
       p ? (ted ? `Teď pracuji jako ${male(byla)}, místo: ${m}.` : `Naposledy jsem pracoval${z ? 'a' : ''} jako ${male(byla)}, místo: ${m}.`) + (u ? ` Moje práce: ${u}.` : '') : 'Pracovní zkušenosti zatím nemám a chci se tuhle práci naučit.',
       !!jz && `Jazyky: ${jz}.`,
-      `Nastoupit můžu od ${od}.${byt('Máte ubytování pro zaměstnance?', 'Ubytování mám.')}`,
+      `${do_ ? `Pracovat můžu od ${od} do ${do_}.` : `Nastoupit můžu od ${od}.`}${byt('Máte ubytování pro zaměstnance?', 'Ubytování mám.')}`,
       'Životopis je v příloze. Budu se těšit na odpověď.'], 'S pozdravem');
   }
 }
 
 export function dopis(c: Udaje, j: number, pr: Profese, cele: boolean): string {
   const d = text(c, j, pr);
-  return `<div class="cv do"><div class="odes"><div><b>${esc(c.jm)}</b><br>${esc(c.tel)}<br>${esc(c.em)}</div><div>${esc(c.hotel)}<br>${esc(c.obec)}</div></div><h4>${esc(d.nadpis)}</h4><p>${d.osloveni}</p>${d.vety.map((v, i) => `<p>${cele || !i ? esc(v) : linky(v)}</p>`).join('')}<p class="podpis">${d.zaver}<br>${esc(c.jm)}</p></div>`;
+  return `<div class="cv do"><div class="odes"><div><b>${esc(c.jm)}</b><br>${c.ul ? `${esc(c.ul)}<br>` : ''}${c.mes ? `${esc(`${c.psc} ${c.mes}`.trim())}, ${ZEME[c.bz as keyof typeof ZEME][j]}<br>` : ''}${esc(c.tel)}<br>${esc(c.em)}</div><div>${esc(c.hotel)}<br>${esc(c.obec)}</div></div><h4>${esc(d.nadpis)}</h4><p>${d.osloveni}</p>${d.vety.map((v, i) => `<p>${cele || !i ? esc(v) : linky(v)}</p>`).join('')}<p class="podpis">${d.zaver}<br>${esc(c.jm)}</p></div>`;
 }
 
 const PRUVODNI = [
@@ -138,24 +180,25 @@ export function email(c: Udaje, j: number, pr: Profese): { predmet: string; telo
   return { predmet: `${d.nadpis}, ${c.jm}`, telo: [d.osloveni, ...PRUVODNI[j], `${d.zaver}\n${c.jm}\n${c.tel}`].join('\n\n') };
 }
 
-const enumy = { byt: ['', ...Object.keys(BYDLENI)], stat: Object.keys(OBCANSTVI), rid: Object.keys(RIDICAK), sk: ['', ...Object.keys(SKOLY)] };
-const UROVEN = /^(|A1|A2|B1|B2|C1|C2)$/;
-
+const UROVNE = ['', ...Object.keys(UROVEN)];
 /** Zkontroluje a ořízne údaje z prohlížeče. Vrací null, když nejde o vyplněný formulář. */
 export function ocisti(x: unknown): Udaje | null {
   if (!x || typeof x !== 'object') return null;
   const o = x as Record<string, unknown>;
   const s = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max) : '');
   const z = <V extends string>(v: unknown, moznosti: readonly V[]): V => (moznosti.includes(v as V) ? (v as V) : moznosti[0]);
-  const u = (v: unknown) => { const t = s(v, 2); return UROVEN.test(t) ? t : ''; };
+  const zi = (v: unknown, klice: object) => z(v, ['', ...Object.keys(klice)]);
+  const cisla = (v: unknown, max: number) => [...new Set(Array.isArray(v) ? v : [])].filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 100).slice(0, max);
+  const vic = (v: unknown, klice: object) => [...new Set(Array.isArray(v) ? v : [])].filter((n): n is string => typeof n === 'string' && Object.hasOwn(klice, n)).slice(0, MAX_VYBER);
   const p = (Array.isArray(o.p) ? o.p : []).slice(0, MAX_PRACI).map((r: Record<string, unknown>): Zkusenost => ({
-    t: s(r?.t, 12), f: s(r?.f, 60), m: z(r?.m, Object.keys(MISTA)), c: s(r?.c, 40), z: z(r?.z, Object.keys(ZEME)), a: s(r?.a, 9), b: s(r?.b, 9),
-    u: (Array.isArray(r?.u) ? r.u : []).filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 100).slice(0, MAX_UKOLU),
+    t: s(r?.t, 12), f: s(r?.f, 60), v: s(r?.v, 4).replace(/\D/g, ''), m: z(r?.m, Object.keys(MISTA)), c: s(r?.c, 40), z: z(r?.z, Object.keys(ZEME)), a: s(r?.a, 9), b: s(r?.b, 9), u: cisla(r?.u, MAX_UKOLU), g: zi(r?.g, MEZERY),
   }));
   return {
-    poz: s(o.poz, 12), rod: z(o.rod, ['z', 'm'] as const), jm: s(o.jm, 50), tel: s(o.tel, 24), em: s(o.em, 70), nar: s(o.nar, 10), od: s(o.od, 10),
-    byt: z(o.byt, enumy.byt), stat: z(o.stat, enumy.stat), rid: z(o.rid, enumy.rid), foto: o.foto ? '1' : '', bezFotky: o.bezFotky === true,
-    p, de: u(o.de), en: u(o.en), fr: u(o.fr), it: u(o.it), sk: z(o.sk, enumy.sk), sko: s(o.sko, 12), skr: s(o.skr, 4), hotel: s(o.hotel, 60), obec: s(o.obec, 40),
+    poz: s(o.poz, 12), rod: z(o.rod, ['z', 'm'] as const), jm: s(o.jm, 50), tel: s(o.tel, 24), em: s(o.em, 70), ul: s(o.ul, 60), psc: s(o.psc, 10), mes: s(o.mes, 40), bz: z(o.bz, Object.keys(ZEME)), nar: s(o.nar, 10), ss: zi(o.ss, STAV),
+    od: s(o.od, 10), do: s(o.do, 10), sez: zi(o.sez, SEZONY), byt: zi(o.byt, BYDLENI), stat: z(o.stat, Object.keys(OBCANSTVI)), pov: z(o.pov, Object.keys(POVOLENI)), rid: z(o.rid, Object.keys(RIDICAK)), foto: o.foto ? '1' : '', bezFotky: o.bezFotky === true,
+    p, um: cisla(o.um, MAX_UMIM), pom: vic(o.pom, POMOC_CS), de: z(o.de, UROVNE), en: z(o.en, UROVNE), fr: z(o.fr, UROVNE), it: z(o.it, UROVNE),
+    sk: zi(o.sk, SKOLY), sko: s(o.sko, 12), skn: s(o.skn, 60), skm: s(o.skm, 40), skz: z(o.skz, Object.keys(ZEME)), ska: s(o.ska, 9), skr: s(o.skr, 9),
+    kur: vic(o.kur, KURZY_CS), poc: vic(o.poc, POCITAC_CS), vol: vic(o.vol, VOLNO_CS), pri: vic(o.pri, PRILOHY_CS), hotel: s(o.hotel, 60), obec: s(o.obec, 40),
   };
 }
-export const jeVzhled = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) < VZHLEDY.length;
+export const jeVzhled = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) < SABLONY.length;

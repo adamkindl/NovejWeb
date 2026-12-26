@@ -2,7 +2,7 @@
 // 1. dotaz vytáhne údaje, 2. dotaz vybere profese a úkoly, ale jen z našeho seznamu. AI tak sama nic nepřekládá ani nepřidává
 // a výsledek si člověk ve formuláři zkontroluje. Text neukládáme ani nelogujeme.
 import Anthropic from '@anthropic-ai/sdk';
-import { MAX_PRACI, MAX_UKOLU, MISTA_CS, SKOLY_CS, UROVNE, ZEME_CS, mesic, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
+import { KURZY_CS, MAX_PRACI, MAX_UKOLU, MAX_VYBER, MISTA_CS, POCITAC_CS, POVOLENI_CS, SEZONY_CS, SKOLY_CS, STAV_CS, UROVNE, VOLNO_CS, ZEME_CS, mesic, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
 import { najdi } from '../../src/scripts/prihlaska/hledani';
 import { nactiPraci, nactiRejstrik } from './profese';
 
@@ -16,26 +16,36 @@ Vyplň jen to, co v textu opravdu je. Co tam není, nech prázdné (""). Nic si 
 - "prace": minulé práce od nejnovější. "profese" česky v prvním pádě a mužském rodě. "delal" jsou věci, které tam podle textu dělal, česky.
 - "od" a "do" u práce jako MM.RRRR, nebo jen RRRR. Když tam pracuje dosud, "do" je "".
 - "mesto" tak, jak se píše v místním jazyce (Vídeň → Wien, Curych → Zürich).
-- "narozen" a "nastup" jako RRRR-MM-DD, jen když je v textu celé datum. U nástupu bez dne použij první den měsíce.
+- "narozen", "nastup" a "do_kdy" (dokdy chce v nové práci zůstat) jako RRRR-MM-DD, jen když je v textu celé datum. U nástupu bez dne použij první den měsíce.
+- "ulice" i s číslem, "psc", "bydliste" a "stat" je adresa, kde bydlí.
+- "sezona": leto nebo zima, když hledá sezónu, stale, když hledá stálou práci.
+- "povoleni": jen když píše, že má švýcarské povolení k pobytu, n, když píše, že žádné nemá.
+- "velikost" u práce: počet pokojů hotelu nebo míst v restauraci, jen číslo.
 - "rod" podle toho, jak o sobě píše: "z" žena, "m" muž, "" když to nejde poznat.
 - Jazyky: napsanou úroveň nech. Slovní popis převeď: základy A1, domluvím se A2, celkem dobře B1, dobře B2, výborně C1. Neuvedený jazyk "".
+- "skola_od" a "skola_do" jako MM.RRRR, nebo jen RRRR.
 - "obor": vyučení nebo obor školy jako název profese, česky v prvním pádě a mužském rodě.`;
 
 const s = { type: 'string' } as const;
 const e = (v: readonly string[]) => ({ type: 'string', enum: ['', ...v] }) as const;
+const seznam = (v: object) => ({ type: 'array', items: { type: 'string', enum: Object.keys(v) } }) as const;
 const objekt = (properties: Record<string, unknown>) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false }) as const;
 const SCHEMA = objekt({
   jmeno: s, telefon: s, email: s, narozen: s, nastup: s, rod: e(['z', 'm']), obcanstvi: e(['cz', 'sk']), ridicak_b: e(['ano', 'ne']), ubytovani: e(['hledam', 'mam']),
+  ulice: s, psc: s, bydliste: s, stat: e(Object.keys(ZEME_CS)), do_kdy: s, sezona: e(Object.keys(SEZONY_CS)), povoleni: e(Object.keys(POVOLENI_CS)), rodinny_stav: e(Object.keys(STAV_CS)),
   hledana: s, firma: s, firma_mesto: s,
-  prace: { type: 'array', items: objekt({ profese: s, firma: s, misto: e(Object.keys(MISTA_CS)), mesto: s, zeme: e(Object.keys(ZEME_CS)), od: s, do: s, delal: { type: 'array', items: s } }) },
+  prace: { type: 'array', items: objekt({ profese: s, firma: s, velikost: s, misto: e(Object.keys(MISTA_CS)), mesto: s, zeme: e(Object.keys(ZEME_CS)), od: s, do: s, delal: { type: 'array', items: s } }) },
   nemcina: e(UROVNE), anglictina: e(UROVNE), francouzstina: e(UROVNE), italstina: e(UROVNE),
-  skola: e(Object.keys(SKOLY_CS)), obor: s, skola_rok: s,
+  skola: e(Object.keys(SKOLY_CS)), obor: s, skola_nazev: s, skola_mesto: s, skola_od: s, skola_do: s,
+  kurzy: seznam(KURZY_CS), pocitac: seznam(POCITAC_CS), volny_cas: seznam(VOLNO_CS),
 });
 interface Vytah {
   jmeno: string; telefon: string; email: string; narozen: string; nastup: string; rod: string; obcanstvi: string; ridicak_b: string; ubytovani: string;
+  ulice: string; psc: string; bydliste: string; stat: string; do_kdy: string; sezona: string; povoleni: string; rodinny_stav: string;
   hledana: string; firma: string; firma_mesto: string;
-  prace: { profese: string; firma: string; misto: string; mesto: string; zeme: string; od: string; do: string; delal: string[] }[];
-  nemcina: string; anglictina: string; francouzstina: string; italstina: string; skola: string; obor: string; skola_rok: string;
+  prace: { profese: string; firma: string; velikost: string; misto: string; mesto: string; zeme: string; od: string; do: string; delal: string[] }[];
+  nemcina: string; anglictina: string; francouzstina: string; italstina: string; skola: string; obor: string;
+  skola_nazev: string; skola_mesto: string; skola_od: string; skola_do: string; kurzy: string[]; pocitac: string[]; volny_cas: string[];
 }
 
 /** Jeden dotaz na model se zadaným tvarem odpovědi. V testech a ukázce se vyměňuje. */
@@ -60,7 +70,7 @@ async function dotaz(client: Anthropic, system: string, text: string, schema: ob
 const datum = (x: string) => (/^\d{4}-\d\d-\d\d$/.test(x) && !Number.isNaN(Date.parse(x)) ? x : '');
 
 export async function vypln(text: string, assets: Pick<Fetcher, 'fetch'>, dotaz: Dotaz): Promise<Partial<Udaje>> {
-  const v = (await dotaz(POKYNY, `Dnes je ${new Date().toISOString().slice(0, 10)}.\n<text>\n${text}\n</text>`, SCHEMA, 2500)) as Vytah;
+  const v = (await dotaz(POKYNY, `Dnes je ${new Date().toISOString().slice(0, 10)}.\n<text>\n${text}\n</text>`, SCHEMA, 3000)) as Vytah;
   const rejstrik = await nactiRejstrik(assets);
 
   // Kandidáti z našeho seznamu: celý název, a když nic nesedí, jednotlivá slova.
@@ -102,16 +112,18 @@ export async function vypln(text: string, assets: Pick<Fetcher, 'fetch'>, dotaz:
 
   const p = prace.flatMap((x, i): Zkusenost[] => {
     const v1 = vyber[`prace${i}`];
-    return v1 ? [{ t: v1.id, f: x.firma, m: x.misto || 'firma', c: x.mesto, z: x.zeme || 'cz', a: mesic(x.od) ?? '', b: mesic(x.do) ?? '', u: [...new Set(v1.ukoly)].slice(0, MAX_UKOLU).sort((a, b) => a - b) }] : [];
+    return v1 ? [{ t: v1.id, f: x.firma, v: x.velikost.replace(/\D/g, '').slice(0, 4), m: x.misto || 'firma', c: x.mesto, z: x.zeme || 'cz', a: mesic(x.od) ?? '', b: mesic(x.do) ?? '', u: [...new Set(v1.ukoly)].slice(0, MAX_UKOLU).sort((a, b) => a - b), g: '' }] : [];
   });
   const c: Partial<Udaje> = {
     jm: v.jmeno, tel: v.telefon, em: v.email, nar: datum(v.narozen), od: datum(v.nastup), stat: v.obcanstvi, byt: v.ubytovani,
     rid: v.ridicak_b === 'ano' ? 'b' : v.ridicak_b === 'ne' ? 'ne' : '', poz: vyber.hledana?.id ?? '', hotel: v.firma, obec: v.firma_mesto,
-    de: v.nemcina, en: v.anglictina, fr: v.francouzstina, it: v.italstina, sk: v.skola, sko: vyber.obor?.id ?? '', skr: /^(19|20)\d\d$/.test(v.skola_rok) ? v.skola_rok : '',
+    de: v.nemcina, en: v.anglictina, fr: v.francouzstina, it: v.italstina, sk: v.skola, sko: vyber.obor?.id ?? '', skn: v.skola_nazev, skm: v.skola_mesto, ska: mesic(v.skola_od) ?? '', skr: mesic(v.skola_do) ?? '',
+    ul: v.ulice, psc: v.psc, mes: v.bydliste, bz: v.stat, do: datum(v.do_kdy), sez: v.sezona, pov: v.povoleni, ss: v.rodinny_stav,
+    kur: v.kurzy.slice(0, MAX_VYBER), poc: v.pocitac.slice(0, MAX_VYBER), vol: v.volny_cas.slice(0, MAX_VYBER),
   };
   if (v.rod === 'z' || v.rod === 'm') c.rod = v.rod;
   // Prázdné hodnoty se neposílají, ať nepřepíšou to, co už člověk vyplnil.
-  const plne = Object.fromEntries(Object.entries(c).filter(([, x]) => x)) as Partial<Udaje>;
+  const plne = Object.fromEntries(Object.entries(c).filter(([, x]) => (Array.isArray(x) ? x.length : x))) as Partial<Udaje>;
   if (p.length) plne.p = p;
   return plne;
 }

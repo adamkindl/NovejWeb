@@ -15,13 +15,16 @@ const DELKA = 19;
 const JAZYKY = ['cs', 'de', 'fr', 'it', 'en'];
 
 const OSOBA = {
-  poz: 'obsluha', rod: 'z', jm: 'Jana Nováková', tel: '+420 700 000 000', em: 'jana.novakova@example.com', nar: '1996-03-14', od: '2027-06-01',
-  byt: 'hledam', stat: 'cz', rid: 'b', foto: '', bezFotky: true, de: 'A2', en: 'B1', fr: '', it: '', sk: 'vyuc', sko: '', skr: '2015', hotel: 'Hotel Muster', obec: 'Zermatt',
+  poz: 'obsluha', rod: 'z', jm: 'Jana Nováková', tel: '+420 700 000 000', em: 'jana.novakova@example.com', ul: 'Ukázková 1', psc: '602 00', mes: 'Brno', bz: 'cz', nar: '1996-03-14', ss: '',
+  od: '2027-06-01', do: '', sez: 'leto', byt: 'hledam', stat: 'cz', pov: 'n', rid: 'b', foto: '1', bezFotky: false, um: [], pom: ['snidane', 'bar'], de: 'A2', en: 'B1', fr: '', it: '',
+  sk: 'vyuc', sko: 'obsluha', skn: '', skm: '', skz: 'cz', ska: '2012', skr: '2015', kur: ['barista'], poc: ['pokladna'], vol: [], pri: ['posudky'], hotel: 'Hotel Muster', obec: 'Zermatt',
   p: [
-    { t: 'obsluha', f: '', m: 'rest', c: 'Brno', z: 'cz', a: '05.2024', b: '', u: [0, 1, 3] },
-    { t: 'prodej', f: '', m: 'obchod', c: 'Olomouc', z: 'cz', a: '09.2019', b: '04.2024', u: [0, 1, 2] },
+    { t: 'obsluha', f: 'Restaurace Vzor', v: '80', m: 'rest', c: 'Brno', z: 'cz', a: '05.2024', b: '', u: [0, 1, 3], g: '' },
+    { t: 'prodej', f: 'Obchod Vzor', v: '', m: 'obchod', c: 'Olomouc', z: 'cz', a: '09.2019', b: '04.2024', u: [0, 1, 2], g: '' },
   ],
 };
+// Místo fotky jen obrys, skutečného člověka v ukázce nemáme.
+const FOTO = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 90"><path fill="#d6dee8" d="M0 0h70v90H0z"/><g fill="#9aaabd"><ellipse cx="35" cy="37.5" rx="14.5" ry="16"/><path d="M7 90c2-21 14-31 28-31s26 10 28 31z"/></g></svg>')}`;
 
 // Text, který se ve videu píše. Části s číslem letí na stejně očíslované místo v životopise.
 const TEXT = [
@@ -38,7 +41,10 @@ async function dokumenty() {
   const { zivotopis, dopis } = await import(pathToFileURL(out).href);
   const { PRACE } = await import(pathToFileURL(slovnik).href);
   const pr = new Map(Object.entries(PRACE));
-  return JAZYKY.map((_, j) => ({ cv: zivotopis(OSOBA, j, 0, pr, true), do: dopis(OSOBA, j, pr, true) }));
+  return JAZYKY.map((_, j) => {
+    const sablony = [0, 1, 2, 3, 4].map((v) => zivotopis(OSOBA, j, v, pr, true).replace('data-foto', `src="${FOTO}"`));
+    return { sablony, cv: sablony[0], do: dopis(OSOBA, j, pr, true) };
+  });
 }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -81,11 +87,11 @@ window.priprav=async()=>{
   await document.fonts.ready;await Promise.all(['400 20px "CV Serif"','400 13px "CV Inter"','650 13px "CV Inter"','600 20px Satoshi','650 90px Switzer'].map(f=>document.fonts.load(f,'Žř')));
   // Stejné zvětšení krátké stránky jako v src/scripts/prihlaska/velikost.ts.
   for(const l of $$('.pap>div')){const v=l.firstElementChild;let k=v.classList.contains('do')?1:.86;for(;k<1.6;k+=.02){v.style.width=794*k+'px';v.style.height='auto';if(v.scrollHeight<=1123*k+.5)break}v.style.height=1123*k+'px';v.style.transform='scale('+1/k+')'}
-  const de=$('[data-j="1"]'),r=[...de.querySelectorAll('.r')],kv=[...de.querySelectorAll('.b2 .kv')][0],q=s=>[...de.querySelectorAll(s)];
-  const dd=q('.con dd'),fk=q('.fk dd');
-  cile=[[q('h4')[0],dd[0],dd[1]],[dd[2]],[q('.ro')[0]],[fk[0]],[r[0].children[0],r[0].querySelector('b'),r[0].querySelector('.m')],[r[0].querySelector('ul')],[r[1].children[0],...r[1].children[1].children],[kv.children[3]],[kv.children[5]],[r[2].children[0],...r[2].children[1].children]];
-  const nem=['Jana Nováková','14.03.1996','Servicemitarbeiterin','01.06.2027','Servicemitarbeiterin, Restaurant','Bedienung der Gäste','Verkäuferin','A2','B1',r[2].querySelector('b').textContent];
-  const zbyle=[...fk.slice(1),kv.children[1],...[...de.querySelectorAll('.b2 .kv')][1].querySelectorAll('dd')];zbyle.forEach((x,i)=>{x.dataset.zb=1});
+  const de=$('[data-j="1"]'),r=[...de.querySelectorAll('.r')],q=s=>[...de.querySelectorAll(s)];
+  const dd=q('header dd'),fk=q('.fk dd'),jz=q('.c-jaz dd');
+  cile=[[q('h4')[0],dd[0],dd[1]],[dd[3]],[q('.ro')[0]],[fk[0]],[r[0].children[0],r[0].querySelector('b'),r[0].querySelector('.m')],[r[0].querySelector('ul')],[r[1].children[0],...r[1].children[1].children],[jz[1]],[jz[2]],[r[2].children[0],...r[2].children[1].children]];
+  const nem=['Jana Nováková','14.03.1996','Servicemitarbeiterin','ab 01.06.2027','Servicemitarbeiterin, Restaurant','Bedienung der Gäste','Verkäuferin','A2','B1',r[2].querySelector('b').textContent];
+  const zbyle=[q('.pr')[0],dd[2],...fk.slice(1),jz[0],...q('.c-dalsi dd')];zbyle.forEach((x,i)=>{x.dataset.zb=1});
   znaky=$$('#karta i');casti=$$('#karta b').map(b=>b);
   kusy=casti.map((b,i)=>{const d=document.createElement('div');d.className='let';d.innerHTML='<em style="visibility:hidden;font-style:normal"></em><span></span><span></span>';const [em,x,y]=d.children;x.textContent=b.textContent;y.textContent=nem[i];em.textContent=b.textContent.length>nem[i].length?b.textContent:nem[i];document.body.insertBefore(d,$('#stin'));return d});
 };
@@ -166,23 +172,31 @@ async function video(browser, docs, mobil) {
 }
 const prikaz = (p, a) => new Promise((ok, ne) => spawn(p, a, { stdio: 'inherit' }).on('exit', (k) => (k ? ne(new Error(`${p}: ${k}`)) : ok())));
 
+const PISMA_CV = ['400 20px "CV Serif"', '400 13px "CV Inter"', '650 13px "CV Inter"', '400 13px "CV Archivo"', '700 13px "CV Archivo"'];
 async function obrazky(browser, docs) {
   const page = await stranka(browser, '<!doctype html><link rel="stylesheet" href="/cv.css"><body style="margin:0"><div id="l" style="position:relative;width:794px;height:1123px;overflow:hidden"></div>', [794, 1123], 1000 / 794);
-  for (const [j, d] of docs.entries()) for (const co of ['cv', 'do']) {
-    await page.evaluate(async (html) => {
+  const uloz = async (html, jmeno, male) => {
+    await page.evaluate(async ([html, pisma]) => {
       const l = document.getElementById('l');
       l.innerHTML = html;
-      await Promise.all(['400 20px "CV Serif"', '400 13px "CV Inter"', '650 13px "CV Inter"'].map((f) => document.fonts.load(f, 'Žř')));
+      await Promise.all([...pisma.map((f) => document.fonts.load(f, 'Žř')), ...[...l.querySelectorAll('img')].map((i) => i.decode())]);
       const v = l.firstElementChild;
       let k = v.classList.contains('do') ? 1 : 0.86;
       for (; k < 1.6; k += 0.02) { v.style.width = `${794 * k}px`; v.style.height = 'auto'; if (v.scrollHeight <= 1123 * k + 0.5) break; }
       v.style.height = `${1123 * k}px`;
       v.style.transform = `scale(${1 / k})`;
-    }, d[co]);
-    const png = path.join(os.tmpdir(), `p-${co}-${j}.png`);
+    }, [html, PISMA_CV]);
+    const png = path.join(os.tmpdir(), `p-${jmeno}.png`);
     await page.screenshot({ path: png });
-    await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-quality', '84', path.join(PUBLIC, 'img/prihlaska', `${co}-${JAZYKY[j]}.webp`)]);
+    const cil = (n) => path.join(PUBLIC, 'img/prihlaska', `${n}.webp`);
+    await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-quality', '82', cil(jmeno)]);
+    if (male) await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-vf', 'scale=300:424:flags=lanczos', '-quality', '82', cil(male)]);
     fs.unlinkSync(png);
+  };
+  // cv-<šablona>-<jazyk> a do-<jazyk> pro ukázku, s-<šablona> do výběru šablony.
+  for (const [j, d] of docs.entries()) {
+    for (const [v, html] of d.sablony.entries()) await uloz(html, `cv-${v}-${JAZYKY[j]}`, j === 1 && `s-${v}`);
+    await uloz(d.do, `do-${JAZYKY[j]}`);
   }
 }
 

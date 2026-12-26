@@ -1,4 +1,4 @@
-import type { MISTA_CS, SKOLY_CS, ZEME_CS } from '../../src/scripts/prihlaska/typy';
+import type { KURZY_CS, MEZERY_CS, MISTA_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRILOHY_CS, SEZONY_CS, SKOLY_CS, STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS } from '../../src/scripts/prihlaska/typy';
 
 // Slovník pro životopis a dopis. Všechny texty jsou napevno, nic se nepřekládá strojem za běhu.
 // Je jen na serveru, prohlížeč z něj před zaplacením nic nedostane. Ostatní profese jsou v profese.ts.
@@ -8,45 +8,137 @@ import type { MISTA_CS, SKOLY_CS, ZEME_CS } from '../../src/scripts/prihlaska/ty
 export type Texty = readonly [string, string, string, string, string];
 
 export const T = {
-  prace: ['Pracovní zkušenosti', 'Berufserfahrung', 'Expérience professionnelle', 'Esperienza professionale', 'Work experience'],
-  skola: ['Vzdělání', 'Ausbildung', 'Formation', 'Formazione', 'Education'],
-  jaz: ['Jazyky', 'Sprachen', 'Langues', 'Lingue', 'Languages'],
-  dalsi: ['Další údaje', 'Weitere Angaben', 'Autres informations', 'Altre informazioni', 'Further details'],
-  kon: ['Kontakt', 'Kontakt', 'Contact', 'Contatti', 'Contact'],
-  umim: ['Co umím', 'Was ich kann', 'Ce que je sais faire', 'Cosa so fare', 'What I can do'],
-  od: ['Můžu nastoupit', 'Verfügbar ab', 'Disponible dès le', 'Disponibile dal', 'Available from'],
-  byt: ['Ubytování', 'Unterkunft', 'Logement', 'Alloggio', 'Accommodation'],
-  stat: ['Občanství', 'Staatsangehörigkeit', 'Nationalité', 'Nazionalità', 'Nationality'],
-  rid: ['Řidičský průkaz', 'Führerausweis', 'Permis de conduire', 'Patente di guida', 'Driving licence'],
-  tel: ['Telefon', 'Telefon', 'Téléphone', 'Telefono', 'Phone'],
-  nar: ['Datum narození', 'Geburtsdatum', 'Date de naissance', 'Data di nascita', 'Date of birth'],
-  foto: ['Fotka', 'Foto', 'Photo', 'Foto', 'Photo'],
   dosud: ['dosud', 'heute', 'à ce jour', 'oggi', 'present'],
+  od: ['od', 'ab', 'dès le', 'dal', 'from'],
+  kurzy: ['Kurzy', 'Kurse', 'Cours', 'Corsi', 'Courses'],
+  poc: ['Počítač', 'EDV', 'Informatique', 'Informatica', 'Computer'],
+  vol: ['Volný čas', 'Freizeit', 'Loisirs', 'Tempo libero', 'Free time'],
   ref: ['Reference', 'Referenzen', 'Références', 'Referenze', 'References'],
   refv: ['Na vyžádání', 'Auf Anfrage', 'Sur demande', 'Su richiesta', 'On request'],
+  pri: ['Přílohy', 'Beilagen', 'Annexes', 'Allegati', 'Enclosures'],
   cestina: ['Čeština', 'Tschechisch', 'Tchèque', 'Ceco', 'Czech'],
   slovencina: ['Slovenština', 'Slowakisch', 'Slovaque', 'Slovacco', 'Slovak'],
   de: ['Němčina', 'Deutsch', 'Allemand', 'Tedesco', 'German'],
   en: ['Angličtina', 'Englisch', 'Anglais', 'Inglese', 'English'],
   fr: ['Francouzština', 'Französisch', 'Français', 'Francese', 'French'],
   it: ['Italština', 'Italienisch', 'Italien', 'Italiano', 'Italian'],
-  M: ['rodilý mluvčí', 'Muttersprache', 'langue maternelle', 'lingua madre', 'native speaker'],
+  M: ['Rodný jazyk', 'Muttersprache', 'Langue maternelle', 'Lingua madre', 'Native language'],
 } satisfies Record<string, Texty>;
 
 export const OBCANSTVI = {
-  cz: ['Česko (EU)', 'Tschechien (EU)', 'République tchèque (UE)', 'Repubblica Ceca (UE)', 'Czech Republic (EU)'],
+  cz: ['Česko (EU)', 'Tschechien (EU)', 'Tchéquie (UE)', 'Cechia (UE)', 'Czechia (EU)'],
   sk: ['Slovensko (EU)', 'Slowakei (EU)', 'Slovaquie (UE)', 'Slovacchia (UE)', 'Slovakia (EU)'],
 } satisfies Record<string, Texty>;
 
 export const RIDICAK = {
-  ne: ['nemám', 'keiner', 'aucun', 'nessuna', 'none'],
-  b: ['skupina B', 'Kategorie B', 'catégorie B', 'categoria B', 'category B'],
+  ne: ['', '', '', '', ''],
+  b: ['Skupina B', 'Kategorie B', 'Catégorie B', 'Categoria B', 'Category B'],
 } satisfies Record<string, Texty>;
 
 export const BYDLENI = {
-  hledam: ['hledám pokoj', 'Zimmer gesucht', 'chambre souhaitée', 'cerco una camera', 'room needed'],
-  mam: ['mám vlastní', 'vorhanden', 'déjà trouvé', 'già disponibile', 'not needed'],
+  hledam: ['Hledám pokoj', 'Zimmer gesucht', 'Chambre souhaitée', 'Cerco una camera', 'Room needed'],
+  mam: ['Mám vlastní', 'Vorhanden', 'Déjà trouvé', 'Già disponibile', 'Not needed'],
 } satisfies Record<string, Texty>;
+
+/** Slova k úrovním jazyka. V životopise do Švýcarska se úroveň píše slovy, ne tečkami. */
+export const UROVEN = {
+  A1: ['základy', 'erste Kenntnisse', 'notions', 'nozioni', 'beginner'],
+  A2: ['domluvím se', 'Grundkenntnisse', 'niveau de base', 'livello base', 'basic'],
+  B1: ['celkem dobře', 'gute Kenntnisse', 'bon niveau', 'buon livello', 'good'],
+  B2: ['dobře', 'sehr gute Kenntnisse', 'très bon niveau', 'ottimo livello', 'very good'],
+  C1: ['výborně', 'fliessend', 'courant', 'fluente', 'fluent'],
+  C2: ['skoro rodný jazyk', 'fast wie Muttersprache', 'quasi maternel', 'quasi madrelingua', 'near-native'],
+} satisfies Record<string, Texty>;
+
+export const POVOLENI = {
+  n: ['Zatím žádné', 'Noch keine', 'Pas encore', 'Non ancora', 'None yet'],
+  l: ['Povolení L', 'Ausweis L', 'Permis L', 'Permesso L', 'Permit L'],
+  b: ['Povolení B', 'Ausweis B', 'Permis B', 'Permesso B', 'Permit B'],
+  c: ['Povolení C', 'Ausweis C', 'Permis C', 'Permesso C', 'Permit C'],
+  g: ['Povolení G', 'Ausweis G', 'Permis G', 'Permesso G', 'Permit G'],
+} satisfies Record<keyof typeof POVOLENI_CS, Texty>;
+
+/** Rodinný stav: žena, muž. */
+export const STAV = {
+  sv: { z: ['Svobodná', 'Ledig', 'Célibataire', 'Nubile', 'Single'], m: ['Svobodný', 'Ledig', 'Célibataire', 'Celibe', 'Single'] },
+  zen: { z: ['Vdaná', 'Verheiratet', 'Mariée', 'Coniugata', 'Married'], m: ['Ženatý', 'Verheiratet', 'Marié', 'Coniugato', 'Married'] },
+  roz: { z: ['Rozvedená', 'Geschieden', 'Divorcée', 'Divorziata', 'Divorced'], m: ['Rozvedený', 'Geschieden', 'Divorcé', 'Divorziato', 'Divorced'] },
+  vdo: { z: ['Vdova', 'Verwitwet', 'Veuve', 'Vedova', 'Widowed'], m: ['Vdovec', 'Verwitwet', 'Veuf', 'Vedovo', 'Widowed'] },
+} satisfies Record<keyof typeof STAV_CS, { z: Texty; m: Texty }>;
+
+export const MEZERY = {
+  skola: ['Škola nebo kurz', 'Weiterbildung', 'Formation', 'Formazione', 'Education or training'],
+  pece: ['Péče o rodinu', 'Familienzeit', 'Temps consacré à la famille', 'Tempo dedicato alla famiglia', 'Family care'],
+  cesty: ['Cestování', 'Reisen', 'Voyages', 'Viaggi', 'Travelling'],
+  hledani: ['Hledání práce', 'Stellensuche', 'Recherche d’emploi', 'Ricerca di lavoro', 'Looking for work'],
+} satisfies Record<keyof typeof MEZERY_CS, Texty>;
+
+/** Věta do krátkého představení: „Hledám letní sezónu.“ */
+export const SEZONY = {
+  leto: ['Hledám letní sezónu', 'Ich suche eine Sommersaison', 'Je cherche une saison d’été', 'Cerco una stagione estiva', 'I am looking for a summer season'],
+  zima: ['Hledám zimní sezónu', 'Ich suche eine Wintersaison', 'Je cherche une saison d’hiver', 'Cerco una stagione invernale', 'I am looking for a winter season'],
+  stale: ['Hledám stálé místo', 'Ich suche eine feste Stelle', 'Je cherche un emploi fixe', 'Cerco un posto fisso', 'I am looking for a permanent job'],
+} satisfies Record<keyof typeof SEZONY_CS, Texty>;
+
+/** Pokračování věty „Pomůžu i …“, proto i s předložkou. */
+export const POMOC = {
+  place: ['na place', 'im Service', 'au service', 'in sala', 'with table service'],
+  snidane: ['u snídaní', 'beim Frühstück', 'au petit-déjeuner', 'a colazione', 'with breakfast'],
+  kuchyn: ['v kuchyni', 'in der Küche', 'en cuisine', 'in cucina', 'in the kitchen'],
+  bar: ['na baru', 'an der Bar', 'au bar', 'al bar', 'at the bar'],
+  pokoje: ['s úklidem pokojů', 'in der Zimmerreinigung', 'au nettoyage des chambres', 'nella pulizia delle camere', 'with cleaning rooms'],
+  recepce: ['na recepci', 'an der Rezeption', 'à la réception', 'alla reception', 'at reception'],
+  pradelna: ['v prádelně', 'in der Wäscherei', 'à la lingerie', 'in lavanderia', 'in the laundry'],
+  udrzba: ['s údržbou', 'im Hausdienst', 'à l’entretien', 'nella manutenzione', 'with maintenance'],
+  sklad: ['ve skladu', 'im Lager', 'à l’entrepôt', 'in magazzino', 'in the warehouse'],
+} satisfies Record<keyof typeof POMOC_CS, Texty>;
+
+export const KURZY = {
+  hygiena: ['Hygiena potravin', 'Lebensmittelhygiene', 'Hygiène alimentaire', 'Igiene alimentare', 'Food hygiene'],
+  barista: ['Kurz baristy', 'Barista-Kurs', 'Cours de barista', 'Corso da barista', 'Barista course'],
+  barman: ['Barmanský kurz', 'Barkeeper-Kurs', 'Cours de barman', 'Corso da barman', 'Bartender course'],
+  pomoc: ['První pomoc', 'Erste Hilfe', 'Premiers secours', 'Primo soccorso', 'First aid'],
+  vozik: ['Vysokozdvižný vozík', 'Staplerausweis', 'Permis de cariste', 'Patentino per carrelli elevatori', 'Forklift licence'],
+  svarec: ['Svářečský průkaz', 'Schweisserzertifikat', 'Certificat de soudeur', 'Certificato di saldatore', 'Welding certificate'],
+  jerab: ['Jeřábnický průkaz', 'Kranführerausweis', 'Permis de grutier', 'Patente di gruista', 'Crane operator licence'],
+  pila: ['Motorová pila', 'Motorsägenkurs', 'Cours de tronçonneuse', 'Corso per motosega', 'Chainsaw course'],
+  lyze: ['Instruktor lyžování', 'Skilehrer-Ausbildung', 'Formation de moniteur de ski', 'Formazione di maestro di sci', 'Ski instructor training'],
+  masaz: ['Masérský kurz', 'Massagekurs', 'Cours de massage', 'Corso di massaggio', 'Massage course'],
+} satisfies Record<keyof typeof KURZY_CS, Texty>;
+
+export const POCITAC = {
+  office: ['Word a Excel', 'Word und Excel', 'Word et Excel', 'Word ed Excel', 'Word and Excel'],
+  pokladna: ['Pokladní systémy', 'Kassensysteme', 'Systèmes de caisse', 'Sistemi di cassa', 'Till systems'],
+  rezervace: ['Rezervační systémy', 'Reservationssysteme', 'Systèmes de réservation', 'Sistemi di prenotazione', 'Booking systems'],
+  ucto: ['Účetní programy', 'Buchhaltungsprogramme', 'Logiciels de comptabilité', 'Programmi di contabilità', 'Accounting software'],
+  cad: ['AutoCAD', 'AutoCAD', 'AutoCAD', 'AutoCAD', 'AutoCAD'],
+} satisfies Record<keyof typeof POCITAC_CS, Texty>;
+
+export const VOLNO = {
+  hory: ['Turistika', 'Wandern', 'Randonnée', 'Escursionismo', 'Hiking'],
+  lyze: ['Lyžování', 'Skifahren', 'Ski', 'Sci', 'Skiing'],
+  kolo: ['Kolo', 'Velofahren', 'Vélo', 'Bicicletta', 'Cycling'],
+  beh: ['Běh', 'Laufen', 'Course à pied', 'Corsa', 'Running'],
+  lezeni: ['Lezení', 'Klettern', 'Escalade', 'Arrampicata', 'Climbing'],
+  fotbal: ['Fotbal', 'Fussball', 'Football', 'Calcio', 'Football'],
+  plavani: ['Plavání', 'Schwimmen', 'Natation', 'Nuoto', 'Swimming'],
+  vareni: ['Vaření', 'Kochen', 'Cuisine', 'Cucina', 'Cooking'],
+  hudba: ['Hudba', 'Musik', 'Musique', 'Musica', 'Music'],
+  foto: ['Focení', 'Fotografieren', 'Photographie', 'Fotografia', 'Photography'],
+  knihy: ['Čtení', 'Lesen', 'Lecture', 'Lettura', 'Reading'],
+  cesty: ['Cestování', 'Reisen', 'Voyages', 'Viaggi', 'Travelling'],
+} satisfies Record<keyof typeof VOLNO_CS, Texty>;
+
+export const PRILOHY = {
+  posudky: ['Posudky', 'Arbeitszeugnisse', 'Certificats de travail', 'Certificati di lavoro', 'Work references'],
+  diplom: ['Doklad o vzdělání', 'Diplom', 'Diplôme', 'Diploma', 'Diploma'],
+  kurzy: ['Osvědčení z kurzů', 'Kursbestätigungen', 'Attestations de cours', 'Attestati dei corsi', 'Course certificates'],
+} satisfies Record<keyof typeof PRILOHY_CS, Texty>;
+
+/** Velikost podniku: „80 míst“, „45 pokojů“. */
+const POKOJU = ['pokojů', 'Zimmer', 'chambres', 'camere', 'rooms'] as const;
+const MIST = ['míst', 'Plätze', 'places', 'posti', 'seats'] as const;
+export const VELIKOST = { hotel: POKOJU, rest: MIST, bar: MIST, jid: MIST } satisfies Record<keyof typeof VELIKOST_CS, Texty>;
 
 export const MISTA = {
   hotel: ['Hotel', 'Hotel', 'Hôtel', 'Hotel', 'Hotel'],
@@ -68,7 +160,7 @@ export const MISTA = {
 } satisfies Record<keyof typeof MISTA_CS, Texty>;
 
 export const ZEME = {
-  cz: ['Česko', 'Tschechien', 'République tchèque', 'Repubblica Ceca', 'Czech Republic'],
+  cz: ['Česko', 'Tschechien', 'Tchéquie', 'Cechia', 'Czechia'],
   sk: ['Slovensko', 'Slowakei', 'Slovaquie', 'Slovacchia', 'Slovakia'],
   at: ['Rakousko', 'Österreich', 'Autriche', 'Austria', 'Austria'],
   de: ['Německo', 'Deutschland', 'Allemagne', 'Germania', 'Germany'],

@@ -1,64 +1,147 @@
 /* Životopis a dopis. Stránka 794 × 1123 px (A4), na obrazovce se celá zmenšuje, do PDF ji převádí src/scripts/prihlaska/pdf.ts.
-   Písma Inter a Source Serif 4 (OFL), stejné soubory se vkládají i do PDF. */
+   Jen plochy, vodorovné linky a text, nic jiného pdf.ts nenakreslí. Písma Inter, Source Serif 4 a Archivo (OFL), stejné soubory se vkládají i do PDF. */
 @font-face{font-family:"CV Inter";src:url("/fonts/cv/Inter-400.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"CV Inter";src:url("/fonts/cv/Inter-650.ttf") format("truetype");font-weight:650;font-display:swap}
 @font-face{font-family:"CV Serif";src:url("/fonts/cv/SourceSerif4-400.ttf") format("truetype");font-weight:400;font-display:swap}
-.cv-obal{position:relative;overflow:hidden;background:#fff;box-shadow:0 1px 3px #0213251f,0 12px 32px -14px #02132540}
-.cv-papir{position:relative;aspect-ratio:794/1123;overflow:hidden}
+@font-face{font-family:"CV Archivo";src:url("/fonts/cv/Archivo-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"CV Archivo";src:url("/fonts/cv/Archivo-700.ttf") format("truetype");font-weight:700;font-display:swap}
+
+.cv-obal { position: relative; overflow: hidden; background: #fff; }
+.cv-papir { position: relative; aspect-ratio: 794 / 1123; overflow: hidden; }
 /* Stránka ve skutečné velikosti, ze které se dělá PDF. Musí být vykreslená, jen ne vidět. */
-.cv-list{position:absolute;left:-9999px;top:0;width:794px;height:1123px}
-/* Bez vyrovnání párů (kerning): PDF ho neumí a slova by se posunula k sobě. Velké nadpisy se kreslí po písmenech, ty ho mít můžou. */
-.cv{position:absolute;left:0;top:0;width:794px;height:1123px;box-sizing:border-box;overflow:hidden;transform-origin:0 0;font:400 13px/1.5 "CV Inter",Arial,sans-serif;font-kerning:none;color:#121a24;padding:60px 68px;background:#fff;text-align:left}
-.cv h4{font:400 47px/1.04 "CV Serif",Georgia,serif;letter-spacing:-.018em;margin:0;overflow-wrap:anywhere;color:inherit;word-spacing:0}
-.cv .ro{font:400 21px/1.3 "CV Serif",Georgia,serif;color:#2c4f7c;margin:5px 0 0}
-.cv h5{letter-spacing:0;color:inherit;font:400 23px/1.2 "CV Serif",Georgia,serif;margin:27px 0 9px}
-.cv dl,.cv dd,.cv ul{margin:0}
-.cv ul{list-style:none;padding:0;margin-top:3px}
-.cv li{position:relative;padding-left:14px}
-.cv li i{position:absolute;left:1px;font-style:normal}
-.cv p{margin:0}
-.cv dt,.cv .d,.cv .m{color:#565d66}
-.cv b{font-weight:650}
-.cv .top{display:flex;justify-content:space-between;gap:36px}
-.cv .con{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin-top:19px}
-/* Poměr 7 : 9 musí sedět s výřezem v src/scripts/prihlaska/foto.ts. */
-.cv .ph{flex:none;width:126px;height:162px;background:#e9edf2;color:#565d66;display:grid;place-items:center}
-.cv img.ph{object-fit:cover;display:block}
-.cv img.ph:not([src]){visibility:hidden}
-.cv .fk{display:grid;grid-template-columns:1.4fr 1fr 1.15fr .85fr;gap:0 18px;border:solid #121a24;border-width:1px 0;padding:12px 0 13px;margin-top:24px}
-.cv .fk dt{font-size:11.5px}
-.cv .fk dd{font-weight:650;line-height:1.35}
-.cv .r{display:grid;grid-template-columns:144px 1fr;gap:23px;margin-bottom:11px}
-.cv .m{display:block}
-.cv .b2{display:grid;grid-template-columns:1fr 1fr;gap:38px}
-.cv .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 18px}
-.cv.s2{display:grid;grid-template-columns:240px 1fr;padding:0}
-.cv.s2 aside{background:#eaeef3;padding:57px 14px 40px 40px}
-.cv.s2 .hl{padding:57px 58px 40px 42px}
-.cv.s2 aside .ph{width:147px;height:189px;background:#d5dce5}
-.cv.s2 aside dl{display:block}
-.cv.s2 aside dt{font-size:11.5px;margin-top:8px}
-.cv.s2 aside dd{font-size:12px;overflow-wrap:anywhere}
-.cv.s2 aside h5{font-size:19px;margin-bottom:2px}
-.cv.s2 .fk{grid-template-columns:1fr 1fr;gap:9px 18px}
-.cv.s2 .r{display:block}
-.cv.s3{padding:0}
-.cv.s3 .top{background:#021325;color:#fff;padding:54px 68px 48px}
-.cv.s3 .ro,.cv.s3 dt{color:#c3d0e0}
-.cv.s3 .ph{background:#22364d;color:#c3d0e0}
-.cv.s3 .in{padding:0 68px}
-.cv.s3 .fk{border-top:0;margin-top:6px}
-.cv.s3 .in dt{color:#565d66}
-.cv.s4 .top{flex-direction:row-reverse;justify-content:flex-end;align-items:center}
-.cv .um{background:#eaeef3;padding:18px 26px 20px;margin-top:24px}
-.cv .um h5{margin:0 0 6px}
-.cv .um .b2{gap:20px}
-.cv.do{padding:84px 92px;font-size:17px;line-height:1.6}
-.cv.do .odes{display:flex;justify-content:space-between;gap:40px;margin-bottom:56px}
-.cv.do .odes div{overflow-wrap:anywhere}
-.cv.do .odes div:last-child{flex:none;max-width:260px;text-align:right}
-.cv.do h4{font-size:29px;margin-bottom:26px;line-height:1.15}
-.cv.do p{margin:0 0 17px}
-.cv.do .podpis{margin-top:30px}
+.cv-list { position: absolute; left: -9999px; top: 0; width: 794px; height: 1123px; }
+
+.cv { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 794px; height: 1123px; margin: 0; overflow: hidden; transform-origin: 0 0; background: #fff; color: #262b31; font: 400 13px/1.48 'CV Inter', sans-serif; text-align: left; }
+.cv * { box-sizing: border-box; margin: 0; padding: 0; border: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+.cv, .cv * { font-kerning: none !important; } /* PDF neumí vyrovnání párů, slova by se posunula k sobě */
+.cv .ro + dl { margin-top: 12px; }
+.cv b { display: block; font-weight: 650; }
+.cv .m { display: block; }
+.cv ul { list-style: none; margin-top: 2px; }
+.cv li { position: relative; padding-left: 14px; }
+.cv li i { position: absolute; left: 0; }
+.cv .ph { display: block; width: 136px; height: 175px; object-fit: cover; }
+.cv dd, .cv li, .cv .o { overflow-wrap: anywhere; }
+.cv .kv > div { display: grid; grid-template-columns: 108px 1fr; line-height: 1.6; }
+.cv .pod > div + div { margin-top: 7px; }
+.cv .pod dt { font-size: 11px; line-height: 1.4; }
+.cv .dva { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.cv .r + .r { margin-top: 12px; }
+
+/* 1. Modrý pás */
+.sab-pas { padding: 48px 68px 40px; }
+.sab-pas header { display: grid; grid-template-columns: 1fr 136px; gap: 38px; }
+.sab-pas.bez header { grid-template-columns: 1fr; }
+.sab-pas .cvn, .sab-pas dt, .sab-pas .d, .sab-pas .m { color: #565d66; }
+.sab-pas h4 { font: 400 40px/1.1 'CV Serif', serif; color: #021325; letter-spacing: -.5px; }
+.sab-pas .ro { font: 400 19.5px/1.3 'CV Serif', serif; color: #2f5c93; margin-top: 3px; }
+.sab-pas .pr { margin: 9px 0 11px; }
+.sab-pas .fk { display: flex; justify-content: space-between; gap: 9px; margin: 19px 0 4px; padding: 12px 16px 13px; background: #021325; color: #fff; }
+.sab-pas .fk dt { font-size: 10px; line-height: 1.45; color: #a9bdd4; }
+.sab-pas .fk dd { font-size: 12px; font-weight: 650; }
+.sab-pas section { margin-top: 21px; }
+.sab-pas h5 { font: 400 19.5px/1.2 'CV Serif', serif; color: #021325; padding-bottom: 5px; border-bottom: 1px solid #c5cfdb; margin-bottom: 9px; }
+.sab-pas b { color: #021325; }
+.sab-pas li i { color: #2f5c93; }
+.sab-pas .r { display: grid; grid-template-columns: 136px 1fr; }
+
+/* 2. Boční sloupec */
+.sab-sloupec { display: grid; grid-template-columns: 238px 1fr; }
+.sab-sloupec aside { background: #e3eaf2; }
+.sab-sloupec .ph { width: 238px; height: 306px; }
+.sab-sloupec .as { padding: 4px 24px 30px 30px; }
+.sab-sloupec.bez .as { padding-top: 26px; }
+.sab-sloupec .as section { margin-top: 22px; }
+.sab-sloupec .hl { padding: 48px 48px 36px 40px; }
+.sab-sloupec .cvn { font-size: 12px; color: #4d6a8c; }
+.sab-sloupec h4 { font: 650 33px/1.14 'CV Inter', sans-serif; letter-spacing: -.9px; color: #12304f; margin-top: 2px; }
+.sab-sloupec .ro { font-size: 16.5px; line-height: 1.4; color: #4d6a8c; margin-top: 4px; }
+.sab-sloupec .pr { margin-top: 14px; }
+.sab-sloupec h5 { font: 650 14.5px/1.3 'CV Inter', sans-serif; color: #12304f; margin-bottom: 9px; }
+.sab-sloupec .hl section { margin-top: 24px; }
+.sab-sloupec .hl h5 { font-size: 17px; }
+.sab-sloupec dt, .sab-sloupec .m, .sab-sloupec .d { color: #56667a; }
+.sab-sloupec .d { font-size: 12px; }
+.sab-sloupec b { color: #12304f; font-size: 13.5px; }
+.sab-sloupec li i { color: #4d6a8c; }
+.sab-sloupec .dva { gap: 24px; }
+
+/* 3. Zelená hlavička */
+.sab-hlavicka header { display: grid; grid-template-columns: 1fr 160px; gap: 30px; padding: 32px 60px 28px; background: #173a30; color: #fff; }
+.sab-hlavicka.bez header { grid-template-columns: 1fr; }
+.sab-hlavicka .ph { width: 160px; height: 206px; }
+.sab-hlavicka .cvn, .sab-hlavicka header dt { color: #a9c7bb; }
+.sab-hlavicka h4 { font: 400 39px/1.1 'CV Serif', serif; letter-spacing: -.4px; }
+.sab-hlavicka .ro { font: 400 19px/1.3 'CV Serif', serif; color: #cfe2d9; margin-top: 2px; }
+.sab-hlavicka .pr { margin: 9px 0 11px; }
+.sab-hlavicka .fk { display: flex; justify-content: space-between; gap: 14px; padding: 13px 60px 14px; background: #e6eeea; }
+.sab-hlavicka .fk dt { font-size: 10.5px; line-height: 1.45; color: #4c6359; }
+.sab-hlavicka .fk dd { font-size: 12px; font-weight: 650; color: #173a30; }
+.sab-hlavicka .in { padding: 6px 60px 30px; }
+.sab-hlavicka section { display: grid; grid-template-columns: 142px 1fr; padding: 15px 0; }
+.sab-hlavicka section + section { border-top: 1px solid #c9d6d0; }
+.sab-hlavicka h5 { font: 400 17px/1.2 'CV Serif', serif; color: #173a30; padding-right: 16px; }
+.sab-hlavicka .r { display: grid; grid-template-columns: 1fr 128px; }
+.sab-hlavicka .r .d { order: 2; text-align: right; color: #56625c; }
+.sab-hlavicka .m, .sab-hlavicka .in dt { color: #56625c; }
+.sab-hlavicka .in b { color: #173a30; }
+.sab-hlavicka li i { color: #3f7a66; }
+
+/* 4. Výrazná */
+.sab-vyrazna { font-family: 'CV Archivo', sans-serif; font-size: 13.2px; color: #1d1d1f; }
+.sab-vyrazna .lista { height: 16px; background: #c4161c; }
+.sab-vyrazna .mr { display: grid; grid-template-columns: 1fr 186px; gap: 42px; padding: 36px 54px 36px; }
+.sab-vyrazna .cvn { color: #c4161c; font-weight: 700; }
+.sab-vyrazna h4 { font: 700 49px/1 'CV Archivo', sans-serif; letter-spacing: -1.6px; margin: 4px 0 8px; }
+.sab-vyrazna .ro { font-size: 20px; line-height: 1.25; }
+.sab-vyrazna .pr { margin-top: 14px; font-size: 14.5px; line-height: 1.45; }
+.sab-vyrazna .ph { width: 186px; height: 239px; margin-bottom: 22px; }
+.sab-vyrazna b { font-weight: 700; font-size: 14.5px; line-height: 1.35; }
+.sab-vyrazna section { margin-top: 22px; padding-top: 8px; border-top: 3px solid #1d1d1f; }
+.sab-vyrazna aside section { margin-top: 18px; }
+.sab-vyrazna.bez aside section:first-child { margin-top: 0; }
+.sab-vyrazna h5 { font-weight: 700; font-size: 17px; line-height: 1.25; margin-bottom: 9px; }
+.sab-vyrazna aside h5 { font-size: 14.5px; margin-bottom: 7px; }
+.sab-vyrazna .d { color: #c4161c; font-weight: 700; font-size: 12px; }
+.sab-vyrazna .m, .sab-vyrazna dt { color: #5c5c61; }
+.sab-vyrazna li i { color: #c4161c; }
+.sab-vyrazna .kv > div { line-height: 1.5; }
+.sab-vyrazna .dva { gap: 24px; }
+
+/* 5. Hotelová: na střed */
+.sab-hotelova { padding: 40px 66px 34px; color: #2a2723; }
+.sab-hotelova header { text-align: center; }
+.sab-hotelova .ph { width: 109px; height: 140px; margin: 0 auto 12px; }
+.sab-hotelova .cvn { font-size: 12px; letter-spacing: 1.6px; color: #80612b; }
+.sab-hotelova h4 { font: 400 38px/1.15 'CV Serif', serif; }
+.sab-hotelova .ro { font: 400 18px/1.35 'CV Serif', serif; color: #80612b; }
+.sab-hotelova .pr { max-width: 520px; margin: 8px auto 0; }
+.sab-hotelova .stred { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 13px; text-align: center; }
+.sab-hotelova .stred dt { font-size: 10.5px; line-height: 1.4; color: #6f6759; }
+.sab-hotelova .stred dd { font-size: 12.2px; }
+.sab-hotelova .stred + .stred { margin-top: 7px; }
+.sab-hotelova .stred.fk { flex-wrap: nowrap; gap: 8px; margin-top: 13px; justify-content: space-between; padding: 9px 0 10px; border-top: 1px solid #b39557; border-bottom: 1px solid #b39557; }
+.sab-hotelova .fk dt { font-size: 10px; }
+.sab-hotelova .fk dd { font-weight: 650; font-size: 11.8px; }
+.sab-hotelova section { margin-top: 18px; }
+.sab-hotelova h5 { font: 400 19px/1.25 'CV Serif', serif; color: #80612b; text-align: center; margin-bottom: 8px; }
+.sab-hotelova .r { display: grid; grid-template-columns: 136px 1fr; }
+.sab-hotelova .d, .sab-hotelova .m, .sab-hotelova .kv dt { color: #6f6759; }
+.sab-hotelova li i { color: #80612b; }
+.sab-hotelova > .dva { margin-top: 18px; padding-top: 0; border-top: 1px solid #b39557; }
+.sab-hotelova > .dva section { margin-top: 12px; }
+
+/* Dopis */
+.cv.do { padding: 84px 92px; font-size: 17px; line-height: 1.6; }
+.cv.do .odes { display: flex; justify-content: space-between; gap: 40px; margin-bottom: 52px; }
+.cv.do .odes div { overflow-wrap: anywhere; }
+.cv.do .odes div:last-child { flex: none; max-width: 260px; text-align: right; }
+.cv.do .odes b { display: inline; }
+.cv.do h4 { font: 400 29px/1.15 'CV Serif', serif; color: #021325; letter-spacing: -.3px; margin-bottom: 26px; }
+.cv.do p { margin-bottom: 17px; }
+.cv.do .podpis { margin-top: 30px; }
+
+/* Fotku doplní až prohlížeč. Poměr 7 : 9 musí sedět s výřezem v src/scripts/prihlaska/foto.ts. */
+.cv img.ph:not([src]) { visibility: hidden; }
 /* Náhled před zaplacením: místo slov šedé linky. Skutečný text v něm není, server ho neposlal. */
-.cv .zk{display:inline-block;height:.6em;border-radius:3px;background:currentColor;opacity:.2;text-decoration:none;max-width:100%}
+.cv .zk { display: inline-block; height: .6em; border-radius: 3px; background: currentColor; opacity: .2; text-decoration: none; max-width: 100%; }

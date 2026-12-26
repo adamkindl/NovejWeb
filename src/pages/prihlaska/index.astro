@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import { CENA, DNI, prodejOtevren } from '../../data/prodej';
 import profese from '../../../public/data/profese.json';
-import { JAZYK, JAZYK_NAZEV } from '../../scripts/prihlaska/typy';
+import { JAZYK, JAZYK_NAZEV, SABLONY } from '../../scripts/prihlaska/typy';
 
 const pocet = Math.floor(profese.length / 100) * 100;
 const cislo = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
@@ -39,9 +39,10 @@ const otazky = [
     </div>
 
     <section class="wrap uk" id="ukazka">
-      <div class="hl"><h2>Takhle to vypadá hotové</h2><div class="seg" role="group" aria-label="Jazyk ukázky">{[1, 2, 3, 4, 0].map((j) => <button type="button" data-j={JAZYK[j]} aria-pressed={j === 1 ? 'true' : 'false'}>{JAZYK_NAZEV[j]}</button>)}</div></div>
+      <div class="hl"><h2>Vyber si z&nbsp;pěti šablon</h2><div class="seg" role="group" aria-label="Jazyk ukázky">{[1, 2, 3, 4, 0].map((j) => <button type="button" data-j={JAZYK[j]} aria-pressed={j === 1 ? 'true' : 'false'}>{JAZYK_NAZEV[j]}</button>)}</div></div>
+      <div class="sab" role="group" aria-label="Šablona životopisu">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}><img src={`/img/prihlaska/s-${i}.webp`} width="300" height="424" alt="" loading="lazy" /><span>{n}</span></button>)}</div>
       <div class="listy">
-        <img src="/img/prihlaska/cv-de.webp" data-co="cv" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
+        <img src="/img/prihlaska/cv-0-de.webp" data-co="cv" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
         <img src="/img/prihlaska/do-de.webp" data-co="do" width="1000" height="1414" alt="Ukázka motivačního dopisu" loading="lazy" />
       </div>
       <p class="mut">Jana Nováková je vymyšlená osoba.</p>
@@ -76,9 +77,13 @@ const otazky = [
   // Stáhne se a hraje, jen když je vidět.
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !zastavil) hraj(); else if (!video.paused) video.pause(); }, { threshold: 0.25 }).observe(video);
 
-  document.querySelectorAll<HTMLButtonElement>('.uk .seg button').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.uk .seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll<HTMLImageElement>('.uk img').forEach((i) => { i.src = `/img/prihlaska/${i.dataset.co}-${b.dataset.j}.webp`; });
+  // Ukázka: jazyk platí pro životopis i dopis, šablona jen pro životopis.
+  const volba = { j: 'de', v: '0' };
+  document.querySelectorAll<HTMLButtonElement>('.uk button').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.j) volba.j = b.dataset.j; else volba.v = b.dataset.v!;
+    b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelector<HTMLImageElement>('.uk [data-co=cv]')!.src = `/img/prihlaska/cv-${volba.v}-${volba.j}.webp`;
+    document.querySelector<HTMLImageElement>('.uk [data-co=do]')!.src = `/img/prihlaska/do-${volba.j}.webp`;
   }));
 </script>
 
@@ -114,6 +119,12 @@ const otazky = [
   .seg { display: inline-flex; flex-wrap: wrap; padding: 4px; border: 1px solid var(--a-line); border-radius: 24px; }
   .seg button { min-height: 40px; padding: 0 15px; border: 0; border-radius: 99px; background: none; color: var(--a-text); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
   .seg button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+  .sab { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6cqw, 20px); max-width: 760px; margin-top: clamp(1.8rem, 4cqw, 3.2rem); }
+  .sab button { min-width: 0; padding: 0; border: 0; background: none; color: var(--a-text); font: inherit; font-size: .95rem; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
+  .sab img { display: block; width: 100%; height: auto; margin-bottom: 10px; border-radius: 6px; }
+  .sab span { display: inline-block; padding: 7px 11px; border-radius: 99px; white-space: nowrap; }
+  .sab button:hover { color: #fff; }
+  .sab button[aria-pressed="true"] span { background: #fff; color: var(--navy); }
   .listy { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4cqw, 32px); margin: clamp(1.8rem, 4cqw, 3.2rem) 0 1rem; }
   .listy img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
 
@@ -139,6 +150,9 @@ const otazky = [
     .cisla div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
     .cisla dt { font-size: clamp(4rem, 21cqw, 6rem); }
     .pn .cena h2 { font-size: clamp(4.6rem, 25cqw, 7.5rem); }
+    .sab { display: flex; margin-left: -1.25rem; margin-right: -1.25rem; padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; }
+    .sab button { flex: 0 0 122px; font-size: .86rem; }
+    .sab span { padding: 6px 9px; }
   }
   @media (max-width: 480px) { .listy { grid-template-columns: 1fr; } .seg button { padding: 0 11px; } }
 </style>

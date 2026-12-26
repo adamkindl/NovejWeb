@@ -8,19 +8,35 @@ import { SIRKA, vejdiSe } from './velikost';
 const A4 = [595.28, 841.89] as const;
 const PX = A4[0] / SIRKA;
 
-const FONTY = { inter: '/fonts/cv/Inter-400.ttf', interB: '/fonts/cv/Inter-650.ttf', serif: '/fonts/cv/SourceSerif4-400.ttf' };
-type Fonty = Record<keyof typeof FONTY, PDFFont>;
+const FONTY = {
+  inter: '/fonts/cv/Inter-400.ttf', interB: '/fonts/cv/Inter-650.ttf',
+  serif: '/fonts/cv/SourceSerif4-400.ttf',
+  archivo: '/fonts/cv/Archivo-400.ttf', archivoB: '/fonts/cv/Archivo-700.ttf',
+};
+type Klic = keyof typeof FONTY;
+type Fonty = Partial<Record<Klic, PDFFont>>;
 
-let soubory: Promise<Record<keyof typeof FONTY, ArrayBuffer>> | null = null;
-function nactiFonty() {
-  soubory ??= Promise.all(Object.entries(FONTY).map(async ([k, url]) => {
-    const r = await fetch(url);
-    if (!r.ok) throw new Error(`${url}: ${r.status}`);
-    return [k, await r.arrayBuffer()] as const;
-  })).then((a) => Object.fromEntries(a) as Record<keyof typeof FONTY, ArrayBuffer>);
-  // Nepovedené stažení se nesmí zapamatovat, příště se zkusí znovu.
-  soubory.catch(() => { soubory = null; });
-  return soubory;
+/** Které písmo prvek používá. Rozhoduje první rodina v seznamu. */
+function pismo(s: CSSStyleDeclaration): Klic {
+  const rodina = s.fontFamily.split(',')[0];
+  const r = rodina.includes('Serif') ? 'serif' : rodina.includes('Archivo') ? 'archivo' : 'inter';
+  return r !== 'serif' && Number(s.fontWeight) >= 600 ? `${r}B` : r;
+}
+
+const soubory = new Map<Klic, Promise<ArrayBuffer>>();
+/** Stáhne jen písma, která vybraná šablona opravdu používá. */
+function nactiFont(k: Klic) {
+  let p = soubory.get(k);
+  if (!p) {
+    p = fetch(FONTY[k]).then((r) => {
+      if (!r.ok) throw new Error(`${FONTY[k]}: ${r.status}`);
+      return r.arrayBuffer();
+    });
+    // Nepovedené stažení se nesmí zapamatovat, příště se zkusí znovu.
+    p.catch(() => soubory.delete(k));
+    soubory.set(k, p);
+  }
+  return p;
 }
 
 const barva = (css: string) => {
@@ -56,7 +72,7 @@ function kresli(page: PDFPage, koren: HTMLElement, k: number, f: Fonty, obrazky:
 
   const slova = (n: Text, s: CSSStyleDeclaration) => {
     const px = parseFloat(s.fontSize);
-    const font = s.fontFamily.includes('Serif') ? f.serif : Number(s.fontWeight) >= 600 ? f.interB : f.inter;
+    const font = f[pismo(s)]!;
     const color = barva(s.color).barva;
     platno.font = `${s.fontWeight} ${px}px ${s.fontFamily}`;
     const nad = platno.measureText('H');
@@ -83,16 +99,21 @@ function kresli(page: PDFPage, koren: HTMLElement, k: number, f: Fonty, obrazky:
 }
 
 export async function vyrobPdf(html: string, info: { nazev: string; autor: string; jazyk: string; foto: string }): Promise<Uint8Array> {
-  const data = await nactiFonty();
-  await Promise.all(['400 13px "CV Inter"', '650 13px "CV Inter"', '400 23px "CV Serif"'].map((x) => document.fonts.load(x, 'Žř')));
-
   // Neviditelná stránka ve skutečné velikosti.
   const list = document.createElement('div');
   list.className = 'cv-list';
   list.lang = info.jazyk;
   list.innerHTML = html;
   document.body.append(list);
+  // Písma, která jsou na stránce vidět, a jejich načtení v prohlížeči (kvůli rozložení) i pro PDF.
+  const pouzita = new Map<Klic, string>();
+  for (const el of list.querySelectorAll<HTMLElement>('*')) {
+    if (![...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim())) continue;
+    const s = getComputedStyle(el);
+    pouzita.set(pismo(s), `${s.fontWeight} 13px ${s.fontFamily.split(',')[0]}`);
+  }
   try {
+    await Promise.all([...pouzita.values()].map((x) => document.fonts.load(x, 'Žř')));
     const doc = await PDFDocument.create();
     doc.registerFontkit(fontkit as never);
     doc.setTitle(info.nazev);
@@ -100,7 +121,8 @@ export async function vyrobPdf(html: string, info: { nazev: string; autor: strin
     doc.setLanguage(info.jazyk);
     // Bez slitků (fi, fl), ať se text z PDF dobře kopíruje.
     const vloz = (b: ArrayBuffer) => doc.embedFont(b, { features: { liga: false, clig: false, calt: false }, subset: false });
-    const f: Fonty = { inter: await vloz(data.inter), interB: await vloz(data.interB), serif: await vloz(data.serif) };
+    const f: Fonty = {};
+    for (const k of pouzita.keys()) f[k] = await vloz(await nactiFont(k));
     const obrazky = new Map();
     for (const i of list.querySelectorAll('img')) {
       i.src = info.foto;

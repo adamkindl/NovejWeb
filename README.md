@@ -115,6 +115,7 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 Placený životopis a dopis. `/prihlaska/` je úvodní stránka s videem, `/prihlaska/vyplnit/` formulář, náhled, platba a stažení (`src/scripts/prihlaska/app.ts`).
 
 - **Dokumenty skládá server** (`worker/prihlaska/dokumenty.ts`). Kdo nezaplatil, dostane náhled, kde jsou místo textu šedé linky. Text v odpovědi vůbec není, takže nejde získat ze stránky ani ze snímku obrazovky. Tohle neobcházet a nepřidávat na web žádnou adresu, která by text vracela bez kontroly platby (`smi()` v `platba.ts`).
+- **Šablony životopisu** (pět) jsou v `worker/prihlaska/sablony.ts`, vzhled v `src/styles/zivotopis.css`. Všechny mají stejná políčka. Jen plochy, vodorovné linky, text a JPG, nic jiného `pdf.ts` nenakreslí. Po změně znovu spustit skript na video a ukázky.
 - **Jeden nákup = jedna osoba.** Po zaplacení zákazník dokumenty odemkne a nákup se přiřadí k datu narození (Durable Object `Nakup`). Odemknutím také souhlasí s okamžitým dodáním a tím končí právo odstoupit do 14 dnů.
 - **Profese**: nejčastější jsou ručně v `worker/prihlaska/slovnik.ts`, zbytek z evropské klasifikace ESCO. Soubory `public/data/profese.json` a `public/esco/` dělá `python3 scripts/build-profese.py <složka se staženými daty>`. Na `/esco/` worker nikoho nepustí. ESCO se musí uvést jako zdroj.
 - **Automatické vyplnění** (`worker/prihlaska/vypln.ts`): AI jen vybírá údaje z textu a profese z našeho seznamu, nic nepřekládá. Nejvýš 5× denně na člověka.

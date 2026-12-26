@@ -2,26 +2,45 @@
 // Cizojazyčné texty sem nepatří: prohlížeč je dostane až po zaplacení (worker/prihlaska).
 
 export type Rod = 'z' | 'm';
-export interface Zkusenost { t: string; f: string; m: string; c: string; z: string; a: string; b: string; u: number[] }
+/** t profese, f podnik, v velikost, m druh podniku, c město, z země, a–b od–do, u úkoly, g čím je vyplněná mezera po téhle práci */
+export interface Zkusenost { t: string; f: string; v: string; m: string; c: string; z: string; a: string; b: string; u: number[]; g: string }
 export interface Udaje {
-  poz: string; rod: Rod; jm: string; tel: string; em: string; nar: string; od: string;
-  byt: string; stat: string; rid: string; foto: string; bezFotky: boolean;
-  p: Zkusenost[]; de: string; en: string; fr: string; it: string; sk: string; sko: string; skr: string;
-  hotel: string; obec: string;
+  poz: string; rod: Rod; jm: string; tel: string; em: string; ul: string; psc: string; mes: string; bz: string; nar: string; ss: string;
+  od: string; do: string; sez: string; byt: string; stat: string; pov: string; rid: string; foto: string; bezFotky: boolean;
+  p: Zkusenost[]; um: number[]; pom: string[]; de: string; en: string; fr: string; it: string;
+  sk: string; sko: string; skn: string; skm: string; skz: string; ska: string; skr: string;
+  kur: string[]; poc: string[]; vol: string[]; pri: string[]; hotel: string; obec: string;
 }
 
 export const JAZYK = ['cs', 'de', 'fr', 'it', 'en'] as const;
 export const JAZYK_NAZEV = ['Česky', 'Německy', 'Francouzsky', 'Italsky', 'Anglicky'] as const;
-export const VZHLEDY = ['Klasický', 'Boční sloupec', 'Tmavá hlavička', 'První práce'] as const;
+export const SABLONY = ['Modrý pás', 'Boční sloupec', 'Zelená hlavička', 'Výrazná', 'Hotelová'] as const;
 export const UROVNE = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
 export const MISTA_CS = { firma: 'Firma', hotel: 'Hotel', rest: 'Restaurace', bar: 'Kavárna nebo bar', jid: 'Jídelna', lyze: 'Lyžařská škola', obchod: 'Obchod', sklad: 'Sklad', stavba: 'Stavba', dilna: 'Dílna', tovarna: 'Továrna', farma: 'Farma', nemocnice: 'Nemocnice', skola: 'Škola', urad: 'Úřad', domacnost: 'Domácnost' } as const;
 export const ZEME_CS = { cz: 'Česko', sk: 'Slovensko', at: 'Rakousko', de: 'Německo', ch: 'Švýcarsko', it: 'Itálie', fr: 'Francie', gb: 'Velká Británie', pl: 'Polsko', nl: 'Nizozemsko', es: 'Španělsko', ie: 'Irsko', no: 'Norsko', us: 'USA' } as const;
 export const SKOLY_CS = { zs: 'Základní škola', vyuc: 'Výuční list', mat: 'Střední škola s maturitou', vos: 'Vyšší odborná škola', vs: 'Vysoká škola' } as const;
 
-/** Kolik prací a kolik úkolů u jedné práce se vejde, aby životopis zůstal na jedné straně. */
+export const SEZONY_CS = { leto: 'letní sezónu', zima: 'zimní sezónu', stale: 'stálé místo' } as const;
+export const POVOLENI_CS = { n: 'zatím žádné', l: 'L, krátkodobé', b: 'B, roční a delší', c: 'C, trvalé', g: 'G, pro pendlery' } as const;
+/** Vždycky žena a muž. */
+export const STAV_CS = { sv: ['svobodná', 'svobodný'], zen: ['vdaná', 'ženatý'], roz: ['rozvedená', 'rozvedený'], vdo: ['vdova', 'vdovec'] } as const;
+export const MEZERY_CS = { skola: 'Škola nebo kurz', pece: 'Péče o rodinu', cesty: 'Cestování', hledani: 'Hledání práce' } as const;
+export const POMOC_CS = { place: 'na place', snidane: 'u snídaní', kuchyn: 'v kuchyni', bar: 'na baru', pokoje: 's úklidem pokojů', recepce: 'na recepci', pradelna: 'v prádelně', udrzba: 's údržbou', sklad: 've skladu' } as const;
+export const KURZY_CS = { hygiena: 'Hygiena potravin', barista: 'Kurz baristy', barman: 'Barmanský kurz', pomoc: 'První pomoc', vozik: 'Vysokozdvižný vozík', svarec: 'Svářečský průkaz', jerab: 'Jeřábnický průkaz', pila: 'Motorová pila', lyze: 'Instruktor lyžování', masaz: 'Masérský kurz' } as const;
+export const POCITAC_CS = { office: 'Word a Excel', pokladna: 'Pokladní systémy', rezervace: 'Rezervační systémy', ucto: 'Účetní programy', cad: 'AutoCAD' } as const;
+export const VOLNO_CS = { hory: 'Turistika', lyze: 'Lyžování', kolo: 'Kolo', beh: 'Běh', lezeni: 'Lezení', fotbal: 'Fotbal', plavani: 'Plavání', vareni: 'Vaření', hudba: 'Hudba', foto: 'Focení', knihy: 'Čtení', cesty: 'Cestování' } as const;
+export const PRILOHY_CS = { posudky: 'Posudky od zaměstnavatelů', diplom: 'Výuční list nebo diplom', kurzy: 'Osvědčení z kurzů' } as const;
+
+/** U jakých podniků má smysl napsat velikost a v čem se počítá. */
+export const VELIKOST_CS = { hotel: 'Kolik měl pokojů', rest: 'Kolik měla míst', bar: 'Kolik měl míst', jid: 'Kolik měla míst' } as const;
+
+/** Kolik toho se vejde, aby životopis zůstal na jedné straně. Švýcarský SECO radí tři hlavní činnosti u posledních tří prací. */
 export const MAX_PRACI = 4;
-export const MAX_UKOLU = 6;
+export const PRACI_S_UKOLY = 3;
+export const MAX_UKOLU = 3;
+export const MAX_UMIM = 6;
+export const MAX_VYBER = 3;
 
 /** „5/2024“, „5. 2024“ i „05.2024“ → „05.2024“. Samotný rok zůstane rokem. Jinak null. */
 export function mesic(s: string): string | null {
@@ -29,4 +48,24 @@ export function mesic(s: string): string | null {
   if (/^(19|20)\d\d$/.test(t)) return t;
   const m = /^(\d{1,2})[./-]+((?:19|20)\d\d)$/.exec(t);
   return m && +m[1] >= 1 && +m[1] <= 12 ? `${m[1].padStart(2, '0')}.${m[2]}` : null;
+}
+
+const poradi = (s: string) => { const m = /^(\d\d)\.(\d{4})$/.exec(mesic(s) ?? ''); return m ? +m[2] * 12 + +m[1] - 1 : NaN; };
+const zpet = (n: number) => `${String((n % 12) + 1).padStart(2, '0')}.${Math.floor(n / 12)}`;
+const ted = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+
+/** Počet měsíců práce, 0 když nejsou známé oba měsíce. Práce, která ještě trvá, se počítá do dneška. */
+export function mesicu(x: Pick<Zkusenost, 'a' | 'b'>): number {
+  const n = (x.b ? poradi(x.b) : ted()) - poradi(x.a) + 1;
+  return n > 0 ? n : 0;
+}
+
+/** Mezera delší než dva měsíce po i-té práci (první je nejnovější). Švýcarští zaměstnavatelé se na ni ptají, tak se má vysvětlit. */
+export function mezera(p: readonly Pick<Zkusenost, 'a' | 'b'>[], i: number): { od: string; do: string } | null {
+  if (!p[i]?.b) return null;
+  const od = poradi(p[i].b) + 1;
+  // Překrývající se práce: rozhoduje nejdřívější začátek něčeho novějšího a jen když nic novějšího v té době neběželo.
+  const dalsi = i ? Math.min(...p.slice(0, i).map((x) => poradi(x.a))) : ted() + 1;
+  if (!(dalsi - od > 2) || p.slice(0, i).some((x) => poradi(x.a) <= od)) return null;
+  return { od: zpet(od), do: i ? zpet(dalsi - 1) : '' };
 }
