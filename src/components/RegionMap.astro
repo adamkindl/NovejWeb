@@ -1,6 +1,6 @@
 ---
-// Interaktivní mapa Švýcarska: barva kantonu = kolik ti při příkladové mzdě zbyde (čím tmavší, tím víc).
-// Najetí ukáže kanton rovnou ve vedlejší kalkulačce, kliknutí ho v ní nechá. Obrysy jsou z dat swisstopo (viz scripts/build-switzerland-map.mjs).
+// Interaktivní mapa Švýcarska: barva kantonu = kolik ti při příkladové mzdě zbyde (tmavší = víc).
+// Klik na kanton předvyplní kalkulačku. Obrysy jsou z dat swisstopo (viz scripts/build-switzerland-map.mjs).
 import mapData from '../data/switzerlandMap.json';
 import { leftByRegion, MAP_GROSS, MAP_MONTHS } from '../lib/examples';
 import { cantons } from '../data/calculator';
@@ -8,89 +8,109 @@ import { cantons } from '../data/calculator';
 const data = leftByRegion();
 const names = Object.fromEntries(cantons.map((c) => [c.code, c.name]));
 const lefts = Object.values(data).map((d) => d.left);
-// 3 stupně od světlé k tmavé (tmavší = zbyde víc): kantony seřazené podle částky, v každém stupni třetina.
-const shade = (v: number) => Math.floor((lefts.filter((x) => x < v).length / lefts.length) * 3);
+const min = Math.min(...lefts);
+const max = Math.max(...lefts);
+// 5 stupňů světlá → tmavá (světlejší = zbyde míň).
+const shade = (v: number) => Math.min(4, Math.floor(((v - min) / (max - min || 1)) * 5));
 const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
 const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   code,
   d: c.d,
+  cx: c.cx,
+  cy: c.cy,
+  area: c.area,
   name: names[code] ?? code,
   ...data[code],
   level: shade(data[code].left),
 }));
-// Prázdná kalkulačka ukazuje příklad pro Valais, tak je na začátku vyznačený i v mapě.
-const DEMO = 'VS';
 ---
 
-<section class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS} data-demo={DEMO}>
-  <h2 class="rm-title" id="rm-title">Kde ti zbyde nejvíc</h2>
-  <p class="rm-sub">Čím tmavší kanton, tím víc. <span class="rm-mouse">Najeď na něj a částka se změní, kliknutím ho vybereš.</span><span class="rm-touch">Klepnutím ho vybereš.</span></p>
-  <svg viewBox={mapData.viewBox} role="group" aria-label="Mapa kantonů Švýcarska">
-    {regions.map((r) => (
-      <path
-        class:list={['rm-r', `l${r.level}`, { on: r.code === DEMO }]}
-        d={r.d}
-        data-code={r.code}
-        tabindex="0"
-        role="button"
-        aria-label={`${r.name}: z ${chf(MAP_GROSS)} měsíčně zbyde ${chf(r.left / MAP_MONTHS)}. Vybrat v kalkulačce.`}
-      ></path>
-    ))}
-  </svg>
-</section>
+<figure class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS}>
+  <figcaption class="rm-head">
+    <span class="rm-title" id="rm-title">Kde ti zbyde nejvíc</span>
+    <span class="rm-sub">Při {chf(MAP_GROSS)} hrubého měsíčně. Čím tmavší, tím víc.</span>
+  </figcaption>
+
+  <div class="rm-stage">
+    <svg viewBox={mapData.viewBox} role="group" aria-label="Mapa kantonů Švýcarska">
+      <g class="rm-regions">
+        {regions.map((r) => (
+          <path
+            class={`rm-r l${r.level}`}
+            d={r.d}
+            data-code={r.code}
+            tabindex="0"
+            role="button"
+            aria-label={`${r.name}: z ${chf(MAP_GROSS)} měsíčně zbyde ${chf(Math.round(r.left / MAP_MONTHS))}. Předvyplnit kalkulačku.`}
+          ></path>
+        ))}
+      </g>
+      <path class="rm-hl" id="rm-hl" d=""></path>
+      <g class="rm-labels" aria-hidden="true">
+        {regions.filter((r) => r.area > 2600).map((r) => (
+          <text x={r.cx} y={r.cy} class={`lab l${r.level}`} data-code={r.code} text-anchor="middle" dominant-baseline="central">{r.code}</text>
+        ))}
+      </g>
+    </svg>
+  </div>
+  <a class="rm-all go" href="/kanton/"><span>Porovnat všechny kantony</span></a>
+</figure>
 
 <script>
-  // Mapa ovládá kalkulačku vedle ní: jak po ní jezdí myš, mění se částky. Kliknutí kanton zafixuje a přejíždění
-  // už nic nemění; jiný kanton se vybere dalším kliknutím, kliknutí na ten samý ho zase uvolní.
-  // Když není zadaná mzda, doplní se příkladová, ať je hned vidět výsledek. Zadanou mzdu nepřepisuje.
-  const map = document.querySelector<HTMLElement>('.rmap');
-  if (map) {
-    const regions = [...map.querySelectorAll<SVGPathElement>('.rm-r')];
-    const gross = map.dataset.gross ?? '4000';
-    const find = (code?: string) => regions.find((r) => r.dataset.code === code) ?? null;
-    let selected = find(map.dataset.demo);
-    let hovered: SVGPathElement | null = null;
-    let locked = false;
+  // Kliknutí na kanton předvyplní kalkulačku: vybere kanton a pokud ještě nic nezadal, doplní příkladovou mzdu,
+  // ať je hned vidět výsledek. Už zadanou mzdu nepřepisuje.
+  const fig = document.querySelector<HTMLElement>('.rmap');
+  if (fig) {
+    const regions = [...fig.querySelectorAll<SVGPathElement>('.rm-r')];
+    const hl = document.getElementById('rm-hl') as unknown as SVGPathElement;
+    let selected: SVGPathElement | null = null;
 
-    // Zafixovanou mapu dál zesvětluje kanton pod myší (CSS), ale vybraný zůstává bílý.
-    const lock = (on: boolean) => {
-      locked = on;
-      map.classList.toggle('fixed', on);
+    // Najetí zvýrazní obrys kantonu; po odjetí zůstane zvýrazněný vybraný kanton.
+    const labels = [...fig.querySelectorAll<SVGTextElement>('.lab')];
+    // Zkratka kantonu na tmavé výplni zbělá.
+    const mark = (el: SVGPathElement | null) => {
+      for (const l of labels) l.classList.toggle('on', l.dataset.code === el?.dataset.code || l.dataset.code === selected?.dataset.code);
     };
-    const show = (el: SVGPathElement | null) => {
-      for (const r of regions) r.classList.toggle('on', r === el);
+    // Při najetí kalkulačka kanton ukáže na ukázku, po odjetí se vrátí. Kliknutí ho v kalkulačce nechá.
+    const preview = (region: string | null) =>
+      document.dispatchEvent(new CustomEvent('wayvya:preview', { detail: { region, gross: fig.dataset.gross ?? '4000' } }));
+    const show = (el: SVGPathElement) => {
+      hl.setAttribute('d', el.getAttribute('d') ?? '');
+      mark(el);
     };
-    const preview = (region: string | null) => document.dispatchEvent(new CustomEvent('wayvya:preview', { detail: { region, gross } }));
+    const hide = () => {
+      hl.setAttribute('d', selected?.getAttribute('d') ?? '');
+      mark(null);
+    };
     const pick = (el: SVGPathElement) => {
-      lock(!(locked && el === selected));
+      selected?.classList.remove('sel');
       selected = el;
+      el.classList.add('sel');
       show(el);
-      document.dispatchEvent(new CustomEvent('wayvya:prefill', { detail: { region: el.dataset.code, gross } }));
-      // Na telefonu je mapa pod kalkulačkou: vrátí se k ní, ať je výsledek hned vidět.
+      document.dispatchEvent(
+        new CustomEvent('wayvya:prefill', { detail: { region: el.dataset.code, gross: fig.dataset.gross ?? '4000' } }),
+      );
+      // Když je mapa pod kalkulačkou (telefon), vrátí se ke kalkulačce, ať je výsledek hned vidět.
       const calc = document.getElementById('kalkulacka');
-      if (calc && map.getBoundingClientRect().top > calc.getBoundingClientRect().bottom - 4) {
+      if (calc && fig.getBoundingClientRect().top > calc.getBoundingClientRect().bottom) {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: Math.max(1, calc.getBoundingClientRect().top + window.scrollY - 76), behavior: reduce ? 'auto' : 'smooth' });
+        const top = calc.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(1, top), behavior: reduce ? 'auto' : 'smooth' });
       }
     };
 
     for (const el of regions) {
-      // Jen myš: na dotykovém displeji by náhled jen problikl před klepnutím.
-      // Až skutečný pohyb: když mapa jen podjede pod stojící myš při posunu stránky, kalkulačka se nemění.
-      el.addEventListener('pointermove', (e) => {
-        if (locked || e.pointerType !== 'mouse' || hovered === el || (!e.movementX && !e.movementY)) return;
-        hovered = el;
+      el.addEventListener('pointerenter', (e) => {
         show(el);
-        preview(el.dataset.code ?? null);
+        // Jen myš: na dotykovém displeji by náhled jen problikl před kliknutím.
+        if (e.pointerType === 'mouse') preview(el.dataset.code ?? null);
       });
-      el.addEventListener('pointerleave', () => {
-        if (hovered !== el) return;
-        hovered = null;
-        show(selected);
-        preview(null);
+      el.addEventListener('pointerleave', (e) => {
+        hide();
+        if (e.pointerType === 'mouse') preview(null);
       });
       el.addEventListener('focus', () => show(el));
-      el.addEventListener('blur', () => show(selected));
+      el.addEventListener('blur', hide);
       el.addEventListener('click', () => pick(el));
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -101,25 +121,42 @@ const DEMO = 'VS';
     }
     // Když člověk vybere kanton v kalkulačce, mapa to ukáže.
     document.getElementById('c-canton')?.addEventListener('change', (e) => {
-      selected = find((e.target as HTMLSelectElement).value);
-      lock(!!selected);
-      show(selected);
+      const code = (e.target as HTMLSelectElement).value;
+      const el = regions.find((r) => r.dataset.code === code) ?? null;
+      selected?.classList.remove('sel');
+      selected = el;
+      el?.classList.add('sel');
+      if (el) show(el);
+      else hide();
     });
   }
 </script>
 
 <style>
-  .rmap { padding: 0; color: #fff; }
-  .rm-title { margin: 0; color: #fff; font-size: 1.35rem; letter-spacing: -.015em; }
-  .rm-sub { margin: .3rem 0 1.2rem; font-size: .9rem; color: #c3cfdc; }
-  .rmap svg { display: block; width: 100%; height: auto; overflow: visible; }
-  /* Tři modré odstíny (tmavší = zbyde víc), kanton pod myší a vybraný kanton jsou bílé. */
-  .rm-r { stroke: var(--navy); stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; cursor: pointer; outline: none; transition: fill .15s ease; -webkit-tap-highlight-color: transparent; }
-  .l0 { fill: #9db1c9; } .l1 { fill: #557499; } .l2 { fill: #244468; }
-  .rm-r.on { fill: #fff; }
-  .rm-touch { display: none; }
-  @media (hover: none) { .rm-mouse { display: none; } .rm-touch { display: inline; } }
-  @media (hover: hover) { .fixed .rm-r:not(.on):hover { fill: #dbe5f0; } }
+  .rmap { margin: 1.4rem 0 0; max-width: 27rem; }
+  /* Pod kalkulačkou na telefonu a tabletu: přes celou šířku sloupce. */
+  @media (max-width: 899px) { .rmap { margin: .6rem 0 0; max-width: none; } }
+  .rm-head { display: flex; flex-direction: column; gap: .1rem; margin-bottom: .9rem; }
+  .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
+  .rm-sub { font-size: .84rem; color: var(--muted); }
+  /* Střídmý redakční odkaz: tučný text bez podtržení, šipka se při najetí posune. */
+  .rm-all { margin-top: .7rem; }
+
+  .rm-stage { position: relative; }
+  .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* Kantony jako dlaždice: mezi nimi úzká mezera barvy pozadí. Pět odstínů modré, tmavší = zbyde víc. */
+  .rm-r { stroke: var(--bg); stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; cursor: pointer; outline: none; transition: fill .15s ease; }
+  .rm-r.l0 { fill: #d7e0eb; } .rm-r.l1 { fill: #b1c2d7; } .rm-r.l2 { fill: #8198b5; } .rm-r.l3 { fill: #4d6688; } .rm-r.l4 { fill: #1c3352; }
+  .rm-r:hover, .rm-r:focus-visible { fill: var(--navy); }
+  .rm-r.sel { fill: var(--navy); }
+  .rm-hl { fill: none; stroke: var(--navy); stroke-width: 1.4; stroke-linejoin: round; pointer-events: none; }
+
+  .lab { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: .08em; pointer-events: none; }
+  .lab.l0, .lab.l1 { fill: var(--navy); opacity: .62; }
+  .lab.l2, .lab.l3, .lab.l4, .lab.on { fill: #fff; opacity: .9; }
+
+
   @media (prefers-reduced-motion: reduce) { .rm-r { transition: none; } }
   @media print { .rmap { display: none; } }
 </style>

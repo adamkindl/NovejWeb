@@ -32,7 +32,7 @@ V každé restauraci a hotelu ve Švýcarsku platí minimální mzda podle kolek
 
 Na hodiny je to v sezónním podniku nejmíň **23,96 CHF** pro vyučeného a 19,65 CHF bez vyučení. K tomu ještě dovolená, svátky a 13. plat.
 
-<a class="a-try" href="/?mzda=4528#kalkulacka">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
+<a class="a-try" href="/?mzda=4528">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
 <details>
 <summary>Uznají mi český výuční list?</summary>

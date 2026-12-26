@@ -28,7 +28,7 @@ import { hasPartners, independenceShort } from '../data/partners';
 ---
 
 <!doctype html>
-<html lang="cs" class:list={{ dark, 'hero-fx': heroFx }}>
+<html lang="cs" class:list={{ dark }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,8 +59,9 @@ import { hasPartners, independenceShort } from '../data/partners';
     <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    {heroFx && <link rel="preload" as="image" href="/hero-zermatt.avif" type="image/avif" media="(min-width: 900px)" fetchpriority="high" />}
-    {heroFx && <link rel="preload" as="image" href="/hero-zermatt-m.avif" type="image/avif" media="(max-width: 899px)" fetchpriority="high" />}
+    {heroFx && <link rel="preload" as="image" href="/hero-bg.avif" type="image/avif" media="(min-width: 701px)" fetchpriority="high" />}
+    {heroFx && <link rel="preload" as="image" href="/hero-bg-m.avif" type="image/avif" media="(max-width: 700px)" fetchpriority="high" />}
+    {heroFx && <script is:inline>document.documentElement.classList.add("hero-fx");</script>}
     <script is:inline>
       (function () {
         var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
@@ -84,7 +85,7 @@ import { hasPartners, independenceShort } from '../data/partners';
       <div class="wrap">
         <a class="logo" href="/" aria-label="Wayvya – úvodní stránka">Wayvya</a>
         <nav aria-label="Hlavní navigace">
-          <a class="hide-sm" href="/#kalkulacka">Kalkulačka</a>
+          <a class="hide-sm" href="/">Kalkulačka</a>
           <a class="hide-sm" href="/#pro-koho">Pro koho</a>
           <a class="hide-sm hide-md" href="/#faq">FAQ</a>
           <a class="hide-sm nav-cta" href="/#checklist">Checklist PDF</a>
@@ -95,7 +96,7 @@ import { hasPartners, independenceShort } from '../data/partners';
           </button>
         </nav>
         <div class="nav-menu" id="nav-menu" hidden>
-          <a class="nav-menu-sm" href="/#kalkulacka">Kalkulačka</a>
+          <a class="nav-menu-sm" href="/">Kalkulačka</a>
           <a class="nav-menu-sm" href="/#pro-koho">Pro koho</a>
           <a href="/#faq">FAQ</a>
           <a class="nav-menu-cta" href="/#checklist">Checklist PDF</a>
@@ -114,7 +115,7 @@ import { hasPartners, independenceShort } from '../data/partners';
           <nav class="f-cols" aria-label="Patička">
             <div>
               <p class="f-h">Nástroje</p>
-              <a href="/#kalkulacka">Kalkulačka</a>
+              <a href="/">Kalkulačka</a>
               <a href="/#asistent">AI asistent</a>
               <a href="/#checklist">Checklist PDF</a>
             </div>
@@ -168,7 +169,7 @@ import { hasPartners, independenceShort } from '../data/partners';
         el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         history.replaceState(null, '', '#' + id);
       });
-      // Logo vede na začátek úvodní stránky. Když už na ní jsi, jen plynule vyjede nahoru.
+      // „Kalkulačka“ vede na začátek úvodní stránky (nadpis + kalkulačka). Když už na ní jsi, jen plynule vyjede nahoru.
       document.addEventListener('click', (e) => {
         const a = e.target.closest('a[href="/"]');
         if (!a || location.pathname !== '/' || e.metaKey || e.ctrlKey || e.shiftKey) return;

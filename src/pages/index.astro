@@ -27,47 +27,38 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
 
 <Base heroFx>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
-  <!-- 1. Večerní Zermatt přes celou obrazovku, na něm jen nadpis a pole na mzdu -->
+  <!-- 1. Hero s kalkulačkou -->
   <section class="hero">
+    <!-- Pozadí přes celou šířku; při scrollování se stáhne do karty za kalkulačkou (skript dole). -->
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="wrap hero-intro">
-      <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
-      <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
-      <!-- Mzda zadaná tady se přenese do kalkulačky pod obrázkem. Bez JavaScriptu ji předá adresa (?mzda=). -->
-      <form class="hero-form" id="hero-form" action="/#kalkulacka" method="get">
-        <label class="sr-only" for="h-gross">Hrubá mzda za měsíc v CHF</label>
-        <input id="h-gross" name="mzda" type="text" inputmode="decimal" autocomplete="off" placeholder="Hrubá mzda" />
-        <i aria-hidden="true">CHF</i>
-        <button class="btn" type="submit">Spočítat <span aria-hidden="true">↓</span></button>
-      </form>
-    </div>
-    <p class="wrap hero-credit"><span>© swisstopo</span></p>
-  </section>
-
-  <!-- 2. Hned pod obrázkem jedna karta: vlevo mapa, vpravo kalkulačka. Na telefonu je kalkulačka první a mapa pod ní. -->
-  <section class="tool-sec" aria-label="Kalkulačka a mapa kantonů">
-    <div class="wrap">
-      <div class="tool">
-        <div class="tool-map"><RegionMap /></div>
-        <Calculator />
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="hero-intro">
+          <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
+          <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
+        </div>
+        <RegionMap />
       </div>
-      <a class="calc-cta" href="#checklist">Získat PDF checklist <span>zdarma</span><b class="calc-cta-arrow" aria-hidden="true">↓</b></a>
+      <div class="calc-col">
+        <Calculator />
+        <a class="calc-cta" href="#checklist">Získat PDF checklist <span>zdarma</span><b class="calc-cta-arrow" aria-hidden="true">↓</b></a>
+      </div>
     </div>
   </section>
 
   <!-- Pro koho je Wayvya (odkaz v menu) -->
   <ProKoho />
 
-  <!-- 3. Výplatní páska -->
+  <!-- 2. Výplatní páska -->
   <Payslip />
 
-  <!-- 4. AI asistent -->
+  <!-- 3. AI asistent -->
   <Assistant />
 
-  <!-- 5. Časté otázky. Články jsou na /clanky. -->
+  <!-- 4. Časté otázky. Články jsou na /clanky. -->
   <Faq />
 
-  <!-- 6. E-mail výměnou za PDF checklist -->
+  <!-- 5. E-mail výměnou za PDF checklist -->
   <section class="cta panel" id="checklist" aria-labelledby="checklist-title">
     <div class="wrap cta-grid">
       <div>
@@ -111,25 +102,166 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
   });
   window.addEventListener('pageshow', () => { sent = false; });
 
-  // Pole na obrázku: přenese mzdu do kalkulačky a sjede k ní. Kanton zůstane ten, co je zrovna vyznačený v mapě.
-  // Prázdné pole jen sjede dolů.
-  document.getElementById('hero-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const from = document.getElementById('h-gross') as HTMLInputElement;
-    const calc = document.getElementById('kalkulacka');
-    const map = document.querySelector<HTMLElement>('.rmap');
-    from.blur(); // na telefonu zavře klávesnici
-    if (from.value.trim()) {
-      (document.getElementById('c-gross') as HTMLInputElement).value = from.value.trim();
-      const region = (document.getElementById('c-canton') as HTMLSelectElement).value || map?.dataset.demo;
-      document.dispatchEvent(new CustomEvent('wayvya:prefill', { detail: { region, gross: from.value.trim() } }));
-    }
-    calc?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  });
-
-  // Lišta leží nahoře na obrázku; jakmile stránka popojede, dostane světlé pozadí.
+  // Efekt úvodní sekce: tmavé pozadí přes celou šířku se při scrollování stáhne do zaoblené karty
+  // za kalkulačkou a text se přebarví přesně na hraně pozadí. Bez JavaScriptu zůstává světlá verze,
+  // s vypnutými animacemi tmavé pozadí bez pohybu.
   const root = document.documentElement;
-  const header = () => root.classList.toggle('hero-light', window.scrollY > 8);
-  window.addEventListener('scroll', header, { passive: true });
-  header();
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const bg = hero?.querySelector<HTMLElement>('.hero-bg');
+  const calc = document.getElementById('kalkulacka');
+  if (root.classList.contains('hero-fx') && hero && bg && calc) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0; // zobrazený stav animace (0 = pozadí přes celou šířku, 1 = karta)
+
+    // Fotka hory má pevnou velikost a polohu podle výšky úvodu při načtení. Když se kalkulačka rozbalí
+    // a úvod se prodlouží, hora zůstane na místě (jinak by ji "cover" přeškálovalo a posunulo).
+    const phone = window.matchMedia('(max-width: 700px)');
+    const pinBg = () => {
+      bg.style.backgroundSize = '';
+      bg.style.backgroundPosition = '';
+      const w = bg.clientWidth;
+      // Na užší obrazovce je mapa až pod kalkulačkou: fotka se řídí výškou úvodu bez ní, pod mapou je barva mlhy.
+      const map = hero.querySelector<HTMLElement>('.rmap');
+      const mapBelow = map && map.getBoundingClientRect().top > calc.getBoundingClientRect().bottom;
+      const h = mapBelow ? map.getBoundingClientRect().top - bg.getBoundingClientRect().top : bg.clientHeight;
+      const ratio = phone.matches ? 1080 / 608 : 2560 / 1440;
+      const iw = Math.max(w, h * ratio);
+      const ih = iw / ratio;
+      const x = (w - iw) * (phone.matches ? 0.78 : 0.5);
+      const y = (h - ih) / 2;
+      // Spodek fotky přejde do barvy mlhy, ať je pod ní při delší kalkulačce plynulé pozadí, ne hrana.
+      const fade = Math.round(ih * 0.25);
+      bg.style.backgroundSize = `auto, 100% ${fade}px, ${iw}px ${ih}px`;
+      bg.style.backgroundPosition = `0 0, 0 ${y + ih - fade}px, ${x}px ${y}px`;
+    };
+    pinBg();
+    let pinW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth !== pinW) { pinW = window.innerWidth; pinBg(); } });
+
+    const apply = (p: number) => {
+      const b = bg.getBoundingClientRect();
+      const c = calc.getBoundingClientRect();
+      const pad = window.innerWidth < 600 ? 8 : 22;
+      const left = Math.max(0, c.left - b.left - pad) * p;
+      const top = Math.max(0, c.top - b.top - pad) * p;
+      const right = Math.max(0, b.right - c.right - pad) * p;
+      const bottom = Math.max(0, b.bottom - c.bottom - pad) * p;
+      root.classList.toggle('hero-light', top > 14);
+      bg.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${36 * p}px)`;
+    };
+
+    // Animace běží sama v čase (ne podle toho, o kolik se scrolluje): první pohyb dolů ji spustí,
+    // stránka po tu dobu stojí, a pak se scrolluje normálně. Po návratu úplně nahoru se přehraje zpět.
+    let goal = 0;
+    let locked = false;
+    let raf = 0;
+    let unlockTimer = 0;
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const atTop = () => window.scrollY <= 2;
+    // Jakmile člověk pracuje s kalkulačkou (otevřené upřesnění, kurzor v poli), scroll se nezamyká:
+    // animace proběhne souběžně a stránka jede hned.
+    const more = document.getElementById('more') as HTMLDetailsElement | null;
+    const busy = () => !!more?.open || calc.contains(document.activeElement);
+
+    const animateTo = (to: 0 | 1, lock: boolean) => {
+      if (reduce.matches || goal === to) return;
+      goal = to;
+      if (lock) locked = true;
+      const from = current;
+      const duration = (to === 1 ? 750 : 600) * Math.abs(to - from);
+      const start = performance.now();
+      cancelAnimationFrame(raf);
+      clearTimeout(unlockTimer);
+      const step = (now: number) => {
+        const t = duration > 0 ? Math.min(1, (now - start) / duration) : 1;
+        current = from + (to - from) * ease(t);
+        apply(current);
+        if (t < 1) raf = requestAnimationFrame(step);
+        // Krátký dojezd pohltí setrvačnost kolečka nebo touchpadu, ať stránka hned neodskočí.
+        else unlockTimer = window.setTimeout(() => { locked = false; }, 200);
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    // Ve plovoucím chatu se scrolluje jeho obsah, ne stránka.
+    const inChat = (e: Event) => !!(e.target as Element | null)?.closest?.('.cw-panel');
+    window.addEventListener('wheel', (e) => {
+      if (reduce.matches || inChat(e)) return;
+      if (locked) e.preventDefault();
+      else if (atTop() && goal === 0 && e.deltaY > 0) { if (busy()) animateTo(1, false); else { e.preventDefault(); animateTo(1, true); } }
+      else if (atTop() && goal === 1 && e.deltaY < 0 && !more?.open) animateTo(0, true);
+    }, { passive: false });
+
+    let touchY = 0;
+    window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (reduce.matches || inChat(e)) return;
+      const moved = touchY - e.touches[0].clientY; // kladné = tah prstem nahoru = scroll dolů
+      if (locked) { if (e.cancelable) e.preventDefault(); }
+      else if (atTop() && goal === 0 && moved > 8) { if (busy()) animateTo(1, false); else { if (e.cancelable) e.preventDefault(); animateTo(1, true); } }
+      else if (atTop() && goal === 1 && moved < -8 && !more?.open) animateTo(0, true);
+    }, { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (reduce.matches) return;
+      const tag = (e.target as HTMLElement).tagName;
+      const typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'SUMMARY';
+      const down = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey);
+      const up = e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home' || (e.key === ' ' && e.shiftKey);
+      if (typing) return;
+      if (locked && (down || up)) e.preventDefault();
+      else if (atTop() && goal === 0 && down) { if (busy()) animateTo(1, false); else { e.preventDefault(); animateTo(1, true); } }
+      else if (atTop() && goal === 1 && up && !more?.open) animateTo(0, true);
+    });
+
+    // Posun jinou cestou (posuvník, odkaz na kotvu, návrat nahoru): stav se dorovná sám.
+    window.addEventListener('scroll', () => {
+      if (reduce.matches || locked) return;
+      if (!atTop() && goal === 0) animateTo(1, false);
+      else if (window.scrollY <= 0 && goal === 1 && !more?.open) animateTo(0, false);
+    }, { passive: true });
+
+    // Otevření „Upřesnit výpočet" pozadí rovnou sevře, aby se dalo hned scrollovat po kalkulačce.
+    // Vlastní plynulý návrat nahoru: delší než posun prohlížeče, s měkkým rozjezdem i dojezdem.
+    // Pozadí se začne rozbalovat dřív, než stránka dojede, ať na sebe pohyby navazují. Přeruší ho kolečko, dotyk i klávesa.
+    let topFrame = 0;
+    const cancelTopScroll = () => cancelAnimationFrame(topFrame);
+    for (const type of ['wheel', 'touchstart', 'keydown'] as const) window.addEventListener(type, cancelTopScroll, { passive: true });
+    const scrollToTop = () => {
+      const from = window.scrollY;
+      if (reduce.matches || from <= 0) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+      const duration = Math.min(1500, 650 + from * 0.9);
+      const start = performance.now();
+      let released = false;
+      cancelAnimationFrame(topFrame);
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.scrollTo({ top: from * (1 - eased), behavior: 'instant' });
+        if (!released && t > 0.7) { released = true; animateTo(0, false); }
+        if (t < 1) topFrame = requestAnimationFrame(step);
+      };
+      topFrame = requestAnimationFrame(step);
+    };
+
+    // Zavření vrátí pozadí přes celou šířku. Je-li stránka odscrollovaná, plynule ji vrátí úplně nahoru
+    // a pozadí se rozbalí samo, jakmile je nahoře (viz posluchač scrollu výše).
+    // Když se upřesnění zavře jen proto, že se otevřel rozpis nebo poznámky, stránka zůstane, kde je.
+    const otherOpen = () => !!calc.querySelector('details.rozpis[open], details.notes[open]');
+    more?.addEventListener('toggle', () => {
+      if (more.open) animateTo(1, false);
+      else if (otherOpen()) return;
+      else if (atTop()) animateTo(0, false);
+      else scrollToTop();
+    });
+
+    const redraw = () => apply(current);
+    window.addEventListener('resize', redraw);
+    new ResizeObserver(redraw).observe(calc);
+    reduce.addEventListener('change', () => { if (reduce.matches) { cancelAnimationFrame(raf); locked = false; goal = 0; current = 0; } redraw(); });
+    // Stránka načtená už odscrollovaná (obnovení, odkaz s kotvou) začíná rovnou v sevřeném stavu.
+    if (!reduce.matches && !atTop()) { goal = 1; current = 1; }
+    apply(current);
+  }
+
 </script>

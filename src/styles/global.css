@@ -11,7 +11,7 @@
   /* Paleta: tmavě modrá, tmavě šedá a bílá. */
   --gray-dark: #262b31;
   --gray-footer: #23282e;
-  /* Chladné odstíny jako sníh: svět stránky pod úvodem je jemně modrošedý, ne čistě bílý. */
+  /* Chladné odstíny jako mlha na fotce v úvodu: svět stránky pod ním je jemně modrošedý, ne čistě bílý. */
   --bg: #f5f8fc;
   --bg-alt: #e9eef6;
   --card: #ffffff;
@@ -115,91 +115,122 @@ p { margin: 0 0 1rem; }
 .btn[disabled] { opacity: .55; cursor: not-allowed; }
 
 /* Hero */
-.hero { padding: 1.25rem 0 4.5rem; }
+.hero { padding: 1.25rem 0 4rem; background: radial-gradient(900px 420px at 88% -5%, #e3eaf2 0%, rgba(227, 234, 242, 0) 70%), linear-gradient(#fff, #f6f8fa); }
+.hero-grid { display: grid; gap: 1.5rem; }
 /* Velikost nadpisu se řídí šířkou levého sloupce tak, aby delší řádek („ve Švýcarsku?“, asi 7,2× velikost písma)
    zabral skoro celý sloupec (5/11 šířky obsahu). */
 .hero h1 { max-width: none; font-weight: 700; font-size: calc((min(100cqw, 1120px) - 88px) * 0.0586); letter-spacing: -0.025em; line-height: 1.08; white-space: nowrap; width: max-content; }
 .hero .lead { margin-bottom: 0; color: #263849; }
-/* Zvýraznění druhého řádku: bílé podtržení fixou, na růžové obloze je vidět víc než modré. */
-.hero h1 .hl { background: linear-gradient(transparent 64%, rgba(255, 255, 255, .55) 64%, rgba(255, 255, 255, .55) 92%, transparent 92%); padding: 0 .06em; margin: 0 -.06em; border-radius: 2px; }
+/* Zvýraznění slova „opravdu“: podtržení fixou ve světle modré. */
+.hero h1 .hl { background: linear-gradient(transparent 64%, rgba(104, 150, 204, .42) 64%, rgba(104, 150, 204, .42) 92%, transparent 92%); padding: 0 .06em; margin: 0 -.06em; border-radius: 2px; }
 @media (max-width: 899px) {
+  /* Mapa kantonů jde na užší obrazovce až pod kalkulačku, ať je kalkulačka pořád první. */
+  .hero-copy { display: contents; }
+  .hero-copy .rmap { order: 1; }
   .hero h1 { font-size: min(4.2rem, calc((100cqw - 40px) / 7.5)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
   .hero .lead { font-size: 1rem; }
 }
 @media (min-width: 900px) {
   .hero { padding: 3rem 0 5rem; }
+  .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; align-items: start; }
+  /* Text začíná výš, v rovině s horním okrajem kalkulačky. */
+  .hero-copy { padding-top: 0; position: sticky; top: 1rem; }
 }
 
-/* Úvod úvodní stránky: večerní Zermatt (public/hero-zermatt.*, vlastní grafika nad daty swisstopo) přes celou obrazovku.
-   Drží horní okraj, ať nadpis leží na obloze. Bez přechodů: dole končí rovnou hranou. */
-.hero-fx .hero { position: relative; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
-.hero-bg {
-  position: absolute; inset: -60px 0 0; z-index: 0; background: #7a6a8e url(/hero-zermatt.webp) 50% 0 / cover no-repeat;
-  /* Kdo umí AVIF (menší při stejné kvalitě), dostane ten. */
-  background-image: image-set(url(/hero-zermatt.avif) type("image/avif"), url(/hero-zermatt.webp) type("image/webp"));
+/* Úvodní sekce s efektem (jen když běží JavaScript, třída hero-fx na <html>). */
+.hero-bg { display: none; }
+.hero-fx .hero { position: relative; background: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fx .hero { min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
+  /* Hlavička zůstává nahoře; jakmile pod ní pozadí zmizí, přepne se na světlou. */
+  html.hero-fx .site-header { position: sticky; top: 0; z-index: 5; transition: background-color .25s ease, box-shadow .25s ease; }
+  .hero-fx .site-header .logo, .hero-fx .site-header nav a { transition: color .25s ease; }
+  .hero-fx.hero-light .site-header { background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line), 0 8px 20px -14px rgba(15, 42, 67, .35); }
+  .hero-fx.hero-light .site-header .logo { color: var(--navy); }
+  .hero-fx.hero-light .site-header nav a { color: var(--text); }
+  .hero-fx.hero-light .site-header :focus-visible { outline: none; }
 }
-/* Telefon a tablet: užší výřez s oblohou protaženou nahoru, ať je vrchol vidět pod nadpisem a dole město. */
-@media (max-width: 899px) {
-  .hero-bg {
-    background-image: url(/hero-zermatt-m.webp);
-    background-image: image-set(url(/hero-zermatt-m.avif) type("image/avif"), url(/hero-zermatt-m.webp) type("image/webp"));
-    background-position: 32% 0;
-  }
+.hero-fx .hero-bg {
+  display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
+  /* Fotka hory (public/hero-bg.webp, nezrcadlená, hora vpravo) se záložní barvou, ať při načítání neprobliká bílá.
+     Světlý závoj přes ni drží čitelnost tmavě modrého textu. */
+  background-color: #dde3ee;
+  /* Spodek fotky se plynule rozplyne do pozadí další sekce (bez ostré hrany). Karta po stažení je výš, nezasáhne ji. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
+  /* Nejdřív WebP pro starší prohlížeče; kdo umí AVIF (menší při stejné kvalitě), dostane ten. */
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg.webp);
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg.avif) type("image/avif"), url(/hero-bg.webp) type("image/webp"));
+  background-position: 0 0, 0 0, center;
+  background-size: auto, 0 0, cover;
+  background-repeat: no-repeat;
+  will-change: clip-path;
 }
-.hero-intro { position: relative; z-index: 1; }
-.hero-form { display: flex; align-items: center; max-width: 27rem; margin-top: 1.5rem; padding: .4rem; border-radius: 99px; background: #fff; }
-.hero-form input { flex: 1; min-width: 0; height: 52px; padding: 0 .4rem 0 1.3rem; border: 0; border-radius: 99px; background: none; color: var(--navy); font: inherit; font-size: 1.2rem; font-weight: 700; -webkit-appearance: none; appearance: none; }
-.hero-form input::placeholder { font-weight: 400; color: var(--muted); opacity: 1; }
-.hero-form i { margin-right: .9rem; font-style: normal; font-size: .9rem; font-weight: 700; color: var(--muted); }
-.hero-form .btn { flex: none; min-height: 52px; padding: 0 1.5rem; font-size: 1.05rem; box-shadow: none; }
-/* Malý telefon: obrázek se nezmenší pod 800 px, jinak by vrchol vylezl pod text. */
-@media (max-width: 600px) { .hero-bg { background-size: auto max(100%, 800px); } }
-/* Karta s mapou a kalkulačkou hned pod obrázkem. */
-.tool-sec { padding: 2.5rem 0 4.5rem; }
-.tool { min-width: 0; background: var(--navy); border-radius: 24px; }
-.tool > .calc.calc { width: 100%; max-width: none; margin: 0; }
-.tool-map { padding: .9rem 1rem 1.5rem; }
-@media (max-width: 899px) { .tool-sec { padding: 1.25rem 0 3rem; } .tool { display: flex; flex-direction: column-reverse; } }
-@media (min-width: 900px) {
-  .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.5rem; padding: .6rem; }
-  /* Když se kalkulačka rozbalí, mapa zůstane na očích. */
-  .tool-map { position: sticky; top: 76px; align-self: start; padding: 1.25rem 1rem 1.25rem 1.6rem; }
-}
-/* Nízké obrazovky (menší notebooky): míň místa nad nadpisem, ať zůstane na obloze. */
-@media (min-width: 900px) and (max-height: 800px) { .hero { padding-top: 1.6rem; } }
-.hero-fx .site-header { position: sticky; top: 0; z-index: 5; transition: background-color .25s ease, box-shadow .25s ease; }
-.hero-fx.hero-light .site-header { background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line), 0 8px 20px -14px rgba(15, 42, 67, .35); }
-.hero-credit { position: absolute; z-index: 1; left: 0; right: 0; bottom: .9rem; margin: 0 auto; font-size: .72rem; line-height: 1.2; color: #fff; }
-.hero-credit span { display: inline-block; padding: .2rem .5rem; border-radius: 99px; background: rgba(2, 19, 37, .65); }
-@media (max-width: 899px) { .hero-credit { max-width: calc(32rem + 2.5rem); } }
-@media print { .hero-bg, .hero-credit { display: none; } }
-/* Tlačítko pod kalkulačkou: vede na e-mailový formulář s PDF. Stejná tmavá jako kalkulačka. */
+.hero-fx .hero-grid { position: relative; z-index: 1; }
+.calc-col { min-width: 0; }
+/* Tlačítko leží pod kartou, na které je kalkulačka (karta při scrollu sahá 22 px pod ni), ne uvnitř ní. */
+/* Viditelné tlačítko pod kalkulačkou: vede na e-mailový formulář, odkud si člověk PDF vyžádá. */
 .calc-cta {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .5rem;
-  max-width: 32rem; min-height: 50px; width: 100%; margin: 1rem auto 0; padding: .5rem 1.2rem; border-radius: 99px;
-  background: var(--navy); border: 0; color: #fff;
+  max-width: 32rem; min-height: 48px; margin: calc(22px + 1.1rem) auto 0; padding: .5rem 1.2rem; border-radius: 99px;
+  /* Stejná tmavá jako karta „Zbyde ti“ a nadpisy: na webu je jen jedna tmavá barva (--navy). */
+  background: var(--navy);
+  border: 0; color: #fff;
   font-weight: 700; text-decoration: none; text-align: center;
-  transition: transform .2s cubic-bezier(.2, .7, .2, 1), background-color .25s, color .25s;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .45);
+  transition: transform .2s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, background-color .25s;
 }
-.calc-cta span { font-weight: 400; font-size: .9em; opacity: .85; }
-.calc-cta:focus-visible { color: #fff; }
+.calc-cta span { font-weight: 400; font-size: .9em; color: #c9ced6; }
+/* Obecné a:hover přebarvuje odkazy na tmavě modrou; tady musí text zůstat bílý. */
+.calc-cta:hover, .calc-cta:focus-visible { color: #fff; }
 /* Šipka dolů, která se při najetí vysune (odkaz sjede dolů na formulář s e-mailem); ve výchozím stavu nezabírá žádné místo (záporný okraj vyruší mezeru). */
 .calc-cta-arrow { max-width: 0; margin-left: -.5rem; overflow: hidden; opacity: 0; font-weight: 800; transition: max-width .25s ease, margin .25s ease, opacity .2s ease; }
+/* Výrazná odezva na najetí: tlačítko se zvedne, zesvětlí v rámci stejné tmavě modré a vysune se šipka. */
 @media (hover: hover) {
-  .calc-cta:hover { transform: translateY(-2px); background: var(--navy-2); color: #fff; }
+  .calc-cta:hover {
+    transform: translateY(-3px);
+    background: var(--navy-2);
+    box-shadow: 0 14px 28px -12px rgba(0, 0, 0, .5);
+  }
   .calc-cta:hover .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
 }
 .calc-cta:active { transform: translateY(0) scale(.985); transition-duration: .08s; }
 .calc-cta:focus-visible .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .calc-cta, .calc-cta-arrow { transition: none; } .calc-cta:hover { transform: none; } }
 .calc-cta:focus-visible { outline: none; }
-@media (min-width: 900px) { .calc-cta { margin-right: 0; } }
+@media (min-width: 900px) { .calc-cta { margin-left: 0; } }
+@media (max-width: 700px) { .calc-cta { margin-top: calc(8px + 1.1rem); } }
 @media print { .calc-cta { display: none; } }
-/* Horní lišta je na každé stránce stejná: pravý okraj nabídky = pravý okraj karty na úvodní stránce.
-   Tablet pod 900 px: logo, nabídka, nadpis i kalkulačka sdílejí jeden sloupec široký jako kalkulačka. */
-@media (max-width: 899px) {
-  .site-header .wrap, .hero-fx .hero-intro, .tool-sec > .wrap { max-width: calc(32rem + 2.5rem); }
+/* Telefon: menší fotka (1080 px), vrchol hory zůstává vidět a světlý závoj jde svisle, protože text je přes celou šířku. */
+@media (max-width: 700px) {
+  .hero-fx .hero-bg {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg-m.webp);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg-m.avif) type("image/avif"), url(/hero-bg-m.webp) type("image/webp"));
+    background-position: 0 0, 0 0, 78% center;
+  }
 }
+.hero-fx .site-header { position: relative; z-index: 2; }
+/* Horní lišta je na každé stránce stejná a zarovnaná jako na úvodní stránce s kalkulačkou (ta se nehýbe, posouvá se text v liště).
+   Počítač: pravý okraj nabídky = pravý okraj kalkulačky (je užší než její sloupec, max 32 rem).
+   Tablet pod 900 px: logo, nabídka, nadpis i kalkulačka sdílejí jeden sloupec široký jako kalkulačka. */
+@media (min-width: 900px) {
+  .site-header nav { margin-right: max(0px, calc((min(100cqw, 1120px) - 88px) * 0.5454 - 32rem)); }
+}
+@media (max-width: 899px) {
+  .site-header .wrap, .hero-fx .hero-grid { max-width: calc(32rem + 2.5rem); }
+}
+/* Mlha, která se pomalu převaluje přes hory. */
+.hero-fx .hero-bg::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -25%; width: 150%;
+  background: url(/hero-fog.svg) center / 100% 100% no-repeat; opacity: .5;
+  animation: fog-drift 70s ease-in-out infinite alternate; will-change: transform;
+}
+@keyframes fog-drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+@media (prefers-reduced-motion: reduce) { .hero-fx .hero-bg::after { animation: none; } }
+/* Text v úvodu má obyčejnou plnou barvu (dřív se „vykrajoval“ přechodem, což Safari kreslilo s dvojitým obrysem). */
+.hero-fx .hero-copy .lead { color: #263849; }
+@media print { .hero-fx .hero-bg { display: none; } }
+
 .alt { background: var(--bg-alt); }
 
 /* Signup */
@@ -396,7 +427,7 @@ input::-webkit-credit-card-auto-fill-button {
 /* Odkazy na části stránky (#kalkulacka, #checklist): plynulý posun a zastavení pod hlavičkou, ne pod ní schované. */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 #kalkulacka, #checklist, #obsah, #clanky, #faq, #o-webu, #asistent { scroll-margin-top: 76px; }
-@media (min-width: 900px) { #kalkulacka { scroll-margin-top: 90px; } }
+@media (max-width: 899px) { #kalkulacka { scroll-margin-top: 72px; } }
 
 /* Podtržení při najetí myší se vysune zleva doprava (menu, patička, drobné odkazy). */
 .site-header nav a:not(.nav-cta), .site-footer a:not(.f-logo), .page .eyebrow a, .ai-src a, .faq-a p a {

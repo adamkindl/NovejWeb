@@ -31,7 +31,7 @@ V každém hotelu ve Švýcarsku platí minimální mzda. Určuje ji kolektivní
 
 Hodně nabídek je na hodiny. V sezónním hotelu je to nejmíň **19,65 CHF za hodinu**. K tomu ještě dovolená, svátky a 13. plat.
 
-<a class="a-try" href="/?mzda=3713#kalkulacka">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
+<a class="a-try" href="/?mzda=3713">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
 <details>
 <summary>Kdy může být mzda na začátku nižší?</summary>

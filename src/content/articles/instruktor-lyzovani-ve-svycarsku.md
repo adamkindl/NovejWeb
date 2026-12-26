@@ -45,7 +45,7 @@ Učíš na sebe? Pak je postup jiný. Zeptej se předem kantonu.
 
 Minimální mzdu pro instruktory jsme v oficiálních zdrojích nenašli. Smlouva L-GAV pro restaurace a hotely se na lyžařské školy nevztahuje. Záleží na tom, jak se se školou dohodneš.
 
-<a class="a-try" href="/#kalkulacka">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
+<a class="a-try" href="/">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
 ## Než podepíšeš smlouvu
 
