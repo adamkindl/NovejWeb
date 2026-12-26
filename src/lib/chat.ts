@@ -31,6 +31,9 @@ export function mountChat(root: HTMLElement) {
   if (!log || !form || !input) return;
   const send = form.querySelector('button') as HTMLButtonElement;
 
+  /** Poslední otázky a odpovědi, aby asistent chápal „a v Zugu?“. Žijí jen v otevřené stránce, nikam se neukládají. */
+  const history: { q: string; a: string }[] = [];
+
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /** Bublina „píše…“ se třemi tečkami, dokud nepřijde odpověď. */
@@ -91,7 +94,7 @@ export function mountChat(root: HTMLElement) {
       const res = await fetch('/api/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({ question, history }),
       });
       const data = (await res.json().catch(() => ({}))) as Answer;
       wait.remove();
@@ -100,6 +103,8 @@ export function mountChat(root: HTMLElement) {
         giveBack(question);
       } else {
         const p = add('bot', '');
+        history.push({ q: question, a: data.answer });
+        if (history.length > 3) history.shift();
         const sources = data.sources ?? [];
         typeOut(p, plain(data.answer), () => {
           // Zdroje jsou schované pod „···“, ukážou se až na kliknutí.
