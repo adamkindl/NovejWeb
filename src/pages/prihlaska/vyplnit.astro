@@ -1,0 +1,18 @@
+---
+// Přihláška na počkání: vyplnění, náhled, platba a stažení. Vše kreslí src/scripts/prihlaska/app.ts, dokumenty skládá worker/prihlaska.
+// Dokud nejsou údaje prodejce v src/data/prodej.ts, nejde nic koupit.
+import Base from '../../layouts/Base.astro';
+import '../../styles/zivotopis.css';
+import '../../styles/prihlaska.css';
+import { CENA, DNI, prodejOtevren, prodejce } from '../../data/prodej';
+---
+
+<Base title="Vyplnit přihlášku – Wayvya" description="Napiš něco o sobě a měj životopis i dopis v jazyce firmy." noindex dark>
+  <div class="wrap" id="prihlaska" data-cena={CENA} data-dni={DNI} data-otevreno={prodejOtevren ? '1' : '0'} data-prodejce={prodejOtevren ? `${prodejce.jmeno}, IČO ${prodejce.ico}` : ''}>
+    <div class="nap">
+      <h1>Napiš něco o sobě</h1>
+      <noscript><p>Formulář potřebuje zapnutý JavaScript.</p></noscript>
+    </div>
+  </div>
+  <script>import '../../scripts/prihlaska/app';</script>
+</Base>

@@ -21,7 +21,7 @@ const PDF_NAME = 'Wayvya-checklist.pdf';
 const PER_EMAIL_DAY = 2;
 const PER_IP_DAY = 10;
 
-const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
+export const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 
 const ready = (env: SignupEnv) => !!(env.BREVO_API_KEY && env.BREVO_LIST_ID && env.BREVO_SENDER);
 
@@ -45,7 +45,7 @@ async function sign(email: string, env: SignupEnv): Promise<string> {
   return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-async function quota(env: SignupEnv, name: string, limit: number): Promise<boolean> {
+export async function quota(env: SignupEnv, name: string, limit: number): Promise<boolean> {
   if (!env.ASK_QUOTA) return true;
   const stub = env.ASK_QUOTA.get(env.ASK_QUOTA.idFromName(name));
   return (await stub.hit(limit)).ok;

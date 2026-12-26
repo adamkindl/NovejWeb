@@ -1,12 +1,11 @@
+import type { MISTA_CS, SKOLY_CS, ZEME_CS } from '../../src/scripts/prihlaska/typy';
+
 // Slovník pro životopis a dopis. Všechny texty jsou napevno, nic se nepřekládá strojem za běhu.
+// Je jen na serveru, prohlížeč z něj před zaplacením nic nedostane. Ostatní profese jsou v profese.ts.
 // Pořadí jazyků je všude stejné: česky, německy, francouzsky, italsky, anglicky.
 // Němčina je švýcarská: bez ß, „Führerausweis“, „Freundliche Grüsse“.
 
 export type Texty = readonly [string, string, string, string, string];
-export type Rod = 'z' | 'm';
-
-export const JAZYK = ['cs', 'de', 'fr', 'it', 'en'] as const;
-export const JAZYK_NAZEV = ['Česky', 'Německy', 'Francouzsky', 'Italsky', 'Anglicky'] as const;
 
 export const T = {
   prace: ['Pracovní zkušenosti', 'Berufserfahrung', 'Expérience professionnelle', 'Esperienza professionale', 'Work experience'],
@@ -58,7 +57,15 @@ export const MISTA = {
   obchod: ['Obchod', 'Geschäft', 'Magasin', 'Negozio', 'Shop'],
   sklad: ['Sklad', 'Lager', 'Entrepôt', 'Magazzino', 'Warehouse'],
   firma: ['Firma', 'Firma', 'Entreprise', 'Azienda', 'Company'],
-} satisfies Record<string, Texty>;
+  stavba: ['Stavba', 'Baustelle', 'Chantier', 'Cantiere', 'Construction site'],
+  dilna: ['Dílna', 'Werkstatt', 'Atelier', 'Officina', 'Workshop'],
+  tovarna: ['Továrna', 'Fabrik', 'Usine', 'Fabbrica', 'Factory'],
+  farma: ['Farma', 'Bauernhof', 'Ferme', 'Fattoria', 'Farm'],
+  nemocnice: ['Nemocnice', 'Spital', 'Hôpital', 'Ospedale', 'Hospital'],
+  skola: ['Škola', 'Schule', 'École', 'Scuola', 'School'],
+  urad: ['Úřad', 'Behörde', 'Administration publique', 'Ente pubblico', 'Public authority'],
+  domacnost: ['Domácnost', 'Privathaushalt', 'Ménage privé', 'Casa privata', 'Private household'],
+} satisfies Record<keyof typeof MISTA_CS, Texty>;
 
 export const ZEME = {
   cz: ['Česko', 'Tschechien', 'République tchèque', 'Repubblica Ceca', 'Czech Republic'],
@@ -69,29 +76,35 @@ export const ZEME = {
   it: ['Itálie', 'Italien', 'Italie', 'Italia', 'Italy'],
   fr: ['Francie', 'Frankreich', 'France', 'Francia', 'France'],
   gb: ['Velká Británie', 'Grossbritannien', 'Royaume-Uni', 'Regno Unito', 'United Kingdom'],
-} satisfies Record<string, Texty>;
+  pl: ['Polsko', 'Polen', 'Pologne', 'Polonia', 'Poland'],
+  nl: ['Nizozemsko', 'Niederlande', 'Pays-Bas', 'Paesi Bassi', 'Netherlands'],
+  es: ['Španělsko', 'Spanien', 'Espagne', 'Spagna', 'Spain'],
+  ie: ['Irsko', 'Irland', 'Irlande', 'Irlanda', 'Ireland'],
+  no: ['Norsko', 'Norwegen', 'Norvège', 'Norvegia', 'Norway'],
+  us: ['USA', 'USA', 'États-Unis', 'Stati Uniti', 'USA'],
+} satisfies Record<keyof typeof ZEME_CS, Texty>;
 
 export const SKOLY = {
   zs: ['Základní škola', 'Obligatorische Schulzeit', 'École obligatoire', 'Scuola dell’obbligo', 'Compulsory schooling'],
   vyuc: ['Výuční list', 'Berufslehre mit Abschluss', 'Apprentissage avec diplôme', 'Apprendistato con diploma', 'Vocational certificate'],
   mat: ['Střední škola s maturitou', 'Mittelschule mit Matura', 'École secondaire avec maturité', 'Scuola superiore con maturità', 'Secondary school with final exam'],
+  vos: ['Vyšší odborná škola', 'Höhere Fachschule', 'École supérieure', 'Scuola specializzata superiore', 'Higher vocational school'],
   vs: ['Vysoká škola', 'Hochschulabschluss', 'Diplôme universitaire', 'Laurea', 'University degree'],
-} satisfies Record<string, Texty>;
+} satisfies Record<keyof typeof SKOLY_CS, Texty>;
 
 export interface Prace {
   z: Texty;
   m: Texty;
   /** Co se v té práci dělá. Zákazník zaškrtne jen to, co opravdu dělal. */
   u: readonly Texty[];
-  /** Práce, o kterou se dá ucházet. Ostatní jsou jen do minulých zkušeností. */
-  cil?: boolean;
   /** Obvyklé místo, předvyplní se u minulé práce. */
-  kde: keyof typeof MISTA;
+  kde?: keyof typeof MISTA;
 }
 
+/** Nejčastější práce s vlastními, ručně psanými úkoly. */
 export const PRACE = {
   obsluha: {
-    cil: true, kde: 'rest',
+    kde: 'rest',
     z: ['Servírka', 'Servicemitarbeiterin', 'Serveuse', 'Cameriera', 'Waitress'],
     m: ['Číšník', 'Servicemitarbeiter', 'Serveur', 'Cameriere', 'Waiter'],
     u: [
@@ -103,7 +116,7 @@ export const PRACE = {
     ],
   },
   pokoje: {
-    cil: true, kde: 'hotel',
+    kde: 'hotel',
     z: ['Pokojská', 'Mitarbeiterin Zimmerreinigung', 'Femme de chambre', 'Addetta alle camere', 'Room attendant'],
     m: ['Pokojský', 'Mitarbeiter Zimmerreinigung', 'Valet de chambre', 'Addetto alle camere', 'Room attendant'],
     u: [
@@ -115,7 +128,7 @@ export const PRACE = {
     ],
   },
   kuchar: {
-    cil: true, kde: 'rest',
+    kde: 'rest',
     z: ['Kuchařka', 'Köchin', 'Cuisinière', 'Cuoca', 'Cook'],
     m: ['Kuchař', 'Koch', 'Cuisinier', 'Cuoco', 'Cook'],
     u: [
@@ -127,7 +140,7 @@ export const PRACE = {
     ],
   },
   pomoc: {
-    cil: true, kde: 'rest',
+    kde: 'rest',
     z: ['Pomocnice v kuchyni', 'Küchenhilfe', 'Aide de cuisine', 'Aiuto cucina', 'Kitchen assistant'],
     m: ['Pomocník v kuchyni', 'Küchenhilfe', 'Aide de cuisine', 'Aiuto cucina', 'Kitchen assistant'],
     u: [
@@ -139,7 +152,7 @@ export const PRACE = {
     ],
   },
   recepce: {
-    cil: true, kde: 'hotel',
+    kde: 'hotel',
     z: ['Recepční', 'Rezeptionistin', 'Réceptionniste', 'Receptionist', 'Receptionist'],
     m: ['Recepční', 'Rezeptionist', 'Réceptionniste', 'Receptionist', 'Receptionist'],
     u: [
@@ -151,7 +164,7 @@ export const PRACE = {
     ],
   },
   bar: {
-    cil: true, kde: 'bar',
+    kde: 'bar',
     z: ['Barmanka', 'Barkeeperin', 'Barmaid', 'Barista', 'Bartender'],
     m: ['Barman', 'Barkeeper', 'Barman', 'Barista', 'Bartender'],
     u: [
@@ -163,7 +176,7 @@ export const PRACE = {
     ],
   },
   lyze: {
-    cil: true, kde: 'lyze',
+    kde: 'lyze',
     z: ['Instruktorka lyžování', 'Skilehrerin', 'Monitrice de ski', 'Maestra di sci', 'Ski instructor'],
     m: ['Instruktor lyžování', 'Skilehrer', 'Moniteur de ski', 'Maestro di sci', 'Ski instructor'],
     u: [
@@ -174,7 +187,7 @@ export const PRACE = {
     ],
   },
   udrzba: {
-    cil: true, kde: 'hotel',
+    kde: 'hotel',
     z: ['Údržbářka', 'Mitarbeiterin Technischer Dienst', 'Agente de maintenance', 'Addetta alla manutenzione', 'Maintenance worker'],
     m: ['Údržbář', 'Mitarbeiter Technischer Dienst', 'Agent de maintenance', 'Addetto alla manutenzione', 'Maintenance worker'],
     u: [
@@ -205,13 +218,35 @@ export const PRACE = {
     ],
   },
   vyroba: {
-    kde: 'firma',
+    kde: 'tovarna',
     z: ['Dělnice ve výrobě', 'Produktionsmitarbeiterin', 'Ouvrière de production', 'Operaia di produzione', 'Production worker'],
     m: ['Dělník ve výrobě', 'Produktionsmitarbeiter', 'Ouvrier de production', 'Operaio di produzione', 'Production worker'],
     u: [
       ['Práce na lince', 'Arbeit am Fliessband', 'Travail à la chaîne', 'Lavoro alla catena di montaggio', 'Assembly line work'],
       ['Obsluha strojů', 'Bedienung von Maschinen', 'Conduite de machines', 'Uso di macchinari', 'Operating machines'],
       ['Kontrola kvality', 'Qualitätskontrolle', 'Contrôle de la qualité', 'Controllo della qualità', 'Quality control'],
+    ],
+  },
+  lanovka: {
+    kde: 'lyze',
+    z: ['Obsluha lanovky a vleku', 'Mitarbeiterin Seilbahn', 'Employée de remontées mécaniques', 'Addetta agli impianti di risalita', 'Ski lift attendant'],
+    m: ['Obsluha lanovky a vleku', 'Mitarbeiter Seilbahn', 'Employé de remontées mécaniques', 'Addetto agli impianti di risalita', 'Ski lift attendant'],
+    u: [
+      ['Pomoc hostům při nástupu a výstupu', 'Hilfe beim Ein- und Aussteigen', 'Aide à l’embarquement et au débarquement', 'Assistenza alla salita e alla discesa', 'Helping guests get on and off'],
+      ['Kontrola jízdenek', 'Billettkontrolle', 'Contrôle des billets', 'Controllo dei biglietti', 'Checking tickets'],
+      ['Odklízení sněhu', 'Schneeräumung', 'Déneigement', 'Sgombero della neve', 'Clearing snow'],
+      ['Dohled na provoz lanovky', 'Überwachung des Seilbahnbetriebs', 'Surveillance de l’installation', 'Sorveglianza dell’impianto', 'Monitoring the lift'],
+    ],
+  },
+  stavba: {
+    kde: 'stavba',
+    z: ['Pomocná dělnice na stavbě', 'Bauhilfsarbeiterin', 'Aide-maçonne', 'Manovale edile', 'Construction labourer'],
+    m: ['Pomocný dělník na stavbě', 'Bauhilfsarbeiter', 'Aide-maçon', 'Manovale edile', 'Construction labourer'],
+    u: [
+      ['Přenášení materiálu', 'Materialtransport auf der Baustelle', 'Transport de matériaux sur le chantier', 'Trasporto di materiali in cantiere', 'Carrying materials on site'],
+      ['Bourací práce', 'Abbrucharbeiten', 'Travaux de démolition', 'Lavori di demolizione', 'Demolition work'],
+      ['Míchání betonu a malty', 'Mischen von Beton und Mörtel', 'Préparation du béton et du mortier', 'Preparazione di calcestruzzo e malta', 'Mixing concrete and mortar'],
+      ['Úklid stavby', 'Baustellenreinigung', 'Nettoyage du chantier', 'Pulizia del cantiere', 'Cleaning the site'],
     ],
   },
   uklid: {
@@ -244,14 +279,3 @@ export const PRACE = {
     ],
   },
 } satisfies Record<string, Prace>;
-
-export type PraceId = keyof typeof PRACE;
-export const prace = (id: string): Prace => PRACE[id as PraceId];
-
-/** Místa, kde se nemluví německy. Ostatní místa ve Švýcarsku bereme jako německá a jazyk jde ručně změnit. */
-const FR = ['verbier', 'geneve', 'zeneva', 'geneva', 'genf', 'lausanne', 'montreux', 'vevey', 'crans-montana', 'crans montana', 'nendaz', 'villars', 'leysin', 'champery', 'neuchatel', 'zinal', 'grimentz', 'les diablerets', 'chateau-d’oex', 'chateau-d\'oex', 'sion', 'sierre', 'martigny', 'nyon', 'morges', 'yverdon', 'la chaux-de-fonds', 'delemont', 'ovronnaz', 'veysonnaz', 'gruyeres', 'bulle'];
-const IT = ['lugano', 'locarno', 'ascona', 'bellinzona', 'mendrisio', 'chiasso', 'airolo', 'poschiavo', 'brissago', 'minusio', 'gambarogno'];
-export function jazykMista(obec: string): 1 | 2 | 3 {
-  const o = obec.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  return FR.includes(o) ? 2 : IT.includes(o) ? 3 : 1;
-}

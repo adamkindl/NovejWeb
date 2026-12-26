@@ -25,6 +25,7 @@ const {
 const year = new Date().getFullYear();
 import ChatWidget from '../components/ChatWidget.astro';
 import { hasPartners, independenceShort } from '../data/partners';
+import { prodejOtevren } from '../data/prodej';
 ---
 
 <!doctype html>
@@ -142,6 +143,9 @@ import { hasPartners, independenceShort } from '../data/partners';
         <div class="f-bottom">
           <span>© {year} Wayvya. {independenceShort} Informace jsou orientační, nejde o právní ani daňové poradenství.</span>
           <a href="/zasady-zpracovani-osobnich-udaju">Zásady ochrany údajů</a>
+          <!-- Povinné, jakmile se něco prodává: podmínky a tlačítko pro odstoupení dostupné z každé stránky. -->
+          {prodejOtevren && <a href="/obchodni-podminky/">Obchodní podmínky</a>}
+          {prodejOtevren && <a href="/odstoupeni/">Odstoupit od smlouvy</a>}
         </div>
       </div>
     </footer>

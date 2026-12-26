@@ -112,12 +112,19 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 
 ## Přihláška na počkání (`/prihlaska/`)
 
-Placený životopis a dopis. Formulář, náhled i PDF se skládají v prohlížeči (`src/scripts/prihlaska/`), životopis se na server neposílá. Server řeší jen platbu přes Stripe (`worker/prihlaska.ts`).
+Placený životopis a dopis. `/prihlaska/` je úvodní stránka s videem, `/prihlaska/vyplnit/` formulář, náhled, platba a stažení (`src/scripts/prihlaska/app.ts`).
 
-Prodej je zavřený, dokud nejsou v `src/data/prodej.ts` vyplněné skutečné údaje prodejce a datum podmínek. Než se otevře:
+- **Dokumenty skládá server** (`worker/prihlaska/dokumenty.ts`). Kdo nezaplatil, dostane náhled, kde jsou místo textu šedé linky. Text v odpovědi vůbec není, takže nejde získat ze stránky ani ze snímku obrazovky. Tohle neobcházet a nepřidávat na web žádnou adresu, která by text vracela bez kontroly platby (`smi()` v `platba.ts`).
+- **Jeden nákup = jedna osoba.** Po zaplacení zákazník dokumenty odemkne a nákup se přiřadí k datu narození (Durable Object `Nakup`). Odemknutím také souhlasí s okamžitým dodáním a tím končí právo odstoupit do 14 dnů.
+- **Profese**: nejčastější jsou ručně v `worker/prihlaska/slovnik.ts`, zbytek z evropské klasifikace ESCO. Soubory `public/data/profese.json` a `public/esco/` dělá `python3 scripts/build-profese.py <složka se staženými daty>`. Na `/esco/` worker nikoho nepustí. ESCO se musí uvést jako zdroj.
+- **Automatické vyplnění** (`worker/prihlaska/vypln.ts`): AI jen vybírá údaje z textu a profese z našeho seznamu, nic nepřekládá. Nejvýš 5× denně na člověka.
+- **Odstoupení od smlouvy** (`/odstoupeni/`) je od 1. 1. 2027 povinné. Když nejsou dokumenty odemčené, peníze se vrátí samy přes Stripe.
+- **Video a ukázky**: `node scripts/build-prihlaska-video.cjs` (skládá je ze skutečných dokumentů vymyšlené osoby).
 
-1. Vyplnit `src/data/prodej.ts` a nechat zkontrolovat `/obchodni-podminky/`.
-2. V Cloudflaru nastavit secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` a `BREVO_*`.
-3. Ve Stripe přidat webhook `https://wayvya.cz/api/prihlaska/stripe` pro `checkout.session.completed` a `checkout.session.async_payment_succeeded`.
-4. Doplnit platby do zásad ochrany osobních údajů (jen po domluvě).
-5. Přidat odkazy v menu, mapu webu a zkusit platbu v testovacím režimu Stripe.
+Prodej je zavřený, dokud nejsou v `src/data/prodej.ts` vyplněné skutečné údaje prodejce. Než se otevře:
+
+1. Vyplnit `src/data/prodej.ts` a nechat právníka zkontrolovat `src/data/podminky.ts` a zásady osobních údajů. Texty pro prodej se na webu ukážou samy, jakmile je prodej otevřený.
+2. V Cloudflaru nastavit secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `BREVO_*` a `ANTHROPIC_API_KEY`.
+3. Ve Stripe přidat webhook `https://wayvya.cz/api/prihlaska/stripe` pro `checkout.session.completed` a `checkout.session.async_payment_succeeded`. Zapnout jen platbu kartou.
+4. Vyzkoušet platbu, odemknutí a odstoupení v testovacím režimu Stripe.
+5. Přidat odkazy v menu a `/prihlaska/` do mapy webu.

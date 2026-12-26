@@ -15,10 +15,10 @@ export const prodejce = {
 };
 
 /** Cena v Kč, konečná. */
-export const CENA = 249;
+export const CENA = 299;
 /** Kolik dní po zaplacení jde dokumenty stahovat a upravovat. */
 export const DNI = 30;
 /** Verze obchodních podmínek, ukládá se k platbě. */
-export const PODMINKY_OD = '';
+export const PODMINKY_OD = '1. 1. 2027';
 
-export const prodejOtevren = Object.values(prodejce).every((v) => v.trim() !== '') && PODMINKY_OD !== '';
+export const prodejOtevren = Object.values(prodejce).every((v) => v.trim() !== '');

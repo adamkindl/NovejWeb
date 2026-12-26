@@ -23,6 +23,7 @@
 .cv .con{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin-top:19px}
 .cv .ph{flex:none;width:125px;height:159px;background:#e9edf2;color:#565d66;display:grid;place-items:center}
 .cv img.ph{object-fit:cover;display:block}
+.cv img.ph:not([src]){visibility:hidden}
 .cv .fk{display:grid;grid-template-columns:1.4fr 1fr 1.15fr .85fr;gap:0 18px;border:solid #121a24;border-width:1px 0;padding:12px 0 13px;margin-top:24px}
 .cv .fk dt{font-size:11.5px}
 .cv .fk dd{font-weight:650;line-height:1.35}
@@ -58,3 +59,5 @@
 .cv.do h4{font-size:29px;margin-bottom:26px;line-height:1.15}
 .cv.do p{margin:0 0 17px}
 .cv.do .podpis{margin-top:30px}
+/* Náhled před zaplacením: místo slov šedé linky. Skutečný text v něm není, server ho neposlal. */
+.cv .zk{display:inline-block;height:.6em;border-radius:3px;background:currentColor;opacity:.2;text-decoration:none;max-width:100%}

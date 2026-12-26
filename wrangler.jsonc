@@ -12,14 +12,15 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Worker se spouští jen pro API; všechny ostatní stránky jdou rovnou ze statických souborů.
-    "run_worker_first": ["/api/*"]
+    // Worker se spouští jen pro API a zavřenou složku /esco/; všechny ostatní stránky jdou rovnou ze statických souborů.
+    "run_worker_first": ["/api/*", "/esco/*"]
   },
   // Logy Workeru (spotřeba AI asistenta) v Cloudflare → Observability.
   "observability": { "enabled": true },
   // AI asistent: denní limit otázek na člověka (počítadlo v Durable Object, SQLite, funguje i na free plánu).
-  "durable_objects": { "bindings": [{ "name": "ASK_QUOTA", "class_name": "AskQuota" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskQuota"] }],
+  // NAKUP: záznam o nákupu Přihlášky na počkání (odemknutí, odstoupení).
+  "durable_objects": { "bindings": [{ "name": "ASK_QUOTA", "class_name": "AskQuota" }, { "name": "NAKUP", "class_name": "Nakup" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskQuota"] }, { "tag": "v2", "new_sqlite_classes": ["Nakup"] }],
   // AI asistent: nejvýš 5 dotazů za minutu z jedné IP adresy.
   "ratelimits": [
     { "name": "ASK_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },

@@ -1,4 +1,4 @@
-// PDF z HTML stránky přímo v prohlížeči. Údaje zákazníka se kvůli tomu nikam neposílají.
+// PDF z hotové HTML stránky, vyrábí se v prohlížeči. Fotka tak z počítače zákazníka nikam neodchází.
 // Prohlížeč stránku rozloží, my přečteme polohu každého slova a na stejné místo ho nakreslíme do PDF.
 // Text v PDF zůstane textem, takže jde kopírovat a hledat.
 import { PDFDocument, rgb, setCharacterSpacing, type PDFFont, type PDFPage } from 'pdf-lib';
@@ -82,7 +82,7 @@ function kresli(page: PDFPage, koren: HTMLElement, k: number, f: Fonty, obrazky:
   prvek(koren);
 }
 
-export async function vyrobPdf(html: string, info: { nazev: string; autor: string; jazyk: string }): Promise<Uint8Array> {
+export async function vyrobPdf(html: string, info: { nazev: string; autor: string; jazyk: string; foto: string }): Promise<Uint8Array> {
   const data = await nactiFonty();
   await Promise.all(['400 13px "CV Inter"', '650 13px "CV Inter"', '400 23px "CV Serif"'].map((x) => document.fonts.load(x, 'Žř')));
 
@@ -103,6 +103,7 @@ export async function vyrobPdf(html: string, info: { nazev: string; autor: strin
     const f: Fonty = { inter: await vloz(data.inter), interB: await vloz(data.interB), serif: await vloz(data.serif) };
     const obrazky = new Map();
     for (const i of list.querySelectorAll('img')) {
+      i.src = info.foto;
       await i.decode();
       obrazky.set(i.src, await doc.embedJpg(i.src));
     }

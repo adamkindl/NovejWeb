@@ -1,0 +1,143 @@
+---
+// Přihláška na počkání: úvodní stránka s videem, ukázkou a cenou. Samotné vyplnění je na /prihlaska/vyplnit/.
+// Video a obrázky ukázky dělá scripts/build-prihlaska-video.cjs ze stejného kódu, jaký skládá dokumenty zákazníkům. Osoba v ukázce je vymyšlená.
+import Base from '../../layouts/Base.astro';
+import { CENA, DNI, prodejOtevren } from '../../data/prodej';
+import profese from '../../../public/data/profese.json';
+import { JAZYK, JAZYK_NAZEV } from '../../scripts/prihlaska/typy';
+
+const pocet = Math.floor(profese.length / 100) * 100;
+const cislo = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+const otazky = [
+  ['Musím umět německy?', 'Na vyplnění ne, píšeš česky. V životopise ale uveď pravdu, firma to pozná při prvním telefonátu.'],
+  ['Kdo to překládá?', 'Nejčastější práce máme přeložené ve vlastním slovníku. Názvy ostatních profesí a úkolů jsou z evropské klasifikace povolání ESCO. Vyplníš, co jsi dělal, a systém vezme hotový překlad.'],
+  ['Co uvidím před zaplacením?', 'Rozvržení, svoje jméno, hledanou práci a kolik toho na stránce je. Text se ukáže po zaplacení.'],
+  ['Můžu dostat peníze zpátky?', `Dokud dokumenty neodemkneš, můžeš do 14 dnů odstoupit od smlouvy a peníze vrátíme. Když něco nefunguje, opravíme to, nebo ti peníze vrátíme i potom.`],
+  ['Seženete mi práci?', 'Ne. Nejsme agentura. Připravíme ti dokumenty a firmě píšeš ty.'],
+];
+---
+
+<Base title="Životopis a dopis do Švýcarska – Wayvya" description="Napiš o sobě česky a měj životopis i motivační dopis německy, francouzsky, italsky nebo anglicky." noindex={!prodejOtevren} dark>
+  <div class="pn">
+    <header class="wrap uvod">
+      <h1>Vyplň česky, pošli&nbsp;německy</h1>
+      <div><p>Napíšeš o sobě pár vět. Systém z nich složí životopis a motivační dopis pro švýcarskou firmu.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a></div>
+    </header>
+
+    <div class="ram">
+      <video muted loop playsinline preload="none" poster="/video/prihlaska-1.webp" data-m="/video/prihlaska-m.mp4" data-m-poster="/video/prihlaska-m-1.webp" data-d="/video/prihlaska.mp4" aria-label="Ukázka: český text se rozdělí do políček německého životopisu"></video>
+      <button type="button" aria-label="Zastavit video"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="st" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="hr" d="M8 5v14l11-7z" /></svg></button>
+    </div>
+
+    <div class="wrap">
+      <dl class="cisla">
+        <div><dt>{cislo(pocet)}</dt><dd>Profesí i víc. Od pokojské přes svářeče po zdravotní sestru.</dd></div>
+        <div><dt>5</dt><dd>Jazyků. Německy, francouzsky, italsky, anglicky a česky, ať víš, co posíláš.</dd></div>
+        <div><dt>{DNI}</dt><dd>Dní na úpravy. Napíšeš, kolika firmám budeš chtít.</dd></div>
+      </dl>
+    </div>
+
+    <section class="wrap uk" id="ukazka">
+      <div class="hl"><h2>Takhle to vypadá hotové</h2><div class="seg" role="group" aria-label="Jazyk ukázky">{[1, 2, 3, 4, 0].map((j) => <button type="button" data-j={JAZYK[j]} aria-pressed={j === 1 ? 'true' : 'false'}>{JAZYK_NAZEV[j]}</button>)}</div></div>
+      <div class="listy">
+        <img src="/img/prihlaska/cv-de.webp" data-co="cv" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
+        <img src="/img/prihlaska/do-de.webp" data-co="do" width="1000" height="1414" alt="Ukázka motivačního dopisu" loading="lazy" />
+      </div>
+      <p class="mut">Jana Nováková je vymyšlená osoba.</p>
+    </section>
+
+    <section class="wrap cena">
+      <h2>{CENA}&nbsp;Kč</h2>
+      <div><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu ve všech jazycích.</p><p>Vyplnění a náhled jsou zdarma. Platíš, až když chceš hotové dokumenty.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Prodej otevřeme v roce 2027.</p>}</div>
+    </section>
+
+    <section class="wrap ot">
+      <h2>Co se hodí vědět</h2>
+      <div>{otazky.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </section>
+    <p class="wrap mut esco">Služba používá klasifikaci ESCO Evropské komise. Názvy jsme místy upravili.</p>
+  </div>
+</Base>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.ram video')!;
+  const btn = document.querySelector<HTMLButtonElement>('.ram button')!;
+  const mobil = matchMedia('(max-width: 700px)').matches;
+  if (mobil) video.poster = video.dataset.mPoster!;
+  const klid = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let zastavil = klid;
+  const stav = () => { btn.classList.toggle('stoji', video.paused); btn.setAttribute('aria-label', video.paused ? 'Přehrát video' : 'Zastavit video'); };
+  const hraj = () => { if (!video.src) video.src = (mobil ? video.dataset.m : video.dataset.d)!; void video.play().catch(() => {}); };
+  video.addEventListener('play', stav);
+  video.addEventListener('pause', stav);
+  btn.addEventListener('click', () => { zastavil = !video.paused; if (zastavil) video.pause(); else hraj(); });
+  stav();
+  // Stáhne se a hraje, jen když je vidět.
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !zastavil) hraj(); else if (!video.paused) video.pause(); }, { threshold: 0.25 }).observe(video);
+
+  document.querySelectorAll<HTMLButtonElement>('.uk .seg button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.uk .seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLImageElement>('.uk img').forEach((i) => { i.src = `/img/prihlaska/${i.dataset.co}-${b.dataset.j}.webp`; });
+  }));
+</script>
+
+<style>
+  .pn { --a-line: rgba(255, 255, 255, .2); --a-text: #c3cfdc; --a-soft: #9fb6d1; padding-bottom: 5rem; color: var(--a-text); }
+  .pn h1, .pn h2 { margin: 0; color: #fff; text-wrap: balance; }
+  .pn p { margin: 0; }
+  .mut { color: var(--a-soft); font-size: .92rem; }
+  .btn { background: #fff; color: var(--navy); box-shadow: none; }
+  .btn:hover { background: var(--bg-alt); color: var(--navy); }
+
+  .uvod { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6cqw, 6rem); align-items: end; padding-top: clamp(2.6rem, 7cqw, 6.5rem); padding-bottom: clamp(2rem, 4.5cqw, 4rem); }
+  .uvod h1 { font-size: clamp(3rem, 7.9cqw, 6.6rem); line-height: .94; letter-spacing: -.045em; font-weight: 650; }
+  .uvod p { font-size: 1.2rem; line-height: 1.5; }
+  .uvod .btn, .cena .btn { margin-top: 1.5rem; padding: 1rem 1.9rem; }
+
+  .ram { position: relative; max-width: 1560px; margin: 0 auto; padding: 0 clamp(12px, 2cqw, 28px); }
+  .ram video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: var(--navy-2); object-fit: cover; }
+  .ram button { position: absolute; right: calc(clamp(12px, 2cqw, 28px) + 18px); bottom: 18px; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: rgba(2, 19, 37, .6); color: #fff; cursor: pointer; }
+  .ram .hr, .ram .stoji .st { display: none; }
+  .ram .stoji .hr { display: block; }
+
+  .cisla { margin: clamp(3.5rem, 9cqw, 8rem) 0 0; }
+  .cisla div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: center; padding: clamp(1.1rem, 2.4cqw, 2rem) 0; border-top: 1px solid var(--a-line); }
+  .cisla div:last-child { border-bottom: 1px solid var(--a-line); }
+  .cisla dt { color: #fff; font-family: var(--font-display); font-size: clamp(3.4rem, 10cqw, 8rem); font-weight: 600; line-height: .95; letter-spacing: -.05em; }
+  .cisla dd { max-width: 34ch; margin: 0; font-size: 1.2rem; line-height: 1.5; }
+
+  .pn section { padding: clamp(4rem, 10cqw, 8.5rem) 1.25rem 0; }
+  .pn section h2 { font-size: clamp(2rem, 5cqw, 3.8rem); line-height: 1; letter-spacing: -.035em; }
+  .uk .hl { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem 2rem; }
+  .uk h2 { max-width: 12ch; }
+  .seg { display: inline-flex; flex-wrap: wrap; padding: 4px; border: 1px solid var(--a-line); border-radius: 24px; }
+  .seg button { min-height: 40px; padding: 0 15px; border: 0; border-radius: 99px; background: none; color: var(--a-text); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+  .listy { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4cqw, 32px); margin: clamp(1.8rem, 4cqw, 3.2rem) 0 1rem; }
+  .listy img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+
+  .cena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 2rem; align-items: center; }
+  .pn .cena h2 { font-size: clamp(4.6rem, 13cqw, 10.4rem); font-weight: 600; line-height: .9; letter-spacing: -.055em; white-space: nowrap; }
+  .cena p { max-width: 40ch; font-size: 1.2rem; line-height: 1.5; }
+  .cena p + p { margin-top: .8rem; }
+  .cena .btn + .mut { margin-top: 1rem; font-size: .95rem; }
+
+  .ot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem; }
+  .pn .ot h2 { font-size: clamp(1.7rem, 3.4cqw, 2.6rem); }
+  .ot details { border-top: 1px solid var(--a-line); }
+  .ot details:last-child { border-bottom: 1px solid var(--a-line); }
+  .ot summary { padding: 1.1rem 0; color: #fff; font-size: 1.12rem; font-weight: 600; list-style: none; cursor: pointer; }
+  .ot summary::-webkit-details-marker { display: none; }
+  .ot details p { max-width: 58ch; padding-bottom: 1.3rem; line-height: 1.6; }
+  .pn .esco { margin: 0 auto; padding-top: 3rem; }
+
+  @media (max-width: 700px) {
+    .uvod, .cena, .ot { grid-template-columns: minmax(0, 1fr); }
+    .uvod h1 { font-size: clamp(2.4rem, 13.4cqw, 4.6rem); }
+    .ram video { aspect-ratio: 4 / 5; border-radius: 18px; }
+    .cisla div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+    .cisla dt { font-size: clamp(4rem, 21cqw, 6rem); }
+    .pn .cena h2 { font-size: clamp(4.6rem, 25cqw, 7.5rem); }
+  }
+  @media (max-width: 480px) { .listy { grid-template-columns: 1fr; } .seg button { padding: 0 11px; } }
+</style>

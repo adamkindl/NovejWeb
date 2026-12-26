@@ -2,12 +2,24 @@
 // Ochrana osobních údajů. Příjemce uvádíme kategoriemi (čl. 13 odst. 1 písm. e) GDPR to dovoluje),
 // konkrétní seznam pošleme na vyžádání. Správce musí být uveden – je v poslední sbalené sekci.
 import Base from '../layouts/Base.astro';
+import { DNI, PODMINKY_OD, prodejOtevren } from '../data/prodej';
+
+// Placená přihláška: část se ukáže, až se začne prodávat.
+const prihlaska = {
+  title: 'Životopis a dopis (Přihláška na počkání)',
+  body: [
+    'To, co vyplníš, je uložené jen ve tvém prohlížeči. Aby z toho vznikl dokument, údaje se pošlou na náš server, ten dokument složí a hned je zapomene. Nic z toho neukládáme ani nečteme. Fotka se nikam neposílá vůbec.',
+    'Když necháš formulář vyplnit samo, tvůj text jednou zpracuje poskytovatel AI modelu. My ho neukládáme. Nepiš do něj nic o zdraví, víře ani jiné citlivé věci, do životopisu nepatří. Formulář jde vyplnit i ručně, bez AI. Proti zneužití počítáme, kolikrát denně to zkusíš, jen podle otisku IP adresy.',
+    'K nákupu máme tvůj e-mail, číslo objednávky, čas zaplacení, odemknutí nebo odstoupení a otisk (hash) data narození, protože nákup platí pro jednu osobu. Platbu zpracuje platební brána, číslo karty nevidíme.',
+    `Děláme to proto, abychom splnili smlouvu (čl. 6 odst. 1 písm. b) GDPR). Otisk data narození smažeme den po konci přístupu, tedy ${DNI + 1} dní od zaplacení. Doklady o platbě musíme podle zákona uchovávat (čl. 6 odst. 1 písm. c) GDPR), záznam o objednávce máme 3 roky kvůli případné reklamaci.`,
+  ],
+};
 
 const sections = [
   {
     title: 'Jaké údaje o tobě máme',
     body: [
-      'Jen tvůj e-mail, a to jen když nám ho sám necháš u checklistu nebo novinek.',
+      prodejOtevren ? 'Tvůj e-mail, když nám ho sám necháš u checklistu, novinek nebo nákupu, a záznam o nákupu.' : 'Jen tvůj e-mail, a to jen když nám ho sám necháš u checklistu nebo novinek.',
       'Kalkulačka počítá v tvém prohlížeči, čísla, která zadáš, se nikam neposílají. Web nepoužívá cookies.',
       'Návštěvnost měříme přes Cloudflare Web Analytics. Funguje bez cookies a nesleduje tě napříč weby, vidíme jen souhrnná čísla (kolik lidí přišlo, na jaké stránky a odkud).',
     ],
@@ -27,10 +39,11 @@ const sections = [
       'Do otázek prosím nepiš jméno ani jiné osobní údaje.',
     ],
   },
+  ...(prodejOtevren ? [prihlaska] : []),
   {
     title: 'Kdo další k údajům přistupuje',
     body: [
-      'Jen služby, bez kterých web nefunguje: hosting, rozesílka e-mailů, AI asistent a převod měn. Zpracovávají údaje jen podle našich pokynů a nikomu je neprodáváme.',
+      `Jen služby, bez kterých web nefunguje: hosting, rozesílka e-mailů, AI${prodejOtevren ? ', platební brána' : ' asistent'} a převod měn. Zpracovávají údaje jen podle našich pokynů${prodejOtevren ? ' (platební brána i podle vlastních zákonných povinností)' : ''} a nikomu je neprodáváme.`,
       'Některé z nich sídlí mimo EU. Údaje se tam předávají jen se zárukami podle GDPR. Konkrétní seznam ti rádi pošleme.',
     ],
   },
@@ -51,7 +64,7 @@ const sections = [
   <header class="p-hero panel">
     <div class="wrap p-col">
       <h1>Ochrana osobních údajů</h1>
-      <p>Máme jen tvůj e-mail, a to jen když nám ho dáš. Nikomu ho neprodáváme a odhlásíš se jedním klikem.</p>
+      <p>{prodejOtevren ? 'Máme jen to, co nám dáš, a nikomu to neprodáváme.' : 'Máme jen tvůj e-mail, a to jen když nám ho dáš. Nikomu ho neprodáváme a odhlásíš se jedním klikem.'}</p>
     </div>
   </header>
 
@@ -67,7 +80,7 @@ const sections = [
 
     <p class="p-contact">Na cokoli se zeptej na <a href="mailto:info@wayvya.cz">info@wayvya.cz</a>.</p>
 
-    <p class="p-legal">Platné od 13. 12. 2026.</p>
+    <p class="p-legal">Platné od {prodejOtevren ? PODMINKY_OD : '13. 12. 2026'}.</p>
   </div>
 </Base>
 

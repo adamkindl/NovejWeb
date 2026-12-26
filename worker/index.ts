@@ -4,7 +4,10 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { DurableObject } from 'cloudflare:workers';
 import { signup, confirmNews } from './signup';
-import { prihlaska, type PlatbaEnv } from './prihlaska';
+import { prihlaska } from './prihlaska';
+import type { PlatbaEnv } from './prihlaska/platba';
+
+export { Nakup } from './prihlaska/nakup';
 import { DEFAULT_SIGNUP_ACTION } from '../src/data/signup';
 
 interface Env extends PlatbaEnv {
@@ -252,6 +255,8 @@ export default {
     if (url.pathname === '/api/signup') return signup(request, env, DEFAULT_SIGNUP_ACTION);
     if (url.pathname === '/api/novinky') return confirmNews(request, env);
     if (url.pathname.startsWith('/api/prihlaska/')) return prihlaska(request, env);
+    // Překlady profesí patří k placené přihlášce, z webu se nedají stáhnout.
+    if (url.pathname.startsWith('/esco/')) return new Response('Nenalezeno', { status: 404 });
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

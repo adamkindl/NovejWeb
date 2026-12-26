@@ -1,0 +1,67 @@
+---
+// Funkce pro odstoupení od smlouvy, povinná od 1. 1. 2027 (§ 1830a občanského zákoníku, zákon 159/2026 Sb.).
+// Nadpis a tlačítko mají znění podle zákona, neměnit. Přijetí hned potvrdíme e-mailem (worker/prihlaska/platba.ts).
+import Base from '../layouts/Base.astro';
+import { prodejce } from '../data/prodej';
+---
+
+<Base title="Odstoupit od smlouvy – Wayvya" description="Odstoupení od smlouvy na Přihlášku na počkání do 14 dnů." noindex>
+  <div class="wrap od">
+    <h1>Odstoupit od smlouvy</h1>
+    <p class="lead">Do 14 dnů od zaplacení, bez udání důvodu. Neplatí to, když už jsou dokumenty odemčené.</p>
+    <form novalidate>
+      <label><span>Jméno a příjmení</span><input name="jmeno" autocomplete="name" maxlength="80" /></label>
+      <label><span>E-mail, kam pošleme potvrzení</span><input name="email" type="email" autocomplete="email" maxlength="100" /></label>
+      <label><span>Číslo objednávky z e-mailu</span><input name="s" autocomplete="off" maxlength="220" placeholder="cs_…" /></label>
+      <p class="pozn">Smlouva: Přihláška na počkání. Když číslo nemáš, nech pole prázdné a nákup dohledáme podle e-mailu.</p>
+      <button type="submit" class="btn">Potvrdit odstoupení od smlouvy</button>
+      <p class="chy" role="alert"></p>
+    </form>
+    <p class="pozn">Můžeš taky napsat na <a href={`mailto:${prodejce.email}`}>{prodejce.email}</a>.</p>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.od form')!;
+  const hlas = form.querySelector<HTMLElement>('.chy')!;
+  const pole = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const s = new URLSearchParams(location.search).get('s');
+  if (s) pole('s').value = s;
+  const VYSLEDEK: Record<string, string> = {
+    vraceno: 'Peníze posíláme zpátky stejným způsobem, jakým přišly.',
+    prijato: 'Nákup dohledáme a ozveme se ti e-mailem.',
+    odemceno: 'Dokumenty už ale byly odemčené, a tím právo odstoupit zaniklo. Když v nich něco nefunguje, napiš nám a vyřešíme to jako reklamaci.',
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button')!;
+    if (!pole('jmeno').value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pole('email').value.trim())) { hlas.textContent = 'Vyplň jméno a platný e-mail.'; return; }
+    btn.disabled = true;
+    hlas.textContent = '';
+    try {
+      const r = await fetch('/api/prihlaska/odstoupeni', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      const d = (await r.json()) as { vysledek?: string; potvrzeno?: boolean; cas?: string };
+      if (!r.ok || !d.vysledek) throw new Error(String(r.status));
+      form.textContent = '';
+      const p = document.createElement('p');
+      p.className = 'ok';
+      p.setAttribute('role', 'status');
+      p.textContent = `Tvoje odstoupení jsme přijali ${d.cas}. ${VYSLEDEK[d.vysledek] ?? ''} ${d.potvrzeno ? 'Potvrzení ti přišlo e-mailem.' : 'Potvrzení ti pošleme e-mailem, jak jen to půjde.'}`;
+      form.append(p);
+    } catch {
+      hlas.textContent = 'Odeslat se to nepodařilo. Napiš nám prosím e-mail, platí úplně stejně.';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .od { max-width: calc(36rem + 2.5rem); padding-top: clamp(2.4rem, 5.5cqw, 4rem); padding-bottom: 4rem; }
+  .od form { margin: 1.8rem 0 1.4rem; }
+  .od label { display: block; margin-bottom: 1rem; }
+  .od label span { display: block; margin-bottom: .3rem; font-weight: 600; }
+  .od input { width: 100%; height: 48px; padding: 0 13px; border: 1px solid #b9c1cb; border-radius: 10px; background: #fff; color: var(--text); font: inherit; font-size: 16px; }
+  .od .pozn { color: var(--muted); font-size: .95rem; }
+  .od .chy { margin: .8rem 0 0; color: var(--navy); font-weight: 600; }
+  .od :global(.ok) { margin: 0; padding: 1.2rem 1.4rem; border-radius: 14px; background: var(--bg-alt); color: var(--navy); font-weight: 500; }
+</style>
