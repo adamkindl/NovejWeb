@@ -31,7 +31,7 @@ Průměr za měsíc, podle kantonu:
 
 Nejlevnější je Zug, nejdražší Ticino a Ženeva. Tvoje cena záleží i na pojišťovně, spoluúčasti (franšíze) a modelu pojištění.
 
-<a class="a-try" href="/">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
+<a class="a-try" href="/#kalkulacka">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
 ## Odkdy ho musíš mít
 

@@ -36,7 +36,7 @@ Je to průměr za celou zemi podle Eurostatu za rok 2025. Ve městech a v turist
 
 **Bydlení a jídlo.** V restauraci nebo hotelu ti za pokoj a celou stravu smí bez písemné dohody strhnout nejvýš 990 CHF měsíčně. [Víc o ubytování a stravě](/clanky/ubytovani-a-strava)
 
-<a class="a-try" href="/">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
+<a class="a-try" href="/#kalkulacka">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
 ## Než odjedeš
 

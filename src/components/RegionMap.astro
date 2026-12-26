@@ -50,6 +50,7 @@ const DEMO = 'VS';
     const gross = map.dataset.gross ?? '4000';
     const find = (code?: string) => regions.find((r) => r.dataset.code === code) ?? null;
     let selected = find(map.dataset.demo);
+    let hovered: SVGPathElement | null = null;
 
     const show = (el: SVGPathElement | null) => {
       for (const r of regions) r.classList.toggle('on', r === el);
@@ -69,8 +70,19 @@ const DEMO = 'VS';
 
     for (const el of regions) {
       // Jen myš: na dotykovém displeji by náhled jen problikl před klepnutím.
-      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { show(el); preview(el.dataset.code ?? null); } });
-      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { show(selected); preview(null); } });
+      // Až skutečný pohyb: když mapa jen podjede pod stojící myš při posunu stránky, kalkulačka se nemění.
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || hovered === el || (!e.movementX && !e.movementY)) return;
+        hovered = el;
+        show(el);
+        preview(el.dataset.code ?? null);
+      });
+      el.addEventListener('pointerleave', () => {
+        if (hovered !== el) return;
+        hovered = null;
+        show(selected);
+        preview(null);
+      });
       el.addEventListener('focus', () => show(el));
       el.addEventListener('blur', () => show(selected));
       el.addEventListener('click', () => pick(el));

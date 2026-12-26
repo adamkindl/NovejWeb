@@ -40,7 +40,7 @@ Ze 4 000 CHF je to 212 CHF na sociální pojištění a 44 CHF na nezaměstnanos
 
 Úraz mimo práci se strhává, když pracuješ aspoň **8 hodin týdně**.
 
-<a class="a-try" href="/?mzda=4500&amp;kanton=ZH">Vyzkoušej si to v kalkulačce <span aria-hidden="true">→</span></a>
+<a class="a-try" href="/?mzda=4500&amp;kanton=ZH#kalkulacka">Vyzkoušej si to v kalkulačce <span aria-hidden="true">→</span></a>
 
 <details>
 <summary>Co když mám smlouvu na víc než 3 měsíce?</summary>

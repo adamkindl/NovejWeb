@@ -24,7 +24,7 @@ Jsou dvě pojištění. Jedno platí firma, druhé ty.
 
 Úraz mimo práci se ti strhává, když pracuješ aspoň **8 hodin týdně**. Kolik, záleží na firmě. Najdeš to ve smlouvě nebo na výplatní pásce.
 
-<a class="a-try" href="/">Zadej sazbu do kalkulačky <span aria-hidden="true">→</span></a>
+<a class="a-try" href="/#kalkulacka">Zadej sazbu do kalkulačky <span aria-hidden="true">→</span></a>
 
 ## Když dostaneš první výplatu
 

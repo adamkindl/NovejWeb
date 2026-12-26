@@ -33,7 +33,7 @@ V každé restauraci, baru i hotelu ve Švýcarsku platí minimální mzda. Urč
 
 Na hodiny je to v sezónním podniku nejmíň **19,65 CHF** bez vyučení a 23,96 CHF s vyučením. K tomu ještě dovolená, svátky a 13. plat.
 
-<a class="a-try" href="/?mzda=3713">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
+<a class="a-try" href="/?mzda=3713#kalkulacka">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
 
 <details>
 <summary>Uznají mi české vyučení?</summary>

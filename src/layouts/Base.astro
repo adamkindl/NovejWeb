@@ -84,7 +84,7 @@ import { hasPartners, independenceShort } from '../data/partners';
       <div class="wrap">
         <a class="logo" href="/" aria-label="Wayvya – úvodní stránka">Wayvya</a>
         <nav aria-label="Hlavní navigace">
-          <a class="hide-sm" href="/">Kalkulačka</a>
+          <a class="hide-sm" href="/#kalkulacka">Kalkulačka</a>
           <a class="hide-sm" href="/#pro-koho">Pro koho</a>
           <a class="hide-sm hide-md" href="/#faq">FAQ</a>
           <a class="hide-sm nav-cta" href="/#checklist">Checklist PDF</a>
@@ -95,7 +95,7 @@ import { hasPartners, independenceShort } from '../data/partners';
           </button>
         </nav>
         <div class="nav-menu" id="nav-menu" hidden>
-          <a class="nav-menu-sm" href="/">Kalkulačka</a>
+          <a class="nav-menu-sm" href="/#kalkulacka">Kalkulačka</a>
           <a class="nav-menu-sm" href="/#pro-koho">Pro koho</a>
           <a href="/#faq">FAQ</a>
           <a class="nav-menu-cta" href="/#checklist">Checklist PDF</a>
@@ -114,7 +114,7 @@ import { hasPartners, independenceShort } from '../data/partners';
           <nav class="f-cols" aria-label="Patička">
             <div>
               <p class="f-h">Nástroje</p>
-              <a href="/">Kalkulačka</a>
+              <a href="/#kalkulacka">Kalkulačka</a>
               <a href="/#asistent">AI asistent</a>
               <a href="/#checklist">Checklist PDF</a>
             </div>
@@ -168,7 +168,7 @@ import { hasPartners, independenceShort } from '../data/partners';
         el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         history.replaceState(null, '', '#' + id);
       });
-      // „Kalkulačka“ vede na začátek úvodní stránky (nadpis + kalkulačka). Když už na ní jsi, jen plynule vyjede nahoru.
+      // Logo vede na začátek úvodní stránky. Když už na ní jsi, jen plynule vyjede nahoru.
       document.addEventListener('click', (e) => {
         const a = e.target.closest('a[href="/"]');
         if (!a || location.pathname !== '/' || e.metaKey || e.ctrlKey || e.shiftKey) return;

@@ -27,38 +27,41 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
 
 <Base heroFx>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
-  <!-- 1. Hero s kalkulačkou -->
+  <!-- 1. Večerní Zermatt přes celou obrazovku, na něm jen nadpis a tlačítko ke kalkulačce -->
   <section class="hero">
-    <!-- Večerní Zermatt přes celou šířku. Karta s mapou a kalkulačkou leží na něm. -->
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div class="hero-intro">
-        <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
-        <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
-      </div>
-      <!-- Jedna karta: vlevo mapa, vpravo kalkulačka. Na telefonu je kalkulačka první a mapa pod ní. -->
+    <div class="wrap hero-intro">
+      <h1>Kolik si vyděláš<br /><span class="hl">ve Švýcarsku?</span></h1>
+      <p class="lead">Zadej mzdu a uvidíš, kolik ti zbyde.</p>
+      <a class="btn hero-btn" href="#kalkulacka">Spočítat, kolik mi zbyde <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="wrap hero-credit"><span>© swisstopo</span></p>
+  </section>
+
+  <!-- 2. Hned pod obrázkem jedna karta: vlevo mapa, vpravo kalkulačka. Na telefonu je kalkulačka první a mapa pod ní. -->
+  <section class="tool-sec" aria-label="Kalkulačka a mapa kantonů">
+    <div class="wrap">
       <div class="tool">
         <div class="tool-map"><RegionMap /></div>
         <Calculator />
       </div>
       <a class="calc-cta" href="#checklist">Získat PDF checklist <span>zdarma</span><b class="calc-cta-arrow" aria-hidden="true">↓</b></a>
     </div>
-    <p class="wrap hero-credit"><span>© swisstopo</span></p>
   </section>
 
   <!-- Pro koho je Wayvya (odkaz v menu) -->
   <ProKoho />
 
-  <!-- 2. Výplatní páska -->
+  <!-- 3. Výplatní páska -->
   <Payslip />
 
-  <!-- 3. AI asistent -->
+  <!-- 4. AI asistent -->
   <Assistant />
 
-  <!-- 4. Časté otázky. Články jsou na /clanky. -->
+  <!-- 5. Časté otázky. Články jsou na /clanky. -->
   <Faq />
 
-  <!-- 5. E-mail výměnou za PDF checklist -->
+  <!-- 6. E-mail výměnou za PDF checklist -->
   <section class="cta panel" id="checklist" aria-labelledby="checklist-title">
     <div class="wrap cta-grid">
       <div>
