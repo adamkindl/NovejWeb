@@ -17,7 +17,7 @@ const JAZYKY = ['cs', 'de', 'fr', 'it', 'en'];
 const OSOBA = {
   poz: 'obsluha', rod: 'z', jm: 'Jana Nováková', tel: '+420 700 000 000', em: 'jana.novakova@example.com', ul: 'Ukázková 1', psc: '602 00', mes: 'Brno', bz: 'cz', nar: '1996-03-14', ss: '',
   od: '2027-06-01', do: '', sez: 'leto', byt: 'hledam', stat: 'cz', pov: 'n', rid: 'b', foto: '1', bezFotky: false, um: [], pom: ['snidane', 'bar'], de: 'A2', en: 'B1', fr: '', it: '',
-  sk: 'vyuc', sko: 'obsluha', skn: '', skm: '', skz: 'cz', ska: '2012', skr: '2015', kur: ['barista'], poc: ['pokladna'], vol: [], pri: ['posudky'], hotel: 'Hotel Muster', obec: 'Zermatt',
+  sk: 'vyuc', sko: 'obsluha', skn: '', skm: '', skz: 'cz', ska: '2012', skr: '2015', kur: ['barista'], poc: ['pokladna'], vol: [], pri: ['posudky'], hotel: 'Hotel Muster', obec: 'Zermatt', osl: 'z', kon: 'Muster', duv: ['hory', 'vracet'],
   p: [
     { t: 'obsluha', f: 'Restaurace Vzor', v: '80', m: 'rest', c: 'Brno', z: 'cz', a: '05.2024', b: '', u: [0, 1, 3], g: '' },
     { t: 'prodej', f: 'Obchod Vzor', v: '', m: 'obchod', c: 'Olomouc', z: 'cz', a: '09.2019', b: '04.2024', u: [0, 1, 2], g: '' },

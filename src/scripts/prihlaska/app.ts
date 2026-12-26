@@ -5,7 +5,7 @@ import { najdi } from './hledani';
 import { jazykMista } from './mista';
 import { PREFIX, rozbal, sbal, veVnitrnim } from './prenos';
 import {
-  JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, MEZERY_CS, MISTA_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
+  DUVODY_CS, JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, MEZERY_CS, MISTA_CS, OSLOVENI_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
   STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS, mesic, mezera, type Udaje, type Zkusenost,
 } from './typy';
 import { SIRKA, vejdiSe } from './velikost';
@@ -34,7 +34,7 @@ const novy = (): Stav => ({
   text: '', jz: 1, jzRucne: false, vz: 0, co: 'cv',
   c: {
     poz: '', rod: 'z', jm: '', tel: '', em: '', ul: '', psc: '', mes: '', bz: 'cz', nar: '', ss: '', od: '', do: '', sez: '', byt: '', stat: 'cz', pov: 'n', rid: 'ne', foto: '', bezFotky: true,
-    p: [], um: [], pom: [], de: '', en: '', fr: '', it: '', sk: '', sko: '', skn: '', skm: '', skz: 'cz', ska: '', skr: '', kur: [], poc: [], vol: [], pri: [], hotel: '', obec: '',
+    p: [], um: [], pom: [], de: '', en: '', fr: '', it: '', sk: '', sko: '', skn: '', skm: '', skz: 'cz', ska: '', skr: '', kur: [], poc: [], vol: [], pri: [], hotel: '', obec: '', osl: '', kon: '', duv: [],
   },
 });
 
@@ -180,9 +180,11 @@ const prepinac = (k: 'jz' | 'co', o: [string, string][], v: string | number, pop
 /** Pole na profesi: píše se do něj a pod ním se ukazují názvy ze seznamu. */
 const profesePole = (t: string, kam: string, id: string, k: string, priklad: string) => `<div class="fl prof"><label><span>${t}</span><input data-prof="${kam}" value="${esc(nazev(id))}" placeholder="${priklad}" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"${aria(k)}></label><div class="nab" role="listbox" hidden></div>${chyba(k)}</div>`;
 
-type Vic = 'pom' | 'kur' | 'poc' | 'vol' | 'pri';
+type Vic = 'duv' | 'pom' | 'kur' | 'poc' | 'vol' | 'pri';
 /** Výběr několika možností najednou. */
 const stitky = (t: string, k: Vic, o: Volby) => `<div class="fl"><span>${t}</span><div class="sti" role="group" aria-label="${t}">${Object.entries(o).map(([a, n]) => `<button type="button" data-sti="${k}" data-v="${a}" aria-pressed="${S.c[k].includes(a)}"${!S.c[k].includes(a) && S.c[k].length >= MAX_VYBER ? ' disabled' : ''}>${n}</button>`).join('')}</div></div>`;
+/** Oslovení v dopise. Příjmení se ptáme, až když je koho oslovit. */
+const osloveni = () => `<div class="g2">${vyber('Znáš jméno, komu píšeš?', 'osl', { '': 'ne', ...OSLOVENI_CS })}${S.c.osl ? pole('Příjmení', 'kon', 'autocomplete="off" maxlength="40"') : ''}</div>`;
 const sablony = () => `<div class="sab" role="group" aria-label="Šablona životopisu">${SABLONY.map((n, i) => `<button type="button" data-set="vz" data-v="${i}" aria-pressed="${i === S.vz}"><img src="/img/prihlaska/s-${i}.webp" alt="" width="300" height="424"><span>${n}</span></button>`).join('')}</div>`;
 
 const JAZYKY4 = [1, 2, 3, 4].map((j): [string, string] => [String(j), JAZYK_NAZEV[j]]);
@@ -222,8 +224,8 @@ const fotoPole = () => `<div class="fot"><div class="ram">${maFotku() ? `<img sr
 const cast = (nadpis: string, obsah: string) => `<section class="cast"><h2>${nadpis}</h2><div>${obsah}</div></section>`;
 /** Prohlížeč uvnitř Instagramu nebo TikToku neumí spolehlivě stahovat soubory a po zavření může údaje zapomenout. */
 const APLIKACE = veVnitrnim(navigator.userAgent);
-const vnitrni = () => (APLIKACE ? `<p class="hla sm">Otevřel${zena() ? 'a' : ''} sis stránku uvnitř ${APLIKACE}. Hotové PDF se tu nemusí stáhnout. Zkopíruj si odkaz a vlož ho do Safari nebo Chromu. <button type="button" class="lnk" data-prenes>Zkopírovat odkaz</button></p>` : '');
-const vzorText = 'Třeba: Jmenuju se Jana Nováková, narodila jsem se 14. 3. 1996. Hledám práci jako servírka, nastoupit můžu 1. 6. 2027. Od května 2024 dělám v restauraci v Brně, obsluhuju hosty a dělám kávu. Německy se domluvím, anglicky mluvím celkem dobře. Mám výuční list.';
+const vnitrni = () => (APLIKACE ? `<p class="hla sm">Stránka je otevřená uvnitř ${APLIKACE} a hotové PDF se tu nemusí stáhnout. Zkopíruj si odkaz a vlož ho do Safari nebo Chromu. <button type="button" class="lnk" data-prenes>Zkopírovat odkaz</button></p>` : '');
+const vzorText = 'Třeba: Jmenuju se Jana Nováková, narodila jsem se 14.\u00a03.\u00a01996. Hledám práci jako servírka, nastoupit můžu 1.\u00a06.\u00a02027. Od května 2024 dělám v\u00a0restauraci v\u00a0Brně, obsluhuju hosty a\u00a0dělám kávu. Německy se domluvím, anglicky mluvím celkem dobře. Mám výuční list.';
 
 /* ---------- obrazovky ---------- */
 
@@ -234,7 +236,7 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <p class="chy" role="alert">${chyby.text ?? ''}</p>
     <p class="mut sm">Text jednou zpracuje umělá inteligence a my ho neukládáme. <a href="/zasady-zpracovani-osobnich-udaju">Osobní údaje</a></p></form>`,
   udaje: () => `<div class="vedle"><form novalidate data-akce="udaje"><h1 class="mensi"><button type="button" class="zpet" data-go="napsat" aria-label="Zpět na text">←</button>Zkontroluj údaje</h1>
-    ${cast('Co hledáš', `${profesePole('Práce', 'poz', S.c.poz, 'poz', 'třeba pokojská')}<div class="g2">${pole('Firma, které píšeš', 'hotel', 'autocomplete="off" maxlength="60"')}${pole('Místo ve Švýcarsku', 'obec', 'autocomplete="off" maxlength="40"')}</div><div class="g2">${pole('Od kdy můžeš', 'od', 'type="date"')}${pole('Do kdy, když to víš', 'do', 'type="date"')}${vyber('Hledáš', 'sez', { '': 'nepsat', ...SEZONY_CS })}${vyber('Ubytování', 'byt', { '': 'nepsat', hledam: 'hledám pokoj', mam: 'mám vlastní' })}</div><div class="fl"><span>Jazyk přihlášky</span>${prepinac('jz', JAZYKY4, S.jz, 'Jazyk přihlášky')}</div>`)}
+    ${cast('Co hledáš', `${profesePole('Práce', 'poz', S.c.poz, 'poz', 'třeba pokojská')}<div class="g2">${pole('Firma, které píšeš', 'hotel', 'autocomplete="off" maxlength="60"')}${pole('Místo ve Švýcarsku', 'obec', 'autocomplete="off" maxlength="40"')}</div>${osloveni()}<div class="g2">${pole('Od kdy můžeš', 'od', 'type="date"')}${pole('Do kdy, když to víš', 'do', 'type="date"')}${vyber('Hledáš', 'sez', { '': 'nepsat', ...SEZONY_CS })}${vyber('Ubytování', 'byt', { '': 'nepsat', hledam: 'hledám pokoj', mam: 'mám vlastní' })}</div><div class="fl"><span>Jazyk přihlášky</span>${prepinac('jz', JAZYKY4, S.jz, 'Jazyk přihlášky')}</div>${stitky('Co má v dopise zaznít, nejvýš tři věci', 'duv', DUVODY_CS)}`)}
     ${cast('Kdo jsi', `${pole('Jméno a příjmení', 'jm', 'autocomplete="name" maxlength="50"')}<div class="g2">${pole('Telefon', 'tel', 'type="tel" autocomplete="tel" maxlength="24" placeholder="+420"')}${pole('E-mail', 'em', 'type="email" autocomplete="email" maxlength="70"')}</div>${pole('Ulice a číslo', 'ul', 'autocomplete="address-line1" maxlength="60"')}<div class="g2">${pole('PSČ', 'psc', 'autocomplete="postal-code" inputmode="numeric" maxlength="10"')}${pole('Město', 'mes', 'autocomplete="address-level2" maxlength="40"')}${vyber('Země', 'bz', ZEME_CS)}${pole('Datum narození', 'nar', 'type="date" autocomplete="bday"')}${vyber('Píšeš jako', 'rod', { z: 'žena', m: 'muž' })}${vyber('Občanství', 'stat', { cz: 'české', sk: 'slovenské' })}${vyber('Švýcarské povolení', 'pov', POVOLENI_CS)}${vyber('Řidičák', 'rid', { ne: 'nemám', b: 'skupina B' })}</div>
       ${fotoPole()}`)}
     ${cast('Kde jsi pracoval' + (zena() ? 'a' : ''), `${S.c.p.map(praceHtml).join('')}${S.c.p.length ? '' : '<p class="mut">Zatím nic. V dopise pak bude, že se chceš práci naučit.</p>'}${S.c.p.length < MAX_PRACI ? `<button type="button" class="btn ob" data-prid>${S.c.p.length ? 'Přidat předchozí práci' : 'Přidat práci'}</button>` : ''}${S.c.p.length < 2 && S.c.poz ? ukolyHtml(S.c.poz, 'um', S.c.um, MAX_UMIM, `Co z téhle práce už umíš? Hodí se, když máš málo praxe.`) : ''}`)}
@@ -242,10 +244,10 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <details class="cast vic"${dalsiOtevrene || S.c.ss || [S.c.pom, S.c.kur, S.c.poc, S.c.vol, S.c.pri].some((x) => x.length) ? ' open' : ''}><summary><h2>Co ještě můžeš přidat</h2><span>nemusíš</span></summary><div>${stitky('S čím ještě pomůžeš', 'pom', POMOC_CS)}${stitky('Kurzy a průkazy', 'kur', KURZY_CS)}${stitky('Počítač', 'poc', POCITAC_CS)}${stitky('Volný čas', 'vol', VOLNO_CS)}${stitky('Co k tomu opravdu přiložíš', 'pri', PRILOHY_CS)}<div class="g2">${vyber('Rodinný stav', 'ss', { '': 'nepsat', ...Object.fromEntries(Object.entries(STAV_CS).map(([k, v]) => [k, v[zena() ? 0 : 1]])) })}</div></div></details>
     <div class="akce"><button type="submit" class="btn">${odemceno() ? 'Hotovo' : 'Ukázat náhled'}</button><button type="button" class="lnk" data-smaz>Smazat všechno</button></div>
     <p class="mut sm">Údaje jsou uložené jen v tomhle prohlížeči.</p></form>
-    <div class="pap"><div class="pred">${prepinac('co', [['cv', 'Životopis'], ['do', 'Dopis']], S.co === 'do' ? 'do' : 'cv', 'Co ukázat')}</div><div data-papir="ukaz"></div></div></div>`,
-  nahled: () => `<div class="horni"><button type="button" class="zpet" data-go="udaje" aria-label="Zpět k údajům">←</button>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}</div>${chyby.foto ? `<p class="chy" role="alert">${chyby.foto}</p>` : ''}
+    <div class="pap prub"><div class="pred">${prepinac('co', [['cv', 'Životopis'], ['do', 'Dopis']], S.co === 'do' ? 'do' : 'cv', 'Co ukázat')}</div><div data-papir="ukaz"></div></div></div>`,
+  nahled: () => `<div class="horni"><button type="button" class="zpet" data-go="udaje" aria-label="Zpět k údajům">←</button><h1 class="mensi">Tvoje přihláška je připravená</h1>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}</div>${chyby.foto ? `<p class="chy" role="alert">${chyby.foto}</p>` : ''}
     <div class="hot"><div>${sablony()}<div class="papiry"><div><div data-papir="cv"></div>${soubor(maFotku() ? 'Změnit fotku' : 'Přidat fotku', 'maly')}</div><div data-papir="do"></div></div></div>
-    <form class="kup" novalidate data-akce="plat"><h1 class="mensi">Tvoje přihláška je připravená</h1><p>Šedé linky jsou hotový text. Uvidíš ho po zaplacení. <a href="/prihlaska/#ukazka" target="_blank">Jak vypadá celá</a></p><b class="c">${kc(CENA)}</b><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu v pěti jazycích pro jednu osobu. ${DNI}${N}dní na úpravy a další firmy.</p>
+    <form class="kup" novalidate data-akce="plat"><p>Šedé linky jsou hotový text. Uvidíš ho po zaplacení. <a href="/prihlaska/#ukazka" target="_blank">Jak vypadá celá</a></p><b class="c">${kc(CENA)}</b><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu v pěti jazycích pro jednu osobu. ${DNI}${N}dní na úpravy a další firmy.</p>
     ${OTEVRENO ? `<label class="ck"><input type="checkbox" id="s1"><span>Souhlasím s <a href="/obchodni-podminky/" target="_blank">obchodními podmínkami</a>.</span></label><button type="submit" class="btn">Objednat a zaplatit ${kc(CENA)}</button><p class="chy" role="alert"></p><p class="mut sm">Platí se kartou přes platební bránu.${PRODEJCE ? ` Prodává ${esc(PRODEJCE)}.` : ''}</p>` : '<p class="zav">Prodej otevřeme v roce 2027. Vyplněné údaje ti tu zůstanou.</p>'}</form></div>`,
   odemknout: () => `<form class="nap" novalidate data-akce="odemkni"><h1>Zaplaceno. Zbývá odemknout</h1><p class="ld">Nákup platí pro jednu osobu: <b>${esc(S.c.jm)}, ${S.c.nar ? den(new Date(`${S.c.nar}T12:00`)) : ''}</b>. Datum narození potom už nepůjde změnit, tak ho zkontroluj.</p>
     <label class="ck"><input type="checkbox" id="s2"><span>Chci dokumenty hned. Vím, že odemknutím ztrácím právo odstoupit od smlouvy do 14${N}dnů.</span></label>
@@ -257,7 +259,7 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <div class="sou"><p><b>Text do e-mailu</b><span>Přilož k němu obě PDF</span></p><button type="button" class="btn ob" data-set="co" data-v="em">Ukázat</button></div>
     <div class="sou"><p><b>Fotka</b><span>${maFotku() ? 'Je v životopisu' : 'Zatím bez fotky'}</span></p>${soubor(maFotku() ? 'Změnit' : 'Přidat')}</div>
     <p class="chy" role="alert" id="zmena">${chyby.foto ?? ''}</p>
-    <h2 class="dalsi">Píšeš i jinam?</h2><p class="ld">Přepiš firmu a dopis se změní. Nic dalšího neplatíš.</p><div class="g2">${pole('Firma', 'hotel', 'maxlength="60"')}${pole('Místo', 'obec', 'maxlength="40"')}</div>
+    <h2 class="dalsi">Píšeš i jinam?</h2><p class="ld">Přepiš firmu a dopis se změní. Nic dalšího neplatíš.</p><div class="g2">${pole('Firma', 'hotel', 'maxlength="60"')}${pole('Místo', 'obec', 'maxlength="40"')}</div>${osloveni()}
     <div class="fl"><span>Jazyk</span>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}</div><div class="fl"><span>Šablona životopisu</span>${sablony()}</div><button type="button" class="lnk" data-go="udaje">Upravit svoje údaje</button>
     <h2 class="dalsi">Chceš pokračovat jinde?</h2><p class="ld">Údaje jsou jen v tomhle prohlížeči. Odkaz je přenese třeba z telefonu do počítače. Je v něm všechno kromě fotky, tak ho nikomu neposílej.</p><button type="button" class="btn ob maly" data-prenes>Zkopírovat odkaz s údaji</button></div>
     <div class="pap"><div class="pred">${prepinac('co', [['cv', 'Životopis'], ['do', 'Dopis'], ['em', 'E-mail']], S.co, 'Co ukázat')}</div><div data-papir="ukaz"></div></div></div>`,
@@ -523,7 +525,7 @@ root.addEventListener('input', (e) => {
       const j = jazykMista(t.value);
       if (j !== S.jz && posledni === 'udaje') { S.jz = j; root.querySelectorAll<HTMLElement>('[data-set=jz]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === String(j)))); }
     }
-    if (d.c === 'rod' || d.c === 'sk') { delete chyby[d.c]; kresli(); return; }
+    if (d.c === 'rod' || d.c === 'sk' || d.c === 'osl') { delete chyby[d.c]; kresli(); return; }
   } else if (d.p) {
     (S.c.p[Number(d.i)] as unknown as Record<string, unknown>)[d.p] = t.value;
     // Už při psaní, ne až po opuštění pole: jinak by se stránka posunula pod kurzorem a klik na tlačítko pod tím by minul.
@@ -629,7 +631,7 @@ function prijmi(): void {
   S = { ...S, ...u, c: { ...u.c, foto: '', bezFotky: true } };
   if (!SABLONY[S.vz]) S.vz = 0;
   uloz();
-  hlaska = 'Údaje jsou přenesené. Fotku přidej znovu, ta se odkazem nepřenáší.';
+  hlaska = 'Údaje jsou přenesené. Odkazem se nepřenáší jen fotka.';
 }
 
 // Ve funkci, protože „await“ mimo funkci starší telefony (Safari 14) neznají.

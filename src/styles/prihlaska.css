@@ -35,7 +35,7 @@
 #prihlaska ::placeholder { color: var(--a-soft); opacity: .8; }
 #prihlaska select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239fb6d1' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
 #prihlaska option { background: var(--navy); color: #fff; }
-#prihlaska textarea { height: auto; min-height: 270px; margin-top: 2rem; padding: 22px 24px; border-radius: 18px; font-size: 1.15rem; line-height: 1.6; resize: vertical; }
+#prihlaska .nap textarea { height: auto; min-height: 270px; margin-top: 2rem; padding: 22px 24px; border-radius: 18px; font-size: 1.15rem; line-height: 1.6; resize: vertical; }
 #prihlaska .ck { display: flex; gap: 12px; padding: 9px 0; color: #fff; cursor: pointer; }
 #prihlaska .ck input { flex: none; appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 1px solid var(--a-soft); border-radius: 6px; background: center / 14px no-repeat; cursor: pointer; }
 #prihlaska .ck input:checked { border-color: #fff; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23021325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 7.5 3 3 6-7'/%3E%3C/svg%3E"); }
@@ -116,8 +116,8 @@
 #prihlaska .hot { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(28px, 4cqw, 56px); align-items: start; padding-top: 1.8rem; }
 #prihlaska .papiry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
 #prihlaska .kup { position: sticky; top: 24px; color-scheme: dark; }
-#prihlaska .kup h1.mensi { font-size: 1.75rem; }
-#prihlaska .kup > p:not(.cv p) { margin-top: 1rem; }
+#prihlaska .horni h1 { flex: 1 1 320px; }
+#prihlaska .kup > p + p:not(.cv p), #prihlaska .kup > :not(p) + p:not(.cv p) { margin-top: 1rem; }
 #prihlaska .kup .c { display: block; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--a-line); color: #fff; font-family: var(--font-display); font-size: 3.6rem; font-weight: 600; line-height: 1; letter-spacing: -.045em; }
 #prihlaska .kup .ck { margin-top: .9rem; }
 #prihlaska .kup .btn { width: 100%; margin-top: .7rem; }
@@ -140,10 +140,12 @@
 @media (max-width: 820px) {
   #prihlaska .vedle { grid-template-columns: minmax(0, 1fr); }
   #prihlaska .pap { position: static; }
+  /* Průběžný náhled by byl až pod dlouhým formulářem. Celý se ukáže na další obrazovce. */
+  #prihlaska .prub { display: none; }
 }
 @media (max-width: 560px) {
-  #prihlaska .papiry { grid-template-columns: minmax(0, 1fr); }
-  #prihlaska .kup { order: -1; }
+  #prihlaska .papiry { gap: 14px; }
+  #prihlaska .horni h1 { flex-basis: calc(100% - 60px); }
   /* Šablony jdou posouvat prstem do strany, okraj stránky je neuřízne. */
   #prihlaska .sab { display: flex; gap: 12px; margin: 0 -1.25rem; padding: 0 1.25rem 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 1.25rem; scrollbar-width: none; }
   #prihlaska .sab button { flex: 0 0 122px; scroll-snap-align: start; }

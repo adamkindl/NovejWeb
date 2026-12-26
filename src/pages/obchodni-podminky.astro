@@ -8,7 +8,7 @@ import { prodejOtevren } from '../data/prodej';
 const odkazy: [string, string][] = [
   ['wayvya.cz/odstoupeni', '/odstoupeni/'],
   ['wayvya.cz/zasady-zpracovani-osobnich-udaju', '/zasady-zpracovani-osobnich-udaju'],
-  ['adr.coi.cz', 'https://adr.coi.cz'],
+  ['coi.gov.cz/informace-o-adr', 'https://coi.gov.cz/informace-o-adr/'],
   ['info@wayvya.cz', 'mailto:info@wayvya.cz'],
 ];
 const sOdkazy = (t: string) => odkazy.reduce((x, [text, kam]) => x.replace(text, `<a href="${kam}">${text}</a>`), t);

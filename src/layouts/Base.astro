@@ -12,6 +12,8 @@ interface Props {
   heroFx?: boolean;
   /** Celá stránka včetně horní lišty tmavě modrá (články). Patička zůstává světlá. */
   dark?: boolean;
+  /** Bez plovoucího tlačítka asistenta: u dlouhého formuláře by zakrývalo pole. */
+  bezChatu?: boolean;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   image = '/share/v2/home.jpg',
   heroFx = false,
   dark = false,
+  bezChatu = false,
 } = Astro.props;
 const year = new Date().getFullYear();
 import ChatWidget from '../components/ChatWidget.astro';
@@ -119,6 +122,7 @@ import { prodejOtevren } from '../data/prodej';
               <a href="/">Kalkulačka</a>
               <a href="/#asistent">AI asistent</a>
               <a href="/#checklist">Checklist PDF</a>
+              {prodejOtevren && <a href="/prihlaska/">Přihláška na počkání</a>}
             </div>
             <div>
               <p class="f-h">Informace</p>
@@ -182,7 +186,7 @@ import { prodejOtevren } from '../data/prodej';
         if (location.hash) history.replaceState(null, '', '/');
       });
     </script>
-    <ChatWidget />
+    {!bezChatu && <ChatWidget />}
     <!-- Cloudflare Web Analytics: bez cookies, jen souhrnná čísla návštěvnosti (viz zásady). -->
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b3e5ec519054252a87067c96a8314dc"}'></script>
   </body>

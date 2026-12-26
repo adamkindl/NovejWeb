@@ -133,7 +133,8 @@
 
 /* Dopis */
 .cv.do { padding: 84px 92px; font-size: 17px; line-height: 1.6; }
-.cv.do .odes { display: flex; justify-content: space-between; gap: 40px; margin-bottom: 52px; }
+.cv.do .odes { display: flex; justify-content: space-between; gap: 40px; margin-bottom: 40px; }
+.cv.do .dat { margin-bottom: 40px; }
 .cv.do .odes div { overflow-wrap: anywhere; }
 .cv.do .odes div:last-child { flex: none; max-width: 260px; text-align: right; }
 .cv.do .odes b { display: inline; }

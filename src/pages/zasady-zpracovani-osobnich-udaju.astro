@@ -8,7 +8,7 @@ import { DNI, PODMINKY_OD, prodejOtevren } from '../data/prodej';
 const prihlaska = {
   title: 'Životopis a dopis (Přihláška na počkání)',
   body: [
-    'To, co vyplníš, je uložené jen ve tvém prohlížeči. Aby z toho vznikl dokument, údaje se pošlou na náš server, ten dokument složí a hned je zapomene. Nic z toho neukládáme ani nečteme. Fotka se nikam neposílá vůbec.',
+    'To, co vyplníš, je uložené jen ve tvém prohlížeči. Aby z toho vznikl dokument, údaje se pošlou na náš server, ten dokument složí a hned je zapomene. Nic z toho neukládáme ani nečteme. Fotka se nikam neposílá vůbec. Když si zkopíruješ odkaz s údaji pro jiné zařízení, jsou přímo v něm v části, kterou prohlížeč na server neposílá.',
     'Když necháš formulář vyplnit samo, tvůj text jednou zpracuje poskytovatel AI modelu. My ho neukládáme. Nepiš do něj nic o zdraví, víře ani jiné citlivé věci, do životopisu nepatří. Formulář jde vyplnit i ručně, bez AI. Proti zneužití počítáme, kolikrát denně to zkusíš, jen podle otisku IP adresy.',
     'K nákupu máme tvůj e-mail, číslo objednávky, čas zaplacení, odemknutí nebo odstoupení a otisk (hash) data narození, protože nákup platí pro jednu osobu. Platbu zpracuje platební brána, číslo karty nevidíme.',
     `Děláme to proto, abychom splnili smlouvu (čl. 6 odst. 1 písm. b) GDPR). Otisk data narození smažeme den po konci přístupu, tedy ${DNI + 1} dní od zaplacení. Doklady o platbě musíme podle zákona uchovávat (čl. 6 odst. 1 písm. c) GDPR), záznam o objednávce máme 3 roky kvůli případné reklamaci.`,

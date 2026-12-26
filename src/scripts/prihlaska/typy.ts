@@ -9,7 +9,7 @@ export interface Udaje {
   od: string; do: string; sez: string; byt: string; stat: string; pov: string; rid: string; foto: string; bezFotky: boolean;
   p: Zkusenost[]; um: number[]; pom: string[]; de: string; en: string; fr: string; it: string;
   sk: string; sko: string; skn: string; skm: string; skz: string; ska: string; skr: string;
-  kur: string[]; poc: string[]; vol: string[]; pri: string[]; hotel: string; obec: string;
+  kur: string[]; poc: string[]; vol: string[]; pri: string[]; hotel: string; obec: string; osl: string; kon: string; duv: string[];
 }
 
 export const JAZYK = ['cs', 'de', 'fr', 'it', 'en'] as const;
@@ -31,6 +31,11 @@ export const KURZY_CS = { hygiena: 'Hygiena potravin', barista: 'Kurz baristy', 
 export const POCITAC_CS = { office: 'Word a Excel', pokladna: 'Pokladní systémy', rezervace: 'Rezervační systémy', ucto: 'Účetní programy', cad: 'AutoCAD' } as const;
 export const VOLNO_CS = { hory: 'Turistika', lyze: 'Lyžování', kolo: 'Kolo', beh: 'Běh', lezeni: 'Lezení', fotbal: 'Fotbal', plavani: 'Plavání', vareni: 'Vaření', hudba: 'Hudba', foto: 'Focení', knihy: 'Čtení', cesty: 'Cestování' } as const;
 export const PRILOHY_CS = { posudky: 'Posudky od zaměstnavatelů', diplom: 'Výuční list nebo diplom', kurzy: 'Osvědčení z kurzů' } as const;
+
+/** Věty do dopisu, které si člověk vybere. */
+export const DUVODY_CS = { hory: 'Chci na hory', jazyk: 'Chci zlepšit jazyk', obor: 'Chci růst v oboru', vracet: 'Chci se vracet další sezóny', tym: 'Baví mě práce v týmu', klid: 'Zvládám rušný provoz', vikend: 'Můžu i o víkendech' } as const;
+/** Koho v dopise oslovit. Bez jména stačí pozdrav. */
+export const OSLOVENI_CS = { z: 'paní', m: 'pana' } as const;
 
 /** U jakých podniků má smysl napsat velikost a v čem se počítá. */
 export const VELIKOST_CS = { hotel: 'Kolik měl pokojů', rest: 'Kolik měla míst', bar: 'Kolik měl míst', jid: 'Kolik měla míst' } as const;

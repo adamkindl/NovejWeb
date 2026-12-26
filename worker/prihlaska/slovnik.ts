@@ -1,4 +1,4 @@
-import type { KURZY_CS, MEZERY_CS, MISTA_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRILOHY_CS, SEZONY_CS, SKOLY_CS, STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS } from '../../src/scripts/prihlaska/typy';
+import type { DUVODY_CS, KURZY_CS, MEZERY_CS, MISTA_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRILOHY_CS, SEZONY_CS, SKOLY_CS, STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS } from '../../src/scripts/prihlaska/typy';
 
 // Slovník pro životopis a dopis. Všechny texty jsou napevno, nic se nepřekládá strojem za běhu.
 // Je jen na serveru, prohlížeč z něj před zaplacením nic nedostane. Ostatní profese jsou v profese.ts.
@@ -79,6 +79,25 @@ export const SEZONY = {
   zima: ['Hledám zimní sezónu', 'Ich suche eine Wintersaison', 'Je cherche une saison d’hiver', 'Cerco una stagione invernale', 'I am looking for a winter season'],
   stale: ['Hledám stálé místo', 'Ich suche eine feste Stelle', 'Je cherche un emploi fixe', 'Cerco un posto fisso', 'I am looking for a permanent job'],
 } satisfies Record<keyof typeof SEZONY_CS, Texty>;
+
+/** Věty do dopisu podle toho, co si člověk vybral. Jazyk se bere podle jazyka dopisu. */
+export const DUVODY = {
+  hory: ['Chci pracovat na horách.', 'Ich möchte gerne in den Bergen arbeiten.', 'J’aimerais travailler à la montagne.', 'Vorrei lavorare in montagna.', 'I would like to work in the mountains.'],
+  jazyk: ['Chci se zlepšit v jazyce.', 'Mein Deutsch möchte ich weiter verbessern.', 'Je souhaite améliorer mon français.', 'Desidero migliorare il mio italiano.', 'I would like to improve my language skills.'],
+  obor: ['Chci v oboru dál růst.', 'Ich möchte mich in meinem Beruf weiterentwickeln.', 'Je souhaite évoluer dans mon métier.', 'Desidero crescere nella mia professione.', 'I would like to develop in my profession.'],
+  vracet: ['Hledám místo, kam se můžu vracet i další sezóny.', 'Ich suche einen Betrieb, in den ich auch in den nächsten Saisons zurückkommen kann.', 'Je cherche un établissement où je pourrai revenir les saisons suivantes.', 'Cerco un’azienda in cui poter tornare anche nelle prossime stagioni.', 'I am looking for an employer I can return to in future seasons.'],
+  tym: ['Baví mě práce v týmu.', 'Ich arbeite gerne im Team.', 'J’aime travailler en équipe.', 'Mi piace lavorare in squadra.', 'I enjoy working in a team.'],
+  klid: ['I když je hodně práce, zůstávám v klidu.', 'Auch wenn viel los ist, bleibe ich ruhig.', 'Je garde mon calme même quand il y a beaucoup de travail.', 'Mantengo la calma anche quando c’è molto lavoro.', 'I stay calm even when it is busy.'],
+  vikend: ['Můžu pracovat i o víkendech a večer.', 'Ich kann auch am Wochenende und abends arbeiten.', 'Je peux aussi travailler le week-end et le soir.', 'Posso lavorare anche nel fine settimana e la sera.', 'I can also work at weekends and in the evenings.'],
+} satisfies Record<keyof typeof DUVODY_CS, Texty>;
+
+/** Oslovení konkrétního člověka v dopise. `*` je příjmení. Německy se ve Švýcarsku za oslovením čárka nepíše. */
+export const OSLOVENI = {
+  z: ['Vážená paní *,', 'Sehr geehrte Frau *', 'Madame,', 'Gentile signora *,', 'Dear Ms *,'],
+  m: ['Vážený pane *,', 'Sehr geehrter Herr *', 'Monsieur,', 'Egregio signor *,', 'Dear Mr *,'],
+} satisfies Record<'z' | 'm', Texty>;
+/** Totéž v adrese nahoře. */
+export const PANI = { z: ['paní', 'Frau', 'Madame', 'Signora', 'Ms'], m: ['pan', 'Herr', 'Monsieur', 'Signor', 'Mr'] } satisfies Record<'z' | 'm', Texty>;
 
 /** Pokračování věty „Pomůžu i …“, proto i s předložkou. */
 export const POMOC = {

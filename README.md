@@ -122,6 +122,7 @@ Placený životopis a dopis. `/prihlaska/` je úvodní stránka s videem, `/prih
 - **Jeden nákup = jedna osoba.** Po zaplacení zákazník dokumenty odemkne a nákup se přiřadí k datu narození (Durable Object `Nakup`). Odemknutím také souhlasí s okamžitým dodáním a tím končí právo odstoupit do 14 dnů.
 - **Profese**: nejčastější jsou ručně v `worker/prihlaska/slovnik.ts`, zbytek z evropské klasifikace ESCO. Soubory `public/data/profese.json` a `public/esco/` dělá `python3 scripts/build-profese.py <složka se staženými daty>`. Na `/esco/` worker nikoho nepustí. ESCO se musí uvést jako zdroj.
 - **Automatické vyplnění** (`worker/prihlaska/vypln.ts`): AI jen vybírá údaje z textu a profese z našeho seznamu, nic nepřekládá. Nejvýš 5× denně na člověka.
+- **Přenos do jiného prohlížeče** (`prenos.ts`): údaje jsou v odkazu za `#`, na server se neposílají. V prohlížeči uvnitř Instagramu, Facebooku a TikToku stránka sama poradí otevřít ji jinde, protože tam nemusí jít stáhnout PDF.
 - **Odstoupení od smlouvy** (`/odstoupeni/`) je od 1. 1. 2027 povinné. Když nejsou dokumenty odemčené, peníze se vrátí samy přes Stripe.
 - **Video a ukázky**: `node scripts/build-prihlaska-video.cjs` (skládá je ze skutečných dokumentů vymyšlené osoby).
 
@@ -131,4 +132,6 @@ Prodej je zavřený, dokud nejsou v `src/data/prodej.ts` vyplněné skutečné �
 2. V Cloudflaru nastavit secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `BREVO_*` a `ANTHROPIC_API_KEY`.
 3. Ve Stripe přidat webhook `https://wayvya.cz/api/prihlaska/stripe` pro `checkout.session.completed` a `checkout.session.async_payment_succeeded`. Zapnout jen platbu kartou.
 4. Vyzkoušet platbu, odemknutí a odstoupení v testovacím režimu Stripe.
-5. Přidat odkazy v menu a `/prihlaska/` do mapy webu.
+5. Domluvit s účetní daně. Platební brána a další služby ze zahraničí můžou znamenat registraci k DPH jako identifikovaná osoba (§ 6h zákona o DPH), i když prodejce plátce není. Evidence tržeb od 1. 1. 2027 se platby kartou přes internetovou bránu podle dostupných výkladů netýká, i to si ověřit.
+
+Odkaz v patičce, podmínky, odstoupení a stránka v mapě webu se ukážou samy, jakmile jsou vyplněné údaje prodejce.

@@ -32,7 +32,7 @@ function jako<T extends object>(vzor: T, z: unknown, kody: readonly string[]): T
   return v as T;
 }
 
-const KODY = ['poz', 'rod', 'bz', 'nar', 'ss', 'od', 'do', 'sez', 'byt', 'stat', 'pov', 'rid', 'de', 'en', 'fr', 'it', 'sk', 'sko', 'skz'];
+const KODY = ['poz', 'rod', 'bz', 'nar', 'ss', 'od', 'do', 'sez', 'byt', 'stat', 'pov', 'rid', 'de', 'en', 'fr', 'it', 'sk', 'sko', 'skz', 'osl'];
 const PRACE: Zkusenost = { t: '', f: '', v: '', m: 'firma', c: '', z: 'cz', a: '', b: '', u: [], g: '' };
 const cisla = (x: unknown) => (Array.isArray(x) ? x.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 200).slice(0, 6) : []);
 const slova = (x: unknown) => (Array.isArray(x) ? x.filter((n): n is string => typeof n === 'string' && kod(n)).slice(0, 3) : []);
@@ -46,7 +46,7 @@ export function rozbal(s: string, prazdny: Prenos): Prenos | null {
     c.rod = c.rod === 'm' ? 'm' : 'z';
     c.p = (Array.isArray(zc.p) ? zc.p : []).slice(0, 4).map((x: unknown) => ({ ...jako(PRACE, x, ['t', 'm', 'z', 'g']), u: cisla((x as Obj | null)?.u) }));
     c.um = cisla(zc.um);
-    for (const k of ['pom', 'kur', 'poc', 'vol', 'pri'] as const) c[k] = slova(zc[k]);
+    for (const k of ['pom', 'kur', 'poc', 'vol', 'pri', 'duv'] as const) c[k] = slova(zc[k]);
     const v = jako(prazdny, z, []);
     return { text: v.text, jz: v.jz >= 0 && v.jz <= 4 ? v.jz : 1, jzRucne: v.jzRucne, vz: v.vz, c };
   } catch { return null; }
