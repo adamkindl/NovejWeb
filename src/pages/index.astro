@@ -31,7 +31,9 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
   <!-- 1. Hero s kalkulačkou -->
   <section class="hero">
     <!-- Pozadí přes celou šířku; při scrollování se stáhne do karty za kalkulačkou (skript dole). -->
-    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true">
+      <video data-pohyb="/img/hory/hero-mlha-1" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+    </div>
     <p class="hero-credit">© swisstopo</p>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -97,12 +99,13 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
 <style>
   /* Asistent a otázky mají stejnou barvu, stačí mezi nimi jedna mezera. */
   :global(.assistant + .faq) { padding-top: 0; }
-  /* Pás s horami mezi otázkami a checklistem, přes celou šířku. */
-  .hora-pas { height: clamp(15rem, 36vw, 36rem); }
-  .hora-pas :global(img) { object-position: 50% 45%; }
+  /* Pás s horami mezi otázkami a checklistem, přes celou šířku. Je tak vysoký, aby bylo vidět celé jezero. */
+  .hora-pas { height: clamp(15rem, 42vw, 44rem); --poloha: 50% 80%; }
 </style>
 
 <script>
+  import { pauza } from '../scripts/pohyb';
+
   // Odeslání checklistu: dvojí klepnutí nepošle formulář dvakrát. Po chvíli jde odeslat znovu
   // (výpadek spojení, návrat zpět).
   const signup = document.querySelector<HTMLFormElement>('.signup');
@@ -121,6 +124,7 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
   const hero = document.querySelector<HTMLElement>('.hero');
   const bg = hero?.querySelector<HTMLElement>('.hero-bg');
   const calc = document.getElementById('kalkulacka');
+  const video = bg?.querySelector('video') ?? null;
   if (root.classList.contains('hero-fx') && hero && bg && calc) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0; // zobrazený stav animace (0 = pozadí přes celou šířku, 1 = karta)
@@ -128,6 +132,7 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
     // Fotka hory má pevnou velikost a polohu podle výšky úvodu při načtení. Když se kalkulačka rozbalí
     // a úvod se prodlouží, hora zůstane na místě (jinak by ji "cover" přeškálovalo a posunulo).
     const phone = window.matchMedia('(max-width: 700px)');
+    let fits = true;
     const pinBg = () => {
       bg.style.backgroundSize = '';
       bg.style.backgroundPosition = '';
@@ -143,8 +148,18 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
       const y = (h - ih) / 2;
       // Spodek fotky přejde do barvy mlhy, ať je pod ní při delší kalkulačce plynulé pozadí, ne hrana.
       const fade = Math.round(ih * 0.25);
-      bg.style.backgroundSize = `auto, 100% ${fade}px, ${iw}px ${ih}px`;
-      bg.style.backgroundPosition = `0 0, 0 ${y + ih - fade}px, ${x}px ${y}px`;
+      bg.style.backgroundSize = `${iw}px ${ih}px`;
+      bg.style.backgroundPosition = `${x}px ${y}px`;
+      bg.style.setProperty('--fade', `${fade}px`);
+      bg.style.setProperty('--fade-y', `${y + ih - fade}px`);
+      if (video) {
+        // Video leží přesně na obrázku. Telefon má jen výřez (40 až 90 % šířky), kde je vidět jiná část, video se nepustí.
+        const [from, part] = (video.dataset.telefon ?? (phone.matches ? '1' : '')) ? [0.4, 0.5] : [0, 1];
+        const left = x + iw * from;
+        Object.assign(video.style, { left: `${left}px`, top: `${y}px`, width: `${iw * part}px`, height: `${ih}px` });
+        fits = left <= 0 && left + iw * part >= w;
+        pauza(video, !fits || current === 1);
+      }
     };
     pinBg();
     let pinW = window.innerWidth;
@@ -159,6 +174,8 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
       const right = Math.max(0, b.right - c.right - pad) * p;
       const bottom = Math.max(0, b.bottom - c.bottom - pad) * p;
       root.classList.toggle('hero-light', top > 14);
+      // Stažené pozadí je schované za kalkulačkou, video tam zbytečně neběží.
+      pauza(video, !fits || p === 1);
       bg.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${36 * p}px)`;
     };
 
