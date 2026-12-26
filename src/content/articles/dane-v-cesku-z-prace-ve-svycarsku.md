@@ -44,7 +44,7 @@ Pak můžou platit jiná pravidla. Stejně tak, když ti mzdu platil někdo, kdo
 <details>
 <summary>Od jaké částky a do kdy se podává?</summary>
 
-Za rok 2026 počítej s hranicí 50 000 Kč příjmů za rok. V zákoně platném od ledna 2027 už je to 100 000 Kč.
+Za rok 2026 (podáváš na jaře 2027) počítej s hranicí 50 000 Kč příjmů za rok. Za rok 2027 (podáváš na jaře 2028) je to 100 000 Kč.
 
 Na papíře do 3 měsíců po konci roku, obvykle do 1. dubna. Elektronicky do 4 měsíců, tedy začátkem května.
 

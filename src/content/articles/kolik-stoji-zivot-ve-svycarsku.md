@@ -2,7 +2,7 @@
 title: Kolik stojí život ve Švýcarsku
 description: O kolik je Švýcarsko dražší než Česko podle Eurostatu, kolik stojí pojištění a kolik zaplatíš za pokoj a jídlo od zaměstnavatele.
 order: 7
-verifiedOn: "2026-12-17"
+verifiedOn: "2026-12-22"
 tldr:
   - "Běžné věci jsou ve Švýcarsku zhruba dvakrát dražší než v Česku."
   - "Největší položky jsou zdravotní pojištění, bydlení a jídlo."
@@ -32,7 +32,7 @@ Je to průměr za celou zemi. Ve městech a v turistických střediscích to mů
 <details>
 <summary>Kolik stojí zdravotní pojištění?</summary>
 
-Od 26 let průměrně 418 až 740 CHF měsíčně, podle kantonu. V roce 2027 to bude 434 až 765 CHF. [Víc o pojištění](/clanky/zdravotni-pojisteni)
+Od 26 let v roce 2027 průměrně 434 až 765 CHF měsíčně, podle kantonu. [Víc o pojištění](/clanky/zdravotni-pojisteni)
 
 </details>
 
