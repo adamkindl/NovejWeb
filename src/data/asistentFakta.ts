@@ -45,7 +45,7 @@ export const extraFacts: Record<string, string[]> = {
 
 /** Na co odpověď nemáme ověřenou. Asistent to má říct rovnou a poradit, kde se zeptat. */
 export const unknowns: string[] = [
-  'Jestli české pojištění s kartičkou EHIC stačí k výjimce ze švýcarského zdravotního pojištění: rozhoduje kanton.',
+  'Jestli k výjimce ze švýcarského zdravotního pojištění stačí české pojištění a česká (evropská) kartička pojištěnce, nevíme. Rozhoduje o tom kanton, tam se zeptej.',
   'Kolik přesně se strhne na penzijní pojištění (BVG) a na úraz mimo práci (NBU): řekne zaměstnavatel, je to ve smlouvě.',
   'Jaký bankovní účet je potřeba na výplatu a co chce banka k jeho založení: řekne zaměstnavatel nebo banka.',
   'Jak český úřad práce počítá výši podpory ze švýcarské mzdy: řekne úřad práce.',
