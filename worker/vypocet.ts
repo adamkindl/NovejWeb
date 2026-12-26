@@ -86,7 +86,12 @@ export async function wageDoc(question: string, earlier: string[], load: TariffL
   if (!wages.length && !codes.length) return null;
 
   const guessed = !wages.length;
-  if (guessed) wages = L_GAV_MIN;
+  if (guessed) {
+    // Bez vyučení, s vyučením, nebo obojí, když to člověk nenapsal.
+    const t = plain(question);
+    const untrained = /bez (vyuc|praxe|skol)|nevyuc/.test(t);
+    wages = untrained ? L_GAV_MIN.slice(0, 1) : /vyuc/.test(t) ? L_GAV_MIN.slice(1) : L_GAV_MIN;
+  }
   codes = codes.slice(0, 4);
   const all = !codes.length;
   const list = all ? cantons.map((c) => c.code) : codes;
@@ -97,7 +102,7 @@ export async function wageDoc(question: string, earlier: string[], load: TariffL
   const lines = [
     `Přesný výpočet z kalkulačky webu pro rok ${year}: svobodný člověk bez dětí, bez církevní daně (v kantonu Jura s ní), celý měsíc, bez 13. platu.`,
     guessed
-      ? 'V otázce není mzda. Počítáme s nejnižší mzdou v restauraci nebo hotelu: 3 735 CHF bez vyučení, 4 555 CHF s vyučením (se sezónní smlouvou je to do 30. 4. 2027 o něco míň). Řekni to v odpovědi.'
+      ? 'V otázce není mzda. Počítáme s nejnižší hrubou mzdou v restauraci nebo hotelu: 3 735 CHF bez vyučení, 4 555 CHF s vyučením (se sezónní smlouvou je to do 30. 4. 2027 o něco míň). Řekni to v odpovědi.'
       : 'Částku z otázky bereme jako hrubou měsíční mzdu ve francích. Když ji člověk myslel jinak, výpočet nepoužij.',
     'V čisté mzdě ještě není odečtený úraz mimo práci (NBU, sazba je ve smlouvě), u smlouvy nad 3 měsíce ani penzijní pojištění (BVG).',
   ];
