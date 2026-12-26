@@ -11,7 +11,7 @@
   /* Paleta: tmavě modrá, tmavě šedá a bílá. */
   --gray-dark: #262b31;
   --gray-footer: #23282e;
-  /* Chladné odstíny jako mlha na fotce v úvodu: svět stránky pod ním je jemně modrošedý, ne čistě bílý. */
+  /* Chladné odstíny jako sníh: svět stránky pod úvodem je jemně modrošedý, ne čistě bílý. */
   --bg: #f5f8fc;
   --bg-alt: #e9eef6;
   --card: #ffffff;
@@ -152,17 +152,15 @@ p { margin: 0 0 1rem; }
 }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
-  /* Fotka hory (public/hero-bg.webp, nezrcadlená, hora vpravo) se záložní barvou, ať při načítání neprobliká bílá.
-     Světlý závoj přes ni drží čitelnost tmavě modrého textu. */
-  background-color: #dde3ee;
-  /* Spodek fotky se plynule rozplyne do pozadí další sekce (bez ostré hrany). Karta po stažení je výš, nezasáhne ji. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
+  /* Zermatt po západu slunce (public/hero-zermatt.webp, vlastní grafika nad daty swisstopo). Záložní barva je odstín
+     večerního sněhu: je vidět při načítání a pod obrázkem, když se kalkulačka rozbalí a úvod se prodlouží. */
+  --dusk: #46415f;
+  background-color: var(--dusk);
   /* Nejdřív WebP pro starší prohlížeče; kdo umí AVIF (menší při stejné kvalitě), dostane ten. */
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg.webp);
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg.avif) type("image/avif"), url(/hero-bg.webp) type("image/webp"));
-  background-position: 0 0, 0 0, center;
-  background-size: auto, 0 0, cover;
+  background-image: linear-gradient(rgba(70, 65, 95, 0), var(--dusk)), url(/hero-zermatt.webp);
+  background-image: linear-gradient(rgba(70, 65, 95, 0), var(--dusk)), image-set(url(/hero-zermatt.avif) type("image/avif"), url(/hero-zermatt.webp) type("image/webp"));
+  background-position: 0 0, center top;
+  background-size: 0 0, cover;
   background-repeat: no-repeat;
   will-change: clip-path;
 }
@@ -201,13 +199,23 @@ p { margin: 0 0 1rem; }
 @media (min-width: 900px) { .calc-cta { margin-left: 0; } }
 @media (max-width: 700px) { .calc-cta { margin-top: calc(8px + 1.1rem); } }
 @media print { .calc-cta { display: none; } }
-/* Telefon: menší fotka (1080 px), vrchol hory zůstává vidět a světlý závoj jde svisle, protože text je přes celou šířku. */
-@media (max-width: 700px) {
+/* Telefon a tablet: užší výřez s oblohou protaženou nahoru, ať nadpis leží na obloze a vrchol je vidět pod ním. */
+@media (max-width: 899px) {
   .hero-fx .hero-bg {
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg-m.webp);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg-m.avif) type("image/avif"), url(/hero-bg-m.webp) type("image/webp"));
-    background-position: 0 0, 0 0, 78% center;
+    background-image: linear-gradient(rgba(70, 65, 95, 0), var(--dusk)), url(/hero-zermatt-m.webp);
+    background-image: linear-gradient(rgba(70, 65, 95, 0), var(--dusk)), image-set(url(/hero-zermatt-m.avif) type("image/avif"), url(/hero-zermatt-m.webp) type("image/webp"));
+    background-position: 0 0, 40% top;
   }
+  .hero-fx .calc-col { padding-top: 6.5rem; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .hero-fx .calc-col { margin-top: .8rem; } }
+/* Počítač: nadpis leží na obloze, mapa a kalkulačka začínají až u obzoru (asi 35 % výšky obrázku),
+   takže nad kalkulačkou zůstane vidět Matterhorn. Na nízké obrazovce se posun zmenší, ať se kalkulačka vejde. */
+@media (min-width: 900px) {
+  .hero-fx .hero { --horizon: max(13.5rem, calc(max(56.25cqw, 100svh) * .35 - 108px)); }
+  .hero-fx .hero-intro { min-height: var(--horizon); }
+  .hero-fx .hero-copy .rmap { margin-top: 0; }
+  .hero-fx .calc-col { padding-top: min(var(--horizon), max(3rem, calc(100svh - 600px))); }
 }
 .hero-fx .site-header { position: relative; z-index: 2; }
 /* Horní lišta je na každé stránce stejná a zarovnaná jako na úvodní stránce s kalkulačkou (ta se nehýbe, posouvá se text v liště).
@@ -219,17 +227,23 @@ p { margin: 0 0 1rem; }
 @media (max-width: 899px) {
   .site-header .wrap, .hero-fx .hero-grid { max-width: calc(32rem + 2.5rem); }
 }
-/* Mlha, která se pomalu převaluje přes hory. */
+/* Stín pod mapou kvůli čitelnosti a přechod spodku do tmavě modré, kterou začíná další sekce. */
 .hero-fx .hero-bg::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: -25%; width: 150%;
-  background: url(/hero-fog.svg) center / 100% 100% no-repeat; opacity: .5;
-  animation: fog-drift 70s ease-in-out infinite alternate; will-change: transform;
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(2, 19, 37, 0) calc(100% - 200px), var(--navy)), radial-gradient(46% 33% at 24% 66%, rgba(2, 19, 37, .5) 35%, rgba(2, 19, 37, 0) 100%);
 }
-@keyframes fog-drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
-@media (prefers-reduced-motion: reduce) { .hero-fx .hero-bg::after { animation: none; } }
+@media (max-width: 899px) { .hero-fx .hero-bg::after { background: linear-gradient(rgba(2, 19, 37, 0) calc(100% - 200px), var(--navy)); } }
+/* Dokud je pod textem u mapy obrázek, je text bílý. Jakmile se obrázek stáhne do karty (hero-out), ztmavne. */
+.hero-fx .rm-title, .hero-fx .rm-sub, .hero-fx .rm-all, .hero-credit { transition: color .2s ease; }
+.hero-fx:not(.hero-out) .hero .rm-title, .hero-fx:not(.hero-out) .hero .rm-sub, .hero-fx:not(.hero-out) .hero .rm-all { color: #fff; }
+.hero-fx:not(.hero-out) .hero h1 .hl { background: linear-gradient(transparent 64%, rgba(255, 255, 255, .5) 64%, rgba(255, 255, 255, .5) 92%, transparent 92%); }
+.hero-credit { display: none; }
+.hero-fx .hero-credit { display: block; position: absolute; z-index: 1; left: 0; right: 0; bottom: .9rem; margin: 0 auto; font-size: .72rem; line-height: 1.2; color: var(--muted); }
+.hero-fx:not(.hero-out) .hero-credit { color: rgba(255, 255, 255, .75); }
+@media (max-width: 899px) { .hero-fx .hero-credit { max-width: calc(32rem + 2.5rem); } }
 /* Text v úvodu má obyčejnou plnou barvu (dřív se „vykrajoval“ přechodem, což Safari kreslilo s dvojitým obrysem). */
 .hero-fx .hero-copy .lead { color: #263849; }
-@media print { .hero-fx .hero-bg { display: none; } }
+@media print { .hero-fx .hero-bg, .hero-fx .hero-credit { display: none; } .hero-fx:not(.hero-out) .hero .rmap * { color: var(--navy); } }
 
 .alt { background: var(--bg-alt); }
 

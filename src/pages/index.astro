@@ -44,6 +44,7 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
         <a class="calc-cta" href="#checklist">Získat PDF checklist <span>zdarma</span><b class="calc-cta-arrow" aria-hidden="true">↓</b></a>
       </div>
     </div>
+    <p class="wrap hero-credit">© swisstopo</p>
   </section>
 
   <!-- Pro koho je Wayvya (odkaz v menu) -->
@@ -102,9 +103,9 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
   });
   window.addEventListener('pageshow', () => { sent = false; });
 
-  // Efekt úvodní sekce: tmavé pozadí přes celou šířku se při scrollování stáhne do zaoblené karty
-  // za kalkulačkou a text se přebarví přesně na hraně pozadí. Bez JavaScriptu zůstává světlá verze,
-  // s vypnutými animacemi tmavé pozadí bez pohybu.
+  // Efekt úvodní sekce: obrázek přes celou šířku se při scrollování stáhne do zaoblené karty
+  // za kalkulačkou a text u mapy se přebarví z bílé na tmavou. Bez JavaScriptu zůstává světlá verze,
+  // s vypnutými animacemi obrázek bez pohybu.
   const root = document.documentElement;
   const hero = document.querySelector<HTMLElement>('.hero');
   const bg = hero?.querySelector<HTMLElement>('.hero-bg');
@@ -113,26 +114,26 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0; // zobrazený stav animace (0 = pozadí přes celou šířku, 1 = karta)
 
-    // Fotka hory má pevnou velikost a polohu podle výšky úvodu při načtení. Když se kalkulačka rozbalí
-    // a úvod se prodlouží, hora zůstane na místě (jinak by ji "cover" přeškálovalo a posunulo).
-    const phone = window.matchMedia('(max-width: 700px)');
+    // Obrázek má pevnou velikost a polohu podle výšky úvodu při načtení. Když se kalkulačka rozbalí
+    // a úvod se prodlouží, hory zůstanou na místě (jinak by je "cover" přeškálovalo a posunulo).
+    const narrow = window.matchMedia('(max-width: 899px)');
     const pinBg = () => {
-      bg.style.backgroundSize = '';
-      bg.style.backgroundPosition = '';
       const w = bg.clientWidth;
-      // Na užší obrazovce je mapa až pod kalkulačkou: fotka se řídí výškou úvodu bez ní, pod mapou je barva mlhy.
+      // Na užší obrazovce je mapa až pod kalkulačkou: obrázek se řídí výškou úvodu bez ní, pod mapou je barva večerního sněhu.
       const map = hero.querySelector<HTMLElement>('.rmap');
       const mapBelow = map && map.getBoundingClientRect().top > calc.getBoundingClientRect().bottom;
       const h = mapBelow ? map.getBoundingClientRect().top - bg.getBoundingClientRect().top : bg.clientHeight;
-      const ratio = phone.matches ? 1080 / 608 : 2560 / 1440;
+      const ratio = narrow.matches ? 1152 / 1260 : 1920 / 1080;
       const iw = Math.max(w, h * ratio);
       const ih = iw / ratio;
-      const x = (w - iw) * (phone.matches ? 0.78 : 0.5);
-      const y = (h - ih) / 2;
-      // Spodek fotky přejde do barvy mlhy, ať je pod ní při delší kalkulačce plynulé pozadí, ne hrana.
-      const fade = Math.round(ih * 0.25);
-      bg.style.backgroundSize = `auto, 100% ${fade}px, ${iw}px ${ih}px`;
-      bg.style.backgroundPosition = `0 0, 0 ${y + ih - fade}px, ${x}px ${y}px`;
+      const x = (w - iw) * (narrow.matches ? 0.4 : 0.5);
+      // Na počítači se obrázek posune nahoru tak, aby obzor (asi 36 % výšky) skončil nad bílým nadpisem mapy.
+      // Spodek obrázku přejde do barvy pod ním.
+      const mapTop = map && !mapBelow ? map.getBoundingClientRect().top - bg.getBoundingClientRect().top : Infinity;
+      const y = narrow.matches ? 0 : Math.round(Math.min(0, mapTop - 6 - ih * 0.36));
+      const fade = Math.round(ih * 0.12);
+      bg.style.backgroundSize = `100% ${fade}px, ${iw}px ${ih}px`;
+      bg.style.backgroundPosition = `0 ${y + ih - fade}px, ${x}px ${y}px`;
     };
     pinBg();
     let pinW = window.innerWidth;
@@ -141,12 +142,15 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
     const apply = (p: number) => {
       const b = bg.getBoundingClientRect();
       const c = calc.getBoundingClientRect();
+      // Karta sahá i nad kalkulačku, ať v ní zůstane vidět Matterhorn.
+      const cardTop = (calc.parentElement ?? calc).getBoundingClientRect().top;
       const pad = window.innerWidth < 600 ? 8 : 22;
       const left = Math.max(0, c.left - b.left - pad) * p;
-      const top = Math.max(0, c.top - b.top - pad) * p;
+      const top = Math.max(0, cardTop - b.top - pad) * p;
       const right = Math.max(0, b.right - c.right - pad) * p;
       const bottom = Math.max(0, b.bottom - c.bottom - pad) * p;
       root.classList.toggle('hero-light', top > 14);
+      root.classList.toggle('hero-out', p > 0.35); // text u mapy už neleží na obrázku
       bg.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${36 * p}px)`;
     };
 
