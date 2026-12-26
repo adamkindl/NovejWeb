@@ -78,10 +78,8 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
         <input type="hidden" name="locale" value="cs" />
         <input type="hidden" name="html_type" value="simple" />
         <button class="btn" type="submit" disabled={!signupAction}>Chci checklist</button>
-        <label class="consent">
-          <input type="checkbox" required />
-          <span>Souhlasím se zpracováním e-mailu kvůli zaslání checklistu. <a href="/zasady-zpracovani-osobnich-udaju">Zásady</a></span>
-        </label>
+        <!-- Bez políčka se souhlasem: e-mail použijeme jen k tomu, o co si člověk řekl (čl. 6 odst. 1 písm. b) GDPR). Novinky mají vlastní souhlas v e-mailu. -->
+        <p class="consent"><span>E-mail použijeme jen k zaslání checklistu. <a href="/zasady-zpracovani-osobnich-udaju">Zásady</a></span></p>
         {!signupAction && <p class="form-note">Formulář zatím není napojený. Doplň PUBLIC_SIGNUP_ACTION v souboru .env.</p>}
       </form>
       </div>

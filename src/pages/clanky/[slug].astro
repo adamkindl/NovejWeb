@@ -188,6 +188,7 @@ const ld = {
   .a-prose :global(.kap:last-child ul:last-child li:last-child) { border-bottom: 0; }
   .a-prose :global(.kap:last-child ul:last-child li)::before { content: ''; position: absolute; left: 0; top: 1.2rem; width: 1.35rem; height: 1.35rem; border-radius: 5px; border: 2px solid var(--a-soft); transition: background .15s, border-color .15s; }
   .a-prose :global(.kap:last-child ul:last-child li:first-child)::before { top: .35rem; }
+  .a-prose :global(.check-box) { position: absolute; left: 0; top: 0; bottom: 0; width: 1.9rem; }
   .a-prose :global(li.is-check) { cursor: pointer; transition: color .2s; }
   .a-prose :global(.kap:last-child ul:last-child li.is-on) { color: var(--a-soft); text-decoration: line-through; }
   .a-prose :global(.kap:last-child ul:last-child li.is-on)::before { background: #fff; border-color: #fff; }
@@ -270,13 +271,17 @@ const ld = {
       try { localStorage.setItem(key, JSON.stringify(on)); } catch { /* bez úložiště */ }
     };
     items.forEach((li, i) => {
-      // Roli zaškrtávátka nese obsah položky, <li> zůstává položkou seznamu (správně pro čtečky).
+      // Zaškrtávátko leží přes nakreslený čtvereček a text položky je jeho popisek (odkazy v textu tak zůstávají samostatné).
+      const text = document.createElement('span');
+      text.id = `check-${i}`;
+      while (li.firstChild) text.appendChild(li.firstChild);
       const box = document.createElement('span');
+      box.className = 'check-box';
+      box.setAttribute('aria-labelledby', text.id);
       box.setAttribute('role', 'checkbox');
       box.tabIndex = 0;
       box.style.outline = 'none';
-      while (li.firstChild) box.appendChild(li.firstChild);
-      li.appendChild(box);
+      li.append(box, text);
       li.classList.add('is-check');
       const set = (on: boolean) => { box.setAttribute('aria-checked', String(on)); li.classList.toggle('is-on', on); };
       set(saved.includes(i));

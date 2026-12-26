@@ -259,17 +259,7 @@ p { margin: 0 0 1rem; }
   flex: 1 1 240px; padding: .85rem 1.1rem; border-radius: 99px;
   border: 1px solid transparent; font-size: 1rem; font-family: inherit;
 }
-.consent { flex-basis: 100%; font-size: .88rem; color: #cfdbe8; display: flex; gap: .5rem; align-items: flex-start; }
-/* Vlastní zaškrtávací políčko: nativní vypadá na Macu, ve Windows i v Safari pokaždé jinak. */
-.consent input[type="checkbox"] {
-  -webkit-appearance: none; appearance: none; flex: none; width: 1.15rem; height: 1.15rem; margin: .25rem 0 0;
-  border: 1.5px solid #cfdbe8; border-radius: 4px; background: transparent; cursor: pointer;
-}
-.consent input[type="checkbox"]:checked {
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23021325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
-  border-color: #fff;
-}
-.consent input[type="checkbox"]:focus-visible { outline: none; }
+.consent { flex-basis: 100%; margin: 0; font-size: .88rem; color: #cfdbe8; display: flex; gap: .5rem; align-items: flex-start; }
 .consent a { color: #fff; }
 .form-note { flex-basis: 100%; font-size: .9rem; color: #fff; margin: 0; }
 .cta-grid { display: grid; gap: 2rem; }
