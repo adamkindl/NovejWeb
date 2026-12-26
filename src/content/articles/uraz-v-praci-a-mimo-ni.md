@@ -15,18 +15,20 @@ sources:
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
 
-Jsou dvě pojištění. Jedno platí firma, druhé ty.
+## Kdo co platí
 
-| Úraz | Kdo platí | Zkratka na pásce |
-|---|---|---|
-| V práci | firma | BU, strhávat se ti nemá |
-| Mimo práci | ty, ze mzdy | NBU |
+| Úraz | Kdo platí |
+|---|---|
+| V práci (BU) | firma |
+| Mimo práci (NBU) | ty, ze mzdy |
 
-Úraz mimo práci se ti strhává, když pracuješ aspoň **8 hodin týdně**. Kolik, záleží na firmě. Najdeš to ve smlouvě nebo na výplatní pásce.
+Na výplatní pásce má být jen **NBU**. Srážka BU tam být nemá.
 
 <a class="a-try" href="/">Zadej sazbu do kalkulačky <span aria-hidden="true">→</span></a>
 
-## Když dostaneš první výplatu
+<details>
+<summary>Kolik mi strhnou?</summary>
 
-- Srážka NBU je v pořádku.
-- Srážka BU tam být nemá.
+Záleží na firmě, sazbu najdeš ve smlouvě nebo na výplatní pásce. Strhává se, když pracuješ aspoň 8 hodin týdně.
+
+</details>

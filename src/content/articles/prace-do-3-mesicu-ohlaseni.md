@@ -19,26 +19,21 @@ sources:
     url: https://www.weka.ch/themen/personal/arbeitsvertraege-und-reglemente/arbeitsbewilligungen/article/kurzaufenthaltsbewilligung-euefta-die-bestimmungen-der-l-bewilligung/
 ---
 
-Záleží na tom, jak dlouho tam budeš.
+## Co potřebuješ
 
-| Jak dlouho | Co potřebuješ |
+| Jak dlouho | Co |
 |---|---|
 | Do 3 měsíců v roce | jen ohlášení |
-| Déle, smlouva kratší než rok | povolení L |
+| Déle, smlouva do roka | povolení L |
 | Smlouva na rok a víc | povolení B |
 
-## Do 3 měsíců v roce
+**Ohlášení** vyřídí zaměstnavatel, nejpozději den před nástupem. Zeptej se ho, jestli to udělal.
 
-Zaměstnavatel tě musí **nahlásit úřadům nejpozději den před nástupem**. To je jeho práce, ne tvoje. Zeptej se ho, jestli to udělal.
+**O povolení** žádáš ty na obecním úřadě, kde bydlíš. Do **14 dnů od příjezdu** a ještě před prvním dnem v práci.
 
-## Déle než 3 měsíce
+<details>
+<summary>Co si vzít na úřad?</summary>
 
-Do **14 dnů od příjezdu**, a ještě **před prvním dnem v práci**, zajdi na obecní úřad, kde bydlíš. Tam o povolení požádáš.
+Pas nebo občanku a pracovní smlouvu. Obec může chtít i něco dalšího, zeptej se předem.
 
-Vezmi si pas nebo občanku a pracovní smlouvu. Obec může chtít i něco dalšího, zeptej se předem.
-
-## Než nastoupíš
-
-- Do 3 měsíců: zaměstnavatel ti potvrdil, že tě nahlásil.
-- Déle: víš, kdy půjdeš na obecní úřad.
-- Máš s sebou pas nebo občanku a smlouvu.
+</details>

@@ -16,40 +16,43 @@ sources:
     url: https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/fyzicke-osoby/obecne-informace
 ---
 
-Mzdu, kterou ti vyplatil **švýcarský zaměstnavatel** a která je **zdaněná ve Švýcarsku**, Česko ze zdanění vyjímá.
+## Musíš podat přiznání?
 
-## Kdy přiznání podat nemusíš
+| Co jsi za rok měl | Přiznání |
+|---|---|
+| Jen švýcarskou mzdu | ne |
+| I jiný příjem | počítej s ním |
 
-Když jsi za celý rok neměl jiný příjem než tuhle mzdu. Zákon to říká přímo v § 38g.
-
-## Kdy s ním počítej
-
-- V tom samém roce jsi měl i českou mzdu, brigádu, nájem nebo živnost.
-- Chceš uplatnit slevu na manžela nebo manželku, daňové zvýhodnění na děti nebo odpočty.
-- Vyslala tě česká firma nebo ti mzdu platil někdo, kdo ve Švýcarsku nesídlí. Tady můžou platit jiná pravidla, zeptej se na finančním úřadě.
-
-I v přiznání se švýcarská mzda nedaní. Může ale zvýšit sazbu, kterou zaplatíš z ostatních příjmů.
+Platí to pro mzdu od **švýcarského zaměstnavatele**, která je **zdaněná ve Švýcarsku**. Česko ji ze zdanění vyjímá.
 
 <details>
-<summary>Od jaké částky se přiznání podává?</summary>
+<summary>Kdy ještě s přiznáním počítat?</summary>
 
-Za rok 2026 počítej s hranicí 50 000 Kč příjmů za rok. V zákoně platném od ledna 2027 už je to 100 000 Kč.
+Když chceš uplatnit slevu na manžela nebo manželku, daňové zvýhodnění na děti nebo odpočty. Jiný příjem je třeba česká mzda, brigáda, nájem nebo živnost.
+
+Švýcarská mzda se ani v přiznání nedaní. Může ale zvýšit sazbu, kterou zaplatíš z ostatních příjmů.
 
 </details>
 
-## Do kdy
+<details>
+<summary>Co když mě vyslala česká firma?</summary>
 
-| Jak | Kdy |
-|---|---|
-| Na papíře | obvykle do 1. dubna |
-| Elektronicky | začátkem května |
+Pak můžou platit jiná pravidla. Stejně tak, když ti mzdu platil někdo, kdo ve Švýcarsku nesídlí. Zeptej se na finančním úřadě.
 
-Přesně to jsou 3 měsíce po konci roku na papíře a 4 měsíce elektronicky.
+</details>
 
-## Co si schovat
+<details>
+<summary>Od jaké částky a do kdy se podává?</summary>
 
-Zdanění ve Švýcarsku musíš umět doložit.
+Za rok 2026 počítej s hranicí 50 000 Kč příjmů za rok. V zákoně platném od ledna 2027 už je to 100 000 Kč.
 
-- Potvrzení o zaplacené dani od švýcarského daňového úřadu. V odůvodněných případech stačí potvrzení od zaměstnavatele.
-- Roční výkaz mzdy (Lohnausweis). Vyžádej si ho od zaměstnavatele.
-- Všechny výplatní pásky a pracovní smlouvu.
+Na papíře do 3 měsíců po konci roku, obvykle do 1. dubna. Elektronicky do 4 měsíců, tedy začátkem května.
+
+</details>
+
+<details>
+<summary>Co si schovat?</summary>
+
+Zdanění ve Švýcarsku musíš umět doložit. Schovej si potvrzení o zaplacené dani od švýcarského daňového úřadu, v odůvodněných případech stačí od zaměstnavatele. K tomu roční výkaz mzdy (Lohnausweis), výplatní pásky a smlouvu.
+
+</details>

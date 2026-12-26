@@ -13,23 +13,19 @@ sources:
     url: https://www.ch.ch/de/arbeit/arbeitszeit/ferien--feiertage-und-arbeitsabwesenheiten/
 ---
 
-Tohle ti patří ze zákona.
+## Co ti patří ze zákona
 
-## Přesčas
-
-| Jak | Kolik |
+| Za co | Kolik |
 |---|---|
-| Peníze | mzda + aspoň **25 %** navíc |
-| Volno | stejně dlouhé, jako byl přesčas |
+| Přesčas | mzda + aspoň 25 % |
+| Dovolená | aspoň 4 týdny |
+| Dovolená do 20 let | aspoň 5 týdnů |
 
-Volno místo peněz jen tehdy, když s tím **oba souhlasíte**. Smlouva to ale může upravit jinak, tak si ji přečti.
+Méně dovolené se sjednat nedá. Přesčasy může smlouva upravit jinak, tak si ji přečti.
 
-## Dovolená
+<details>
+<summary>Můžu dostat volno místo peněz?</summary>
 
-Aspoň **4 týdny** za rok, do 20 let **5 týdnů**. Míň se sjednat nedá.
+Ano, když s tím oba souhlasíte. Volno je stejně dlouhé, jako byl přesčas.
 
-## Než podepíšeš smlouvu
-
-- Víš, kolik hodin týdně máš pracovat.
-- Víš, jestli dostaneš za přesčas peníze, nebo volno.
-- Ve smlouvě nemáš méně než 4 týdny dovolené ročně.
+</details>

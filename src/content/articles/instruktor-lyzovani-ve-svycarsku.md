@@ -17,17 +17,19 @@ sources:
     url: https://www.gav-service.ch/gav/700001
 ---
 
-Na sjezdovce můžeš učit bez zvláštního povolení. Mimo ni ho potřebuješ.
+## Kdy potřebuješ povolení
 
-## Kde budeš učit
-
-| Kde | Povolení kantonu |
+| Kde učíš | Povolení kantonu |
 |---|---|
 | Na sjezdovce | ne |
 | Mimo sjezdovku | ano |
 
+Minimální mzdu pro instruktory jsme v oficiálních zdrojích nenašli. Dohodneš se na ní se školou.
+
+<a class="a-try" href="/">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
+
 <details>
-<summary>Co potřebuješ mimo sjezdovku?</summary>
+<summary>Co potřebuju mimo sjezdovku?</summary>
 
 Povolení kantonu, diplom, který uzná švýcarský úřad SBFI, a pojištění odpovědnosti aspoň na 5 milionů CHF.
 
@@ -35,20 +37,18 @@ S uznaným diplomem dostaneš povolení na 4 roky a platí v celém Švýcarsku.
 
 </details>
 
-## Pobyt a ohlášení
+<details>
+<summary>Potřebuju povolení k pobytu?</summary>
 
-Do 3 měsíců v roce povolení k pobytu nepotřebuješ. Lyžařská škola tě jen musí nahlásit úřadům **nejpozději den před nástupem**. Na déle [potřebuješ povolení](/clanky/prace-do-3-mesicu-ohlaseni).
+Do 3 měsíců v roce ne. Lyžařská škola tě jen musí nahlásit úřadům nejpozději den před nástupem. Na déle [povolení potřebuješ](/clanky/prace-do-3-mesicu-ohlaseni).
 
-Učíš na sebe? Pak je postup jiný. Zeptej se předem kantonu.
+Když učíš na sebe, je postup jiný. Zeptej se předem kantonu.
 
-## Kolik vyděláš
+</details>
 
-Minimální mzdu pro instruktory jsme v oficiálních zdrojích nenašli. Smlouva L-GAV pro restaurace a hotely se na lyžařské školy nevztahuje. Záleží na tom, jak se se školou dohodneš.
+<details>
+<summary>Na co se zeptat školy?</summary>
 
-<a class="a-try" href="/">Spočítej si, kolik ti zbyde <span aria-hidden="true">→</span></a>
+Jestli platí za hodinu, za den, nebo měsíčně, a jestli i za dny bez klientů. Smlouva L-GAV pro restaurace a hotely se na lyžařské školy nevztahuje.
 
-## Než podepíšeš smlouvu
-
-- Víš, jestli budeš učit jen na sjezdovkách.
-- Víš, jestli tě platí za hodinu, za den, nebo měsíčně, a jestli i za dny bez klientů.
-- Škola ti potvrdila, že tě nahlásila.
+</details>

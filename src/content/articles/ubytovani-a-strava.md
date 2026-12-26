@@ -17,11 +17,7 @@ sources:
     url: https://www.hotelgastrounion.ch/fileadmin/files/PDF_Dateien/L-GAV_Broschuere_DE.pdf
 ---
 
-Hotel nebo restaurace ti často dá pokoj i jídlo. Většinou si to ale strhne ze mzdy.
-
 ## Kolik ti smí strhnout
-
-V restauracích a hotelech bez písemné dohody nejvýš:
 
 | Co | Za den | Za měsíc |
 |---|---|---|
@@ -29,25 +25,40 @@ V restauracích a hotelech bez písemné dohody nejvýš:
 | Snídaně | 3,50 CHF | 105 CHF |
 | Oběd | 10 CHF | 300 CHF |
 | Večeře | 8 CHF | 240 CHF |
-| Dohromady | 33 CHF | 990 CHF |
 
-Platíš jen to, co **opravdu využiješ**. Když nejsi na obědě, nemají ti ho počítat.
-
-## Když máte písemnou dohodu
-
-Ve smlouvě můžou být i jiné částky. Přečti si ji, než ji podepíšeš.
+Platí to v restauracích a hotelech, když nemáte **písemnou dohodu**. V ní můžou být i jiné částky. Bez ní platíš jen to, co **opravdu využiješ**.
 
 <details>
-<summary>Co když jsem nemocný, bydlím s někým nebo skončím?</summary>
+<summary>Co když jsem nemocný?</summary>
 
-Když jsi nemocný, platíš jídlo jen tehdy, když ho dostáváš. Za pokoj pro víc lidí se zpravidla platí míň. Ubytování a strava končí s koncem práce, pokud se nedohodnete jinak.
-
-Všechno to platí v restauracích a hotelech podle kolektivní smlouvy L-GAV. Částky v tabulce jsou sazby švýcarské daňové správy a používají se i pro odvody.
+Jídlo platíš jen tehdy, když ho dostáváš.
 
 </details>
 
-## Na co se zeptat předem
+<details>
+<summary>Co když bydlím s někým?</summary>
 
-- Kolik strhnou za pokoj a kolik za jídlo, každé zvlášť.
-- Jestli bydlíš sám, nebo s někým.
-- Jestli jídlo dostaneš i ve dny volna.
+Za pokoj pro víc lidí se zpravidla platí míň.
+
+</details>
+
+<details>
+<summary>Jak dlouho můžu v pokoji zůstat?</summary>
+
+Ubytování a strava končí s koncem práce, pokud se nedohodnete jinak.
+
+</details>
+
+<details>
+<summary>Na co se zeptat předem?</summary>
+
+Kolik strhnou za pokoj a kolik za jídlo, každé zvlášť. Jestli bydlíš sám, nebo s někým. A jestli jídlo dostaneš i ve dny volna.
+
+</details>
+
+<details>
+<summary>Odkud ty částky jsou?</summary>
+
+Jsou to sazby švýcarské daňové správy a používají se i pro odvody. Pro restaurace a hotely je přebírá kolektivní smlouva L-GAV.
+
+</details>

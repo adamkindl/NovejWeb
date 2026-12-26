@@ -25,8 +25,6 @@ sources:
     url: https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468
 ---
 
-Ve smlouvě je hrubá mzda. Na účet ti přijde míň.
-
 ## Co se strhává
 
 | Za co | Kolik |
@@ -36,11 +34,23 @@ Ve smlouvě je hrubá mzda. Na účet ti přijde míň.
 | Daň | podle kantonu a mzdy |
 | Úraz mimo práci | podle smlouvy |
 
-Ze 4 000 CHF je to 212 CHF na sociální pojištění a 44 CHF na nezaměstnanost. Daň je třeba v Curychu při mzdě 4 500 CHF asi 219 CHF měsíčně.
-
-Úraz mimo práci se strhává, když pracuješ aspoň **8 hodin týdně**.
+Zdravotní pojištění na pásce není, [platíš ho sám](/clanky/zdravotni-pojisteni).
 
 <a class="a-try" href="/?mzda=4500&amp;kanton=ZH">Vyzkoušej si to v kalkulačce <span aria-hidden="true">→</span></a>
+
+<details>
+<summary>Kolik to dělá ve francích?</summary>
+
+Ze 4 000 CHF je to 212 CHF na sociální pojištění a 44 CHF na nezaměstnanost. Daň je třeba v Curychu při mzdě 4 500 CHF asi 219 CHF měsíčně.
+
+</details>
+
+<details>
+<summary>Kdy se strhává úraz mimo práci?</summary>
+
+Když pracuješ aspoň 8 hodin týdně. Kolik, najdeš ve smlouvě.
+
+</details>
 
 <details>
 <summary>Co když mám smlouvu na víc než 3 měsíce?</summary>
@@ -48,13 +58,3 @@ Ze 4 000 CHF je to 212 CHF na sociální pojištění a 44 CHF na nezaměstnanos
 Pak se ti strhává i penzijní pojištění (BVG), když roční mzda přesáhne 22 680 CHF (od roku 2027 23 040 CHF). Kolik, určuje penzijní fond zaměstnavatele. U smlouvy nejvýš na 3 měsíce se nestrhává.
 
 </details>
-
-## Co na pásce nenajdeš
-
-**Zdravotní pojištění.** Je povinné, ale [platíš ho sám](/clanky/zdravotni-pojisteni).
-
-## Než podepíšeš smlouvu
-
-- Víš, kolik ti strhnou za úraz mimo práci.
-- Víš, kolik ti strhnou za ubytování a jídlo.
-- Smlouva na víc než 3 měsíce? Víš, kolik půjde na penzijní fond.

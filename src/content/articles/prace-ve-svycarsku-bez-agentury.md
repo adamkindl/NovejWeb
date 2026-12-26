@@ -18,26 +18,38 @@ sources:
     url: https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de
 ---
 
-Agenturu nepotřebuješ. Jako občan EU můžeš napsat přímo švýcarské firmě.
-
 ## Kde hledat
 
-- **[Job-Room](https://www.job-room.ch)** je podle úřadu SECO největší pracovní portál ve Švýcarsku.
-- **[EURES](https://up.gov.cz/eures)** má nabídky z EU, EHP a Švýcarska.
+- **[Job-Room](https://www.job-room.ch)**, podle úřadu SECO největší pracovní portál ve Švýcarsku.
+- **[EURES](https://up.gov.cz/eures)**, nabídky z EU, EHP a Švýcarska.
 - **Weby hotelů, restaurací a lyžařských škol.** Napiš jim, i když nabídku nemají.
 
-## Kdo ti zdarma poradí
+Životopis pošli v němčině, francouzštině nebo italštině, podle kantonu.
+
+<details>
+<summary>Kdo mi zdarma poradí?</summary>
 
 [Poradci EURES](https://up.gov.cz/kontakty-na-poradce-eures-a-specialisty) na českém úřadu práce.
 
-## Co je jinak než s agenturou
+</details>
 
-Za zprostředkování nikomu nic neplatíš. [Švýcarská agentura si peníze vzít smí](/clanky/jak-poznat-neduveryhodnou-agenturu).
+<details>
+<summary>Potřebuju povolení?</summary>
 
-Do 3 měsíců v roce tě zaměstnavatel musí nahlásit úřadům **nejpozději den před nástupem**. Na déle [potřebuješ povolení](/clanky/prace-do-3-mesicu-ohlaseni).
+Jako občan EU do 3 měsíců v roce ne. Zaměstnavatel tě jen musí nahlásit úřadům nejpozději den před nástupem. Na déle [povolení potřebuješ](/clanky/prace-do-3-mesicu-ohlaseni).
 
-## Než pošleš životopis
+</details>
 
-- Máš ho v němčině, francouzštině nebo italštině, podle kantonu.
-- Víš, jestli chceš práci na 3 měsíce, nebo déle.
-- Víš, jaká je minimální mzda pro [číšníka](/clanky/cisnik-ve-svycarsku), [kuchaře](/clanky/kuchar-ve-svycarsku) nebo [pokojskou](/clanky/pokojska-ve-svycarsku).
+<details>
+<summary>Jakou mzdu mám čekat?</summary>
+
+Minimální mzdy najdeš v článcích o [číšníkovi](/clanky/cisnik-ve-svycarsku), [kuchaři](/clanky/kuchar-ve-svycarsku) a [pokojské](/clanky/pokojska-ve-svycarsku).
+
+</details>
+
+<details>
+<summary>A co když půjdu přes agenturu?</summary>
+
+[Švýcarská agentura si peníze vzít smí](/clanky/jak-poznat-neduveryhodnou-agenturu), česká ne.
+
+</details>
