@@ -152,15 +152,15 @@ p { margin: 0 0 1rem; }
 }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
-  /* Fotka hory (public/hero-bg.webp, nezrcadlená, hora vpravo) se záložní barvou, ať při načítání neprobliká bílá.
+  /* Moře mlhy z Rigi (public/hero-mlha.webp, vlastní grafika nad daty swisstopo) se záložní barvou, ať při načítání neprobliká bílá.
      Světlý závoj přes ni drží čitelnost tmavě modrého textu. */
   background-color: #dde3ee;
   /* Spodek fotky se plynule rozplyne do pozadí další sekce (bez ostré hrany). Karta po stažení je výš, nezasáhne ji. */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
   /* Nejdřív WebP pro starší prohlížeče; kdo umí AVIF (menší při stejné kvalitě), dostane ten. */
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg.webp);
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg.avif) type("image/avif"), url(/hero-bg.webp) type("image/webp"));
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-mlha.webp);
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-mlha.avif) type("image/avif"), url(/hero-mlha.webp) type("image/webp"));
   background-position: 0 0, 0 0, center;
   background-size: auto, 0 0, cover;
   background-repeat: no-repeat;
@@ -204,8 +204,8 @@ p { margin: 0 0 1rem; }
 /* Telefon: menší fotka (1080 px), vrchol hory zůstává vidět a světlý závoj jde svisle, protože text je přes celou šířku. */
 @media (max-width: 700px) {
   .hero-fx .hero-bg {
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg-m.webp);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg-m.avif) type("image/avif"), url(/hero-bg-m.webp) type("image/webp"));
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-mlha-m.webp);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-mlha-m.avif) type("image/avif"), url(/hero-mlha-m.webp) type("image/webp"));
     background-position: 0 0, 0 0, 78% center;
   }
 }
@@ -229,7 +229,10 @@ p { margin: 0 0 1rem; }
 @media (prefers-reduced-motion: reduce) { .hero-fx .hero-bg::after { animation: none; } }
 /* Text v úvodu má obyčejnou plnou barvu (dřív se „vykrajoval“ přechodem, což Safari kreslilo s dvojitým obrysem). */
 .hero-fx .hero-copy .lead { color: #263849; }
-@media print { .hero-fx .hero-bg { display: none; } }
+/* Zdroj výškových dat obrázku, podle podmínek swisstopo tu musí zůstat. */
+.hero-credit { display: none; }
+.hero-fx .hero-credit { display: block; position: absolute; left: 16px; bottom: 10px; z-index: 1; margin: 0; font-size: 11px; line-height: 1; color: #4a5b6c; }
+@media print { .hero-fx .hero-bg, .hero-fx .hero-credit { display: none; } }
 
 .alt { background: var(--bg-alt); }
 
