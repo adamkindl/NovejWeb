@@ -1,5 +1,5 @@
 ---
-// Interaktivní mapa Švýcarska: barva kantonu = kolik ti při příkladové mzdě zbyde (čím víc svítí, tím víc).
+// Interaktivní mapa Švýcarska: barva kantonu = kolik ti při příkladové mzdě zbyde (čím světlejší, tím víc).
 // Najetí ukáže částku vedle mapy, kliknutí kanton vybere i v kalkulačce. Obrysy jsou z dat swisstopo (viz scripts/build-switzerland-map.mjs).
 import mapData from '../data/switzerlandMap.json';
 import { leftByRegion, MAP_GROSS, MAP_MONTHS } from '../lib/examples';
@@ -10,7 +10,7 @@ const names = Object.fromEntries(cantons.map((c) => [c.code, c.name]));
 const lefts = Object.values(data).map((d) => d.left);
 const min = Math.min(...lefts);
 const max = Math.max(...lefts);
-// 5 stupňů od tmavé k rozsvícené (svítí = zbyde víc).
+// 5 stupňů od tmavé ke světlé (světlejší = zbyde víc).
 const shade = (v: number) => Math.min(4, Math.floor(((v - min) / (max - min || 1)) * 5));
 const chf = (n: number) => `${Math.round(n).toLocaleString('cs-CZ')} CHF`;
 const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
@@ -31,7 +31,7 @@ const best = regions.reduce((a, b) => (b.left > a.left ? b : a));
   <div class="wrap rm-grid">
     <div class="rm-head">
       <h2 id="rm-title">Kde ti zbyde nejvíc</h2>
-      <p class="rm-sub">Čím víc kanton svítí, tím víc ti zbyde z {chf(MAP_GROSS)} hrubého.</p>
+      <p class="rm-sub">Čím světlejší kanton, tím víc ti zbyde z {chf(MAP_GROSS)} hrubého.</p>
     </div>
 
     <div class="rm-stage">
@@ -119,7 +119,7 @@ const best = regions.reduce((a, b) => (b.left > a.left ? b : a));
 </script>
 
 <style>
-  /* Noc pod úvodním obrázkem: kantony svítí jako okna ve městě. */
+  /* Barvy Wayvyi: tmavě modrá z loga, modré odstíny a bílá. Na tmavém pozadí platí světlejší = zbyde víc. */
   .rmap { background: var(--navy); color: #fff; padding-top: clamp(2.5rem, 5cqw, 4rem); }
   .rm-grid { display: grid; gap: 1.6rem; }
   @media (min-width: 900px) {
@@ -133,7 +133,7 @@ const best = regions.reduce((a, b) => (b.left > a.left ? b : a));
 
   .rm-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
   .rm-r { stroke: var(--navy); stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; cursor: pointer; outline: none; transition: filter .15s ease; }
-  .l0 { --c: #363b5e; --t: #d5d9ea; } .l1 { --c: #5c5480; --t: #fff; } .l2 { --c: #946f8f; --t: #fff; } .l3 { --c: #e0a07f; --t: var(--navy); } .l4 { --c: var(--glow); --t: var(--navy); }
+  .l0 { --c: #1c3352; --t: #d7e0eb; } .l1 { --c: #4d6688; --t: #fff; } .l2 { --c: #8198b5; --t: var(--navy); } .l3 { --c: #b1c2d7; --t: var(--navy); } .l4 { --c: #fff; --t: var(--navy); }
   .rm-r { fill: var(--c); }
   .rm-r:hover, .rm-r:focus-visible { filter: brightness(1.18); }
   .rm-hl { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
@@ -141,11 +141,11 @@ const best = regions.reduce((a, b) => (b.left > a.left ? b : a));
 
   .rm-out p { margin: 0; }
   .rm-name { font-weight: 700; font-size: 1.1rem; }
-  .rm-left { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 5cqw, 3.4rem); line-height: 1.1; letter-spacing: -.025em; color: var(--glow); font-variant-numeric: tabular-nums; }
+  .rm-left { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 5cqw, 3.4rem); line-height: 1.1; letter-spacing: -.025em; color: #fff; font-variant-numeric: tabular-nums; }
   .rm-out .rm-note { margin-top: .3rem; max-width: 36ch; font-size: .9rem; color: #c3cfdc; }
   .rm-links { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; margin-top: 1.5rem; }
-  .rm-btn { padding: .85rem 1.4rem; border-radius: 99px; background: var(--glow); color: var(--navy); font-weight: 700; text-decoration: none; transition: background-color .15s ease; }
-  .rm-btn:hover { background: #ffdc9f; color: var(--navy); }
+  .rm-btn { padding: .85rem 1.4rem; border-radius: 99px; background: #fff; color: var(--navy); font-weight: 700; text-decoration: none; transition: background-color .15s ease; }
+  .rm-btn:hover { background: #e3e8ee; color: var(--navy); }
   .rm-all, .rm-all:hover { color: #fff; }
 
   @media (prefers-reduced-motion: reduce) { .rm-r, .rm-btn { transition: none; } }
