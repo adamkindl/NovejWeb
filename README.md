@@ -81,7 +81,7 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 
 - [ ] Ověřit a doplnit do `src/data/calculator.ts`: BVG, NBU
 - [ ] Každý podzim: nové prémie BAG (`node scripts/build-health-premiums.mjs`, postup v záhlaví skriptu)
-- [ ] Před rokem 2027 aktualizovat tarify srážkové daně (viz níže)
+- [ ] Každý prosinec: nové tarify srážkové daně (viz výše) a minimální mzdy L-GAV
 - [ ] Další články (cíl 5–8)
 - [ ] Napojit formulář (viz výše)
 - [ ] Doplnit skutečný příběh a fotku v sekci „O nás"
@@ -97,9 +97,12 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 
 - Okno chatu je v `src/components/Assistant.astro`, backend v `worker/index.ts` (Cloudflare Worker, endpoint `POST /api/ask`).
 - Asistent odpovídá jen z obsahu webu. Ten se při buildu skládá do `/znalosti.json` (`src/pages/znalosti.json.ts`: články, data kalkulačky, checklist). Nový článek = asistent o něm automaticky ví.
+- Články jsou krátké, podrobnosti pro asistenta jsou v `src/data/asistentFakta.ts` (podle článku, jen z `DATA-OVERENO.md`). Je tam i seznam toho, co ověřené nemáme. Při změně čísel zkontrolujte i tenhle soubor.
+- Čistou mzdu model nepočítá. Když je v otázce částka nebo kanton, spočítá ji `worker/vypocet.ts` stejnou funkcí a tarify jako kalkulačka a model čísla jen řekne. Jsou v něm i minimální mzdy L-GAV pro otázky bez částky, každý rok je zkontrolujte.
+- Navazující otázky („a v Zugu?“): prohlížeč posílá poslední 3 otázky a odpovědi z otevřeného okna. Nikde se neukládají.
 - Model `claude-haiku-5-5` bez přemýšlení (nejlevnější, na krátké odpovědi z textů webu stačí), odpověď jako JSON (text vlastními slovy + čísla použitých dokumentů), web pod ní ukáže odkazy na zdroje. Ukázky dobrých odpovědí jsou přímo v pokynech (SYSTEM ve worker/index.ts).
 - Spotřeba každé otázky (tokeny a odhad ceny v USD, bez textu otázky) se zapisuje do Workers Logs: Cloudflare → novejweb → Observability, hledej `ask_usage`.
-- Ochrana: nejvýš 5 dotazů za minutu z jedné IP (`ratelimits` ve `wrangler.jsonc`), **10 otázek denně na člověka** (Durable Object `AskQuota`, klíč = SHA-256 otisk IP; limit jde změnit proměnnou `ASK_DAILY_LIMIT` v Cloudflaru), otázka 3–300 znaků, odpověď nejvýš 450 tokenů, kód a pokusy o obejití pokynů odmítne předfiltr bez volání modelu, jen z vlastního webu (kontrola `Origin`).
+- Ochrana: nejvýš 5 dotazů za minutu z jedné IP (`ratelimits` ve `wrangler.jsonc`), **10 otázek denně na člověka** (Durable Object `AskQuota`, klíč = SHA-256 otisk IP; limit jde změnit proměnnou `ASK_DAILY_LIMIT` v Cloudflaru), otázka 3–300 znaků, odpověď nejvýš 600 tokenů, kód a pokusy o obejití pokynů odmítne předfiltr bez volání modelu, jen z vlastního webu (kontrola `Origin`).
 - **Zapnutí:** v Cloudflare (Workers & Pages → novejweb → Settings → Variables and Secrets) přidej tajnou proměnnou `ANTHROPIC_API_KEY`. Bez ní endpoint vrací `not_configured` a okno píše „Asistenta právě zapínáme“.
 - V Anthropic Console nastav měsíční limit útraty.
 - Místní test bez klíče: do `.dev.vars` dej `ANTHROPIC_API_KEY=test` a `ANTHROPIC_BASE_URL` na vlastní mock server, pak `npm run build && npx wrangler dev`.

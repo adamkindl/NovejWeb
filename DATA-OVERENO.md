@@ -1,4 +1,23 @@
-# Ověřená data pro kalkulačku (stav k 17. 12. 2026)
+# Ověřená data pro kalkulačku (stav k 22. 12. 2026, čísla pro rok 2027)
+
+26. 12. 2026: čísla pro rok 2027 jsou na webu. Tarify ESTV se od 22. 12. nezměnily (stejný soubor), Merkblatt 2.01 a otázky BAG pro rok 2027 ještě nevyšly.
+
+22. 12. 2026: přechod na rok 2027. Starší oddíly níž popisují rok 2026, u těchto položek platí tohle:
+
+| Položka | Od 1. 1. 2027 | Zdroj |
+|---|---|---|
+| Srážková daň | tarify 2027, A0, všech 26 kantonů (JU dál jen A0Y; GE, NE, TI, VD, VS jen A0N) | ESTV „Schweiz 2027 TXT“: https://www.estv2.admin.ch/qst/2027/loehne/tar2027txt.zip |
+| AHV/IV/EO 5,3 %, ALV 1,1 %, strop ALV 148 200 CHF | beze změny; Merkblatt 1.2027 vypisuje všechny změny a tyhle mezi nimi nejsou | https://www.ahv-iv.ch/p/1.2027.d |
+| BVG, vstupní hranice mzdy | 23 040 CHF ročně (2026: 22 680) | Merkblatt 1.2027, bod 14; BSV: https://www.bsv.admin.ch/dam/de/sd-web/7b0mzel2zpRw/d_neue-Betraege-2027_bf.pdf |
+| Průměrné prémie zdravotního pojištění | 26+: 434–765 CHF, 19–25: 311–566 CHF | BAG, tabulka 2026/2027 (`src/data/healthPremiums.json`) |
+| Minimální mzdy L-GAV | Ia 3 735, Ib 3 967, II 4 094, IIIa 4 555, IIIb 4 663, IV 5 325 CHF | l-gav.ch, 28. 9. 2026: https://l-gav.ch/fileadmin/user_upload/20260928-mi-mindestl%C3%B6hne-2027-l-gav-gastgewerbe-DE.pdf ; text smlouvy: https://l-gav.ch/fileadmin/user_upload/Brosch%C3%BCre_deu_L%C3%B6hne_2027.pdf |
+| L-GAV se sezónní smlouvou (Saisonarbeitsvertrag, čl. 34) | nové mzdy až od 1. 5. 2027, do 30. 4. 2027 platí mzdy 2026 | tamtéž |
+| L-GAV hodinově při 43,5 h | Ia 19,76, IIIa 24,10 CHF; po snížení o 8 %: Ia 3 436,20, IIIa 4 190,60 CHF měsíčně | GastroSuisse, září 2026: https://gastrosuisse.ch/assets/de/recht/l-gav/gastgewerbliche-loehne/gastrosuisse-merkblatt-tabelle-mindestloehne-l-gav-2027.pdf |
+| Strava a ubytování | beze změny, 990 CHF měsíčně (ESTV N2/2007 je dál nejnovější) | https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf |
+| ČR: hranice příjmů pro daňové přiznání | 100 000 Kč, poprvé za rok 2027 (přiznání na jaře 2028); za rok 2026 dál 50 000 Kč. Vedlejší příjmy zaměstnanců (§ 38g odst. 2) 40 000 místo 20 000 Kč, na webu není | zákon č. 180/2026 Sb., § 30 body 21 a 22, přechodné ustanovení § 31 bod 1: https://www.zakonyprolidi.cz/cs/2026-180 |
+
+Beze změny v textech: povolení a ohlášení, přesčasy, dovolená, povinnost zdravotního pojištění, úrazové pojištění.
+Neověřeno: jak se minimální mzda města Curych (23,90 CHF za hodinu od 1. 1. 2027, zaměstnavatelé mají čas do 31. 12. 2027) a kantonální minimální mzdy mají k L-GAV. Na webu proto nejsou.
 
 21. 12. 2026: znovu ověřena fakta v PDF checklistu (`design-source/checklist-pdf/checklist.html`).
 - Přesčasy: písemnou dohodou jde příplatek 25 % snížit nebo úplně vyloučit (SECO: https://www.seco.admin.ch/de/faq-ueberstunden).
@@ -6,7 +25,7 @@
 - Zdravotní pojištění: při včasném uzavření se zpětně platí i pojistné, přirážka je jen při neomluveném zpoždění (BAG FAQ 2026, body 8 a 9). U povolení L uvádí BAG začátek povinnosti dnem přihlášení na obci, v PDF necháváme bezpečnější „od začátku pobytu“.
 - Srážková daň: platí ji zahraniční zaměstnanci bez povolení C, ne když má manžel/ka povolení C nebo švýcarský pas (https://www.ch.ch/de/steuern-und-finanzen/steuerarten/quellensteuer/).
 - NBU: od 8 hodin týdně u jednoho zaměstnavatele (https://www.ahv-iv.ch/p/6.05.d). BVG: ne u smlouvy nejvýš na 3 měsíce (https://www.ahv-iv.ch/p/6.06.d).
-- Tarify srážkové daně 2027 už ESTV zveřejnila (Schweiz 2027 TXT, 18. 12. 2026). Web je zatím nepoužívá.
+- Tarify srážkové daně 2027 už ESTV zveřejnila (Schweiz 2027 TXT, 18. 12. 2026).
 
 17. 12. 2026: zkontrolovány všechny zdrojové odkazy na webu. Přesměrovaný odkaz SECO na přesčasy nahrazen novým (https://www.seco.admin.ch/de/faq-ueberstunden), zrušený glosář BSV nahrazen stránkou BSV o BVG. Tarify srážkové daně 2027 ESTV zatím nezveřejnila (stránka nabízí jen 2026), kalkulačka proto dál počítá s rokem 2026.
 

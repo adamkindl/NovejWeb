@@ -256,7 +256,7 @@ export async function zprava(request: Request, env: PlatbaEnv): Promise<Response
   const origin = new URL(request.url).origin;
   const odeslo = await posliJiste(env, o.email, 'Tvoje přihláška do Švýcarska', 'Máš zaplaceno', [
     `Otevři odkaz a dokumenty odemkni. Upravovat a stahovat je můžeš do ${den(o.konec)}.`,
-    'Vyplněné údaje zůstaly v prohlížeči, kde vznikly. Odkaz proto otevři na stejném zařízení, jinde je vyplníš znovu.',
+    'Vyplněné údaje zůstaly v prohlížeči, kde vznikly. Odkaz proto otevři na stejném zařízení. Po odemknutí si tam můžeš zkopírovat jiný odkaz, který je přenese třeba do počítače.',
   ], ['Otevřít přihlášku', `${origin}/prihlaska/vyplnit/?s=${p.id}`], [
     `Potvrzení o nákupu ze dne ${den(o.zaplaceno)}: Přihláška na počkání, 1 kus, ${CENA} Kč, zaplaceno kartou. Číslo objednávky ${p.id}.`,
     `Odstoupit od smlouvy: ${origin}/odstoupeni/?s=${p.id}`,

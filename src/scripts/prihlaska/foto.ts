@@ -73,6 +73,8 @@ export function orez(kam: HTMLElement, puvodni: HTMLCanvasElement): Promise<{ da
     hlas.textContent = w / z < MALA ? 'Fotka je malá, v životopisu může být rozmazaná.' : '';
   };
   const usad = () => {
+    // Starší prohlížeče neznají aspect-ratio.
+    ram.style.width = `${ram.clientHeight * POMER}px`;
     plocha.querySelector('canvas')?.remove();
     plocha.prepend(zdroj);
     nejmin = Math.max(ram.clientWidth / zdroj.width, ram.clientHeight / zdroj.height);
@@ -128,10 +130,10 @@ export function orez(kam: HTMLElement, puvodni: HTMLCanvasElement): Promise<{ da
     z = nejmin * PRIBLIZENI ** (Number(tahlo.value) / 100);
     kresli();
   });
-  const zmena = new ResizeObserver(() => { const k = z / nejmin; nejmin = Math.max(ram.clientWidth / zdroj.width, ram.clientHeight / zdroj.height); z = nejmin * k; kresli(); });
+  const zmena = new ResizeObserver(() => { ram.style.width = `${ram.clientHeight * POMER}px`; const k = z / nejmin; nejmin = Math.max(ram.clientWidth / zdroj.width, ram.clientHeight / zdroj.height); z = nejmin * k; kresli(); });
 
   return new Promise((hotovo) => {
-    const zavri = (v: { data: string; zdroj: HTMLCanvasElement } | null) => { zmena.disconnect(); d.close(); d.remove(); hotovo(v); };
+    const zavri = (v: { data: string; zdroj: HTMLCanvasElement } | null) => { zmena.disconnect(); d.close?.(); d.remove(); hotovo(v); };
     d.addEventListener('cancel', (e) => { e.preventDefault(); zavri(null); });
     d.addEventListener('click', (e) => {
       const o = (e.target as Element).closest<HTMLElement>('[data-o]')?.dataset.o;
@@ -148,7 +150,8 @@ export function orez(kam: HTMLElement, puvodni: HTMLCanvasElement): Promise<{ da
         zavri({ data: c.toDataURL('image/jpeg', 0.88), zdroj });
       }
     });
-    d.showModal();
+    // Safari starší než 15.4 okno <dialog> nezná, tam ho drží na místě styl .stare.
+    if (d.showModal) d.showModal(); else { d.classList.add('stare'); d.setAttribute('open', ''); }
     usad();
     zmena.observe(plocha);
     plocha.focus();

@@ -367,7 +367,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   }, true);
 
   const nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
-  // Kurz CHF → EUR/CZK: referenční kurzy ECB přes api.frankfurter.dev, stahují se až když si
+  // Kurz CHF → EUR/CZK: referenční kurzy ECB přes náš Worker (/api/kurz), stahují se až když si
   // člověk vybere jinou měnu než CHF. Když se nepovede, jde kurz zadat ručně.
   interface Rates { date: string; EUR: number; CZK: number }
   let rates: Rates | null | undefined; // undefined = ještě nestaženo, null = nepovedlo se
@@ -378,7 +378,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     if (rates || rateLoading) return;
     rateLoading = true;
     try {
-      const res = await fetch('https://api.frankfurter.dev/v2/rates?base=CHF&quotes=EUR,CZK');
+      const res = await fetch('/api/kurz');
       if (!res.ok) throw new Error(String(res.status));
       const rows = (await res.json()) as { date: string; quote: string; rate: number }[];
       const eur = rows.find((r) => r.quote === 'EUR')?.rate;

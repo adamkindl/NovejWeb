@@ -133,8 +133,8 @@ export const checklist: ChecklistSection[] = [
 
 /** Zdroje k faktům v checklistu (stejné jako u kalkulačky a článků). */
 export const checklistSources: Source[] = [
-  { label: 'Sazby AHV/IV/EO a ALV 2026', url: 'https://www.ahv-iv.ch/p/2.01.d' },
-  { label: 'Tarify srážkové daně 2026 (ESTV)', url: 'https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme' },
+  { label: 'Sazby AHV/IV/EO a ALV 2027', url: 'https://www.ahv-iv.ch/p/2.01.d' },
+  { label: 'Tarify srážkové daně 2027 (ESTV)', url: 'https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme' },
   { label: 'Úrazové pojištění (Beobachter)', url: 'https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468' },
   { label: 'Práce cizinců ve Švýcarsku (ch.ch)', url: 'https://www.ch.ch/de/arbeit/als-auslander-in-der-schweiz-arbeiten/' },
   { label: 'Ohlášení práce do 3 měsíců (SEM)', url: 'https://www.sem.admin.ch/de/meldeverfahren' },

@@ -20,6 +20,7 @@
 #prihlaska .lnk:hover { text-decoration-color: #fff; }
 #prihlaska .zpet { flex: none; width: 44px; height: 44px; margin-left: -10px; border: 0; background: none; color: #fff; font: 400 26px/1 var(--font-body); cursor: pointer; }
 #prihlaska .akce { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 1.6rem 0 1rem; }
+#prihlaska .hla .lnk { min-height: 0; }
 #prihlaska .hla:not(.cv p) { margin-top: 1.4rem; padding: 1rem 1.2rem; border: 1px solid var(--a-line); border-radius: 14px; color: #fff; }
 #prihlaska .chy:not(.cv p) { display: block; margin-top: .4rem; color: #fff; font-size: .92rem; font-style: normal; font-weight: 600; }
 #prihlaska .chy:empty { display: none; }
@@ -67,11 +68,11 @@
 #prihlaska .nab button span { color: var(--muted); font-weight: 400; }
 #prihlaska .nab button:is(:hover, [aria-selected="true"]) { background: var(--bg-alt); }
 #prihlaska .nab p { padding: 10px 12px; }
-#prihlaska .btn.ob:has(> [type="file"]) { position: relative; overflow: hidden; cursor: pointer; }
+#prihlaska .btn.sou-v { position: relative; overflow: hidden; cursor: pointer; }
 #prihlaska [type="file"] { position: absolute; inset: 0; opacity: 0; font-size: 0; cursor: pointer; }
 #prihlaska .btn.maly { min-height: 44px; margin-top: 14px; padding: 0 20px; font-size: .95rem; }
 #prihlaska .fot { display: grid; grid-template-columns: 126px minmax(0, 1fr); gap: 22px; align-items: center; margin: .5rem 0 1.2rem; }
-#prihlaska .fot .ram { aspect-ratio: 7 / 9; overflow: hidden; border: 1px solid var(--a-line); border-radius: 12px; background: rgba(255, 255, 255, .06); transition: border-color .2s; }
+#prihlaska .fot .ram { height: 162px; overflow: hidden; border: 1px solid var(--a-line); border-radius: 12px; background: rgba(255, 255, 255, .06); transition: border-color .2s; }
 #prihlaska .fot.nad .ram { border-color: #fff; }
 #prihlaska .fot .ram :is(img, svg) { display: block; width: 100%; height: 100%; }
 #prihlaska .fot svg { fill: rgba(255, 255, 255, .16); }
@@ -83,10 +84,11 @@
 @media (hover: none) and (pointer: coarse) { #prihlaska .vyf { display: inline-flex; } }
 
 /* Okno s výřezem fotky */
-#prihlaska .orez { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); padding: 24px; overflow: auto; border: 1px solid var(--a-line); border-radius: 22px; background: var(--navy); color: var(--a-text); }
+#prihlaska .orez { width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 24px; overflow: auto; border: 1px solid var(--a-line); border-radius: 22px; background: var(--navy); color: var(--a-text); }
 #prihlaska .orez::backdrop { background: rgba(2, 19, 37, .82); }
+#prihlaska .orez.stare { position: fixed; z-index: 50; top: 12px; left: 0; right: 0; margin: 0 auto; box-shadow: 0 0 0 100vmax rgba(2, 19, 37, .82); }
 #prihlaska .orez h2 { font-size: 1.6rem; }
-#prihlaska .orez .plo { position: relative; height: min(400px, 52dvh); margin-top: 16px; overflow: hidden; border-radius: 14px; background: #0b1d31; cursor: grab; touch-action: none; user-select: none; }
+#prihlaska .orez .plo { position: relative; height: min(400px, 52vh); height: min(400px, 52dvh); margin-top: 16px; overflow: hidden; border-radius: 14px; background: #0b1d31; cursor: grab; touch-action: none; user-select: none; }
 #prihlaska .orez .plo:active { cursor: grabbing; }
 #prihlaska .orez canvas { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; }
 #prihlaska .orez .vyr { position: absolute; top: 50%; left: 50%; height: 84%; aspect-ratio: 7 / 9; transform: translate(-50%, -50%); border-radius: 6px; box-shadow: 0 0 0 600px rgba(2, 19, 37, .68); pointer-events: none; }
@@ -152,5 +154,6 @@
   #prihlaska .fl:has(> :is([type="tel"], [type="email"])) { grid-column: 1 / -1; }
   #prihlaska .akce .btn { width: 100%; }
   #prihlaska .fot { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: start; }
+  #prihlaska .fot .ram { height: 134px; }
   #prihlaska .orez { padding: 18px; }
 }

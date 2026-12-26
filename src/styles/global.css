@@ -29,7 +29,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* color-scheme: web má jen světlou podobu, telefon v tmavém režimu ať barvy sám nepřevrací. */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: only light; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   /* Kontejner pro jednotky cqw: šířka stránky BEZ posuvníku. Windows posuvník ubírá ~15 px, Mac ho nemá,
@@ -127,6 +128,8 @@ p { margin: 0 0 1rem; }
   /* Mapa kantonů jde na užší obrazovce až pod kalkulačku, ať je kalkulačka pořád první. */
   .hero-copy { display: contents; }
   .hero-copy .rmap { order: 1; }
+  /* Mapa je v HTML před kalkulačkou, ale vidět až pod ní: při načítání se ukáže, až je kalkulačka celá, ať stránka neposkakuje. */
+  .hero-grid:not(:has(.calc-cta)) .rmap { visibility: hidden; }
   .hero h1 { font-size: min(4.2rem, calc((100cqw - 40px) / 7.5)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
   .hero .lead { font-size: 1rem; }
 }
@@ -152,19 +155,28 @@ p { margin: 0 0 1rem; }
 }
 .hero-fx .hero-bg {
   display: block; position: absolute; inset: -60px 0 0; z-index: 0; overflow: hidden;
-  /* Fotka hory (public/hero-bg.webp, nezrcadlená, hora vpravo) se záložní barvou, ať při načítání neprobliká bílá.
+  /* Moře mlhy z Rigi (public/hero-mlha.webp, vlastní grafika nad daty swisstopo) se záložní barvou, ať při načítání neprobliká bílá.
      Světlý závoj přes ni drží čitelnost tmavě modrého textu. */
   background-color: #dde3ee;
   /* Spodek fotky se plynule rozplyne do pozadí další sekce (bez ostré hrany). Karta po stažení je výš, nezasáhne ji. */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
   /* Nejdřív WebP pro starší prohlížeče; kdo umí AVIF (menší při stejné kvalitě), dostane ten. */
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg.webp);
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg.avif) type("image/avif"), url(/hero-bg.webp) type("image/webp"));
-  background-position: 0 0, 0 0, center;
-  background-size: auto, 0 0, cover;
+  background-image: url(/hero-mlha.webp);
+  background-image: image-set(url(/hero-mlha.avif) type("image/avif"), url(/hero-mlha.webp) type("image/webp"));
+  background-position: center;
+  background-size: cover;
   background-repeat: no-repeat;
   will-change: clip-path;
+}
+/* Smyčka přes obrázek (src/scripts/pohyb.ts), prolne se, až se rozběhne. Polohu a velikost dává skript v index.astro. */
+.hero-bg video { position: absolute; max-width: none; object-fit: fill; opacity: 0; transition: opacity 1.2s ease; }
+.hero-bg video.bezi { opacity: 1; }
+/* Světlý závoj a přechod spodku do barvy mlhy, nad obrázkem i videem. */
+.hero-fx .hero-bg::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .45) 38%, rgba(255, 255, 255, 0) 66%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee);
+  background-size: auto, 100% var(--fade, 0px); background-position: 0 0, 0 var(--fade-y, 0px); background-repeat: no-repeat;
 }
 .hero-fx .hero-grid { position: relative; z-index: 1; }
 .calc-col { min-width: 0; }
@@ -204,10 +216,11 @@ p { margin: 0 0 1rem; }
 /* Telefon: menší fotka (1080 px), vrchol hory zůstává vidět a světlý závoj jde svisle, protože text je přes celou šířku. */
 @media (max-width: 700px) {
   .hero-fx .hero-bg {
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), url(/hero-bg-m.webp);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee), image-set(url(/hero-bg-m.avif) type("image/avif"), url(/hero-bg-m.webp) type("image/webp"));
-    background-position: 0 0, 0 0, 78% center;
+    background-image: url(/hero-mlha-m.webp);
+    background-image: image-set(url(/hero-mlha-m.avif) type("image/avif"), url(/hero-mlha-m.webp) type("image/webp"));
+    background-position: 78% center;
   }
+  .hero-fx .hero-bg::before { background-image: linear-gradient(180deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, .18) 100%), linear-gradient(rgba(221, 227, 238, 0), #dde3ee); }
 }
 .hero-fx .site-header { position: relative; z-index: 2; }
 /* Horní lišta je na každé stránce stejná a zarovnaná jako na úvodní stránce s kalkulačkou (ta se nehýbe, posouvá se text v liště).
@@ -221,7 +234,7 @@ p { margin: 0 0 1rem; }
 }
 /* Mlha, která se pomalu převaluje přes hory. */
 .hero-fx .hero-bg::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: -25%; width: 150%;
+  content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: -25%; width: 150%;
   background: url(/hero-fog.svg) center / 100% 100% no-repeat; opacity: .5;
   animation: fog-drift 70s ease-in-out infinite alternate; will-change: transform;
 }
@@ -229,7 +242,10 @@ p { margin: 0 0 1rem; }
 @media (prefers-reduced-motion: reduce) { .hero-fx .hero-bg::after { animation: none; } }
 /* Text v úvodu má obyčejnou plnou barvu (dřív se „vykrajoval“ přechodem, což Safari kreslilo s dvojitým obrysem). */
 .hero-fx .hero-copy .lead { color: #263849; }
-@media print { .hero-fx .hero-bg { display: none; } }
+/* Zdroj výškových dat obrázku, podle podmínek swisstopo tu musí zůstat. */
+.hero-credit { display: none; }
+.hero-fx .hero-credit { display: block; position: absolute; left: 16px; bottom: 10px; z-index: 1; margin: 0; font-size: 11px; line-height: 1; color: #4a5b6c; }
+@media print { .hero-fx .hero-bg, .hero-fx .hero-credit { display: none; } }
 
 .alt { background: var(--bg-alt); }
 
@@ -244,17 +260,7 @@ p { margin: 0 0 1rem; }
   flex: 1 1 240px; padding: .85rem 1.1rem; border-radius: 99px;
   border: 1px solid transparent; font-size: 1rem; font-family: inherit;
 }
-.consent { flex-basis: 100%; font-size: .88rem; color: #cfdbe8; display: flex; gap: .5rem; align-items: flex-start; }
-/* Vlastní zaškrtávací políčko: nativní vypadá na Macu, ve Windows i v Safari pokaždé jinak. */
-.consent input[type="checkbox"] {
-  -webkit-appearance: none; appearance: none; flex: none; width: 1.15rem; height: 1.15rem; margin: .25rem 0 0;
-  border: 1.5px solid #cfdbe8; border-radius: 4px; background: transparent; cursor: pointer;
-}
-.consent input[type="checkbox"]:checked {
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23021325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
-  border-color: #fff;
-}
-.consent input[type="checkbox"]:focus-visible { outline: none; }
+.consent { flex-basis: 100%; margin: 0; font-size: .88rem; color: #cfdbe8; display: flex; gap: .5rem; align-items: flex-start; }
 .consent a { color: #fff; }
 .form-note { flex-basis: 100%; font-size: .9rem; color: #fff; margin: 0; }
 .cta-grid { display: grid; gap: 2rem; }

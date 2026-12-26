@@ -28,12 +28,12 @@ export interface ConfigItem {
 }
 
 /** Datum, ke kterému jsou hodnoty naposledy ověřené. */
-export const VERIFIED_ON = '2026-12-15';
-/** Rok, pro který sazby platí. Pro 2027 se mění tarify srážkové daně – znovu zkontrolovat. */
-export const VALID_FOR_YEAR = 2026;
+export const VERIFIED_ON = '2026-12-22';
+/** Rok, pro který sazby platí. Tarify srážkové daně se mění každý rok – znovu zkontrolovat. */
+export const VALID_FOR_YEAR = 2027;
 
-const SRC_RATES_2026: Source = {
-  label: 'ahv-iv.ch – Merkblatt 2.01, sazby k 1. 1. 2026',
+const SRC_RATES: Source = {
+  label: 'ahv-iv.ch – Merkblatt 2.01 (sazby)',
   url: 'https://www.ahv-iv.ch/p/2.01.d',
 };
 
@@ -46,7 +46,7 @@ export const ahvIvEo: ConfigItem = {
   unit: '%',
   verified: true,
   verifiedOn: VERIFIED_ON,
-  sources: [SRC_RATES_2026],
+  sources: [SRC_RATES],
   note: 'Podíl zaměstnance, strhává se z celé hrubé mzdy.',
 };
 
@@ -58,7 +58,7 @@ export const alv: ConfigItem = {
   verified: true,
   verifiedOn: VERIFIED_ON,
   sources: [
-    SRC_RATES_2026,
+    SRC_RATES,
     { label: 'ahv-iv.ch – Merkblatt 2.08', url: 'https://www.ahv-iv.ch/p/2.08.d' },
   ],
   note: 'Podíl zaměstnance, jen z části mzdy do ročního stropu.',
@@ -98,14 +98,14 @@ export const nbu: ConfigItem = {
 /**
  * Sazby srážkové daně bereme z oficiálních tarifních souborů ESTV (tarif A0 = svobodný, bez dětí).
  * Soubory pro jednotlivé kantony jsou v `public/data/qst/<rok>/` a generuje je
- * `scripts/build-withholding-tax.mjs`. Pro rok 2027 se tarify mění – stáhnout nové soubory a skript pustit znovu.
+ * `scripts/build-withholding-tax.mjs`. Tarify se mění každý rok – stáhnout nové soubory a skript pustit znovu.
  */
 export const withholdingTax = {
   id: 'quellensteuer',
   label: 'Srážková daň (Quellensteuer)',
   year: withholdingTaxMeta.year,
   /** Datum, kdy jsme soubory stáhli z webu ESTV. */
-  downloadedOn: '2026-12-15',
+  downloadedOn: '2026-12-22',
   dataPath: `/data/qst/${withholdingTaxMeta.year}`,
   cantons: withholdingTaxMeta.cantons as Record<string, { fileDate: string; validFrom: string; tariffs: string[] }>,
   sources: [
@@ -178,7 +178,7 @@ export const bvg: ConfigItem = {
     { label: 'BSV – berufliche Vorsorge (Eintrittsschwelle)', url: 'https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge' },
     { label: 'BVV 2, čl. 1j (fedlex)', url: 'https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de' },
   ],
-  note: 'Smlouva nejvýš na 3 měsíce se do BVG nepojišťuje. Delší smlouva ano (při roční mzdě nad 22 680 CHF), výši srážky ale určuje fond zaměstnavatele, proto ji kalkulačka nepočítá.',
+  note: 'Smlouva nejvýš na 3 měsíce se do BVG nepojišťuje. Delší smlouva ano (při roční mzdě nad 23 040 CHF), výši srážky ale určuje fond zaměstnavatele, proto ji kalkulačka nepočítá.',
 };
 
 /** Do kolika měsíců smlouvy se BVG nestrhává (BVV 2, čl. 1j odst. 1 písm. b). */

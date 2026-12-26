@@ -3,6 +3,7 @@
 import { orez, otevri } from './foto';
 import { najdi } from './hledani';
 import { jazykMista } from './mista';
+import { PREFIX, rozbal, sbal, veVnitrnim } from './prenos';
 import {
   JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, MEZERY_CS, MISTA_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
   STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS, mesic, mezera, type Udaje, type Zkusenost,
@@ -214,11 +215,14 @@ function praceHtml(x: Zkusenost, i: number): string {
 }
 
 const maFotku = () => !!S.c.foto && !S.c.bezFotky;
-const soubor = (popis: string, trida = '', foti = false) => `<label class="btn ob ${trida}">${popis}<input type="file" accept="image/*"${foti ? ' capture="user"' : ''}></label>`;
+const soubor = (popis: string, trida = '', foti = false) => `<label class="btn ob sou-v ${trida}">${popis}<input type="file" accept="image/*"${foti ? ' capture="user"' : ''}></label>`;
 const fotoPole = () => `<div class="fot"><div class="ram">${maFotku() ? `<img src="${esc(S.c.foto)}" alt="Tvoje fotka">` : '<svg viewBox="0 0 70 90" aria-hidden="true"><circle cx="35" cy="37" r="14.5"/><path d="M6 90c1-22 12-31 29-31s28 9 29 31z"/></svg>'}</div>
   <div><b>Fotka</b><p class="mut sm">${maFotku() ? 'Takhle bude v životopisu.' : 'Není povinná, ale ve Švýcarsku je běžná. Nikam ji neposíláme, zůstane ve tvém prohlížeči.'}</p>
   <div class="tla">${soubor(maFotku() ? 'Změnit' : 'Vybrat fotku')}${soubor('Vyfotit', 'vyf', true)}${maFotku() ? `${zdrojFotky ? '<button type="button" class="lnk" data-vyrez>Posunout</button>' : ''}<button type="button" class="lnk" data-bez>Odebrat</button>` : ''}</div>${chyby.foto ? `<p class="chy" role="alert">${chyby.foto}</p>` : ''}</div></div>`;
 const cast = (nadpis: string, obsah: string) => `<section class="cast"><h2>${nadpis}</h2><div>${obsah}</div></section>`;
+/** Prohlížeč uvnitř Instagramu nebo TikToku neumí spolehlivě stahovat soubory a po zavření může údaje zapomenout. */
+const APLIKACE = veVnitrnim(navigator.userAgent);
+const vnitrni = () => (APLIKACE ? `<p class="hla sm">Otevřel${zena() ? 'a' : ''} sis stránku uvnitř ${APLIKACE}. Hotové PDF se tu nemusí stáhnout. Zkopíruj si odkaz a vlož ho do Safari nebo Chromu. <button type="button" class="lnk" data-prenes>Zkopírovat odkaz</button></p>` : '');
 const vzorText = 'Třeba: Jmenuju se Jana Nováková, narodila jsem se 14. 3. 1996. Hledám práci jako servírka, nastoupit můžu 1. 6. 2027. Od května 2024 dělám v restauraci v Brně, obsluhuju hosty a dělám kávu. Německy se domluvím, anglicky mluvím celkem dobře. Mám výuční list.';
 
 /* ---------- obrazovky ---------- */
@@ -226,7 +230,7 @@ const vzorText = 'Třeba: Jmenuju se Jana Nováková, narodila jsem se 14. 3. 19
 const OBRAZOVKY: Record<Obrazovka, () => string> = {
   napsat: () => `<form class="nap" novalidate data-akce="vypln"><h1>Napiš něco o sobě</h1><p class="ld">Piš česky a vlastními slovy: co hledáš, kde jsi už pracoval, jaké umíš jazyky. My to rozdělíme do životopisu.</p>
     <label class="sr-only" for="text">Něco o tobě</label><textarea id="text" maxlength="3000" placeholder="${vzorText}">${esc(S.text)}</textarea>
-    <div class="akce"><button type="submit" class="btn">Vyplnit za mě</button><button type="button" class="lnk" data-go="udaje">Vyplním to ručně</button></div>
+    ${vnitrni()}<div class="akce"><button type="submit" class="btn">Vyplnit za mě</button><button type="button" class="lnk" data-go="udaje">Vyplním to ručně</button></div>
     <p class="chy" role="alert">${chyby.text ?? ''}</p>
     <p class="mut sm">Text jednou zpracuje umělá inteligence a my ho neukládáme. <a href="/zasady-zpracovani-osobnich-udaju">Osobní údaje</a></p></form>`,
   udaje: () => `<div class="vedle"><form novalidate data-akce="udaje"><h1 class="mensi"><button type="button" class="zpet" data-go="napsat" aria-label="Zpět na text">←</button>Zkontroluj údaje</h1>
@@ -247,14 +251,15 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <label class="ck"><input type="checkbox" id="s2"><span>Chci dokumenty hned. Vím, že odemknutím ztrácím právo odstoupit od smlouvy do 14${N}dnů.</span></label>
     <div class="akce"><button type="submit" class="btn">Odemknout dokumenty</button><button type="button" class="lnk" data-go="udaje">Upravit údaje</button></div><p class="chy" role="alert"></p>
     <p class="mut sm">Rozmyslel sis to? Dokud neodemkneš, můžeš <a href="/odstoupeni/?s=${esc(klic?.s ?? '')}">odstoupit od smlouvy</a> a peníze vrátíme.</p></form>`,
-  hotovo: () => `<div class="vedle"><div><h1 class="mensi">Hotovo, můžeš to poslat</h1><p class="ld">Upravovat a stahovat můžeš do ${den(new Date(klic!.do * 1000))}.</p>
+  hotovo: () => `<div class="vedle"><div><h1 class="mensi">Hotovo, můžeš to poslat</h1><p class="ld">Upravovat a stahovat můžeš do ${den(new Date(klic!.do * 1000))}.</p>${vnitrni()}
     <div class="sou"><p><b>Životopis</b><span>${JAZYK_NAZEV[S.jz]}, ${SABLONY[S.vz].toLowerCase()}</span></p><button type="button" class="btn" data-pdf="cv">Stáhnout PDF</button></div>
     <div class="sou"><p><b>Dopis pro ${esc(S.c.hotel)}</b><span>${JAZYK_NAZEV[S.jz]}</span></p><button type="button" class="btn" data-pdf="do">Stáhnout PDF</button></div>
     <div class="sou"><p><b>Text do e-mailu</b><span>Přilož k němu obě PDF</span></p><button type="button" class="btn ob" data-set="co" data-v="em">Ukázat</button></div>
     <div class="sou"><p><b>Fotka</b><span>${maFotku() ? 'Je v životopisu' : 'Zatím bez fotky'}</span></p>${soubor(maFotku() ? 'Změnit' : 'Přidat')}</div>
     <p class="chy" role="alert" id="zmena">${chyby.foto ?? ''}</p>
     <h2 class="dalsi">Píšeš i jinam?</h2><p class="ld">Přepiš firmu a dopis se změní. Nic dalšího neplatíš.</p><div class="g2">${pole('Firma', 'hotel', 'maxlength="60"')}${pole('Místo', 'obec', 'maxlength="40"')}</div>
-    <div class="fl"><span>Jazyk</span>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}</div><div class="fl"><span>Šablona životopisu</span>${sablony()}</div><button type="button" class="lnk" data-go="udaje">Upravit svoje údaje</button></div>
+    <div class="fl"><span>Jazyk</span>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}</div><div class="fl"><span>Šablona životopisu</span>${sablony()}</div><button type="button" class="lnk" data-go="udaje">Upravit svoje údaje</button>
+    <h2 class="dalsi">Chceš pokračovat jinde?</h2><p class="ld">Údaje jsou jen v tomhle prohlížeči. Odkaz je přenese třeba z telefonu do počítače. Je v něm všechno kromě fotky, tak ho nikomu neposílej.</p><button type="button" class="btn ob maly" data-prenes>Zkopírovat odkaz s údaji</button></div>
     <div class="pap"><div class="pred">${prepinac('co', [['cv', 'Životopis'], ['do', 'Dopis'], ['em', 'E-mail']], S.co, 'Co ukázat')}</div><div data-papir="ukaz"></div></div></div>`,
 };
 
@@ -270,6 +275,7 @@ function pevneMezery(el: HTMLElement) {
 
 function srovnej() {
   root.querySelectorAll<HTMLElement>('.cv-papir').forEach((l) => {
+    if (!CSS.supports('aspect-ratio', '1')) l.style.height = `${l.clientWidth * Math.SQRT2}px`;
     const k = vejdiSe(l);
     (l.firstElementChild as HTMLElement).style.transform = `scale(${l.clientWidth / (SIRKA * k)})`;
   });
@@ -290,7 +296,7 @@ function kresli(nahoru = false) {
   if (!k && !posledni && zaplaceno()) k = 'hotovo';
   // Rozepsaný formulář se po znovunačtení otevře tam, kde člověk skončil, ne znovu od začátku.
   if (!k && !posledni && (S.c.jm || S.c.poz || S.c.foto || S.c.p.length)) k = 'udaje';
-  if (!k || !Object.hasOwn(OBRAZOVKY, k)) k = 'napsat';
+  if (!Object.keys(OBRAZOVKY).includes(k)) k = 'napsat';
   if (k === 'nahled' || k === 'odemknout' || k === 'hotovo') {
     const plne = vporadku();
     if (!plne) { if (posledni) chyby = zkontroluj(); k = 'udaje'; }
@@ -330,6 +336,19 @@ async function nactiFotku(f?: File | null) {
     kresli();
     $('.fot')?.scrollIntoView({ block: 'center' });
   }
+}
+
+async function zkopiruj(text: string): Promise<boolean> {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* starší prohlížeče a aplikace to umí jen postaru */ }
+  const t = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+  t.style.cssText = 'position:fixed;top:0;left:-9999px';
+  document.body.append(t);
+  t.select();
+  t.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { /* nejde to */ }
+  t.remove();
+  return ok;
 }
 
 /** Zamkne tlačítko, spustí práci a případnou chybu ukáže pod ním. */
@@ -561,7 +580,8 @@ root.addEventListener('click', (e) => {
   else if ('vyrez' in d) { if (zdrojFotky) void upravFotku(zdrojFotky); }
   else if ('bez' in d) { zdrojFotky = null; S.c.foto = ''; S.c.bezFotky = true; kresli(); }
   else if (d.pdf) void stahni(d.pdf as 'cv' | 'do', b);
-  else if ('kopie' in d) navigator.clipboard.writeText(doc!.email!.telo).then(() => { b.textContent = 'Zkopírováno'; }, () => { b.textContent = 'Nejde to, označ text ručně'; });
+  else if ('kopie' in d) void zkopiruj(doc!.email!.telo).then((ok) => { b.textContent = ok ? 'Zkopírováno' : 'Nejde to, označ text ručně'; });
+  else if ('prenes' in d) void zkopiruj(`${location.origin}${location.pathname}${zaplaceno() ? `?s=${encodeURIComponent(klic!.s)}` : ''}${PREFIX}${sbal({ text: S.text, jz: S.jz, jzRucne: S.jzRucne, vz: S.vz, c: S.c }, novy())}`).then((ok) => { b.textContent = ok ? 'Zkopírováno' : 'Nejde to zkopírovat'; });
   else if ('smaz' in d) { S = novy(); zdrojFotky = null; chyby = {}; hlaska = ''; doc = null; docKlic = ''; try { localStorage.removeItem(ULOZENO); } catch { /* nic */ } jdi('napsat'); }
 });
 // Na počítači jde fotku na formulář i přetáhnout.
@@ -598,13 +618,32 @@ async function over(s: string): Promise<void> {
   } catch { hlaska = 'Platbu se teď nepodařilo ověřit. Načti stránku za chvíli znovu, odkaz zůstane platný.'; }
 }
 
-const s = new URLSearchParams(location.search).get('s');
-if (s) await over(s);
-if (!s) kresli();
-await Promise.all([
-  fetch('/data/profese.json').then((r) => r.json()).then((r: Radek[]) => { radky = r; }),
-  ...[S.c.poz, ...S.c.p.map((x) => x.t)].map(nactiUkoly),
-]).catch(() => { hlaska ||= 'Seznam profesí se nenačetl. Zkontroluj připojení a načti stránku znovu.'; });
-// Kdo mezitím začal psát, tomu se stránka nepřekreslí pod rukama.
-if (s || (posledni as string) !== 'napsat' || hlaska) kresli();
-void document.fonts.ready.then(srovnej);
+/** Údaje z odkazu „Chceš pokračovat jinde?“. Jsou až za #, takže se neposílají na server. */
+function prijmi(): void {
+  if (!location.hash.startsWith(PREFIX)) return;
+  const u = rozbal(location.hash.slice(PREFIX.length), novy());
+  // Z adresy hned zmizí, ať nezůstanou v historii ani na snímku obrazovky.
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!u) { hlaska = 'Odkaz s údaji není celý. Zkopíruj ho prosím znovu.'; return; }
+  if (S.c.jm && S.c.jm !== u.c.jm && !confirm('V tomhle prohlížeči už máš rozepsanou jinou přihlášku. Nahradit ji údaji z odkazu?')) return;
+  S = { ...S, ...u, c: { ...u.c, foto: '', bezFotky: true } };
+  if (!SABLONY[S.vz]) S.vz = 0;
+  uloz();
+  hlaska = 'Údaje jsou přenesené. Fotku přidej znovu, ta se odkazem nepřenáší.';
+}
+
+// Ve funkci, protože „await“ mimo funkci starší telefony (Safari 14) neznají.
+async function start(): Promise<void> {
+  prijmi();
+  const s = new URLSearchParams(location.search).get('s');
+  if (s) await over(s);
+  else kresli();
+  await Promise.all([
+    fetch('/data/profese.json').then((r) => r.json()).then((r: Radek[]) => { radky = r; }),
+    ...[S.c.poz, ...S.c.p.map((x) => x.t)].map(nactiUkoly),
+  ]).catch(() => { hlaska ||= 'Seznam profesí se nenačetl. Zkontroluj připojení a načti stránku znovu.'; });
+  // Kdo mezitím začal psát, tomu se stránka nepřekreslí pod rukama.
+  if (s || (posledni as string) !== 'napsat' || hlaska) kresli();
+  void document.fonts.ready.then(srovnej);
+}
+void start();

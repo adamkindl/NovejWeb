@@ -9,6 +9,12 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Obrázky: prohlížeč je drží týden. Když se obrázek změní, dej mu nové jméno.
+/img/*
+  Cache-Control: public, max-age=604800
+/hero-*
+  Cache-Control: public, max-age=604800
+
 # Základní bezpečnostní hlavičky: jen HTTPS, žádné vkládání webu do cizích stránek, cizí web nevidí celou adresu.
 /*
   Strict-Transport-Security: max-age=15552000
