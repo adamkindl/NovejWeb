@@ -140,7 +140,7 @@ p { margin: 0 0 1rem; }
 /* Úvod úvodní stránky: večerní Zermatt (public/hero-zermatt.*, vlastní grafika nad daty swisstopo).
    Obrázek má pevnou výšku --img-h podle okna, takže se nehne, když se kalkulačka rozbalí. Pod ním je noc (--navy),
    ve které pokračuje další sekce. */
-.hero-fx .hero { --img-h: max(56.25cqw, 100svh, 900px); --img-w: calc(var(--img-h) * 1.7778); --img: url(/hero-zermatt.webp); position: relative; background: none; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
+.hero-fx .hero { --img-h: max(56.25cqw, 100svh, 900px); --img-w: calc(var(--img-h) * 1.7778); --img: url(/hero-zermatt.webp); position: relative; background: var(--navy); min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
 @supports (background-image: image-set(url(/hero-zermatt.avif) type("image/avif"))) {
   .hero-fx .hero { --img: image-set(url(/hero-zermatt.avif) type("image/avif"), url(/hero-zermatt.webp) type("image/webp")); }
 }
