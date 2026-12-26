@@ -130,19 +130,19 @@ p { margin: 0 0 1rem; }
   .hero { padding: 3rem 0 5rem; }
 }
 
-/* Úvod úvodní stránky: večerní Zermatt (public/hero-zermatt-modry.*, vlastní grafika nad daty swisstopo) přes celou obrazovku.
+/* Úvod úvodní stránky: večerní Zermatt (public/hero-zermatt.*, vlastní grafika nad daty swisstopo) přes celou obrazovku.
    Drží horní okraj, ať nadpis leží na obloze. Bez přechodů: dole končí rovnou hranou. */
 .hero-fx .hero { position: relative; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
 .hero-bg {
-  position: absolute; inset: -60px 0 0; z-index: 0; background: #5f6f8a url(/hero-zermatt-modry.webp) 50% 0 / cover no-repeat;
+  position: absolute; inset: -60px 0 0; z-index: 0; background: #7a6a8e url(/hero-zermatt.webp) 50% 0 / cover no-repeat;
   /* Kdo umí AVIF (menší při stejné kvalitě), dostane ten. */
-  background-image: image-set(url(/hero-zermatt-modry.avif) type("image/avif"), url(/hero-zermatt-modry.webp) type("image/webp"));
+  background-image: image-set(url(/hero-zermatt.avif) type("image/avif"), url(/hero-zermatt.webp) type("image/webp"));
 }
 /* Telefon a tablet: užší výřez s oblohou protaženou nahoru, ať je vrchol vidět pod nadpisem a dole město. */
 @media (max-width: 899px) {
   .hero-bg {
-    background-image: url(/hero-zermatt-modry-m.webp);
-    background-image: image-set(url(/hero-zermatt-modry-m.avif) type("image/avif"), url(/hero-zermatt-modry-m.webp) type("image/webp"));
+    background-image: url(/hero-zermatt-m.webp);
+    background-image: image-set(url(/hero-zermatt-m.avif) type("image/avif"), url(/hero-zermatt-m.webp) type("image/webp"));
     background-position: 32% 0;
   }
 }
