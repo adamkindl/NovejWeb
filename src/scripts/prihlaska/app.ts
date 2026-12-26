@@ -1,5 +1,6 @@
 // Přihláška na počkání: vyplnění, náhled, objednávka a stažení.
 // Vyplněné údaje a fotka jsou uložené jen v prohlížeči. Dokumenty skládá server (worker/prihlaska), před zaplacením bez textu.
+import { orez, otevri } from './foto';
 import { najdi } from './hledani';
 import { jazykMista } from './mista';
 import { JAZYK, JAZYK_NAZEV, MAX_PRACI, MAX_UKOLU, MISTA_CS, SKOLY_CS, VZHLEDY, ZEME_CS, mesic, type Udaje, type Zkusenost } from './typy';
@@ -177,6 +178,11 @@ function praceHtml(x: Zkusenost, i: number): string {
     ${u.length ? `<fieldset><legend>Zaškrtni jen to, co jsi opravdu dělal${S.c.rod === 'z' ? 'a' : ''}</legend>${videt.map(([t, n]) => `<label class="ck"><input type="checkbox" data-u="${n}" data-i="${i}"${x.u.includes(n) ? ' checked' : plno ? ' disabled' : ''}><span>${esc(t)}</span></label>`).join('')}${vse ? '' : `<button type="button" class="lnk" data-vic="${x.t}">Ukázat dalších ${u.length - videt.length}</button>`}${plno ? `<p class="mut sm">Víc než ${MAX_UKOLU} se jich do životopisu nevejde.</p>` : ''}</fieldset>` : ''}</div>`;
 }
 
+const maFotku = () => !!S.c.foto && !S.c.bezFotky;
+const soubor = (popis: string, trida = '', foti = false) => `<label class="btn ob ${trida}">${popis}<input type="file" accept="image/*"${foti ? ' capture="user"' : ''}></label>`;
+const fotoPole = () => `<div class="fot"><div class="ram">${maFotku() ? `<img src="${esc(S.c.foto)}" alt="Tvoje fotka">` : '<svg viewBox="0 0 70 90" aria-hidden="true"><circle cx="35" cy="37" r="14.5"/><path d="M6 90c1-22 12-31 29-31s28 9 29 31z"/></svg>'}</div>
+  <div><b>Fotka</b><p class="mut sm">${maFotku() ? 'Takhle bude v životopisu.' : 'Není povinná, ale ve Švýcarsku je běžná. Nikam ji neposíláme, zůstane ve tvém prohlížeči.'}</p>
+  <div class="tla">${soubor(maFotku() ? 'Změnit' : 'Vybrat fotku')}${soubor('Vyfotit', 'vyf', true)}${maFotku() ? `${zdrojFotky ? '<button type="button" class="lnk" data-vyrez>Posunout</button>' : ''}<button type="button" class="lnk" data-bez>Odebrat</button>` : ''}</div>${chyby.foto ? `<p class="chy" role="alert">${chyby.foto}</p>` : ''}</div></div>`;
 const cast = (nadpis: string, obsah: string) => `<section class="cast"><h2>${nadpis}</h2><div>${obsah}</div></section>`;
 const vzorText = 'Třeba: Jmenuju se Jana Nováková, narodila jsem se 14. 3. 1996. Hledám práci jako servírka, nastoupit můžu 1. 6. 2027. Od května 2024 dělám v restauraci v Brně, obsluhuju hosty a dělám kávu. Německy se domluvím, anglicky mluvím celkem dobře. Mám výuční list.';
 
@@ -191,14 +197,14 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
   udaje: () => `<div class="dva"><form novalidate data-akce="udaje"><h1 class="mensi"><button type="button" class="zpet" data-go="napsat" aria-label="Zpět na text">←</button>Zkontroluj údaje</h1>
     ${cast('Co hledáš', `${profesePole('Práce', 'poz', S.c.poz, 'poz', 'třeba pokojská')}<div class="g2">${pole('Firma, které píšeš', 'hotel', 'autocomplete="off" maxlength="60"')}${pole('Místo ve Švýcarsku', 'obec', 'autocomplete="off" maxlength="40"')}</div><div class="g2">${pole('Od kdy můžeš', 'od', 'type="date"')}${vyber('Ubytování', 'byt', { '': 'nepsat', hledam: 'hledám pokoj', mam: 'mám vlastní' })}</div><div class="fl"><span>Jazyk přihlášky</span>${prepinac('jz', JAZYKY4, S.jz, 'Jazyk přihlášky')}</div>`)}
     ${cast('Kdo jsi', `${pole('Jméno a příjmení', 'jm', 'autocomplete="name" maxlength="50"')}<div class="g2">${pole('Telefon', 'tel', 'type="tel" autocomplete="tel" maxlength="24" placeholder="+420"')}${pole('E-mail', 'em', 'type="email" autocomplete="email" maxlength="70"')}${pole('Datum narození', 'nar', 'type="date" autocomplete="bday"')}${vyber('Píšeš jako', 'rod', { z: 'žena', m: 'muž' })}${vyber('Občanství', 'stat', { cz: 'české', sk: 'slovenské' })}${vyber('Řidičák', 'rid', { ne: 'nemám', b: 'skupina B' })}</div>
-      <div class="fot">${S.c.foto && !S.c.bezFotky ? `<img src="${esc(S.c.foto)}" alt="Tvoje fotka">` : ''}<label class="btn ob">${S.c.foto && !S.c.bezFotky ? 'Změnit fotku' : 'Přidat fotku'}<input type="file" id="foto" accept="image/*"></label>${S.c.foto && !S.c.bezFotky ? '<button type="button" class="lnk" data-bez>Odebrat</button>' : '<span class="mut sm">Není povinná</span>'}</div>`)}
+      ${fotoPole()}`)}
     ${cast('Kde jsi pracoval' + (S.c.rod === 'z' ? 'a' : ''), `${S.c.p.map(praceHtml).join('')}${S.c.p.length ? '' : '<p class="mut">Zatím nic. V dopise pak bude, že se chceš práci naučit.</p>'}${S.c.p.length < MAX_PRACI ? `<button type="button" class="btn ob" data-prid>${S.c.p.length ? 'Přidat předchozí práci' : 'Přidat práci'}</button>` : ''}`)}
     ${cast('Jazyky a škola', `<div class="g2">${vyber('Němčina', 'de', UROVEN)}${vyber('Angličtina', 'en', UROVEN)}${vyber('Francouzština', 'fr', UROVEN)}${vyber('Italština', 'it', UROVEN)}${vyber('Nejvyšší vzdělání', 'sk', { '': 'nepsat', ...SKOLY_CS })}${S.c.sk ? pole('Rok ukončení', 'skr', 'inputmode="numeric" maxlength="4"') : ''}</div>${S.c.sk && S.c.sk !== 'zs' ? profesePole('Obor jako profese', 'sko', S.c.sko, 'sko', 'nemusíš') : ''}`)}
     <div class="akce"><button type="submit" class="btn">${odemceno() ? 'Hotovo' : 'Ukázat náhled'}</button><button type="button" class="lnk" data-smaz>Smazat všechno</button></div>
     <p class="mut sm">Údaje jsou uložené jen v tomhle prohlížeči.</p></form>
     <div class="pap"><div class="pred">${prepinac('co', [['cv', 'Životopis'], ['do', 'Dopis']], S.co === 'do' ? 'do' : 'cv', 'Co ukázat')}</div><div data-papir="ukaz"></div></div></div>`,
-  nahled: () => `<div class="lista"><button type="button" class="zpet" data-go="udaje" aria-label="Zpět k údajům">←</button>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}${prepinac('vz', VZ, S.vz, 'Vzhled životopisu')}</div>
-    <div class="hot"><div class="papiry"><div data-papir="cv"></div><div data-papir="do"></div></div>
+  nahled: () => `<div class="lista"><button type="button" class="zpet" data-go="udaje" aria-label="Zpět k údajům">←</button>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}${prepinac('vz', VZ, S.vz, 'Vzhled životopisu')}</div>${chyby.foto ? `<p class="chy" role="alert">${chyby.foto}</p>` : ''}
+    <div class="hot"><div class="papiry"><div><div data-papir="cv"></div>${soubor(maFotku() ? 'Změnit fotku' : 'Přidat fotku', 'maly')}</div><div data-papir="do"></div></div>
     <form class="kup" novalidate data-akce="plat"><h1 class="mensi">Tvoje přihláška je připravená</h1><p>Šedé linky jsou hotový text. Uvidíš ho po zaplacení. <a href="/prihlaska/#ukazka" target="_blank">Jak vypadá celá</a></p><b class="c">${kc(CENA)}</b><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu v pěti jazycích pro jednu osobu. ${DNI}${N}dní na úpravy a další firmy.</p>
     ${OTEVRENO ? `<label class="ck"><input type="checkbox" id="s1"><span>Souhlasím s <a href="/obchodni-podminky/" target="_blank">obchodními podmínkami</a>.</span></label><button type="submit" class="btn">Objednat a zaplatit ${kc(CENA)}</button><p class="chy" role="alert"></p><p class="mut sm">Platí se kartou přes platební bránu.${PRODEJCE ? ` Prodává ${esc(PRODEJCE)}.` : ''}</p>` : '<p class="zav">Prodej otevřeme v roce 2027. Vyplněné údaje ti tu zůstanou.</p>'}</form></div>`,
   odemknout: () => `<form class="nap" novalidate data-akce="odemkni"><h1>Zaplaceno. Zbývá odemknout</h1><p class="ld">Nákup platí pro jednu osobu: <b>${esc(S.c.jm)}, ${S.c.nar ? den(new Date(`${S.c.nar}T12:00`)) : ''}</b>. Datum narození potom už nepůjde změnit, tak ho zkontroluj.</p>
@@ -209,7 +215,8 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <div class="sou"><p><b>Životopis</b><span>${JAZYK_NAZEV[S.jz]}, ${VZHLEDY[S.vz].toLowerCase()}</span></p><button type="button" class="btn" data-pdf="cv">Stáhnout PDF</button></div>
     <div class="sou"><p><b>Dopis pro ${esc(S.c.hotel)}</b><span>${JAZYK_NAZEV[S.jz]}</span></p><button type="button" class="btn" data-pdf="do">Stáhnout PDF</button></div>
     <div class="sou"><p><b>Text do e-mailu</b><span>Přilož k němu obě PDF</span></p><button type="button" class="btn ob" data-set="co" data-v="em">Ukázat</button></div>
-    <p class="chy" role="alert" id="zmena"></p>
+    <div class="sou"><p><b>Fotka</b><span>${maFotku() ? 'Je v životopisu' : 'Zatím bez fotky'}</span></p>${soubor(maFotku() ? 'Změnit' : 'Přidat')}</div>
+    <p class="chy" role="alert" id="zmena">${chyby.foto ?? ''}</p>
     <h2 class="dalsi">Píšeš i jinam?</h2><p class="ld">Přepiš firmu a dopis se změní. Nic dalšího neplatíš.</p><div class="g2">${pole('Firma', 'hotel', 'maxlength="60"')}${pole('Místo', 'obec', 'maxlength="40"')}</div>
     <div class="fl"><span>Jazyk</span>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}</div><div class="fl"><span>Vzhled životopisu</span>${prepinac('vz', VZ, S.vz, 'Vzhled životopisu')}</div><button type="button" class="lnk" data-go="udaje">Upravit svoje údaje</button></div>
     <div class="pap"><div class="pred">${prepinac('co', [['cv', 'Životopis'], ['do', 'Dopis'], ['em', 'E-mail']], S.co, 'Co ukázat')}</div><div data-papir="ukaz"></div></div></div>`,
@@ -238,6 +245,8 @@ function kresli(nahoru = false) {
   let k = location.hash.slice(1) as Obrazovka | '';
   // Kdo má zaplaceno, dostane se po znovunačtení rovnou k dokumentům.
   if (!k && !posledni && zaplaceno()) k = 'hotovo';
+  // Rozepsaný formulář se po znovunačtení otevře tam, kde člověk skončil, ne znovu od začátku.
+  if (!k && !posledni && (S.c.jm || S.c.poz || S.c.foto || S.c.p.length)) k = 'udaje';
   if (!k || !Object.hasOwn(OBRAZOVKY, k)) k = 'napsat';
   if (k === 'nahled' || k === 'odemknout' || k === 'hotovo') {
     const plne = vporadku();
@@ -258,23 +267,24 @@ function jdi(k: Obrazovka) { hlaska = ''; chyby = {}; if (location.hash === `#${
 
 /* ---------- akce ---------- */
 
-async function nactiFotku(f?: File) {
-  if (!f) return;
-  try {
-    const b = await createImageBitmap(f);
-    const p = document.createElement('canvas');
-    p.width = 500; p.height = 636;
-    const z = Math.max(p.width / b.width, p.height / b.height);
-    const g = p.getContext('2d')!;
-    g.fillStyle = '#fff';
-    g.fillRect(0, 0, p.width, p.height);
-    // Obličej bývá v horní části, proto se z výšky ořezává víc zespodu.
-    g.drawImage(b, (p.width - b.width * z) / 2, (p.height - b.height * z) / 3, b.width * z, b.height * z);
-    S.c.foto = p.toDataURL('image/jpeg', 0.86);
-    S.c.bezFotky = false;
-    hlaska = '';
-  } catch { hlaska = 'Tuhle fotku neumíme otevřít. Zkus JPG nebo PNG.'; }
+/** Původní fotka, dokud je stránka otevřená: jde z ní znovu vybrat výřez. */
+let zdrojFotky: HTMLCanvasElement | null = null;
+async function upravFotku(zdroj: HTMLCanvasElement) {
+  const v = await orez(root, zdroj);
+  if (!v) return;
+  zdrojFotky = v.zdroj;
+  S.c.foto = v.data;
+  S.c.bezFotky = false;
   kresli();
+}
+async function nactiFotku(f?: File | null) {
+  if (!f) return;
+  delete chyby.foto;
+  try { await upravFotku(await otevri(f)); } catch {
+    chyby.foto = /hei[cf]/i.test(f.type + f.name) ? 'Fotku ve formátu HEIC tenhle prohlížeč neotevře. Ulož ji jako JPG a zkus to znovu.' : 'Tenhle soubor neumíme otevřít jako fotku. Zkus JPG nebo PNG.';
+    kresli();
+    $('.fot')?.scrollIntoView({ block: 'center' });
+  }
 }
 
 /** Zamkne tlačítko, spustí práci a případnou chybu ukáže pod ním. */
@@ -437,7 +447,7 @@ root.addEventListener('input', (e) => {
   const d = t.dataset;
   if (d.prof !== undefined) { ukazNabidku(t, t.value); return; }
   if (t.id === 'text') { S.text = t.value; uloz(); return; }
-  if (t.id === 'foto') { void nactiFotku(t.files?.[0]); return; }
+  if (t.type === 'file') { const f = t.files?.[0]; t.value = ''; void nactiFotku(f); return; }
   if (d.c) {
     (S.c as unknown as Record<string, unknown>)[d.c] = t.value;
     if (d.c === 'obec' && !S.jzRucne) {
@@ -482,11 +492,17 @@ root.addEventListener('click', (e) => {
   else if ('prid' in d) { S.c.p.push(novaPrace()); kresli(); }
   else if (d.uber) { S.c.p.splice(Number(d.uber), 1); chyby = {}; kresli(); }
   else if (d.vic) { vsechnyUkoly.add(d.vic); kresli(); }
-  else if ('bez' in d) { S.c.foto = ''; S.c.bezFotky = true; kresli(); }
+  else if ('vyrez' in d) { if (zdrojFotky) void upravFotku(zdrojFotky); }
+  else if ('bez' in d) { zdrojFotky = null; S.c.foto = ''; S.c.bezFotky = true; kresli(); }
   else if (d.pdf) void stahni(d.pdf as 'cv' | 'do', b);
   else if ('kopie' in d) navigator.clipboard.writeText(doc!.email!.telo).then(() => { b.textContent = 'Zkopírováno'; }, () => { b.textContent = 'Nejde to, označ text ručně'; });
-  else if ('smaz' in d) { S = novy(); chyby = {}; hlaska = ''; doc = null; docKlic = ''; try { localStorage.removeItem(ULOZENO); } catch { /* nic */ } jdi('napsat'); }
+  else if ('smaz' in d) { S = novy(); zdrojFotky = null; chyby = {}; hlaska = ''; doc = null; docKlic = ''; try { localStorage.removeItem(ULOZENO); } catch { /* nic */ } jdi('napsat'); }
 });
+// Na počítači jde fotku na formulář i přetáhnout.
+const nese = (e: DragEvent) => !!e.dataTransfer?.types.includes('Files') && posledni === 'udaje';
+root.addEventListener('dragover', (e) => { if (nese(e)) { e.preventDefault(); $('.fot')?.classList.add('nad'); } });
+root.addEventListener('dragleave', (e) => { if (!root.contains(e.relatedTarget as Node | null)) $('.fot')?.classList.remove('nad'); });
+root.addEventListener('drop', (e) => { if (nese(e)) { e.preventDefault(); $('.fot')?.classList.remove('nad'); void nactiFotku(e.dataTransfer!.files[0]); } });
 window.addEventListener('hashchange', () => kresli());
 
 /* ---------- start ---------- */

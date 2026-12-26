@@ -21,7 +21,8 @@
 .cv b{font-weight:650}
 .cv .top{display:flex;justify-content:space-between;gap:36px}
 .cv .con{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin-top:19px}
-.cv .ph{flex:none;width:125px;height:159px;background:#e9edf2;color:#565d66;display:grid;place-items:center}
+/* Poměr 7 : 9 musí sedět s výřezem v src/scripts/prihlaska/foto.ts. */
+.cv .ph{flex:none;width:126px;height:162px;background:#e9edf2;color:#565d66;display:grid;place-items:center}
 .cv img.ph{object-fit:cover;display:block}
 .cv img.ph:not([src]){visibility:hidden}
 .cv .fk{display:grid;grid-template-columns:1.4fr 1fr 1.15fr .85fr;gap:0 18px;border:solid #121a24;border-width:1px 0;padding:12px 0 13px;margin-top:24px}
@@ -34,7 +35,7 @@
 .cv.s2{display:grid;grid-template-columns:240px 1fr;padding:0}
 .cv.s2 aside{background:#eaeef3;padding:57px 14px 40px 40px}
 .cv.s2 .hl{padding:57px 58px 40px 42px}
-.cv.s2 aside .ph{width:147px;height:185px;background:#d5dce5}
+.cv.s2 aside .ph{width:147px;height:189px;background:#d5dce5}
 .cv.s2 aside dl{display:block}
 .cv.s2 aside dt{font-size:11.5px;margin-top:8px}
 .cv.s2 aside dd{font-size:12px;overflow-wrap:anywhere}
