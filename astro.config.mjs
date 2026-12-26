@@ -12,6 +12,10 @@ const MOVED = [
 
 // Číslo a jednotka (25 %, 45 CHF) ani předložka a slovo za ní se nesmí rozdělit na dva řádky. Po buildu se mezi ně v HTML dá pevná mezera,
 // ať na to nemusíme myslet v každém textu a článku.
+// Starší prohlížeče (iPhone s iOS 15 a starším, Android z doby před rokem 2022) neznají jednotku cqw a celou hodnotu by zahodily:
+// drobná čísla, chybějící mezery. Před každou hodnotu s cqw se proto dá stejná s vw, nové prohlížeče použijí tu druhou.
+const vwFallback = (css) => css.replace(/([{;]\s*)([a-z][\w-]*\s*:[^;{}]*?\dcqw[^;{}]*)/g, (m, pre, decl) => `${pre}${decl.replace(/cqw/g, 'vw')};${decl}`);
+
 const nbspUnits = () => ({
   name: 'nbsp-units',
   hooks: {
@@ -25,7 +29,7 @@ const nbspUnits = () => ({
           else if (e.name.endsWith('.html')) {
             const html = await readFile(p, 'utf8');
             // Mění se jen text mezi značkami. Styly, skripty a atributy (třídy, cesty v SVG) zůstávají beze změny.
-            const out = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title[\s\S]*?<\/title>|<textarea[\s\S]*?<\/textarea>|<[^>]*>)/).map((part, i) => (i % 2 ? part : part
+            const out = html.replace(/<style[\s\S]*?<\/style>/g, vwFallback).split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title[\s\S]*?<\/title>|<textarea[\s\S]*?<\/textarea>|<[^>]*>)/).map((part, i) => (i % 2 ? part : part
               .replace(/(\d) (%|CHF|EUR|CZK|Kč|hodin|týdn[ůy]|měsíc[ůe]?|dn[ůí]|let)(?=[\s<.,;:)–-]|$)/g, '$1\u00a0$2')
               // Tisíce v čísle (3 415,95) zůstanou pohromadě.
               .replace(/(?<=(?<!\d)\d{1,3}) (?=\d{3}(?!\d))/g, '\u00a0')
@@ -69,4 +73,6 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   markdown: { rehypePlugins: [kapitoly] },
   integrations: [nbspUnits()],
+  // Skripty a styly i pro starší telefony (Safari 14, Chrome 87 a novější).
+  vite: { build: { target: ['es2020', 'safari14', 'chrome87', 'firefox78'], cssTarget: ['safari14', 'chrome87', 'firefox78'] } },
 });

@@ -29,7 +29,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* color-scheme: web má jen světlou podobu, telefon v tmavém režimu ať barvy sám nepřevrací. */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: only light; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   /* Kontejner pro jednotky cqw: šířka stránky BEZ posuvníku. Windows posuvník ubírá ~15 px, Mac ho nemá,
