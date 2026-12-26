@@ -28,7 +28,10 @@ async function start(v: HTMLVideoElement) {
     const phone = window.matchMedia('(max-width: 700px)').matches ? '-m' : '';
     v.dataset.telefon = phone && '1';
     // Celý soubor najednou: Safari jinak chce stahování po částech, které hosting neumí zaručit, a smyčka se nezasekne.
-    const res = await fetch(`${v.dataset.pohyb}${phone}.${(await av1) ? 'av1' : 'h264'}.mp4`);
+    const url = `${v.dataset.pohyb}${phone}.${(await av1) ? 'av1' : 'h264'}.mp4`;
+    let res = await fetch(url);
+    // Během nasazování může soubor chvíli chybět a prohlížeč by si tu chybu pamatoval týden.
+    if (!res.ok) res = await fetch(url, { cache: 'reload' });
     if (!res.ok) return;
     v.muted = true;
     v.src = URL.createObjectURL(await res.blob());
