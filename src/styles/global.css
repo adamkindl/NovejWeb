@@ -184,25 +184,30 @@ p { margin: 0 0 1rem; }
 .calc-cta {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .5rem;
   max-width: 32rem; min-height: 48px; margin: calc(22px + 1.1rem) auto 0; padding: .5rem 1.2rem; border-radius: 99px;
-  /* Průhledné, jen tenký tmavě modrý obrys (Chris 26. 12. 2026). Bez závoje a rozmazání, výslovně to nechtěl. */
-  background: transparent;
-  border: 1px solid var(--navy); color: var(--navy);
+  /* Stejná tmavá jako karta „Zbyde ti“ a nadpisy: na webu je jen jedna tmavá barva (--navy). */
+  background: var(--navy);
+  border: 0; color: #fff;
   font-weight: 700; text-decoration: none; text-align: center;
-  transition: transform .2s cubic-bezier(.2, .7, .2, 1), color .2s, background-color .2s;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .45);
+  transition: transform .2s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, background-color .25s;
 }
-.calc-cta span { font-weight: 400; font-size: .9em; }
+.calc-cta span { font-weight: 400; font-size: .9em; color: #c9ced6; }
+/* Obecné a:hover přebarvuje odkazy na tmavě modrou; tady musí text zůstat bílý. */
+.calc-cta:hover, .calc-cta:focus-visible { color: #fff; }
 /* Šipka dolů, která se při najetí vysune (odkaz sjede dolů na formulář s e-mailem); ve výchozím stavu nezabírá žádné místo (záporný okraj vyruší mezeru). */
 .calc-cta-arrow { max-width: 0; margin-left: -.5rem; overflow: hidden; opacity: 0; font-weight: 800; transition: max-width .25s ease, margin .25s ease, opacity .2s ease; }
-/* Najetí: tlačítko se vyplní tmavě modrou, text zbělá a vysune se šipka. */
+/* Výrazná odezva na najetí: tlačítko se zvedne, zesvětlí v rámci stejné tmavě modré a vysune se šipka. */
 @media (hover: hover) {
   .calc-cta:hover {
-    background: var(--navy); color: #fff;
+    transform: translateY(-3px);
+    background: var(--navy-2);
+    box-shadow: 0 14px 28px -12px rgba(0, 0, 0, .5);
   }
   .calc-cta:hover .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
 }
 .calc-cta:active { transform: translateY(0) scale(.985); transition-duration: .08s; }
 .calc-cta:focus-visible .calc-cta-arrow { max-width: 1.2em; margin-left: 0; opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .calc-cta, .calc-cta-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .calc-cta, .calc-cta-arrow { transition: none; } .calc-cta:hover { transform: none; } }
 .calc-cta:focus-visible { outline: none; }
 @media (min-width: 900px) { .calc-cta { margin-left: 0; } }
 @media (max-width: 700px) { .calc-cta { margin-top: calc(8px + 1.1rem); } }
