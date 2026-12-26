@@ -26,10 +26,8 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
 ---
 
 <figure class="rmap" aria-labelledby="rm-title" data-gross={MAP_GROSS}>
-  <figcaption class="rm-head">
-    <span class="rm-title" id="rm-title">Kde ti zbyde nejvíc</span>
-    <span class="rm-sub">Při {chf(MAP_GROSS)} hrubého měsíčně. Čím tmavší, tím víc.</span>
-  </figcaption>
+  <!-- Nadpis jen pro čtečky obrazovky, vidět nemá být (Chris 26. 12. 2026). -->
+  <figcaption class="sr-only" id="rm-title">Kde ti zbyde nejvíc při {chf(MAP_GROSS)} hrubého měsíčně. Čím tmavší kanton, tím víc.</figcaption>
 
   <div class="rm-stage">
     <svg viewBox={mapData.viewBox} role="group" aria-label="Mapa kantonů Švýcarska">
@@ -136,9 +134,6 @@ const regions = Object.entries(mapData.cantons).map(([code, c]) => ({
   .rmap { margin: 1.4rem 0 0; max-width: 27rem; }
   /* Pod kalkulačkou na telefonu a tabletu: přes celou šířku sloupce. */
   @media (max-width: 899px) { .rmap { margin: .6rem 0 0; max-width: none; } }
-  .rm-head { display: flex; flex-direction: column; gap: .1rem; margin-bottom: .9rem; }
-  .rm-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; word-spacing: .08em; color: var(--navy); }
-  .rm-sub { font-size: .84rem; color: var(--muted); }
   /* Střídmý redakční odkaz: tučný text bez podtržení, šipka se při najetí posune. */
   .rm-all { margin-top: .7rem; }
 
