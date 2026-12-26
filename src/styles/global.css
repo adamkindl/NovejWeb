@@ -127,6 +127,8 @@ p { margin: 0 0 1rem; }
   /* Mapa kantonů jde na užší obrazovce až pod kalkulačku, ať je kalkulačka pořád první. */
   .hero-copy { display: contents; }
   .hero-copy .rmap { order: 1; }
+  /* Mapa je v HTML před kalkulačkou, ale vidět až pod ní: při načítání se ukáže, až je kalkulačka celá, ať stránka neposkakuje. */
+  .hero-grid:not(:has(.calc-cta)) .rmap { visibility: hidden; }
   .hero h1 { font-size: min(4.2rem, calc((100cqw - 40px) / 7.5)); margin-bottom: .5rem; max-width: none; width: auto; white-space: normal; }
   .hero .lead { font-size: 1rem; }
 }

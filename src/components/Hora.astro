@@ -1,0 +1,30 @@
+---
+// Obrázek hor: vlastní grafika nad výškovými daty swisstopo (není to fotka). Popisek „© swisstopo“ u ní musí zůstat.
+// Soubory jsou v public/img/hory/<name>-<šířka>.avif a .webp.
+const { name, alt, sizes = '100vw', eager = false, class: cls, ...rest } = Astro.props as {
+  name: keyof typeof files; alt: string; sizes?: string; eager?: boolean; class?: string; [key: `data-astro-cid-${string}`]: unknown;
+};
+const files = {
+  'matterhorn-jezero': { widths: [800, 1400, 2400], height: 1107 },
+  'matterhorn-zima': { widths: [800, 1400, 2400], height: 1134 },
+  'rigi-vecer': { widths: [800, 1400, 1920], height: 950 },
+};
+const { widths, height } = files[name];
+const set = (ext: string) => widths.map((w) => `/img/hory/${name}-${w}.${ext} ${w}w`).join(', ');
+---
+
+<!-- ...rest nese značku stylů stránky, bez ní by třída z rodiče neplatila. -->
+<figure class:list={['hora', cls]} {...rest}>
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <img src={`/img/hory/${name}-1400.webp`} srcset={set('webp')} sizes={sizes} alt={alt} width={widths[2]} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </picture>
+  <figcaption>© swisstopo</figcaption>
+</figure>
+
+<style>
+  .hora { position: relative; margin: 0; overflow: hidden; background: var(--navy-2); }
+  .hora img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hora figcaption { position: absolute; left: 16px; bottom: 10px; font-size: 11px; line-height: 1; color: #fff; text-shadow: 0 0 4px rgba(2, 19, 37, .8); }
+  @media print { .hora { display: none; } }
+</style>

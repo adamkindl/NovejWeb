@@ -3,6 +3,7 @@
 // Sekce „Reklama a partnerské odkazy“ se ukáže, až bude na webu aspoň jeden skutečný partnerský odkaz.
 import Base from '../layouts/Base.astro';
 import Principles from '../components/Principles.astro';
+import Hora from '../components/Hora.astro';
 import { hasPartners } from '../data/partners';
 
 const description = hasPartners
@@ -12,6 +13,7 @@ const description = hasPartners
 
 <Base title="O webu – Wayvya" description={description}>
   <div class="page-panels">
+    <Hora name="rigi-vecer" class="ow-hora" alt="Výhled z hory Rigi na Alpy nad mořem mlhy (počítačová grafika)" eager />
     <Principles page />
   </div>
   {hasPartners && (
@@ -25,7 +27,8 @@ const description = hasPartners
 </Base>
 
 <style>
-  .page-panels { padding-top: clamp(1rem, 3cqw, 2rem); }
+  .ow-hora { height: clamp(13rem, 30vw, 28rem); }
+  .ow-hora :global(img) { object-position: 50% 60%; }
   .page-panels :global(.sec-head h1) { font-size: clamp(1.85rem, 4.3cqw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; max-width: 18ch; text-wrap: balance; }
   .ow-ad { max-width: calc(42rem + 2.5rem); padding-top: 1rem; padding-bottom: 4rem; scroll-margin-top: 5.5rem; }
   .ow-ad h2 { margin: 0 0 .8rem; font-size: clamp(1.3rem, 2.6cqw, 1.6rem); letter-spacing: -.02em; }

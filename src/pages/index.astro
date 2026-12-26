@@ -6,6 +6,7 @@ import Payslip from '../components/Payslip.astro';
 import Assistant from '../components/Assistant.astro';
 import Faq from '../components/Faq.astro';
 import ProKoho from '../components/ProKoho.astro';
+import Hora from '../components/Hora.astro';
 
 // Formulář jde na náš Worker (/api/signup), ten pošle checklist e-mailem. Viz worker/signup.ts.
 // Kdo jsme pro vyhledávače a AI: název, adresa, profily na sítích.
@@ -59,6 +60,8 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
   <!-- 4. Časté otázky. Články jsou na /clanky. -->
   <Faq />
 
+  <Hora name="matterhorn-jezero" class="hora-pas" alt="Matterhorn nad jezerem Stellisee (počítačová grafika)" />
+
   <!-- 5. E-mail výměnou za PDF checklist -->
   <section class="cta panel" id="checklist" aria-labelledby="checklist-title">
     <div class="wrap cta-grid">
@@ -90,6 +93,12 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
     </div>
   </section>
 </Base>
+
+<style>
+  /* Pás s horami mezi otázkami a checklistem, přes celou šířku. */
+  .hora-pas { height: clamp(15rem, 36vw, 36rem); }
+  .hora-pas :global(img) { object-position: 50% 45%; }
+</style>
 
 <script>
   // Odeslání checklistu: dvojí klepnutí nepošle formulář dvakrát. Po chvíli jde odeslat znovu

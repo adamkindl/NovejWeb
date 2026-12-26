@@ -7,6 +7,12 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { articleFigs } from '../../data/articleFigs';
 import Partners from '../../components/Partners.astro';
+import Hora from '../../components/Hora.astro';
+
+// Obrázek pod nadpisem jen u článků, ke kterým opravdu patří.
+const hory: Record<string, { name: 'matterhorn-zima'; alt: string }> = {
+  'instruktor-lyzovani-ve-svycarsku': { name: 'matterhorn-zima', alt: 'Matterhorn v zimě nad zasněženými svahy (počítačová grafika)' },
+};
 
 export async function getStaticPaths() {
   const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
@@ -23,6 +29,7 @@ const { Content } = await render(article);
 const { title, description, verifiedOn, status, sources, partners = [] } = article.data;
 const verifiedDate = new Date(verifiedOn).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const fig = articleFigs[article.id];
+const hora = hory[article.id];
 const url = `https://wayvya.cz/clanky/${article.id}/`;
 // Strukturovaná data pro vyhledávače a AI: co je článek zač, kdy jsme ho ověřili a z jakých zdrojů vychází.
 const ld = {
@@ -47,6 +54,7 @@ const ld = {
     <div class="wrap">
       <a class="a-back" href="/clanky" aria-label="Zpět na všechny články"><span aria-hidden="true">←</span></a>
       <h1>{title}</h1>
+      {hora && <Hora {...hora} class="a-hora" sizes="(min-width: 1120px) 1080px, 100vw" eager />}
       {fig && (
         <p class="a-answer"><b>{fig.fig}</b><span>{fig.figNote}</span></p>
       )}
@@ -123,6 +131,9 @@ const ld = {
   .a-answer { display: grid; gap: .5rem 3rem; margin: clamp(2.2rem, 6cqw, 5rem) 0 0; padding: clamp(1.3rem, 2.4cqw, 1.8rem) 0 clamp(2.4rem, 5.5cqw, 4.4rem); border-top: 1px solid var(--a-line); }
   .a-answer b { word-spacing: .1em; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.1rem, 4.8cqw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; color: #fff; }
   .a-answer span { max-width: 34ch; font-size: 1.1rem; line-height: 1.5; color: var(--a-text); }
+
+  .a-hero .a-hora { margin-top: clamp(1.8rem, 4.5cqw, 3.4rem); height: clamp(13rem, 42cqw, 30rem); border-radius: 18px; }
+  .a-hero .a-hora + .a-answer { margin-top: 0; border-top: 0; padding-top: clamp(1.8rem, 4cqw, 3rem); }
 
   /* Kapitoly */
   .a-prose { font-size: 1.1rem; color: var(--a-text); }
