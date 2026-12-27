@@ -312,11 +312,12 @@ async function ask(request: Request, env: Env): Promise<Response> {
 /**
  * Kurz CHF → EUR/CZK (referenční kurzy ECB z api.frankfurter.dev). Ptá se náš server, ne prohlížeč,
  * takže se IP adresa návštěvníka k cizí službě nedostane. Odpověď se hodinu drží v mezipaměti.
+ * Bez providers=ECB služba míchá kurzy víc bank a popisek „Kurz ECB“ v kalkulačce by neseděl.
  */
 async function kurz(request: Request): Promise<Response> {
   if (request.method !== 'GET') return json({ error: 'method' }, 405);
   try {
-    const res = await fetch('https://api.frankfurter.dev/v2/rates?base=CHF&quotes=EUR,CZK', {
+    const res = await fetch('https://api.frankfurter.dev/v2/rates?base=CHF&quotes=EUR,CZK&providers=ECB', {
       cf: { cacheTtl: 3600, cacheEverything: true },
       signal: AbortSignal.timeout(8000),
     });

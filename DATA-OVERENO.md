@@ -1,5 +1,7 @@
 # Ověřená data pro kalkulačku (stav k 22. 12. 2026, čísla pro rok 2027)
 
+27. 12. 2026: znovu zkontrolováno. Soubor tarifů ESTV 2027 je beze změny, Merkblatt 2.01 je dál vydání k 1. 1. 2026 (5,3 % a 990 CHF platí), zprávu o schválení novely podpory v nezaměstnanosti v Senátu jsme nenašli. Kurz měn v kalkulačce je opravdu z ECB (předtím služba míchala kurzy víc bank).
+
 26. 12. 2026: čísla pro rok 2027 jsou na webu. Tarify ESTV se od 22. 12. nezměnily (stejný soubor), Merkblatt 2.01 a otázky BAG pro rok 2027 ještě nevyšly.
 
 22. 12. 2026: přechod na rok 2027. Starší oddíly níž popisují rok 2026, u těchto položek platí tohle:

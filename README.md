@@ -75,19 +75,15 @@ Kalkulačka počítá srážkovou daň z oficiálních tarifů ESTV (tarif A0). 
 
 ## Nasazení (zdarma)
 
-Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `npm run build`, výstupní složka `dist`. Pak nasměrovat doménu.
+Web běží na Cloudflare Workers (`wrangler.jsonc`). Co se pushne do výchozí větve, Cloudflare sám sestaví (`npm run build`) a nasadí na wayvya.cz.
 
 ## Co zbývá doplnit
 
-- [ ] Ověřit a doplnit do `src/data/calculator.ts`: BVG, NBU
+- [ ] BVG a NBU nemají jednotnou sazbu, v kalkulačce je zadává člověk sám
 - [ ] Každý podzim: nové prémie BAG (`node scripts/build-health-premiums.mjs`, postup v záhlaví skriptu)
-- [ ] Každý prosinec: nové tarify srážkové daně (viz výše) a minimální mzdy L-GAV
-- [ ] Další články (cíl 5–8)
-- [ ] Napojit formulář (viz výše)
-- [ ] Doplnit skutečný příběh a fotku v sekci „O nás"
-- [ ] Zásady zpracování osobních údajů: doplnit správce, kontakt, e-mailovou službu a hosting; nechat zkontrolovat
-- [ ] V Cloudflare nastavit `BREVO_API_KEY`, `BREVO_LIST_ID` a `BREVO_SENDER` (viz Napojení e-mailového formuláře)
-- [ ] Doplnit `site` v `astro.config.mjs`
+- [ ] Každý prosinec: nové tarify srážkové daně (viz výše) a minimální mzdy L-GAV (i ve `worker/vypocet.ts`)
+- [ ] Po 1. 5. 2027: z článků o číšníkovi, kuchaři a pokojské smazat sloupec se sezónní smlouvou
+- [ ] Až vyjde ve Sbírce zákonů: změna podpory v nezaměstnanosti (článek a `src/data/asistentFakta.ts`)
 
 ## Mapa kantonů
 
