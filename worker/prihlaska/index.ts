@@ -1,5 +1,6 @@
 // Přihláška na počkání, adresy /api/prihlaska/…
 // Dokumenty se skládají tady, ne v prohlížeči. Kdo nezaplatil, dostane náhled bez textu (dokumenty.ts).
+import { prodejOtevren } from '../../src/data/prodej';
 import { quota } from '../signup';
 import { dopis, email, jeVzhled, ocisti, zivotopis, type Profese } from './dokumenty';
 import { json, odemknout, odstoupeni, overit, platba, sha256, smi, zprava, type PlatbaEnv } from './platba';
@@ -13,7 +14,7 @@ export interface PrihlaskaEnv extends PlatbaEnv {
 
 /** Kolikrát denně jde nechat formulář vyplnit samo: jeden člověk a celý web (pojistka na cenu). */
 const VYPLNIT_DENNE = 5;
-const VYPLNIT_CELKEM = 1000;
+const VYPLNIT_CELKEM = prodejOtevren ? 1000 : 200;
 
 /** POST /dokument {c, j, vz, s?}: životopis, dopis a po zaplacení i text do e-mailu. */
 export async function dokument(b: Record<string, unknown> | null, assets: Pick<Fetcher, 'fetch'>, cele: boolean) {

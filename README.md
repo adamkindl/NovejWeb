@@ -134,4 +134,4 @@ Prodej je zavřený, dokud nejsou v `src/data/prodej.ts` vyplněné skutečné �
 4. Vyzkoušet platbu, odemknutí a odstoupení v testovacím režimu Stripe.
 5. Domluvit s účetní daně. Platební brána a další služby ze zahraničí můžou znamenat registraci k DPH jako identifikovaná osoba (§ 6h zákona o DPH), i když prodejce plátce není. Evidence tržeb od 1. 1. 2027 se platby kartou přes internetovou bránu podle dostupných výkladů netýká, i to si ověřit.
 
-Odkaz v patičce, podmínky, odstoupení a stránka v mapě webu se ukážou samy, jakmile jsou vyplněné údaje prodejce.
+Stránka je na webu od 27. 12. 2026, vyplnit a prohlédnout náhled jde, koupit ne. Podmínky, odstoupení, texty o nákupu v zásadách a stránka v mapě webu se ukážou samy, jakmile jsou vyplněné údaje prodejce.

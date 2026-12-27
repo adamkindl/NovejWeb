@@ -97,8 +97,9 @@ p { margin: 0 0 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .site-header nav a.nav-cta { transition: none; } .site-header nav a.nav-cta:hover { transform: none; } }
 .site-header nav { align-items: center; }
-@media (max-width: 560px) { .site-header nav a.hide-sm { display: none; } }
+@media (max-width: 600px) { .site-header nav a.hide-sm { display: none; } }
 /* Na užším tabletu (zúžená lišta) se Zdroje a O nás schovají, ať se nabídka nezalamuje. */
+@media (max-width: 760px) { .site-header nav a.hide-t { display: none; } }
 @media (max-width: 720px) { .site-header nav a.hide-md { display: none; } }
 @media (max-width: 899px) { .site-header nav a.hide-md { display: none; } }
 .site-header nav a { white-space: nowrap; }
@@ -428,7 +429,8 @@ input::-webkit-credit-card-auto-fill-button {
   visibility: hidden; display: none !important; pointer-events: none; position: absolute; right: 0; width: 0; height: 0;
 }
 /* Na telefonu je celé menu pod „Více“; Kalkulačka a Články jsou v rozbalovacím menu jen tam. */
-@media (min-width: 561px) { .nav-menu a.nav-menu-sm { display: none; } }
+@media (min-width: 601px) { .nav-menu a.nav-menu-sm { display: none; } }
+@media (min-width: 761px) { .nav-menu a.nav-menu-t { display: none; } }
 
 /* Odkazy na části stránky (#kalkulacka, #checklist): plynulý posun a zastavení pod hlavičkou, ne pod ní schované. */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

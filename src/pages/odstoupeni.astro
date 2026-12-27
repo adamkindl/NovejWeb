@@ -2,14 +2,15 @@
 // Funkce pro odstoupení od smlouvy, povinná od 1. 1. 2027 (§ 1830a občanského zákoníku, zákon 159/2026 Sb.).
 // Nadpis a tlačítko mají znění podle zákona, neměnit. Přijetí hned potvrdíme e-mailem (worker/prihlaska/platba.ts).
 import Base from '../layouts/Base.astro';
-import { prodejce } from '../data/prodej';
+import { prodejOtevren, prodejce } from '../data/prodej';
 ---
 
 <Base title="Odstoupit od smlouvy – Wayvya" description="Odstoupení od smlouvy na Přihlášku na počkání do 14 dnů." noindex>
   <div class="wrap od">
     <h1>Odstoupit od smlouvy</h1>
     <p class="lead">Do 14 dnů od zaplacení, bez udání důvodu. Neplatí to, když už jsou dokumenty odemčené.</p>
-    <form novalidate>
+    {!prodejOtevren && <p class="pozn">Zatím nic neprodáváme, takže není od čeho odstoupit. Formulář začne fungovat s otevřením prodeje.</p>}
+    <form novalidate hidden={!prodejOtevren}>
       <label><span>Jméno a příjmení</span><input name="jmeno" autocomplete="name" maxlength="80" /></label>
       <label><span>E-mail, kam pošleme potvrzení</span><input name="email" type="email" autocomplete="email" maxlength="100" /></label>
       <label><span>Číslo objednávky z e-mailu</span><input name="s" autocomplete="off" maxlength="220" placeholder="cs_…" /></label>

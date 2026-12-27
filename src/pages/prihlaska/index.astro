@@ -22,7 +22,7 @@ const otazky = [
   <div class="pn">
     <header class="wrap uvod">
       <h1>Vyplň česky, pošli&nbsp;německy</h1>
-      <div><p>Napíšeš o sobě pár vět. Systém z nich složí životopis a motivační dopis pro švýcarskou firmu.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a></div>
+      <div><p>Napíšeš o sobě pár vět. Systém z nich složí životopis a motivační dopis pro švýcarskou firmu.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Zatím se nedá koupit. Vyplnění a náhled si můžeš vyzkoušet už teď.</p>}</div>
     </header>
 
     <div class="ram">
@@ -50,7 +50,7 @@ const otazky = [
 
     <section class="wrap cena">
       <h2>{CENA}&nbsp;Kč</h2>
-      <div><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu ve všech jazycích.</p><p>Vyplnění a náhled jsou zdarma. Platíš, až když chceš hotové dokumenty.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Prodej otevřeme v roce 2027.</p>}</div>
+      <div><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu ve všech jazycích.</p><p>Vyplnění a náhled jsou zdarma. Platíš, až když chceš hotové dokumenty.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Zatím se nedá koupit. Prodej otevřeme v roce 2027.</p>}</div>
     </section>
 
     <section class="wrap ot">
@@ -99,6 +99,8 @@ const otazky = [
   .uvod h1 { font-size: clamp(3rem, 7.9cqw, 6.6rem); line-height: .94; letter-spacing: -.045em; font-weight: 650; }
   .uvod p { font-size: 1.2rem; line-height: 1.5; }
   .uvod .btn, .cena .btn { margin-top: 1.5rem; padding: 1rem 1.9rem; }
+
+  .uvod .mut { margin-top: 1rem; font-size: .95rem; }
 
   .ram { position: relative; max-width: 1560px; margin: 0 auto; padding: 0 clamp(12px, 2cqw, 28px); }
   .ram video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: var(--navy-2); object-fit: cover; }

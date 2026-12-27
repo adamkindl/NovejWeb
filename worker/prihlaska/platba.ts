@@ -191,6 +191,8 @@ export async function smi(env: PlatbaEnv, s: unknown, narozen: string): Promise<
 
 /** POST /odstoupeni {s, jmeno, email, zprava}: funkce pro odstoupení od smlouvy podle § 1830a občanského zákoníku. */
 export async function odstoupeni(request: Request, env: PlatbaEnv): Promise<Response> {
+  // Dokud se neprodává, není od čeho odstoupit a nikdo cizí přes nás nemůže rozesílat potvrzení.
+  if (!prodejOtevren && env.PRODEJ_TEST !== '1') return json({ error: 'zavreno' }, 503);
   const b = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const t = (k: string, max: number) => (typeof b?.[k] === 'string' ? (b[k] as string).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max) : '');
   const jmeno = t('jmeno', 80);
