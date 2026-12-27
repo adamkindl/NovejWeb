@@ -1,7 +1,7 @@
 ---
 // Velký obrázek na stránce /zivotopis/, vlastní 3D grafika (není to fotka). Na telefonu je jiný záběr na výšku.
 // Soubory: public/img/prihlaska/<name>-<šířka>.{avif,webp} a <name>-m-<šířka>.{avif,webp}.
-const { name, alt, eager = false } = Astro.props as { name: 'listy' | 'stul'; alt: string; eager?: boolean };
+const { name, alt } = Astro.props as { name: 'listy'; alt: string };
 const set = (z: string, sirky: number[], ext: string) => sirky.map((w) => `/img/prihlaska/${name}${z}-${w}.${ext} ${w}w`).join(', ');
 const velky = [1280, 1920, 2560];
 const maly = [800, 1280];
@@ -10,5 +10,5 @@ const maly = [800, 1280];
 <picture>
   {['avif', 'webp'].map((t) => <source media="(max-width: 700px)" type={`image/${t}`} srcset={set('-m', maly, t)} sizes="100vw" width="1280" height="1600" />)}
   <source type="image/avif" srcset={set('', velky, 'avif')} sizes="min(100vw, 1504px)" />
-  <img src={`/img/prihlaska/${name}-1280.webp`} srcset={set('', velky, 'webp')} sizes="min(100vw, 1504px)" alt={alt} width="2560" height="1440" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+  <img src={`/img/prihlaska/${name}-1280.webp`} srcset={set('', velky, 'webp')} sizes="min(100vw, 1504px)" alt={alt} width="2560" height="1440" loading="lazy" decoding="async" />
 </picture>
