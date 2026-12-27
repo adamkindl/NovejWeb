@@ -1227,6 +1227,8 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   .tab-panel[hidden] { display: none; }
   .adv .hint { margin-top: 0; }
   .adv .field { margin-top: .6rem; max-width: 14rem; }
+  /* Karta upřesnění je bílá, popisek pole proto tmavě modrý. */
+  .adv .field > span:first-child { color: var(--navy); }
   .adv summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--navy-2); padding: .3rem 0; min-height: 32px; text-decoration: underline; text-underline-offset: 2px; }
   .adv[open] summary { margin-bottom: .5rem; }
 
