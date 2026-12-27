@@ -1,4 +1,4 @@
-// Video a obrázky pro stránku /prihlaska/: public/video/prihlaska*.{mp4,webp} a public/img/prihlaska/*.webp.
+// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis*.{mp4,webp} a public/img/prihlaska/*.webp.
 // Dokumenty ve videu skládá stejný kód jako zákazníkům (worker/prihlaska/dokumenty.ts), osoba je vymyšlená.
 // Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright a ffmpeg)
 const { spawn } = require('node:child_process');
@@ -12,6 +12,7 @@ const KOREN = path.join(__dirname, '..');
 const PUBLIC = path.join(KOREN, 'public');
 const FPS = 25;
 const DELKA = 19;
+const POZADI = '#0f1f30'; // jednolitá plocha: --navy a 5 % bílé, stejně jako karty ve formuláři
 const JAZYKY = ['cs', 'de', 'fr', 'it', 'en'];
 
 const OSOBA = {
@@ -54,9 +55,7 @@ function scena(docs, mobil) {
   return `<!doctype html><html lang="cs"><meta charset="utf-8"><link rel="stylesheet" href="/cv.css"><style>
 @font-face{font-family:Satoshi;src:url(/fonts/Satoshi-Variable.woff2);font-weight:300 900}
 @font-face{font-family:Switzer;src:url(/fonts/Switzer-Variable.woff2);font-weight:100 900}
-*{box-sizing:border-box}html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#021325;color:#fff;font-family:Satoshi;-webkit-font-smoothing:antialiased}
-#bg{position:absolute;inset:-3%;background:url(/hero-bg.webp) ${mobil ? '86%' : '50%'} 100%/cover}
-#tma{position:absolute;inset:0;background:linear-gradient(rgba(2,19,37,.93),rgba(2,19,37,.72) 60%,rgba(2,19,37,.6))}
+*{box-sizing:border-box}html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:${POZADI};color:#fff;font-family:Satoshi;-webkit-font-smoothing:antialiased}
 #karta{position:absolute;${mobil ? 'left:60px;top:64px;width:960px;font-size:37px' : 'left:90px;top:150px;width:680px;font-size:31px'};line-height:1.62;font-weight:500}
 #karta i{font-style:normal}#karta b{font-weight:500;border-radius:7px;padding:2px 5px;margin:0 -5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #kur{position:absolute;width:3px;height:1.2em;background:#fff;border-radius:2px}
@@ -69,9 +68,9 @@ function scena(docs, mobil) {
 #tl{position:absolute;${mobil ? 'left:60px;top:240px;font-size:36px;padding:26px 48px' : 'left:92px;top:510px;font-size:28px;padding:20px 38px'};border-radius:99px;background:#fff;color:#021325;font-weight:700;white-space:nowrap}
 #mys{position:absolute;width:${mobil ? 54 : 40}px}
 .pop{position:absolute;${mobil ? 'left:60px;bottom:52px;font-size:34px' : 'left:92px;bottom:64px;font-size:25px'};font-weight:600;white-space:nowrap}
-#stin{position:absolute;left:0;right:0;bottom:0;height:${mobil ? 190 : 0}px;background:linear-gradient(rgba(2,19,37,0),rgba(2,19,37,.94) 70%)}
-#zav{position:absolute;inset:0;background:#021325}
-</style><body><div id="bg"></div><div id="tma"></div>
+#stin{position:absolute;left:0;right:0;bottom:0;height:${mobil ? 146 : 0}px;background:${POZADI}}
+#zav{position:absolute;inset:0;background:${POZADI}}
+</style><body>
 <div class="pap" id="dop"><div>${docs[1].do}</div></div>
 <div class="pap" id="cv">${docs.map((d, j) => `<div data-j="${j}">${d.cv}</div>`).join('')}</div>
 <div id="karta">${pismena}</div><div id="kur"></div><div id="stin"></div>
@@ -97,7 +96,6 @@ window.priprav=async()=>{
 };
 const PSANI=[.35,5],LET=5.5,KROK=.47,DOBA=.95,JAZ=11.2,KON=15.1;
 window.snimek=t=>{
-  $('#bg').style.transform='scale('+(1.02+.05*t/D)+') translateX('+(-10*t/D)+'px)';
   // psaní
   const n=Math.floor(p(t,...PSANI)*znaky.length);znaky.forEach((z,i)=>z.style.opacity=i<n?1:0);
   const posuv=MOBIL?e(p(t,LET+3.1*KROK,LET+3.1*KROK+1.1)):0;
@@ -156,7 +154,7 @@ async function video(browser, docs, mobil) {
   const pocet = DELKA * FPS;
   const slozka = fs.mkdtempSync(path.join(os.tmpdir(), 'snimky-'));
   await Promise.all([0, 1, 2].map(async (v) => {
-    const page = await stranka(browser, html, rozmer);
+    const page = await stranka(browser, html, rozmer, mobil ? 1 : 1.6);
     await page.evaluate(() => window.priprav());
     for (let i = v; i < pocet; i += 3) {
       await page.evaluate((t) => window.snimek(t), i / FPS);
@@ -164,8 +162,8 @@ async function video(browser, docs, mobil) {
     }
     await page.close();
   }));
-  const jmeno = path.join(PUBLIC, 'video', mobil ? 'prihlaska-m' : 'prihlaska');
-  await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(slozka, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${jmeno}.mp4`]);
+  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-m' : 'zivotopis');
+  await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(slozka, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${jmeno}.mp4`]);
   // Obrázek před spuštěním: rozdělený text je vidět vlevo i vpravo.
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(slozka, `${String(Math.round(8.6 * FPS)).padStart(4, '0')}.jpg`), '-quality', '80', `${jmeno}-1.webp`]);
   fs.rmSync(slozka, { recursive: true });
