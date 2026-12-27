@@ -1,107 +1,113 @@
 ---
-// Zdroje: všechna čísla a pravidla z webu podle témat (co, kolik, zdroj, kdy ověřeno),
-// zvlášť co zatím nepočítáme. Hodnoty se berou z konfigurace (src/data/calculator.ts).
+// Zdroje: odkazy na úřední stránky, ze kterých bereme čísla a pravidla na webu, podle témat.
 import Base from '../layouts/Base.astro';
-import { ahvIvEo, alv, alvCeiling, withholdingTax, PERMIT_FREE_MONTHS, VERIFIED_ON } from '../data/calculator';
-import healthPremiums from '../data/healthPremiums.json';
+import { ahvIvEo, alv, alvCeiling, withholdingTax, VERIFIED_ON } from '../data/calculator';
 
 const d = (iso: string) => new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
-const pct = (n: number) => `${n.toLocaleString('cs-CZ')} %`;
-const adult = Object.values((healthPremiums.years as Record<string, { adult: Record<string, number> }>)[String(withholdingTax.year)].adult);
-const lo = Math.round(Math.min(...adult));
-const hi = Math.round(Math.max(...adult));
 
-type Row = { what: string; value: string; src: string; url: string; date: string };
+type Row = { what: string; src: string; url: string; date: string };
 const groups: { title: string; rows: Row[] }[] = [
   {
     title: 'Srážky ze mzdy',
     rows: [
-      { what: 'Sociální pojištění (AHV/IV/EO)', value: pct(ahvIvEo.value!), src: 'Informační centrum AHV/IV', url: ahvIvEo.sources[0].url, date: VERIFIED_ON },
-      { what: 'Nezaměstnanost (ALV)', value: pct(alv.value!), src: 'Informační centrum AHV/IV', url: alv.sources[0].url, date: VERIFIED_ON },
-      { what: 'Strop mzdy pro ALV', value: `${alvCeiling.value!.toLocaleString('cs-CZ')} CHF/rok`, src: 'Informační centrum AHV/IV', url: alvCeiling.sources[0].url, date: VERIFIED_ON },
-      { what: `Srážková daň ${withholdingTax.year}, všech 26 kantonů`, value: 'tarif A0', src: 'Federální daňová správa (ESTV)', url: withholdingTax.sources[0].url, date: withholdingTax.downloadedOn },
+      { what: 'Sociální pojištění (AHV/IV/EO)', src: 'Informační centrum AHV/IV', url: ahvIvEo.sources[0].url, date: VERIFIED_ON },
+      { what: 'Nezaměstnanost (ALV)', src: 'Informační centrum AHV/IV', url: alv.sources[0].url, date: VERIFIED_ON },
+      { what: 'Strop mzdy pro ALV', src: 'Informační centrum AHV/IV', url: alvCeiling.sources[0].url, date: VERIFIED_ON },
+      { what: `Srážková daň ${withholdingTax.year}, všech 26 kantonů`, src: 'Federální daňová správa (ESTV)', url: withholdingTax.sources[0].url, date: withholdingTax.downloadedOn },
     ],
   },
   {
     title: 'Zdravotní pojištění',
     rows: [
-      { what: 'Povinné i při práci do 3 měsíců', value: 'od 1. dne', src: 'Spolkový úřad zdravotnictví (BAG)', url: 'https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz', date: '2026-12-15' },
-      { what: 'Průměrná měsíční cena pro dospělé', value: `${lo}–${hi} CHF`, src: 'BAG, průměrné prémie', url: 'https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich', date: '2026-12-15' },
-      { what: 'Lhůta na uzavření při delším pobytu', value: '3 měsíce', src: 'BAG, časté otázky 2026', url: 'https://www.bag.admin.ch/dam/de/sd-web/bN8mlQd4BiyU/FAQ%20Versicherungspflicht_2026.pdf', date: '2026-12-15' },
+      { what: 'Povinné i při práci do 3 měsíců', src: 'Spolkový úřad zdravotnictví (BAG)', url: 'https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz', date: '2026-12-15' },
+      { what: 'Průměrná měsíční cena pro dospělé', src: 'BAG, průměrné prémie', url: 'https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich', date: '2026-12-15' },
+      { what: 'Lhůta na uzavření při delším pobytu', src: 'BAG, časté otázky 2026', url: 'https://www.bag.admin.ch/dam/de/sd-web/bN8mlQd4BiyU/FAQ%20Versicherungspflicht_2026.pdf', date: '2026-12-15' },
     ],
   },
   {
     title: 'Pobyt a práce',
     rows: [
-      { what: 'Práce bez povolení, jen s ohlášením', value: `do ${PERMIT_FREE_MONTHS} měsíců`, src: 'Státní sekretariát pro migraci (SEM)', url: 'https://www.sem.admin.ch/de/meldeverfahren', date: '2026-12-15' },
-      { what: 'Registrace na obci', value: 'do 14 dnů', src: 'SEM, časté otázky', url: 'https://www.sem.admin.ch/de/faq-personenfreizuegigkeit', date: '2026-12-15' },
-      { what: 'Povolení L / B', value: 'pod rok / rok+', src: 'SEM', url: 'https://www.sem.admin.ch/de/ausweis-l-eu-efta-kurzaufenthaltsbewilligung', date: '2026-12-15' },
-      { what: 'Příplatek za přesčasy', value: 'aspoň 25 %', src: 'Státní sekretariát pro hospodářství (SECO)', url: 'https://www.seco.admin.ch/de/faq-ueberstunden', date: '2026-12-15' },
-      { what: 'Dovolená (do 20 let 5 týdnů)', value: '4 týdny', src: 'SECO', url: 'https://www.seco.admin.ch/de/faq-ferien', date: '2026-12-15' },
+      { what: 'Práce bez povolení, jen s ohlášením', src: 'Státní sekretariát pro migraci (SEM)', url: 'https://www.sem.admin.ch/de/meldeverfahren', date: '2026-12-15' },
+      { what: 'Registrace na obci', src: 'SEM, časté otázky', url: 'https://www.sem.admin.ch/de/faq-personenfreizuegigkeit', date: '2026-12-15' },
+      { what: 'Povolení L / B', src: 'SEM', url: 'https://www.sem.admin.ch/de/ausweis-l-eu-efta-kurzaufenthaltsbewilligung', date: '2026-12-15' },
+      { what: 'Příplatek za přesčasy', src: 'Státní sekretariát pro hospodářství (SECO)', url: 'https://www.seco.admin.ch/de/faq-ueberstunden', date: '2026-12-15' },
+      { what: 'Dovolená (do 20 let 5 týdnů)', src: 'SECO', url: 'https://www.seco.admin.ch/de/faq-ferien', date: '2026-12-15' },
     ],
   },
   {
     title: 'Agentury',
     rows: [
-      { what: 'Česká agentura smí od tebe chtít', value: 'nic', src: 'Zákon o zaměstnanosti, § 58', url: 'https://www.zakonyprolidi.cz/cs/2004-435', date: '2026-12-15' },
-      { what: 'Švýcarská agentura nejvýš', value: '45 CHF + 5 %', src: 'Vyhláška GebV-AVG, čl. 2 a 3', url: 'https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de', date: '2026-12-15' },
-      { what: 'Pronájem pracovníků ze zahraničí', value: 'zakázaný', src: 'Zákon AVG, čl. 12', url: 'https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de', date: '2026-12-15' },
+      { what: 'Poplatky české agentury', src: 'Zákon o zaměstnanosti, § 58', url: 'https://www.zakonyprolidi.cz/cs/2004-435', date: '2026-12-15' },
+      { what: 'Poplatky švýcarské agentury', src: 'Vyhláška GebV-AVG, čl. 2 a 3', url: 'https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de', date: '2026-12-15' },
+      { what: 'Zákaz pronájmu pracovníků ze zahraničí', src: 'Zákon AVG, čl. 12', url: 'https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de', date: '2026-12-15' },
     ],
   },
 ];
 ---
 
-<Base title="Zdroje – Wayvya" description="Odkazy na oficiální zdroje čísel a pravidel na webu.">
-  <div class="page-panels">
-  <section class="panel z-panel">
-    <div class="wrap z">
-      <div class="sec-head z-head">
-        <h1 class="sr-only">Zdroje</h1>
-        <p class="z-lead">Odkazy na oficiální stránky, ze kterých bereme čísla na webu. Ověřeno v prosinci 2026.</p>
-      </div>
+<Base title="Zdroje – Wayvya" description="Odkazy na oficiální zdroje čísel a pravidel na webu." dark>
+  <section class="z">
+    <div class="wrap">
+      <h1>Zdroje</h1>
+      <p class="z-lead">Odkazy na oficiální stránky, ze kterých bereme čísla na webu. Ověřeno v prosinci 2026.</p>
 
       {groups.map((g) => (
-        <>
+        <div class="z-group">
           <h2>{g.title}</h2>
-          <ul class="z-links">
+          <ul>
             {g.rows.map((r) => (
               <li>
-                <a href={r.url} target="_blank" rel="noopener" title={`${r.src}, ověřeno ${d(r.date)}`}>
-                  <span>{r.what}</span>
+                <a href={r.url} target="_blank" rel="noopener" title={`Ověřeno ${d(r.date)}`}>
+                  <span class="z-what">{r.what}</span>
+                  <span class="z-src">{r.src}</span>
                 </a>
               </li>
             ))}
           </ul>
-        </>
+        </div>
       ))}
 
-      <p class="z-foot">
-        Mapa kantonů: <a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">swiss-maps</a> (swisstopo, Interactive Things, BSD-3-Clause).
-      </p>
+      <div class="z-group">
+        <h2>Mapa kantonů</h2>
+        <ul>
+          <li>
+            <a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">
+              <span class="z-what">swiss-maps</span>
+              <span class="z-src">swisstopo, Interactive Things, BSD-3-Clause</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
-  </div>
 </Base>
 
 <style>
-  /* Jen odkazy: tematické skupiny, každý zdroj jako řádek se šipkou. Adresa je schovaná v odkazu. */
-  /* Hlavička jako na Častých otázkách: světlý pruh nahoře, pod ním bílý pás s obsahem. */
-  .page-panels { padding-top: clamp(1rem, 3cqw, 2rem); }
-  /* Tmavá stránka ve stejném stylu jako tmavé sekce na úvodu (navy pozadí, bílý text). */
-  .z-panel { background: var(--navy); color: #fff; }
-  .z-head h1 { font-size: clamp(1.85rem, 4.3cqw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 auto; }
-  .z { max-width: 40rem; margin-inline: auto; font-size: .92rem; }
-  .z > * { max-width: none; }
-  .z-lead { margin: 0 auto; color: #c3cfdc; max-width: 46ch; }
-  .z h2 { margin: 1.6rem 0 .45rem; font-family: var(--font-body); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9fb6d1; }
-  .z-links { list-style: none; margin: 0; padding: 0; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; overflow: hidden; }
-  .z-links li + li { border-top: 1px solid rgba(255, 255, 255, .12); }
-  .z-links a {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: .75rem 1rem; color: #fff; text-decoration: none; transition: background .15s;
+  /* Celá stránka tmavá jako články: velký nadpis, tenké linky, vlevo téma a vpravo odkazy. */
+  .z { --z-line: rgba(255, 255, 255, .2); padding: clamp(2.2rem, 6cqw, 5rem) 0 clamp(2rem, 5cqw, 4rem); color: #fff; }
+  .z h1 { margin: 0; color: #fff; font-size: clamp(3.2rem, 10cqw, 7.5rem); font-weight: 500; line-height: 1; letter-spacing: -.05em; }
+  .z-lead { max-width: 40ch; margin: clamp(1rem, 2cqw, 1.6rem) 0 clamp(3rem, 8cqw, 6.5rem); font-size: 1.1rem; line-height: 1.5; color: #c3cfdc; }
+  .z-group { padding: 1.2rem 0 clamp(2.6rem, 5.5cqw, 4.4rem); border-top: 1px solid var(--z-line); }
+  .z h2 { margin: 0 0 1rem; color: #fff; font-size: clamp(1.7rem, 3cqw, 2.2rem); font-weight: 500; line-height: 1.12; letter-spacing: -.035em; }
+  .z ul { list-style: none; margin: 0; padding: 0; }
+  .z li + li { border-top: 1px solid var(--z-line); }
+  .z li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1.5rem; padding: 1.1rem 0; color: #fff; text-decoration: none; }
+  .z-what { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; line-height: 1.3; letter-spacing: -.015em; }
+  .z-src { grid-row: 2; font-size: .92rem; line-height: 1.4; color: #9fb6d1; }
+  /* Stejná šikmá šipka jako u odkazů .go v global.css. */
+  .z li a::after {
+    content: ''; grid-column: 2; grid-row: 1; align-self: center; width: .8rem; height: .8rem; background: currentColor; transition: transform .2s ease;
+    --go-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 11L10.7 1.3M2.6 1.2h8.2v8.2' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+    -webkit-mask: var(--go-arrow) center / contain no-repeat; mask: var(--go-arrow) center / contain no-repeat;
   }
-  .z-links a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
-  .z-links a:focus-visible { outline-offset: -3px; }
-  .z-foot { margin: 1.6rem 0 0; font-size: .78rem; color: #c3cfdc; }
-  .z-foot a { color: #c3cfdc; }
+  @media (hover: hover) {
+    .z li a:hover .z-what { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .z li a:hover::after { transform: translate(2px, -2px); }
+  }
+  @media (min-width: 860px) {
+    .z-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; }
+    .z h2 { margin: 0; }
+    .z li:first-child a { padding-top: .3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .z li a::after { transition: none; } }
 </style>
