@@ -17,6 +17,7 @@ import { checklist } from '../data/checklist';
 import { cantonPage, langNames } from '../data/cantonPages';
 import { extraFacts, unknowns } from '../data/asistentFakta';
 import { independenceShort } from '../data/partners';
+import { prodejOtevren } from '../data/prodej';
 
 interface Doc { title: string; url: string; text: string }
 
@@ -78,6 +79,18 @@ export async function GET() {
     cl.push('');
   }
   docs.push({ title: 'Checklist do Švýcarska', url: '/#checklist', text: cl.join('\n').trim() });
+
+  docs.push({
+    title: 'Životopis do Švýcarska',
+    url: '/zivotopis/',
+    text: [
+      'Na stránce Životopis napíšeš o sobě česky pár vět a systém z nich složí životopis a motivační dopis pro švýcarskou firmu.',
+      'Dokumenty umí německy, francouzsky, italsky, anglicky a česky. Na výběr je pět šablon. Fotka je možná, povinná není.',
+      'Vyplnění a náhled jsou zdarma. V náhledu je místo části textu šedá linka.',
+      ...(prodejOtevren ? ['Hotové dokumenty jsou placené, cena je na stránce.'] : ['Hotové dokumenty se zatím nedají koupit ani stáhnout, otevřeme to v roce 2027.']),
+      'Práci nezprostředkováváme, firmě píšeš ty.',
+    ].join('\n'),
+  });
 
   docs.push({
     title: 'O webu Wayvya',
