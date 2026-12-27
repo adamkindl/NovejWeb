@@ -1,4 +1,4 @@
-// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis*.{mp4,webp} a public/img/prihlaska/*.webp.
+// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-stul*.{mp4,webp} a public/img/prihlaska/*.webp.
 // Dokumenty ve videu skládá stejný kód jako zákazníkům (worker/prihlaska/dokumenty.ts), osoba je vymyšlená.
 // Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright a ffmpeg)
 const { spawn } = require('node:child_process');
@@ -12,7 +12,8 @@ const KOREN = path.join(__dirname, '..');
 const PUBLIC = path.join(KOREN, 'public');
 const FPS = 25;
 const DELKA = 19;
-const POZADI = '#0f1f30'; // jednolitá plocha: --navy a 5 % bílé, stejně jako karty ve formuláři
+// Tmavý stůl shora, vlastní obrázek z Blenderu. Papír ve videu na něm leží v životní velikosti.
+const stul = (mobil) => `data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, `zivotopis-stul${mobil ? '-m' : ''}.jpg`), 'base64')}`;
 const JAZYKY = ['cs', 'de', 'fr', 'it', 'en'];
 
 const OSOBA = {
@@ -55,11 +56,12 @@ function scena(docs, mobil) {
   return `<!doctype html><html lang="cs"><meta charset="utf-8"><link rel="stylesheet" href="/cv.css"><style>
 @font-face{font-family:Satoshi;src:url(/fonts/Satoshi-Variable.woff2);font-weight:300 900}
 @font-face{font-family:Switzer;src:url(/fonts/Switzer-Variable.woff2);font-weight:100 900}
-*{box-sizing:border-box}html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:${POZADI};color:#fff;font-family:Satoshi;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#0f1f30;color:#fff;font-family:Satoshi;-webkit-font-smoothing:antialiased}
+#pozadi,#zav{background:url(${stul(mobil)}) 0 0/${W}px ${H}px no-repeat}#pozadi{position:absolute;inset:0}
 #karta{position:absolute;${mobil ? 'left:60px;top:64px;width:960px;font-size:37px' : 'left:90px;top:150px;width:680px;font-size:31px'};line-height:1.62;font-weight:500}
 #karta i{font-style:normal}#karta b{font-weight:500;border-radius:7px;padding:2px 5px;margin:0 -5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #kur{position:absolute;width:3px;height:1.2em;background:#fff;border-radius:2px}
-.pap{position:absolute;transform-origin:0 0;border-radius:8px;overflow:hidden;background:#fff;width:794px;height:1123px;box-shadow:0 30px 90px -20px rgba(0,0,0,.65)}
+.pap{position:absolute;transform-origin:0 0;border-radius:8px;overflow:hidden;background:#fff;width:794px;height:1123px;box-shadow:0 1px 3px rgba(0,0,0,.5),-10px 8px 22px rgba(0,0,0,.45),-26px 20px 70px rgba(0,0,0,.35)}
 .pap>div{position:absolute;inset:0}
 .let{position:absolute;white-space:nowrap;padding:9px 18px;border-radius:12px;background:#fff;color:#021325;font-weight:600;font-size:${mobil ? 32 : 25}px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transform-origin:50% 50%}
 .let span{position:absolute;inset:0;display:grid;place-items:center}
@@ -68,9 +70,9 @@ function scena(docs, mobil) {
 #tl{position:absolute;${mobil ? 'left:60px;top:240px;font-size:36px;padding:26px 48px' : 'left:92px;top:510px;font-size:28px;padding:20px 38px'};border-radius:99px;background:#fff;color:#021325;font-weight:700;white-space:nowrap}
 #mys{position:absolute;width:${mobil ? 54 : 40}px}
 .pop{position:absolute;${mobil ? 'left:60px;bottom:52px;font-size:34px' : 'left:92px;bottom:64px;font-size:25px'};font-weight:600;white-space:nowrap}
-#stin{position:absolute;left:0;right:0;bottom:0;height:${mobil ? 146 : 0}px;background:${POZADI}}
-#zav{position:absolute;inset:0;background:${POZADI}}
-</style><body>
+#stin{position:absolute;left:0;right:0;bottom:0;height:${mobil ? 146 : 0}px;background:#021325}
+#zav{position:absolute;inset:0 0 ${mobil ? 146 : 0}px}
+</style><body><div id="pozadi"></div>
 <div class="pap" id="dop"><div>${docs[1].do}</div></div>
 <div class="pap" id="cv">${docs.map((d, j) => `<div data-j="${j}">${d.cv}</div>`).join('')}</div>
 <div id="karta">${pismena}</div><div id="kur"></div><div id="stin"></div>
@@ -162,7 +164,7 @@ async function video(browser, docs, mobil) {
     }
     await page.close();
   }));
-  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-m' : 'zivotopis');
+  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-stul-m' : 'zivotopis-stul');
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(slozka, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${jmeno}.mp4`]);
   // Obrázek před spuštěním: rozdělený text je vidět vlevo i vpravo.
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(slozka, `${String(Math.round(8.6 * FPS)).padStart(4, '0')}.jpg`), '-quality', '80', `${jmeno}-1.webp`]);
