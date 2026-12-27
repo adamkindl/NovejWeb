@@ -455,7 +455,7 @@ function ukazNabidku(i: HTMLInputElement, dotaz: string) {
   aktivni = -1;
   n.innerHTML = nalez.length
     ? nalez.map((r) => `<button type="button" role="option" tabindex="-1" data-prof-id="${r[0]}">${esc(r[1])}${r[1] === r[2] ? '' : ` <span>${esc(r[2].toLowerCase())}</span>`}</button>`).join('')
-    : '<p>Tohle v seznamu není. Zkus jiné slovo, třeba kratší.</p>';
+    : `<p>${radky.length ? 'Tohle v seznamu není. Zkus jiné slovo, třeba kratší.' : 'Seznam profesí se načítá…'}</p>`;
   n.hidden = false;
   i.setAttribute('aria-expanded', 'true');
 }
@@ -645,7 +645,19 @@ async function start(): Promise<void> {
     ...[S.c.poz, ...S.c.p.map((x) => x.t)].map(nactiUkoly),
   ]).catch(() => { hlaska ||= 'Seznam profesí se nenačetl. Zkontroluj připojení a načti stránku znovu.'; });
   // Kdo mezitím začal psát, tomu se stránka nepřekreslí pod rukama.
-  if (s || (posledni as string) !== 'napsat' || hlaska) kresli();
+  if (s || (posledni as string) !== 'napsat' || hlaska) {
+    // Hledaná profese se ukládá až výběrem ze seznamu. Kdo ji napsal dřív, než se seznam načetl, o text nepřijde.
+    const psal = document.activeElement as HTMLInputElement | null;
+    const kam = psal?.dataset?.prof;
+    const text = kam === undefined ? '' : psal!.value;
+    kresli();
+    const policko = text ? root.querySelector<HTMLInputElement>(`[data-prof="${kam}"]`) : null;
+    if (policko) {
+      policko.focus({ preventScroll: true });
+      policko.value = text;
+      ukazNabidku(policko, text);
+    }
+  }
   void document.fonts.ready.then(srovnej);
 }
 void start();
