@@ -72,20 +72,33 @@ const otazky = [
   const klid = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let zastavil = klid;
   const stav = () => { btn.classList.toggle('stoji', video.paused); btn.setAttribute('aria-label', video.paused ? 'Přehrát video' : 'Zastavit video'); };
-  const hraj = () => { if (!video.src) video.src = (mobil ? video.dataset.m : video.dataset.d)!; void video.play().catch(() => {}); };
+  // Celý soubor najednou, stejně jako v pohyb.ts: Safari chce video po částech a to hosting neumí.
+  let soubor: Promise<void> | undefined;
+  const nacti = async () => {
+    const res = await fetch((mobil ? video.dataset.m : video.dataset.d)!);
+    if (!res.ok) throw new Error(String(res.status));
+    video.src = URL.createObjectURL(await res.blob());
+  };
+  let videt = false;
+  const hraj = async () => {
+    try {
+      await (soubor ??= nacti());
+      if (videt && !zastavil) await video.play();
+    } catch { if (!video.src) soubor = undefined; }
+  };
   video.addEventListener('play', stav);
   video.addEventListener('pause', stav);
   // Tlačítko je uprostřed. Aby při přehrávání nezakrývalo životopis, po chvíli zmizí a vrátí se pohybem myši nebo klepnutím.
   let casovac = 0;
   const ukaz = () => { btn.classList.add('videt'); clearTimeout(casovac); casovac = window.setTimeout(() => btn.classList.remove('videt'), 1800); };
-  const prepni = () => { zastavil = !video.paused; if (zastavil) video.pause(); else hraj(); ukaz(); };
+  const prepni = () => { zastavil = !video.paused; if (zastavil) video.pause(); else void hraj(); ukaz(); };
   btn.addEventListener('click', prepni);
   video.addEventListener('click', () => { if (matchMedia('(hover: hover)').matches) prepni(); else ukaz(); });
   video.parentElement!.addEventListener('mousemove', ukaz);
   video.addEventListener('play', ukaz);
   stav();
   // Stáhne se a hraje, jen když je vidět.
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !zastavil) hraj(); else if (!video.paused) video.pause(); }, { threshold: 0.25 }).observe(video);
+  new IntersectionObserver(([e]) => { videt = e.isIntersecting; if (videt && !zastavil) void hraj(); else video.pause(); }, { threshold: 0.25 }).observe(video);
 
   // Ukázka: jazyk platí pro životopis i dopis, šablona jen pro životopis.
   const volba = { j: 'de', v: '0' };
