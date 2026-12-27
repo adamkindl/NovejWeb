@@ -127,9 +127,11 @@ export async function vypln(text: string, assets: Pick<Fetcher, 'fetch'>, dotaz:
     const v1 = vyber[`prace${i}`] ?? { id: '', ukoly: [] };
     return x.profese || x.firma ? [{ t: v1.id, f: x.firma, v: x.velikost.replace(/\D/g, '').slice(0, 4), m: x.misto || 'firma', c: x.mesto, z: x.zeme || 'cz', a: mesic(x.od) ?? '', b: mesic(x.do) ?? '', u: [...new Set(v1.ukoly)].slice(0, MAX_UKOLU).sort((a, b) => a - b), g: '' }] : [];
   });
+  // Kdo nenapsal, co hledá, hledá nejspíš to, co dělá teď.
+  const soucasna = v.hledana ? '' : p.find((x) => x.a && !x.b)?.t ?? '';
   const c: Partial<Udaje> = {
     jm: v.jmeno, tel: telefon(v.telefon, v.obcanstvi), em: v.email, nar: datum(v.narozen), od: datum(v.nastup), stat: v.obcanstvi, byt: v.ubytovani,
-    rid: v.ridicak_b === 'ano' ? 'b' : v.ridicak_b === 'ne' ? 'ne' : '', poz: vyber.hledana?.id ?? '', hotel: v.firma, obec: v.firma_mesto,
+    rid: v.ridicak_b === 'ano' ? 'b' : v.ridicak_b === 'ne' ? 'ne' : '', poz: vyber.hledana?.id ?? soucasna, hotel: v.firma, obec: v.firma_mesto,
     de: v.nemcina, en: v.anglictina, fr: v.francouzstina, it: v.italstina, sk: v.skola, sko: vyber.obor?.id ?? '', skn: v.skola_nazev, skm: v.skola_mesto, ska: mesic(v.skola_od) ?? '', skr: mesic(v.skola_do) ?? '',
     ul: v.ulice, psc: v.psc, mes: v.bydliste, bz: v.stat, do: datum(v.do_kdy), sez: v.sezona, pov: v.povoleni, ss: v.rodinny_stav,
     kur: v.kurzy.slice(0, MAX_VYBER), poc: v.pocitac.slice(0, MAX_VYBER), vol: v.volny_cas.slice(0, MAX_VYBER),
