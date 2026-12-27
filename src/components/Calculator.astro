@@ -519,7 +519,7 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
     const converting = currency !== 'CHF';
     if (converting && rates === undefined) loadRates();
     if (converting && rates && !rateEdited) {
-      $<HTMLInputElement>('c-rate').value = String(rates[currency as 'EUR' | 'CZK']);
+      $<HTMLInputElement>('c-rate').value = String(rates[currency as 'EUR' | 'CZK']).replace('.', ',');
     }
     const rate = read('c-rate');
     $('rate-wrap').hidden = !converting;
