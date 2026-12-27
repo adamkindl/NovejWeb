@@ -99,7 +99,7 @@ p { margin: 0 0 1rem; }
 .site-header nav { align-items: center; }
 @media (max-width: 600px) { .site-header nav a.hide-sm { display: none; } }
 /* Na užším tabletu (zúžená lišta) se Zdroje a O nás schovají, ať se nabídka nezalamuje. */
-@media (max-width: 760px) { .site-header nav a.hide-t { display: none; } }
+@media (max-width: 899px) { .site-header nav a.hide-t { display: none; } }
 @media (max-width: 720px) { .site-header nav a.hide-md { display: none; } }
 @media (max-width: 899px) { .site-header nav a.hide-md { display: none; } }
 .site-header nav a { white-space: nowrap; }
@@ -226,12 +226,12 @@ p { margin: 0 0 1rem; }
 .hero-fx .site-header { position: relative; z-index: 2; }
 /* Horní lišta je na každé stránce stejná a zarovnaná jako na úvodní stránce s kalkulačkou (ta se nehýbe, posouvá se text v liště).
    Počítač: pravý okraj nabídky = pravý okraj kalkulačky (je užší než její sloupec, max 32 rem).
-   Tablet pod 900 px: logo, nabídka, nadpis i kalkulačka sdílejí jeden sloupec široký jako kalkulačka. */
+   Tablet pod 900 px: na úvodní straně logo, nabídka, nadpis i kalkulačka sdílejí jeden sloupec široký jako kalkulačka. */
 @media (min-width: 900px) {
   .site-header nav { margin-right: max(0px, calc((min(100cqw, 1120px) - 88px) * 0.5454 - 32rem)); }
 }
 @media (max-width: 899px) {
-  .site-header .wrap, .hero-fx .hero-grid { max-width: calc(32rem + 2.5rem); }
+  .hero-fx .site-header .wrap, .hero-fx .hero-grid { max-width: calc(32rem + 2.5rem); }
 }
 /* Mlha, která se pomalu převaluje přes hory. */
 .hero-fx .hero-bg::after {
@@ -430,7 +430,7 @@ input::-webkit-credit-card-auto-fill-button {
 }
 /* Na telefonu je celé menu pod „Více“; Kalkulačka a Články jsou v rozbalovacím menu jen tam. */
 @media (min-width: 601px) { .nav-menu a.nav-menu-sm { display: none; } }
-@media (min-width: 761px) { .nav-menu a.nav-menu-t { display: none; } }
+@media (min-width: 900px) { .nav-menu a.nav-menu-t { display: none; } }
 
 /* Odkazy na části stránky (#kalkulacka, #checklist): plynulý posun a zastavení pod hlavičkou, ne pod ní schované. */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
