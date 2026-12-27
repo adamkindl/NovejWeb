@@ -2,7 +2,7 @@
 title: Podpora v nezaměstnanosti po návratu ze Švýcarska
 description: Jestli máš po návratu ze Švýcarska nárok na podporu v nezaměstnanosti v Česku, jak se započítá švýcarská práce a k čemu je formulář U1.
 order: 8
-verifiedOn: "2026-12-17"
+verifiedOn: "2026-12-27"
 tldr:
   - "Práce ve Švýcarsku se ti započítá, když doneseš formulář U1."
   - "U1 ti vydá švýcarská pokladna pojištění v nezaměstnanosti (Arbeitslosenkasse)."
@@ -10,6 +10,8 @@ tldr:
 sources:
   - label: MPSV – základní poučení uchazeče o zaměstnání, podpora v nezaměstnanosti (od 1. 1. 2026)
     url: https://mpsv.gov.cz/cms/documents/11ceb570-8d64-69cb-f053-86e1405c014b/Z%C3%A1kladn%C3%AD%20pou%C4%8Den%C3%AD%20uchaze%C4%8De%20o%20zam%C4%9Bstn%C3%A1n%C3%AD-podpora%20v%20nezam%C4%9Bstnanosti%201.1.2026.pdf
+  - label: MPSV – Sněmovna schválila změny podpory v nezaměstnanosti (9. 12. 2026)
+    url: https://mpsv.gov.cz/snemovna-schvalila-zmeny-podpory-v-nezamestnanosti-a-pri-rekvalifikaci-starsim-uchazecum-o-zamestnani-zustane-vyssi-podpora-v-nezamestnanosti-rodicum-a-pecujicim-se-zvysi
   - label: SECO (arbeit.swiss) – návrat do EU/EFTA, formulář PD U1
     url: https://www.arbeit.swiss/en/jobseekers/returning-to-switzerland
   - label: Úřad práce ČR – žádosti o formuláře U1 a U2
@@ -31,6 +33,8 @@ Podporu dostaneš v Česku, když máš za poslední **2 roky** aspoň **12 měs
 | 5. měsíc | 40 % |
 
 Platí to do 52 let, ve vyšším věku ji dostáváš déle.
+
+**Během roku 2027 se to má změnit.** Do 52 let má být v prvních dvou měsících 65 % místo 80 %. Sněmovna to schválila, v prosinci 2026 čekal zákon na Senát. Než o podporu požádáš, ověř si na úřadu práce, co zrovna platí.
 
 <details>
 <summary>Jak získám U1?</summary>

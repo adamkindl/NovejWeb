@@ -40,6 +40,7 @@ export const extraFacts: Record<string, string[]> = {
   ],
   'podpora-v-nezamestnanosti-po-navratu': [
     'Na úřadu práce se zaregistruj jako uchazeč o zaměstnání. Do 52 let trvá podpora 5 měsíců.',
+    'Během roku 2027 se má podpora do 52 let v prvních dvou měsících snížit z 80 % na 65 % čistého výdělku, další měsíce zůstávají 50 % a 40 %. Sněmovna to schválila 9. 12. 2026, pak zákon čekal na Senát, takže datum začátku není jisté. Aktuální stav řekne úřad práce.',
   ],
 };
 

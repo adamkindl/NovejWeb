@@ -12,6 +12,7 @@
 | Průměrné prémie zdravotního pojištění | 26+: 434–765 CHF, 19–25: 311–566 CHF | BAG, tabulka 2026/2027 (`src/data/healthPremiums.json`) |
 | Minimální mzdy L-GAV | Ia 3 735, Ib 3 967, II 4 094, IIIa 4 555, IIIb 4 663, IV 5 325 CHF | l-gav.ch, 28. 9. 2026: https://l-gav.ch/fileadmin/user_upload/20260928-mi-mindestl%C3%B6hne-2027-l-gav-gastgewerbe-DE.pdf ; text smlouvy: https://l-gav.ch/fileadmin/user_upload/Brosch%C3%BCre_deu_L%C3%B6hne_2027.pdf |
 | L-GAV se sezónní smlouvou (Saisonarbeitsvertrag, čl. 34) | nové mzdy až od 1. 5. 2027, do 30. 4. 2027 platí mzdy 2026 | tamtéž |
+| ČR: podpora v nezaměstnanosti | do změny zákona dál 80 / 50 / 40 %. Novela (do 52 let 65 % v prvních 2 měsících, strop 60 % průměrné mzdy) prošla 9. 12. 2026 Sněmovnou a čeká na Senát, účinnost nejistá. Po vyhlášení upravit článek o podpoře a `src/data/asistentFakta.ts` | MPSV, ověřeno 27. 12. 2026: https://mpsv.gov.cz/snemovna-schvalila-zmeny-podpory-v-nezamestnanosti-a-pri-rekvalifikaci-starsim-uchazecum-o-zamestnani-zustane-vyssi-podpora-v-nezamestnanosti-rodicum-a-pecujicim-se-zvysi |
 | L-GAV hodinově při 43,5 h | Ia 19,76, IIIa 24,10 CHF; po snížení o 8 %: Ia 3 436,20, IIIa 4 190,60 CHF měsíčně | GastroSuisse, září 2026: https://gastrosuisse.ch/assets/de/recht/l-gav/gastgewerbliche-loehne/gastrosuisse-merkblatt-tabelle-mindestloehne-l-gav-2027.pdf |
 | Strava a ubytování | beze změny, 990 CHF měsíčně (ESTV N2/2007 je dál nejnovější) | https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf |
 | ČR: hranice příjmů pro daňové přiznání | 100 000 Kč, poprvé za rok 2027 (přiznání na jaře 2028); za rok 2026 dál 50 000 Kč. Vedlejší příjmy zaměstnanců (§ 38g odst. 2) 40 000 místo 20 000 Kč, na webu není | zákon č. 180/2026 Sb., § 30 body 21 a 22, přechodné ustanovení § 31 bod 1: https://www.zakonyprolidi.cz/cs/2026-180 |
@@ -70,7 +71,7 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 - **Zdroj:** tarifní soubory pro mzdové systémy, „Schweiz 2026 TXT" (`tar2026txt.zip`, vydáno 4. 3. 2026), staženo 11. 11. 2026 a znovu 15. 12. 2026 (beze změny) z https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme
 - **Formát:** dokument ESTV „Aufbau und Recordformate der Quellensteuer-Tarife ab 2025 (Löhne)". Tarify jsou vždy pro měsíční příjem. Pravidlo: daň = mzda × sazba; když vyjde pod minimální daň kantonu, platí minimální daň.
 - **Co je na webu:** tarif A0 (svobodný, bez dětí) pro všech 26 kantonů, varianta bez církevní daně (A0N) a s církevní daní (A0Y). Kantony GE, NE, TI, VD a VS mají jen A0N, kanton JU jen A0Y.
-- **Kde:** `public/data/qst/2026/<kanton>.json`, generuje `scripts/build-withholding-tax.mjs`. Data vydání souboru každého kantonu jsou v `src/data/withholdingTaxMeta.json`.
+- **Kde:** `public/data/qst/2027/<kanton>.json`, generuje `scripts/build-withholding-tax.mjs`. Data vydání souboru každého kantonu jsou v `src/data/withholdingTaxMeta.json`.
 - **Kontrola:** 9 náhodných případů (ZH, LU, JU, GE, VS, GR, BE, TI) porovnáno s řádky surových souborů, kalkulačka vychází stejně.
 - **Co kalkulačka neřeší:** jiné tarify než A0 (ženatí, děti), neúplné měsíce, 13. plat a jiné jednorázové příjmy. Uživatel může zadat vlastní sazbu.
 - **Neověřeno:** jestli se do základu daně počítá ubytování a strava od zaměstnavatele a jak přesně kantony zaokrouhlují.

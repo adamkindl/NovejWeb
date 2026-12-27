@@ -5,3 +5,21 @@
 /region /kanton/ 301
 /region/ /kanton/ 301
 /region/* /kanton/:splat 301
+
+# Staré náhledy odkazů měly čísla roku 2026, nahradily je obrázky v share/v2/
+/share/cisnik-ve-svycarsku.png /share/v2/cisnik-ve-svycarsku.jpg 301
+/share/co-se-ti-strhne-ze-mzdy.png /share/v2/co-se-ti-strhne-ze-mzdy.jpg 301
+/share/dane-v-cesku-z-prace-ve-svycarsku.png /share/v2/dane-v-cesku-z-prace-ve-svycarsku.jpg 301
+/share/home.png /share/v2/home.jpg 301
+/share/instruktor-lyzovani-ve-svycarsku.png /share/v2/instruktor-lyzovani-ve-svycarsku.jpg 301
+/share/jak-poznat-neduveryhodnou-agenturu.png /share/v2/jak-poznat-neduveryhodnou-agenturu.jpg 301
+/share/kolik-stoji-zivot-ve-svycarsku.png /share/v2/kolik-stoji-zivot-ve-svycarsku.jpg 301
+/share/kuchar-ve-svycarsku.png /share/v2/kuchar-ve-svycarsku.jpg 301
+/share/podpora-v-nezamestnanosti-po-navratu.png /share/v2/podpora-v-nezamestnanosti-po-navratu.jpg 301
+/share/pokojska-ve-svycarsku.png /share/v2/pokojska-ve-svycarsku.jpg 301
+/share/prace-do-3-mesicu-ohlaseni.png /share/v2/prace-do-3-mesicu-ohlaseni.jpg 301
+/share/prace-ve-svycarsku-bez-agentury.png /share/v2/prace-ve-svycarsku-bez-agentury.jpg 301
+/share/prescasy-a-dovolena.png /share/v2/prescasy-a-dovolena.jpg 301
+/share/ubytovani-a-strava.png /share/v2/ubytovani-a-strava.jpg 301
+/share/uraz-v-praci-a-mimo-ni.png /share/v2/uraz-v-praci-a-mimo-ni.jpg 301
+/share/zdravotni-pojisteni.png /share/v2/zdravotni-pojisteni.jpg 301
