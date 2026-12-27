@@ -185,7 +185,7 @@ type Vic = 'duv' | 'pom' | 'kur' | 'poc' | 'vol' | 'pri';
 const stitky = (t: string, k: Vic, o: Volby) => `<div class="fl"><span>${t}</span><div class="sti" role="group" aria-label="${t}">${Object.entries(o).map(([a, n]) => `<button type="button" data-sti="${k}" data-v="${a}" aria-pressed="${S.c[k].includes(a)}"${!S.c[k].includes(a) && S.c[k].length >= MAX_VYBER ? ' disabled' : ''}>${n}</button>`).join('')}</div></div>`;
 /** Oslovení v dopise. Příjmení se ptáme, až když je koho oslovit. */
 const osloveni = () => `<div class="g2">${vyber('Znáš jméno, komu píšeš?', 'osl', { '': 'ne', ...OSLOVENI_CS })}${S.c.osl ? pole('Příjmení', 'kon', 'autocomplete="off" maxlength="40"') : ''}</div>`;
-const sablony = () => `<div class="sab" role="group" aria-label="Šablona životopisu">${SABLONY.map((n, i) => `<button type="button" data-set="vz" data-v="${i}" aria-pressed="${i === S.vz}"><img src="/img/prihlaska/nahled-${i}.webp" alt="" width="480" height="679"><span>${n}</span></button>`).join('')}</div>`;
+const sablony = () => `<div class="sab" role="group" aria-label="Šablona životopisu">${SABLONY.map((n, i) => `<button type="button" data-set="vz" data-v="${i}" aria-pressed="${i === S.vz}"><img src="/img/prihlaska/s-${i}.webp" alt="" width="300" height="424"><span>${n}</span></button>`).join('')}</div>`;
 
 const JAZYKY4 = [1, 2, 3, 4].map((j): [string, string] => [String(j), JAZYK_NAZEV[j]]);
 const JAZYKY5: [string, string][] = [...JAZYKY4, ['0', JAZYK_NAZEV[0]]];

@@ -1,6 +1,6 @@
-// Video pro stránku /zivotopis/: public/video/prihlaska*.{mp4,webp}.
+// Video a obrázky pro stránku /prihlaska/: public/video/prihlaska*.{mp4,webp} a public/img/prihlaska/*.webp.
 // Dokumenty ve videu skládá stejný kód jako zákazníkům (worker/prihlaska/dokumenty.ts), osoba je vymyšlená.
-// Použití: node scripts/build-prihlaska-video.cjs [video|mobil|snimky <čas> …]   (potřebuje Playwright a ffmpeg)
+// Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright a ffmpeg)
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -172,10 +172,38 @@ async function video(browser, docs, mobil) {
 }
 const prikaz = (p, a) => new Promise((ok, ne) => spawn(p, a, { stdio: 'inherit' }).on('exit', (k) => (k ? ne(new Error(`${p}: ${k}`)) : ok())));
 
+const PISMA_CV = ['400 20px "CV Serif"', '400 13px "CV Inter"', '650 13px "CV Inter"', '400 13px "CV Archivo"', '700 13px "CV Archivo"'];
+async function obrazky(browser, docs) {
+  const page = await stranka(browser, '<!doctype html><link rel="stylesheet" href="/cv.css"><body style="margin:0"><div id="l" style="position:relative;width:794px;height:1123px;overflow:hidden"></div>', [794, 1123], 1000 / 794);
+  const uloz = async (html, jmeno, male) => {
+    await page.evaluate(async ([html, pisma]) => {
+      const l = document.getElementById('l');
+      l.innerHTML = html;
+      await Promise.all([...pisma.map((f) => document.fonts.load(f, 'Žř')), ...[...l.querySelectorAll('img')].map((i) => i.decode())]);
+      const v = l.firstElementChild;
+      let k = v.classList.contains('do') ? 1 : 0.86;
+      for (; k < 1.6; k += 0.02) { v.style.width = `${794 * k}px`; v.style.height = 'auto'; if (v.scrollHeight <= 1123 * k + 0.5) break; }
+      v.style.height = `${1123 * k}px`;
+      v.style.transform = `scale(${1 / k})`;
+    }, [html, PISMA_CV]);
+    const png = path.join(os.tmpdir(), `p-${jmeno}.png`);
+    await page.screenshot({ path: png });
+    const cil = (n) => path.join(PUBLIC, 'img/prihlaska', `${n}.webp`);
+    await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-quality', '82', cil(jmeno)]);
+    if (male) await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-vf', 'scale=300:424:flags=lanczos', '-quality', '82', cil(male)]);
+    fs.unlinkSync(png);
+  };
+  // cv-<šablona>-<jazyk> a do-<jazyk> pro ukázku, s-<šablona> do výběru šablony.
+  for (const [j, d] of docs.entries()) {
+    for (const [v, html] of d.sablony.entries()) await uloz(html, `cv-${v}-${JAZYKY[j]}`, j === 1 && `s-${v}`);
+    await uloz(d.do, `do-${JAZYKY[j]}`);
+  }
+}
+
 (async () => {
   const [co = 'vse', ...casy] = process.argv.slice(2);
   const docs = await dokumenty();
-  for (const s of ['video']) fs.mkdirSync(path.join(PUBLIC, s), { recursive: true });
+  for (const s of ['video', 'img/prihlaska']) fs.mkdirSync(path.join(PUBLIC, s), { recursive: true });
   const browser = await chromium.launch();
   if (co === 'snimky') {
     for (const mobil of [false, true]) {
@@ -184,6 +212,7 @@ const prikaz = (p, a) => new Promise((ok, ne) => spawn(p, a, { stdio: 'inherit' 
       for (const t of casy) { await page.evaluate((x) => window.snimek(x), Number(t)); await page.screenshot({ path: path.join(os.tmpdir(), `snimek-${mobil ? 'm' : 'd'}-${t}.jpg`), type: 'jpeg' }); }
     }
   }
+  if (co === 'vse' || co === 'obrazky') await obrazky(browser, docs);
   if (co === 'vse' || co === 'video') await video(browser, docs, false);
   if (co === 'vse' || co === 'mobil') await video(browser, docs, true);
   await browser.close();

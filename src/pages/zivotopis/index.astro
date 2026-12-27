@@ -1,8 +1,7 @@
 ---
 // Životopis do Švýcarska: úvodní stránka s videem, ukázkou a cenou. Samotné vyplnění je na /zivotopis/vyplnit/.
-// Video dělá scripts/build-prihlaska-video.cjs, ukázky šablon scripts/build-zivotopis-ukazky.cjs, obojí ze stejného kódu, jaký skládá dokumenty zákazníkům. Osoba v ukázce je vymyšlená.
+// Video a obrázky ukázky dělá scripts/build-prihlaska-video.cjs ze stejného kódu, jaký skládá dokumenty zákazníkům. Osoba v ukázce je vymyšlená.
 import Base from '../../layouts/Base.astro';
-import Obr from '../../components/ObrazekZivotopisu.astro';
 import { CENA, DNI, prodejOtevren } from '../../data/prodej';
 import profese from '../../../public/data/profese.json';
 import { JAZYK, JAZYK_NAZEV, SABLONY } from '../../scripts/prihlaska/typy';
@@ -39,16 +38,12 @@ const otazky = [
       </dl>
     </div>
 
-    <figure class="ram dalsi">
-      <Obr name="listy" alt="Životopisy a dopisy v pěti šablonách a čtyřech jazycích" />
-    </figure>
-
     <section class="wrap uk" id="ukazka">
       <div class="hl"><h2>Vyber si z&nbsp;pěti šablon</h2><div class="seg" role="group" aria-label="Jazyk ukázky">{[1, 2, 3, 4, 0].map((j) => <button type="button" data-j={JAZYK[j]} aria-pressed={j === 1 ? 'true' : 'false'}>{JAZYK_NAZEV[j]}</button>)}</div></div>
-      <div class="sab" role="group" aria-label="Šablona životopisu">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}><img src={`/img/prihlaska/nahled-${i}.webp`} width="480" height="679" alt="" loading="lazy" /><span>{n}</span></button>)}</div>
+      <div class="sab" role="group" aria-label="Šablona životopisu">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}><img src={`/img/prihlaska/s-${i}.webp`} width="300" height="424" alt="" loading="lazy" /><span>{n}</span></button>)}</div>
       <div class="listy">
-        <img src="/img/prihlaska/zivotopis-0-de.webp" data-co="cv" width="1400" height="1980" alt="Ukázka životopisu" loading="lazy" />
-        <img src="/img/prihlaska/dopis-de.webp" data-co="do" width="1400" height="1980" alt="Ukázka motivačního dopisu" loading="lazy" />
+        <img src="/img/prihlaska/cv-0-de.webp" data-co="cv" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
+        <img src="/img/prihlaska/do-de.webp" data-co="do" width="1000" height="1414" alt="Ukázka motivačního dopisu" loading="lazy" />
       </div>
       <p class="mut">Jana Nováková je vymyšlená osoba.</p>
     </section>
@@ -90,8 +85,8 @@ const otazky = [
   document.querySelectorAll<HTMLButtonElement>('.uk button').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.j) volba.j = b.dataset.j; else volba.v = b.dataset.v!;
     b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelector<HTMLImageElement>('.uk [data-co=cv]')!.src = `/img/prihlaska/zivotopis-${volba.v}-${volba.j}.webp`;
-    document.querySelector<HTMLImageElement>('.uk [data-co=do]')!.src = `/img/prihlaska/dopis-${volba.j}.webp`;
+    document.querySelector<HTMLImageElement>('.uk [data-co=cv]')!.src = `/img/prihlaska/cv-${volba.v}-${volba.j}.webp`;
+    document.querySelector<HTMLImageElement>('.uk [data-co=do]')!.src = `/img/prihlaska/do-${volba.j}.webp`;
   }));
 </script>
 
@@ -111,12 +106,10 @@ const otazky = [
   .uvod .mut { margin-top: 1rem; font-size: .95rem; }
 
   .ram { position: relative; max-width: 1560px; margin: 0 auto; padding: 0 clamp(12px, 2cqw, 28px); }
-  .ram :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 22px; object-fit: cover; }
   .ram video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: var(--navy-2); object-fit: cover; }
   .ram button { position: absolute; right: calc(clamp(12px, 2cqw, 28px) + 18px); bottom: 18px; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: rgba(2, 19, 37, .6); color: #fff; cursor: pointer; }
   .ram .hr, .ram .stoji .st { display: none; }
   .ram .stoji .hr { display: block; }
-  .dalsi { margin-top: clamp(4rem, 10cqw, 8.5rem); }
 
   .cisla { margin: clamp(3.5rem, 9cqw, 8rem) 0 0; }
   .cisla div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: center; padding: clamp(1.1rem, 2.4cqw, 2rem) 0; border-top: 1px solid var(--a-line); }
@@ -158,7 +151,7 @@ const otazky = [
   @media (max-width: 700px) {
     .uvod, .cena, .ot { grid-template-columns: minmax(0, 1fr); }
     .uvod h1 { font-size: clamp(2.4rem, 13.4cqw, 4.6rem); }
-    .ram :is(video, :global(img)) { aspect-ratio: 4 / 5; border-radius: 18px; }
+    .ram video { aspect-ratio: 4 / 5; border-radius: 18px; }
     .cisla div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
     .cisla dt { font-size: clamp(4rem, 21cqw, 6rem); }
     .pn .cena:not(.brzy) h2 { font-size: clamp(4.6rem, 25cqw, 7.5rem); }
