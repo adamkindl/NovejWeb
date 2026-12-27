@@ -1,4 +1,4 @@
-// Placená Přihláška na počkání: cena, délka přístupu a údaje prodejce.
+// Placený Životopis do Švýcarska: cena, délka přístupu a údaje prodejce.
 //
 // Dokud nejsou vyplněné VŠECHNY údaje prodejce, nejde nic koupit: stránka to napíše a server platbu odmítne.
 // Údaje musí odpovídat živnostenskému rejstříku. Nikdy sem nedávej vymyšlené ani zkušební údaje.

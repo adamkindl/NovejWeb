@@ -5,7 +5,7 @@ import { prodejOtevren } from '../data/prodej';
 
 export async function GET({ site }: { site: URL }) {
   const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
-  const paths = ['/', '/clanky/', ...articles.map((a) => `/clanky/${a.id}/`), '/kanton/', ...cantonPages.map((c) => `/kanton/${c.slug}/`), '/faq/', '/zdroje/', '/o-webu/', '/kontakt/', '/zasady-zpracovani-osobnich-udaju/', ...(prodejOtevren ? ['/prihlaska/'] : [])];
+  const paths = ['/', '/clanky/', ...articles.map((a) => `/clanky/${a.id}/`), '/kanton/', ...cantonPages.map((c) => `/kanton/${c.slug}/`), '/faq/', '/zdroje/', '/o-webu/', '/kontakt/', '/zasady-zpracovani-osobnich-udaju/', ...(prodejOtevren ? ['/zivotopis/'] : [])];
   // U článků i datum posledního ověření, ať vyhledávač pozná, co se změnilo.
   const lastmod = new Map(articles.map((a) => [`/clanky/${a.id}/`, a.data.verifiedOn]));
   const urls = paths.map((p) => `  <url><loc>${new URL(p, site).href}</loc>${lastmod.has(p) ? `<lastmod>${lastmod.get(p)}</lastmod>` : ''}</url>`).join('\n');

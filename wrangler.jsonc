@@ -18,7 +18,7 @@
   // Logy Workeru (spotřeba AI asistenta) v Cloudflare → Observability.
   "observability": { "enabled": true },
   // AI asistent: denní limit otázek na člověka (počítadlo v Durable Object, SQLite, funguje i na free plánu).
-  // NAKUP: záznam o nákupu Přihlášky na počkání (odemknutí, odstoupení).
+  // NAKUP: záznam o nákupu Životopisu do Švýcarska (odemknutí, odstoupení).
   "durable_objects": { "bindings": [{ "name": "ASK_QUOTA", "class_name": "AskQuota" }, { "name": "NAKUP", "class_name": "Nakup" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskQuota"] }, { "tag": "v2", "new_sqlite_classes": ["Nakup"] }],
   // AI asistent: nejvýš 5 dotazů za minutu z jedné IP adresy.

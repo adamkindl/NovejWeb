@@ -1,5 +1,5 @@
 ---
-// Obchodní podmínky Přihlášky na počkání. Znění je v src/data/podminky.ts, stejné jde i do potvrzovacího e-mailu.
+// Obchodní podmínky Životopisu do Švýcarska. Znění je v src/data/podminky.ts, stejné jde i do potvrzovacího e-mailu.
 // NÁVRH: před otevřením prodeje je má zkontrolovat právník. Dokud není prodej otevřený, stránka obsah neukazuje.
 import Base from '../layouts/Base.astro';
 import { podminky } from '../data/podminky';
@@ -14,7 +14,7 @@ const odkazy: [string, string][] = [
 const sOdkazy = (t: string) => odkazy.reduce((x, [text, kam]) => x.replace(text, `<a href="${kam}">${text}</a>`), t);
 ---
 
-<Base title="Obchodní podmínky – Wayvya" description="Podmínky pro nákup Přihlášky na počkání." noindex>
+<Base title="Obchodní podmínky – Wayvya" description="Podmínky pro nákup Životopisu do Švýcarska." noindex>
   <div class="wrap op">
     <h1>Obchodní podmínky</h1>
     {!prodejOtevren ? <p class="lead">Prodej ještě není otevřený. Podmínky tu budou, než půjde cokoli koupit.</p>

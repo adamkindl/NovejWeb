@@ -6,6 +6,10 @@
 /region/ /kanton/ 301
 /region/* /kanton/:splat 301
 
+# Přihláška na počkání se jmenuje Životopis do Švýcarska
+/prihlaska /zivotopis/ 301
+/prihlaska/* /zivotopis/:splat 301
+
 # Staré náhledy odkazů měly čísla roku 2026, nahradily je obrázky v share/v2/
 /share/cisnik-ve-svycarsku.png /share/v2/cisnik-ve-svycarsku.jpg 301
 /share/co-se-ti-strhne-ze-mzdy.png /share/v2/co-se-ti-strhne-ze-mzdy.jpg 301

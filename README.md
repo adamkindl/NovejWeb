@@ -113,9 +113,11 @@ Cloudflare Pages nebo Netlify: propojit s GitHub repozitářem, build command `n
 - Šablona je stránka `src/pages/og/[slug].astro`, čísla se berou z `src/data/articleFigs.ts`.
 - Po přidání nebo přejmenování článku spusť `npm run og` a nové obrázky commitni.
 
-## Přihláška na počkání (`/prihlaska/`)
+## Životopis do Švýcarska (`/zivotopis/`)
 
-Placený životopis a dopis. `/prihlaska/` je úvodní stránka s videem, `/prihlaska/vyplnit/` formulář, náhled, platba a stažení (`src/scripts/prihlaska/app.ts`).
+Do 27. 12. 2026 se to jmenovalo Přihláška na počkání. Složky v kódu a adresa `/api/prihlaska/` mají původní jméno, staré adresy stránek přesměruje `public/_redirects`.
+
+Placený životopis a dopis. `/zivotopis/` je úvodní stránka s videem, `/zivotopis/vyplnit/` formulář, náhled, platba a stažení (`src/scripts/prihlaska/app.ts`).
 
 - **Dokumenty skládá server** (`worker/prihlaska/dokumenty.ts`). Kdo nezaplatil, dostane náhled, kde jsou místo textu šedé linky. Text v odpovědi vůbec není, takže nejde získat ze stránky ani ze snímku obrazovky. Tohle neobcházet a nepřidávat na web žádnou adresu, která by text vracela bez kontroly platby (`smi()` v `platba.ts`).
 - **Šablony životopisu** (pět) jsou v `worker/prihlaska/sablony.ts`, vzhled v `src/styles/zivotopis.css`. Všechny mají stejná políčka. Jen plochy, vodorovné linky, text a JPG, nic jiného `pdf.ts` nenakreslí. Po změně znovu spustit skript na video a ukázky.

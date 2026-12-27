@@ -1,4 +1,4 @@
-// Platba za Přihlášku na počkání přes Stripe Checkout, odemknutí dokumentů a odstoupení od smlouvy.
+// Platba za Životopis do Švýcarska přes Stripe Checkout, odemknutí dokumentů a odstoupení od smlouvy.
 // Kartu nikdy nevidíme a kdo zaplatil, se ověřuje přímo u Stripe. Vyplněné údaje k platbě nepatří a Stripe je nedostane.
 // Tajné proměnné v Cloudflare: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (a BREVO_* z worker/signup.ts).
 import { CENA, DNI, PODMINKY_OD, prodejOtevren, prodejce } from '../../src/data/prodej';
@@ -126,12 +126,12 @@ export async function platba(request: Request, env: PlatbaEnv): Promise<Response
     'line_items[0][quantity]': '1',
     'line_items[0][price_data][currency]': 'czk',
     'line_items[0][price_data][unit_amount]': String(CENA * 100),
-    'line_items[0][price_data][product_data][name]': 'Přihláška na počkání',
+    'line_items[0][price_data][product_data][name]': 'Životopis do Švýcarska',
     'line_items[0][price_data][product_data][description]': `Životopis a dopis v pěti jazycích pro jednu osobu, ${DNI} dní na úpravy.`,
     'metadata[produkt]': PRODUKT,
     'metadata[podminky]': PODMINKY_OD,
-    success_url: `${self}/prihlaska/vyplnit/?s={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${self}/prihlaska/vyplnit/#nahled`,
+    success_url: `${self}/zivotopis/vyplnit/?s={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${self}/zivotopis/vyplnit/#nahled`,
   }));
   if (!res.ok) {
     console.error('stripe platba', res.status, (await res.text()).slice(0, 300));
@@ -164,10 +164,10 @@ export async function odemknout(request: Request, env: PlatbaEnv): Promise<Respo
   if (v === 'jina_osoba' || v === 'odstoupeno') return json({ ok: false, duvod: v });
   if (v === 'ok') {
     const odeslo = await posliJiste(env, o.email, 'Dokumenty jsou odemčené', 'Dokumenty jsou odemčené', [
-      `${cas(Date.now())} proběhlo s tvým souhlasem odemknutí Přihlášky na počkání. Hotové dokumenty máš hned k dispozici.`,
+      `${cas(Date.now())} proběhlo s tvým souhlasem odemknutí Životopisu do Švýcarska. Hotové dokumenty máš hned k dispozici.`,
       'Potvrzujeme tvůj výslovný souhlas s dodáním před koncem lhůty pro odstoupení i to, že víš, že tím právo odstoupit od smlouvy do 14 dnů zaniklo.',
       `Upravovat a stahovat můžeš do ${den(o.konec)}.`,
-    ], ['Otevřít přihlášku', `${new URL(request.url).origin}/prihlaska/vyplnit/?s=${s}`]);
+    ], ['Otevřít životopis', `${new URL(request.url).origin}/zivotopis/vyplnit/?s=${s}`]);
     if (odeslo) await stub.uprav({ potvrzeno: true });
   }
   return json({ ok: true, do: Math.floor(o.konec / 1000) });
@@ -215,7 +215,7 @@ export async function odstoupeni(request: Request, env: PlatbaEnv): Promise<Resp
     }
   }
 
-  const obsah = [`Jméno: ${jmeno}`, `Smlouva: Přihláška na počkání${objednavka ? `, objednávka ${objednavka}` : ''}`, `E-mail pro potvrzení: ${email}`, 'Prohlášení: Odstupuji od smlouvy.', `Přijato: ${cas(ted)}`];
+  const obsah = [`Jméno: ${jmeno}`, `Smlouva: Životopis do Švýcarska${objednavka ? `, objednávka ${objednavka}` : ''}`, `E-mail pro potvrzení: ${email}`, 'Prohlášení: Odstupuji od smlouvy.', `Přijato: ${cas(ted)}`];
   const dal = {
     vraceno: 'Peníze posíláme zpátky stejným způsobem, jakým přišly. Na účtu bývají do několika pracovních dnů, nejpozději do 14 dnů.',
     prijato: 'Nákup dohledáme a ozveme se ti na tenhle e-mail. Peníze vrátíme nejpozději do 14 dnů od odstoupení.',
@@ -256,11 +256,11 @@ export async function zprava(request: Request, env: PlatbaEnv): Promise<Response
   const stub = zaznam(env, p.id);
   if ((await stub.stav()).smlouva) return json({ ok: true });
   const origin = new URL(request.url).origin;
-  const odeslo = await posliJiste(env, o.email, 'Tvoje přihláška do Švýcarska', 'Máš zaplaceno', [
+  const odeslo = await posliJiste(env, o.email, 'Tvůj životopis do Švýcarska', 'Máš zaplaceno', [
     `Otevři odkaz a dokumenty odemkni. Upravovat a stahovat je můžeš do ${den(o.konec)}.`,
     'Vyplněné údaje zůstaly v prohlížeči, kde vznikly. Odkaz proto otevři na stejném zařízení. Po odemknutí si tam můžeš zkopírovat jiný odkaz, který je přenese třeba do počítače.',
-  ], ['Otevřít přihlášku', `${origin}/prihlaska/vyplnit/?s=${p.id}`], [
-    `Potvrzení o nákupu ze dne ${den(o.zaplaceno)}: Přihláška na počkání, 1 kus, ${CENA} Kč, zaplaceno kartou. Číslo objednávky ${p.id}.`,
+  ], ['Otevřít životopis', `${origin}/zivotopis/vyplnit/?s=${p.id}`], [
+    `Potvrzení o nákupu ze dne ${den(o.zaplaceno)}: Životopis do Švýcarska, 1 kus, ${CENA} Kč, zaplaceno kartou. Číslo objednávky ${p.id}.`,
     `Odstoupit od smlouvy: ${origin}/odstoupeni/?s=${p.id}`,
     ...celePodminky(),
   ]);

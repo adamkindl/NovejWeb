@@ -1,4 +1,4 @@
-// Přihláška na počkání: vyplnění, náhled, objednávka a stažení.
+// Životopis do Švýcarska: vyplnění, náhled, objednávka a stažení.
 // Vyplněné údaje a fotka jsou uložené jen v prohlížeči. Dokumenty skládá server (worker/prihlaska), před zaplacením bez textu.
 import { orez, otevri } from './foto';
 import { najdi } from './hledani';
@@ -236,7 +236,7 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <p class="chy" role="alert">${chyby.text ?? ''}</p>
     <p class="mut sm">Text jednou zpracuje umělá inteligence a my ho neukládáme. <a href="/zasady-zpracovani-osobnich-udaju">Osobní údaje</a></p></form>`,
   udaje: () => `<div class="vedle"><form novalidate data-akce="udaje"><h1 class="mensi"><button type="button" class="zpet" data-go="napsat" aria-label="Zpět na text">←</button>Zkontroluj údaje</h1>
-    ${cast('Co hledáš', `${profesePole('Práce', 'poz', S.c.poz, 'poz', 'třeba pokojská')}<div class="g2">${pole('Firma, které píšeš', 'hotel', 'autocomplete="off" maxlength="60"')}${pole('Místo ve Švýcarsku', 'obec', 'autocomplete="off" maxlength="40"')}</div>${osloveni()}<div class="g2">${pole('Od kdy můžeš', 'od', 'type="date"')}${pole('Do kdy, když to víš', 'do', 'type="date"')}${vyber('Hledáš', 'sez', { '': 'nepsat', ...SEZONY_CS })}${vyber('Ubytování', 'byt', { '': 'nepsat', hledam: 'hledám pokoj', mam: 'mám vlastní' })}</div><div class="fl"><span>Jazyk přihlášky</span>${prepinac('jz', JAZYKY4, S.jz, 'Jazyk přihlášky')}</div>${stitky('Co má v dopise zaznít, nejvýš tři věci', 'duv', DUVODY_CS)}`)}
+    ${cast('Co hledáš', `${profesePole('Práce', 'poz', S.c.poz, 'poz', 'třeba pokojská')}<div class="g2">${pole('Firma, které píšeš', 'hotel', 'autocomplete="off" maxlength="60"')}${pole('Místo ve Švýcarsku', 'obec', 'autocomplete="off" maxlength="40"')}</div>${osloveni()}<div class="g2">${pole('Od kdy můžeš', 'od', 'type="date"')}${pole('Do kdy, když to víš', 'do', 'type="date"')}${vyber('Hledáš', 'sez', { '': 'nepsat', ...SEZONY_CS })}${vyber('Ubytování', 'byt', { '': 'nepsat', hledam: 'hledám pokoj', mam: 'mám vlastní' })}</div><div class="fl"><span>Jazyk dokumentů</span>${prepinac('jz', JAZYKY4, S.jz, 'Jazyk dokumentů')}</div>${stitky('Co má v dopise zaznít, nejvýš tři věci', 'duv', DUVODY_CS)}`)}
     ${cast('Kdo jsi', `${pole('Jméno a příjmení', 'jm', 'autocomplete="name" maxlength="50"')}<div class="g2">${pole('Telefon', 'tel', 'type="tel" autocomplete="tel" maxlength="24" placeholder="+420"')}${pole('E-mail', 'em', 'type="email" autocomplete="email" maxlength="70"')}</div>${pole('Ulice a číslo', 'ul', 'autocomplete="address-line1" maxlength="60"')}<div class="g2">${pole('PSČ', 'psc', 'autocomplete="postal-code" inputmode="numeric" maxlength="10"')}${pole('Město', 'mes', 'autocomplete="address-level2" maxlength="40"')}${vyber('Země', 'bz', ZEME_CS)}${pole('Datum narození', 'nar', 'type="date" autocomplete="bday"')}${vyber('Píšeš jako', 'rod', { z: 'žena', m: 'muž' })}${vyber('Občanství', 'stat', { cz: 'české', sk: 'slovenské' })}${vyber('Švýcarské povolení', 'pov', POVOLENI_CS)}${vyber('Řidičák', 'rid', { ne: 'nemám', b: 'skupina B' })}</div>
       ${fotoPole()}`)}
     ${cast('Kde jsi pracoval' + (zena() ? 'a' : ''), `${S.c.p.map(praceHtml).join('')}${S.c.p.length ? '' : '<p class="mut">Zatím nic. V dopise pak bude, že se chceš práci naučit.</p>'}${S.c.p.length < MAX_PRACI ? `<button type="button" class="btn ob" data-prid>${S.c.p.length ? 'Přidat předchozí práci' : 'Přidat práci'}</button>` : ''}${S.c.p.length < 2 && S.c.poz ? ukolyHtml(S.c.poz, 'um', S.c.um, MAX_UMIM, `Co z téhle práce už umíš? Hodí se, když máš málo praxe.`) : ''}`)}
@@ -245,9 +245,9 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <div class="akce"><button type="submit" class="btn">${odemceno() ? 'Hotovo' : 'Ukázat náhled'}</button><button type="button" class="lnk" data-smaz>Smazat všechno</button></div>
     <p class="mut sm">Údaje jsou uložené jen v tomhle prohlížeči.</p></form>
     <div class="pap prub"><div class="pred">${prepinac('co', [['cv', 'Životopis'], ['do', 'Dopis']], S.co === 'do' ? 'do' : 'cv', 'Co ukázat')}</div><div data-papir="ukaz"></div></div></div>`,
-  nahled: () => `<div class="horni"><button type="button" class="zpet" data-go="udaje" aria-label="Zpět k údajům">←</button><h1 class="mensi">Tvoje přihláška je připravená</h1>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}</div>${chyby.foto ? `<p class="chy" role="alert">${chyby.foto}</p>` : ''}
+  nahled: () => `<div class="horni"><button type="button" class="zpet" data-go="udaje" aria-label="Zpět k údajům">←</button><h1 class="mensi">Tvůj životopis je připravený</h1>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}</div>${chyby.foto ? `<p class="chy" role="alert">${chyby.foto}</p>` : ''}
     <div class="hot"><div>${sablony()}<div class="papiry"><div><div data-papir="cv"></div>${soubor(maFotku() ? 'Změnit fotku' : 'Přidat fotku', 'maly')}</div><div data-papir="do"></div></div></div>
-    <form class="kup" novalidate data-akce="plat"><p>Šedé linky jsou hotový text.${OTEVRENO ? ' Uvidíš ho po zaplacení.' : ''} <a href="/prihlaska/#ukazka" target="_blank">Jak vypadá celá</a></p>
+    <form class="kup" novalidate data-akce="plat"><p>Šedé linky jsou hotový text.${OTEVRENO ? ' Uvidíš ho po zaplacení.' : ''} <a href="/zivotopis/#ukazka" target="_blank">Jak vypadá celý</a></p>
     ${OTEVRENO ? `<b class="c">${kc(CENA)}</b><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu v pěti jazycích pro jednu osobu. ${DNI}${N}dní na úpravy a další firmy.</p><label class="ck"><input type="checkbox" id="s1"><span>Souhlasím s <a href="/obchodni-podminky/" target="_blank">obchodními podmínkami</a>.</span></label><button type="submit" class="btn">Objednat a zaplatit ${kc(CENA)}</button><p class="chy" role="alert"></p><p class="mut sm">Platí se kartou přes platební bránu.${PRODEJCE ? ` Prodává ${esc(PRODEJCE)}.` : ''}</p>` : '<p class="zav">Zatím se nedá koupit. Prodej otevřeme v roce 2027.</p>'}</form></div>`,
   odemknout: () => `<form class="nap" novalidate data-akce="odemkni"><h1>Zaplaceno. Zbývá odemknout</h1><p class="ld">Nákup platí pro jednu osobu: <b>${esc(S.c.jm)}, ${S.c.nar ? den(new Date(`${S.c.nar}T12:00`)) : ''}</b>. Datum narození potom už nepůjde změnit, tak ho zkontroluj.</p>
     <label class="ck"><input type="checkbox" id="s2"><span>Chci dokumenty hned. Vím, že odemknutím ztrácím právo odstoupit od smlouvy do 14${N}dnů.</span></label>
@@ -627,7 +627,7 @@ function prijmi(): void {
   // Z adresy hned zmizí, ať nezůstanou v historii ani na snímku obrazovky.
   history.replaceState(null, '', location.pathname + location.search);
   if (!u) { hlaska = 'Odkaz s údaji není celý. Zkopíruj ho prosím znovu.'; return; }
-  if (S.c.jm && S.c.jm !== u.c.jm && !confirm('V tomhle prohlížeči už máš rozepsanou jinou přihlášku. Nahradit ji údaji z odkazu?')) return;
+  if (S.c.jm && S.c.jm !== u.c.jm && !confirm('V tomhle prohlížeči už máš rozepsaný jiný životopis. Nahradit ho údaji z odkazu?')) return;
   S = { ...S, ...u, c: { ...u.c, foto: '', bezFotky: true } };
   if (!SABLONY[S.vz]) S.vz = 0;
   uloz();

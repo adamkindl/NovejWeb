@@ -1,4 +1,4 @@
-// Obchodní podmínky Přihlášky na počkání podle pravidel platných od 1. 1. 2027. Zobrazují se na /obchodni-podminky/
+// Obchodní podmínky Životopisu do Švýcarska podle pravidel platných od 1. 1. 2027. Zobrazují se na /obchodni-podminky/
 // a celé jdou i do potvrzovacího e-mailu: potvrzení smlouvy musí zákazník dostat tak, aby si ho mohl uložit (§ 1824a občanského zákoníku).
 // Prostý text bez HTML. Každá změna = nové datum v PODMINKY_OD.
 import { CENA, DNI, PODMINKY_OD, prodejce } from './prodej';
@@ -6,7 +6,7 @@ import { CENA, DNI, PODMINKY_OD, prodejce } from './prodej';
 export const podminky: { nadpis: string; text: string[] }[] = [
   { nadpis: 'Kdo prodává', text: [`${prodejce.jmeno}, IČO ${prodejce.ico}, sídlo ${prodejce.sidlo}, zapsáno v živnostenském rejstříku. Telefon ${prodejce.telefon}, e-mail ${prodejce.email}.`] },
   { nadpis: 'Co kupuješ', text: [
-    `Životopis, motivační dopis a text do e-mailu podle údajů, které vyplníš na webu. Dostaneš je česky, německy, francouzsky, italsky a anglicky, životopis v pěti šablonách, a stáhneš si je v PDF. Upravovat a stahovat je můžeš ${DNI} dní od zaplacení, pro libovolný počet firem.`,
+    `Životopis do Švýcarska. Je v něm životopis, motivační dopis a text do e-mailu podle údajů, které vyplníš na webu. Dostaneš je česky, německy, francouzsky, italsky a anglicky, životopis v pěti šablonách, a stáhneš si je v PDF. Upravovat a stahovat je můžeš ${DNI} dní od zaplacení, pro libovolný počet firem.`,
     'Nákup platí pro jednu osobu. Poznáme ji podle data narození, které po odemknutí už nejde změnit. Když v něm máš chybu, napiš nám.',
     'Potřebuješ běžný prohlížeč se zapnutým JavaScriptem a program na otevření PDF.',
     'Překlady názvů profesí a úkolů jsou z evropské klasifikace povolání ESCO a z našeho slovníku. Když necháš formulář vyplnit samo, tvůj text rozdělí umělá inteligence a může se splést. Za pravdivost údajů odpovídáš ty, proto si dokumenty před odesláním přečti.',

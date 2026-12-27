@@ -1,5 +1,5 @@
 ---
-// Přihláška na počkání: úvodní stránka s videem, ukázkou a cenou. Samotné vyplnění je na /prihlaska/vyplnit/.
+// Životopis do Švýcarska: úvodní stránka s videem, ukázkou a cenou. Samotné vyplnění je na /zivotopis/vyplnit/.
 // Video a obrázky ukázky dělá scripts/build-prihlaska-video.cjs ze stejného kódu, jaký skládá dokumenty zákazníkům. Osoba v ukázce je vymyšlená.
 import Base from '../../layouts/Base.astro';
 import { CENA, DNI, prodejOtevren } from '../../data/prodej';
@@ -18,11 +18,11 @@ const otazky = [
 ];
 ---
 
-<Base title="Životopis a dopis do Švýcarska – Wayvya" description="Napiš o sobě česky a měj životopis i motivační dopis německy, francouzsky, italsky nebo anglicky." noindex={!prodejOtevren} dark>
+<Base title="Životopis do Švýcarska – Wayvya" description="Napiš o sobě česky a měj životopis i motivační dopis německy, francouzsky, italsky nebo anglicky." noindex={!prodejOtevren} dark>
   <div class="pn">
     <header class="wrap uvod">
       <h1>Vyplň česky, pošli&nbsp;německy</h1>
-      <div><p>Napíšeš o sobě pár vět. Systém z nich složí životopis a motivační dopis pro švýcarskou firmu.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Zatím se nedá koupit. Vyplnění a náhled si můžeš vyzkoušet už teď.</p>}</div>
+      <div><p>Napíšeš o sobě pár vět. Systém z nich složí životopis a motivační dopis pro švýcarskou firmu.</p><a class="btn" href="/zivotopis/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Zatím se nedá koupit. Vyplnění a náhled si můžeš vyzkoušet už teď.</p>}</div>
     </header>
 
     <div class="ram">
@@ -50,10 +50,10 @@ const otazky = [
 
     {prodejOtevren ? <section class="wrap cena">
       <h2>{CENA}&nbsp;Kč</h2>
-      <div><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu ve všech jazycích.</p><p>Vyplnění a náhled jsou zdarma. Platíš, až když chceš hotové dokumenty.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a></div>
+      <div><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu ve všech jazycích.</p><p>Vyplnění a náhled jsou zdarma. Platíš, až když chceš hotové dokumenty.</p><a class="btn" href="/zivotopis/vyplnit/">Vyplnit zdarma</a></div>
     </section> : <section class="wrap cena brzy">
       <h2>Zatím to ladíme</h2>
-      <div><p>Vyplnit údaje a prohlédnout si náhled můžeš zdarma už teď. Hotové dokumenty se zatím nedají koupit, prodej otevřeme v roce 2027.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a></div>
+      <div><p>Vyplnit údaje a prohlédnout si náhled můžeš zdarma už teď. Hotové dokumenty se zatím nedají koupit, prodej otevřeme v roce 2027.</p><a class="btn" href="/zivotopis/vyplnit/">Vyplnit zdarma</a></div>
     </section>}
 
     <section class="wrap ot">

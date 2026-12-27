@@ -1,4 +1,4 @@
-/* Přihláška na počkání: tmavá stránka, bílé jsou jen dokumenty. Text uvnitř dokumentů má vlastní styly v zivotopis.css (.cv). */
+/* Životopis do Švýcarska: tmavá stránka, bílé jsou jen dokumenty. Text uvnitř dokumentů má vlastní styly v zivotopis.css (.cv). */
 #prihlaska { --a-line: rgba(255, 255, 255, .2); --a-text: #c3cfdc; --a-soft: #9fb6d1; min-height: 82vh; padding-bottom: 6rem; color: var(--a-text); color-scheme: dark; }
 #prihlaska p:not(.cv p) { margin: 0; }
 #prihlaska :is(h1, h2):not(.cv *) { margin: 0; color: #fff; text-wrap: balance; }

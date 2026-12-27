@@ -1,4 +1,4 @@
-"""Profese a úkoly z evropské klasifikace ESCO pro Přihlášku na počkání.
+"""Profese a úkoly z evropské klasifikace ESCO pro Životopis do Švýcarska.
 
 Vstup: složka se staženými daty z API https://ec.europa.eu/esco/api
   occupation.json, skill.json   {uri: {jazyk: název}}
@@ -6,7 +6,7 @@ Vstup: složka se staženými daty z API https://ec.europa.eu/esco/api
 Výstup: public/data/profese.json (český rejstřík pro hledání) a public/esco/<00–63>.json (překlady, jen pro server).
 Použití: python3 scripts/build-profese.py <složka>
 
-ESCO smí každý používat zdarma, když uvede zdroj (rozhodnutí Komise 2011/833/EU). Zdroj je napsaný na stránce /prihlaska/.
+ESCO smí každý používat zdarma, když uvede zdroj (rozhodnutí Komise 2011/833/EU). Zdroj je napsaný na stránce /zivotopis/.
 """
 import collections, glob, json, os, re, sys, unicodedata
 
@@ -15,7 +15,7 @@ KOREN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
 JAZYKY = ['cs', 'de', 'fr', 'it', 'en']
 MAX_UKOLU = 30
 
-# Tyhle profese máme ve vlastním slovníku (worker/prihlaska/slovnik.ts), z ESCO se nepřebírají.
+# Tyhle profese máme ve vlastním slovníku (worker/zivotopis/slovnik.ts), z ESCO se nepřebírají.
 VLASTNI = {
     'obsluha': ('Číšník', 'Servírka', 'cisnice | obsluha | obsluha restaurace | servis | plac', ['číšník/číšnice']),
     'pokoje': ('Pokojský', 'Pokojská', 'uklid pokoju | uklizecka v hotelu | housekeeping', ['pokojský/pokojská']),
