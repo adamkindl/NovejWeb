@@ -21,59 +21,42 @@ const otazky = [
 <Base title="Životopis do Švýcarska – Wayvya" description="Napiš o sobě česky a měj životopis i motivační dopis německy, francouzsky, italsky nebo anglicky." noindex={!prodejOtevren} dark>
   <div class="pn">
     <header class="wrap uvod">
-      <h1>Životopis do&nbsp;Švýcarska</h1>
-      <div class="pod">
-        <p>Vyplň česky, pošli německy. Napíšeš o sobě pár vět a systém z nich složí životopis i motivační dopis pro švýcarskou firmu.</p>
-        <div><a class="btn" href="/zivotopis/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Zatím se nedá koupit. Vyplnění a náhled si můžeš vyzkoušet už teď.</p>}</div>
-      </div>
+      <h1>Vyplň česky, pošli&nbsp;německy</h1>
+      <div><p>Napíšeš o sobě pár vět. Systém z nich složí životopis a motivační dopis pro švýcarskou firmu.</p><a class="btn" href="/zivotopis/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Zatím se nedá koupit. Vyplnění a náhled si můžeš vyzkoušet už teď.</p>}</div>
     </header>
-    <picture class="vejir">
-      <source type="image/avif" srcset="/img/prihlaska/vejir-1100.avif 1100w, /img/prihlaska/vejir-1920.avif 1920w" sizes="(max-width: 700px) 170vw, min(100vw, 1560px)" />
-      <img src="/img/prihlaska/vejir-1920.webp" srcset="/img/prihlaska/vejir-1100.webp 1100w, /img/prihlaska/vejir-1920.webp 1920w" sizes="(max-width: 700px) 170vw, min(100vw, 1560px)" width="1920" height="800" alt="Pět šablon životopisu vedle sebe" fetchpriority="high" />
-    </picture>
 
-    <section class="wrap rad">
-      <h2>Píšeš česky, vlastními slovy</h2>
-      <p>Co hledáš, kde jsi pracoval, jaké umíš jazyky. Systém to rozdělí do správných políček a přeloží. Ty to jen zkontroluješ.</p>
-    </section>
     <div class="ram">
       <video muted loop playsinline preload="none" poster="/video/prihlaska-1.webp" data-m="/video/prihlaska-m.mp4" data-m-poster="/video/prihlaska-m-1.webp" data-d="/video/prihlaska.mp4" aria-label="Ukázka: český text se rozdělí do políček německého životopisu"></video>
       <button type="button" aria-label="Zastavit video"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="st" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="hr" d="M8 5v14l11-7z" /></svg></button>
     </div>
 
-    <dl class="wrap cisla">
-      <div><dt>{cislo(pocet)}</dt><dd>profesí i víc, od pokojské přes svářeče po zdravotní sestru</dd></div>
-      <div><dt>5</dt><dd>jazyků: německy, francouzsky, italsky, anglicky a česky, ať víš, co posíláš</dd></div>
-      <div><dt>{DNI}</dt><dd>dní na úpravy, napíšeš, kolika firmám budeš chtít</dd></div>
-    </dl>
+    <div class="wrap">
+      <dl class="cisla">
+        <div><dt>{cislo(pocet)}</dt><dd>Profesí i víc. Od pokojské přes svářeče po zdravotní sestru.</dd></div>
+        <div><dt>5</dt><dd>Jazyků. Německy, francouzsky, italsky, anglicky a česky, ať víš, co posíláš.</dd></div>
+        <div><dt>{DNI}</dt><dd>Dní na úpravy. Napíšeš, kolika firmám budeš chtít.</dd></div>
+      </dl>
+    </div>
 
     <section class="wrap uk" id="ukazka">
-      <div class="vyb">
-        <h2>Pět šablon</h2>
-        <div class="jaz" role="group" aria-label="Jazyk ukázky">{[1, 2, 3, 4, 0].map((j) => <button type="button" data-j={JAZYK[j]} aria-pressed={j === 1 ? 'true' : 'false'}>{JAZYK_NAZEV[j]}</button>)}</div>
-        <div class="sab" role="group" aria-label="Co ukázat">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}>{n}</button>)}<button type="button" data-v="do" aria-pressed="false">Motivační dopis</button></div>
-        <p class="mut">Jana Nováková je vymyšlená osoba.</p>
+      <div class="hl"><h2>Vyber si z&nbsp;pěti šablon</h2><div class="seg" role="group" aria-label="Jazyk ukázky">{[1, 2, 3, 4, 0].map((j) => <button type="button" data-j={JAZYK[j]} aria-pressed={j === 1 ? 'true' : 'false'}>{JAZYK_NAZEV[j]}</button>)}</div></div>
+      <div class="sab" role="group" aria-label="Šablona životopisu">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}><img src={`/img/prihlaska/s-${i}.webp`} width="300" height="424" alt="" loading="lazy" /><span>{n}</span></button>)}</div>
+      <div class="listy">
+        <img src="/img/prihlaska/cv-0-de.webp" data-co="cv" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
+        <img src="/img/prihlaska/do-de.webp" data-co="do" width="1000" height="1414" alt="Ukázka motivačního dopisu" loading="lazy" />
       </div>
-      <img class="list" src="/img/prihlaska/cv-0-de.webp" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
+      <p class="mut">Jana Nováková je vymyšlená osoba.</p>
     </section>
 
-    <section class="okno">
-      <picture>
-        <source type="image/avif" srcset="/img/prihlaska/okno-1100.avif 1100w, /img/prihlaska/okno-1920.avif 1920w" sizes="(max-width: 700px) 200vw, 100vw" />
-        <img src="/img/prihlaska/okno-1920.webp" srcset="/img/prihlaska/okno-1100.webp 1100w, /img/prihlaska/okno-1920.webp 1920w" sizes="(max-width: 700px) 200vw, 100vw" width="1920" height="1080" alt="Dva životopisy na stole u okna s výhledem na hory" loading="lazy" />
-      </picture>
-      <small>© swisstopo</small>
-    </section>
-
-    {prodejOtevren ? <section class="wrap rad cena">
+    {prodejOtevren ? <section class="wrap cena">
       <h2>{CENA}&nbsp;Kč</h2>
       <div><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu ve všech jazycích.</p><p>Vyplnění a náhled jsou zdarma. Platíš, až když chceš hotové dokumenty.</p><a class="btn" href="/zivotopis/vyplnit/">Vyplnit zdarma</a></div>
-    </section> : <section class="wrap rad">
+    </section> : <section class="wrap cena brzy">
       <h2>Zatím to ladíme</h2>
       <div><p>Vyplnit údaje a prohlédnout si náhled můžeš zdarma už teď. Hotové dokumenty se zatím nedají koupit, prodej otevřeme v roce 2027.</p><a class="btn" href="/zivotopis/vyplnit/">Vyplnit zdarma</a></div>
     </section>}
 
-    <section class="wrap rad ot">
+    <section class="wrap ot">
       <h2>Co se hodí vědět</h2>
       <div>{otazky.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
@@ -99,103 +82,82 @@ const otazky = [
 
   // Ukázka: jazyk platí pro životopis i dopis, šablona jen pro životopis.
   const volba = { j: 'de', v: '0' };
-  const list = document.querySelector<HTMLImageElement>('.uk .list')!;
   document.querySelectorAll<HTMLButtonElement>('.uk button').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.j) volba.j = b.dataset.j; else volba.v = b.dataset.v!;
     b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const dopis = volba.v === 'do';
-    list.src = `/img/prihlaska/${dopis ? 'do' : `cv-${volba.v}`}-${volba.j}.webp`;
-    list.alt = dopis ? 'Ukázka motivačního dopisu' : 'Ukázka životopisu';
+    document.querySelector<HTMLImageElement>('.uk [data-co=cv]')!.src = `/img/prihlaska/cv-${volba.v}-${volba.j}.webp`;
+    document.querySelector<HTMLImageElement>('.uk [data-co=do]')!.src = `/img/prihlaska/do-${volba.j}.webp`;
   }));
 </script>
 
 <style>
-  /* Tmavá stránka jako Zdroje a články: velký tenký nadpis, tenké linky, vlevo téma a vpravo obsah. */
-  .pn { --a-line: rgba(255, 255, 255, .2); --a-text: #c3cfdc; --a-soft: #9fb6d1; padding-bottom: clamp(3rem, 6cqw, 5rem); overflow: hidden; color: var(--a-text); }
-  .pn h1, .pn h2 { margin: 0; color: #fff; font-weight: 500; text-wrap: balance; }
+  .pn { --a-line: rgba(255, 255, 255, .2); --a-text: #c3cfdc; --a-soft: #9fb6d1; padding-bottom: 5rem; color: var(--a-text); }
+  .pn h1, .pn h2 { margin: 0; color: #fff; text-wrap: balance; }
   .pn p { margin: 0; }
-  .pn .mut { color: var(--a-soft); font-size: .92rem; line-height: 1.5; text-wrap: balance; }
-  .btn { padding: 1rem 1.9rem; background: #fff; color: var(--navy); box-shadow: none; }
+  .mut { color: var(--a-soft); font-size: .92rem; }
+  .btn { background: #fff; color: var(--navy); box-shadow: none; }
   .btn:hover { background: var(--bg-alt); color: var(--navy); }
 
-  .uvod { padding-top: clamp(2.2rem, 6cqw, 5rem); }
-  .uvod h1 { font-size: clamp(3.2rem, 10.4cqw, 8.6rem); line-height: .96; letter-spacing: -.055em; }
-  .pod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 3rem; align-items: start; margin-top: clamp(1.6rem, 3.4cqw, 2.8rem); }
-  .pod > p { max-width: 40ch; font-size: 1.2rem; line-height: 1.5; }
-  .pod .mut { max-width: 40ch; margin-top: 1rem; }
-  .vejir { display: block; max-width: 1560px; margin: clamp(1.4rem, 3cqw, 2.6rem) auto 0; }
-  .vejir img { display: block; width: 100%; height: auto; }
+  .uvod { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6cqw, 6rem); align-items: end; padding-top: clamp(2.6rem, 7cqw, 6.5rem); padding-bottom: clamp(2rem, 4.5cqw, 4rem); }
+  .uvod h1 { font-size: clamp(3rem, 7.9cqw, 6.6rem); line-height: .94; letter-spacing: -.045em; font-weight: 650; }
+  .uvod p { font-size: 1.2rem; line-height: 1.5; }
+  .uvod .btn, .cena .btn { margin-top: 1.5rem; padding: 1rem 1.9rem; }
 
-  .rad { margin-top: clamp(4rem, 9cqw, 8rem); }
-  .rad::before { content: ''; display: block; height: 1px; margin-bottom: 1.2rem; background: var(--a-line); }
-  .rad h2, .vyb h2 { font-size: clamp(2rem, 4.2cqw, 3.2rem); line-height: 1.04; letter-spacing: -.045em; }
-  .rad h2 { max-width: 13ch; }
-  .rad > p, .rad > div > p { max-width: 44ch; margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.55; }
-  .rad .btn { margin-top: 1.7rem; }
-  .cena h2 { font-size: clamp(4.6rem, 13cqw, 9rem); line-height: .9; white-space: nowrap; }
+  .uvod .mut { margin-top: 1rem; font-size: .95rem; }
 
-  .ram { position: relative; max-width: 1560px; margin: clamp(2.4rem, 5cqw, 4.4rem) auto 0; padding: 0 clamp(12px, 2cqw, 28px); }
+  .ram { position: relative; max-width: 1560px; margin: 0 auto; padding: 0 clamp(12px, 2cqw, 28px); }
   .ram video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: var(--navy-2); object-fit: cover; }
   .ram button { position: absolute; right: calc(clamp(12px, 2cqw, 28px) + 18px); bottom: 18px; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: rgba(2, 19, 37, .6); color: #fff; cursor: pointer; }
   .ram .hr, .ram .stoji .st { display: none; }
   .ram .stoji .hr { display: block; }
 
-  .cisla { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem 3rem; margin-top: clamp(3rem, 6.5cqw, 5.6rem); margin-bottom: 0; }
-  .cisla dt { color: #fff; font-family: var(--font-display); font-size: clamp(3.4rem, 8.4cqw, 6.8rem); font-weight: 500; line-height: .95; letter-spacing: -.055em; }
-  .cisla dd { max-width: 26ch; margin: .9rem 0 0; font-size: 1.05rem; line-height: 1.5; }
+  .cisla { margin: clamp(3.5rem, 9cqw, 8rem) 0 0; }
+  .cisla div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: center; padding: clamp(1.1rem, 2.4cqw, 2rem) 0; border-top: 1px solid var(--a-line); }
+  .cisla div:last-child { border-bottom: 1px solid var(--a-line); }
+  .cisla dt { color: #fff; font-family: var(--font-display); font-size: clamp(3.4rem, 10cqw, 8rem); font-weight: 600; line-height: .95; letter-spacing: -.05em; }
+  .cisla dd { max-width: 34ch; margin: 0; font-size: 1.2rem; line-height: 1.5; }
 
-  .uk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 2rem clamp(2rem, 6cqw, 5.5rem); align-items: start; margin-top: clamp(5rem, 11cqw, 10rem); }
-  .uk button { padding: 0; border: 0; background: none; color: var(--a-soft); font: inherit; cursor: pointer; transition: color .15s; }
-  .uk button:hover, .uk button[aria-pressed="true"] { color: #fff; }
-  .jaz { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: 1.5rem; }
-  .jaz button { min-height: 40px; }
-  .jaz button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
-  .sab { margin-top: clamp(1.4rem, 3cqw, 2.4rem); border-bottom: 1px solid var(--a-line); }
-  .sab button { display: block; width: 100%; padding: 1.05rem 0; border-top: 1px solid var(--a-line); font-family: var(--font-display); font-size: clamp(1.35rem, 2.3cqw, 1.75rem); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; text-align: left; }
-  .vyb .mut { margin-top: 1.2rem; }
-  .list { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+  .pn section { padding: clamp(4rem, 10cqw, 8.5rem) 1.25rem 0; }
+  .pn section h2 { font-size: clamp(2rem, 5cqw, 3.8rem); line-height: 1; letter-spacing: -.035em; }
+  .uk .hl { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem 2rem; }
+  .uk h2 { max-width: 12ch; }
+  .seg { display: inline-flex; flex-wrap: wrap; padding: 4px; border: 1px solid var(--a-line); border-radius: 24px; }
+  .seg button { min-height: 40px; padding: 0 15px; border: 0; border-radius: 99px; background: none; color: var(--a-text); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+  .sab { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6cqw, 20px); max-width: 760px; margin-top: clamp(1.8rem, 4cqw, 3.2rem); }
+  .sab button { min-width: 0; padding: 0; border: 0; background: none; color: var(--a-text); font: inherit; font-size: .95rem; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
+  .sab img { display: block; width: 100%; height: auto; margin-bottom: 10px; border-radius: 6px; }
+  .sab span { display: inline-block; padding: 7px 11px; border-radius: 99px; white-space: nowrap; }
+  .sab button:hover { color: #fff; }
+  .sab button[aria-pressed="true"] span { background: #fff; color: var(--navy); }
+  .listy { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4cqw, 32px); margin: clamp(1.8rem, 4cqw, 3.2rem) 0 1rem; }
+  .listy img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
 
-  .okno { position: relative; padding: 0; margin-top: clamp(5rem, 11cqw, 10rem); }
-  .okno img { display: block; width: 100%; height: auto; max-height: 92vh; object-fit: cover; object-position: 50% 70%; }
-  .okno small { position: absolute; left: 16px; bottom: 10px; color: var(--navy); font-size: 11px; line-height: 1; }
-  .okno + .rad { margin-top: clamp(3rem, 6cqw, 5.5rem); }
-  .okno + .rad::before { display: none; }
+  .cena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 2rem; align-items: center; }
+  .pn .cena h2 { font-size: clamp(4.6rem, 13cqw, 10.4rem); font-weight: 600; line-height: .9; letter-spacing: -.055em; white-space: nowrap; }
+  .pn .brzy h2 { font-size: clamp(2.2rem, 5.6cqw, 4.4rem); line-height: 1; letter-spacing: -.045em; white-space: normal; }
+  .cena p { max-width: 40ch; font-size: 1.2rem; line-height: 1.5; }
+  .cena p + p { margin-top: .8rem; }
 
-  .ot details + details { border-top: 1px solid var(--a-line); }
-  .ot summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.1rem 0; color: #fff; font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; line-height: 1.3; letter-spacing: -.015em; list-style: none; cursor: pointer; }
+  .ot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem; }
+  .pn .ot h2 { font-size: clamp(1.7rem, 3.4cqw, 2.6rem); }
+  .ot details { border-top: 1px solid var(--a-line); }
+  .ot details:last-child { border-bottom: 1px solid var(--a-line); }
+  .ot summary { padding: 1.1rem 0; color: #fff; font-size: 1.12rem; font-weight: 600; list-style: none; cursor: pointer; }
   .ot summary::-webkit-details-marker { display: none; }
-  .ot summary::after { content: ''; flex: none; width: 13px; height: 13px; background: linear-gradient(#fff 0 0) center / 100% 1.5px no-repeat, linear-gradient(#fff 0 0) center / 1.5px 100% no-repeat; }
-  .ot details[open] summary::after { background: linear-gradient(#fff 0 0) center / 100% 1.5px no-repeat; }
-  .ot details p { max-width: 58ch; padding-bottom: 1.4rem; line-height: 1.6; }
+  .ot details p { max-width: 58ch; padding-bottom: 1.3rem; line-height: 1.6; }
   .pn .esco { margin: 0 auto; padding-top: 3rem; }
 
-  @media (min-width: 860px) {
-    .rad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; }
-    .rad::before { grid-column: 1 / -1; }
-    .rad > p, .rad > div > p:first-child { margin-top: .35rem; }
-    .ot > div { margin-top: -.75rem; }
-    .vyb { position: sticky; top: 28px; }
-  }
   @media (max-width: 700px) {
-    .uvod h1 { font-size: clamp(2.9rem, 16cqw, 5rem); }
-    .pod { grid-template-columns: minmax(0, 1fr); }
-    /* Na telefonu je vidět prostředek vějíře, ať jsou životopisy dost velké. */
-    .vejir img { width: 170%; max-width: none; margin-left: -56%; }
+    .uvod, .cena, .ot { grid-template-columns: minmax(0, 1fr); }
+    .uvod h1 { font-size: clamp(2.4rem, 13.4cqw, 4.6rem); }
     .ram video { aspect-ratio: 4 / 5; border-radius: 18px; }
-    .cisla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .cisla div:first-child { grid-column: 1 / -1; }
-    .cisla dt { font-size: clamp(3.6rem, 19cqw, 5.6rem); }
-    /* Ukázka hned pod jazyky, ať je změna šablony vidět. */
-    .uk { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
-    .vyb { display: contents; }
-    .list { order: 1; margin-top: 1.2rem; }
-    .vyb .sab, .vyb .mut { order: 2; }
-    .ot > div { margin-top: .8rem; }
-    /* Pět jazyků se vejde na jeden řádek. */
-    .jaz { gap: .2rem clamp(9px, 3.3vw, 1.4rem); }
-    .jaz button { font-size: clamp(.8rem, 3.75vw, 1rem); }
-    .sab button { padding: .85rem 0; }
-    .okno img { height: 118vw; object-position: 47% 100%; }
+    .cisla div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+    .cisla dt { font-size: clamp(4rem, 21cqw, 6rem); }
+    .pn .cena:not(.brzy) h2 { font-size: clamp(4.6rem, 25cqw, 7.5rem); }
+    .sab { display: flex; margin-left: -1.25rem; margin-right: -1.25rem; padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; }
+    .sab button { flex: 0 0 122px; font-size: .86rem; }
+    .sab span { padding: 6px 9px; }
   }
-  @media (prefers-reduced-motion: reduce) { .uk button { transition: none; } }
+  @media (max-width: 480px) { .listy { grid-template-columns: 1fr; } .seg button { padding: 0 11px; } }
 </style>
