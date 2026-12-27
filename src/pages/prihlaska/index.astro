@@ -48,10 +48,13 @@ const otazky = [
       <p class="mut">Jana Nováková je vymyšlená osoba.</p>
     </section>
 
-    <section class="wrap cena">
+    {prodejOtevren ? <section class="wrap cena">
       <h2>{CENA}&nbsp;Kč</h2>
-      <div><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu ve všech jazycích.</p><p>Vyplnění a náhled jsou zdarma. Platíš, až když chceš hotové dokumenty.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Zatím se nedá koupit. Prodej otevřeme v roce 2027.</p>}</div>
-    </section>
+      <div><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu ve všech jazycích.</p><p>Vyplnění a náhled jsou zdarma. Platíš, až když chceš hotové dokumenty.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a></div>
+    </section> : <section class="wrap cena brzy">
+      <h2>Zatím to ladíme</h2>
+      <div><p>Vyplnit údaje a prohlédnout si náhled můžeš zdarma už teď. Hotové dokumenty se zatím nedají koupit, prodej otevřeme v roce 2027.</p><a class="btn" href="/prihlaska/vyplnit/">Vyplnit zdarma</a></div>
+    </section>}
 
     <section class="wrap ot">
       <h2>Co se hodí vědět</h2>
@@ -132,9 +135,9 @@ const otazky = [
 
   .cena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 2rem; align-items: center; }
   .pn .cena h2 { font-size: clamp(4.6rem, 13cqw, 10.4rem); font-weight: 600; line-height: .9; letter-spacing: -.055em; white-space: nowrap; }
+  .pn .brzy h2 { font-size: clamp(2.2rem, 5.6cqw, 4.4rem); line-height: 1; letter-spacing: -.045em; white-space: normal; }
   .cena p { max-width: 40ch; font-size: 1.2rem; line-height: 1.5; }
   .cena p + p { margin-top: .8rem; }
-  .cena .btn + .mut { margin-top: 1rem; font-size: .95rem; }
 
   .ot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem; }
   .pn .ot h2 { font-size: clamp(1.7rem, 3.4cqw, 2.6rem); }
@@ -151,7 +154,7 @@ const otazky = [
     .ram video { aspect-ratio: 4 / 5; border-radius: 18px; }
     .cisla div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
     .cisla dt { font-size: clamp(4rem, 21cqw, 6rem); }
-    .pn .cena h2 { font-size: clamp(4.6rem, 25cqw, 7.5rem); }
+    .pn .cena:not(.brzy) h2 { font-size: clamp(4.6rem, 25cqw, 7.5rem); }
     .sab { display: flex; margin-left: -1.25rem; margin-right: -1.25rem; padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; }
     .sab button { flex: 0 0 122px; font-size: .86rem; }
     .sab span { padding: 6px 9px; }

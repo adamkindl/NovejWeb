@@ -15,6 +15,7 @@ export const prodejce = {
 };
 
 /** Cena v Kč, konečná. */
+// Předběžná. Na webu se neukazuje, dokud není prodej otevřený (Chris 27. 12. 2026).
 export const CENA = 299;
 /** Kolik dní po zaplacení jde dokumenty stahovat a upravovat. */
 export const DNI = 30;
