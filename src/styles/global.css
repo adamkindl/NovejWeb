@@ -456,6 +456,11 @@ input::-webkit-credit-card-auto-fill-button {
 .dark .site-header nav a.nav-cta, .dark .site-header nav a.nav-cta:hover { background: #fff; color: var(--navy); }
 .dark .site-header nav a.nav-cta:hover { background: var(--bg-alt); }
 .dark .nav-more { background: rgba(255, 255, 255, .12); color: #fff; }
+/* Tmavá stavová stránka (po odeslání checklistu): bílá ikona, nadpis a tlačítko, tlumený text jako v článcích. */
+.dark .page-center :is(h1, .status-plain) { color: #fff; }
+.dark .page-center :is(.lead, .eyebrow) { color: #c3cfdc; }
+.dark .page-center .btn { background: #fff; color: var(--navy); }
+.dark .page-center .btn:hover { background: var(--bg-alt); color: var(--navy); }
 
 /* Textový odkaz se šipkou: tenká linka pod textem, vedle šikmá šipka (podle vzoru od Chrise, 25. 12. 2026). Text je uvnitř ve <span>. */
 .go { display: inline-flex; align-items: center; gap: .85rem; padding: .3rem 0; font-size: .95rem; font-weight: 500; line-height: 1.3; color: var(--navy); text-decoration: none; }
