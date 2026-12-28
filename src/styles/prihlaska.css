@@ -232,12 +232,23 @@
 #prihlaska .cast .fot .btn { min-height: 38px; padding: 0 16px; font-size: .92rem; }
 #prihlaska .cast .fot .lnk { min-height: 38px; }
 #prihlaska .cast .cky { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
-#prihlaska .cast .duv .cky { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #prihlaska .cast .ck { gap: 10px; padding: 5px 0; font-size: .95rem; line-height: 1.35; }
 #prihlaska .cast .ck input { width: 20px; height: 20px; }
 #prihlaska .cast fieldset { margin-bottom: .6rem; }
-#prihlaska .duv > p:not(.cv p) { margin: .1rem 0 .5rem; font-size: .92rem; }
-#prihlaska .cast .duv legend { color: #fff; font-weight: 600; }
+#prihlaska .duv > p:not(.cv p) { margin: .1rem 0 .5rem; font-size: .95rem; }
+#prihlaska .duv > p b { color: #fff; font-weight: 600; }
+#prihlaska .cast .duv legend { margin-bottom: .3rem; }
+/* Vybraný štítek je bílý s fajfkou. Plus a fajfka jsou stejně široké, takže se řádek po klepnutí nepřeskládá. */
+#prihlaska .vety { display: flex; flex-wrap: wrap; gap: 6px; }
+#prihlaska .vety label { position: relative; cursor: pointer; }
+#prihlaska .vety input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+#prihlaska .vety span { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 10px; border: 1px solid var(--a-line); border-radius: 999px; color: var(--a-text); font-size: .95rem; font-weight: 500; line-height: 1.2; transition: background-color .2s, color .2s; }
+#prihlaska .vety span::before { content: ""; flex: none; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%239fb6d1' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 2v10M2 7h10'/%3E%3C/svg%3E") center / contain no-repeat; }
+#prihlaska .vety label:hover span { color: #fff; }
+#prihlaska .vety input:checked + span { border-color: #fff; background: #fff; color: var(--navy); }
+#prihlaska .vety input:checked + span::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23021325' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 7.5 3.2 3.2L12 3.6'/%3E%3C/svg%3E"); }
+#prihlaska .vety input:disabled { cursor: default; }
+#prihlaska .vety input:disabled + span { opacity: .45; }
 #prihlaska .cast .jazy { margin-bottom: .3rem; }
 #prihlaska .cast .jaz { gap: 0 12px; }
 #prihlaska .cast .pryc { height: 44px; }
@@ -264,6 +275,6 @@
   #prihlaska .gx > .fl:has(> [data-c="ul"]) { grid-column: span 8; }
   #prihlaska .gx > .fl:has(> [data-c="psc"]) { grid-column: span 4; }
   #prihlaska .cast .cky { grid-template-columns: minmax(0, 1fr); }
-  #prihlaska .cast .duv .cky { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #prihlaska .vety span { gap: 5px; padding: 0 10px 0 8px; font-size: .9rem; }
   #prihlaska .cast .jaz { gap: 0 6px; }
 }

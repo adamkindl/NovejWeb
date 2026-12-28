@@ -6,7 +6,7 @@ import { JAZYKY_RADKY, ZACATEK, ctiJazyky, nazevJazyka, prazdneJazyky } from './
 import { jazykMista } from './mista';
 import { PREFIX, rozbal, sbal, veVnitrnim } from './prenos';
 import {
-  DUVODY_CS, JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_DUVODU, MAX_JAZYKU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, MEZERY_CS, MISTA_CS, OSLOVENI_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, PROC, SABLONY, SEZONY_CS, SKOLY_CS,
+  DUVODY_CS, DUVODY_SKUPINY, JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_DUVODU, MAX_JAZYKU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, MEZERY_CS, MISTA_CS, OSLOVENI_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
   STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS, mesic, mezera, type Udaje, type Zkusenost, type ZnalostJazyka,
 } from './typy';
 import { SIRKA, vejdiSe } from './velikost';
@@ -203,13 +203,16 @@ function dalsiHtml(): string {
   const vybrane = DALSI.flatMap(([k, , o, pred]) => S.c[k].filter((a) => o[a]).map((a) => `<button type="button" data-sti="${k}" data-v="${a}" aria-label="Odebrat ${o[a]}">${pred}${o[a]}</button>`));
   return `<label class="fl"><span>Co ještě přidat</span><select data-dalsi><option value="">kurz, průkaz, koníček…</option>${nabidka}</select></label>${vybrane.length ? `<div class="sti">${vybrane.join('')}</div>` : ''}`;
 }
-/** Věty do dopisu. Nejdřív proč tam člověk chce, potom co firmě nabízí. */
-const kolikDuvodu = () => (S.c.duv.length ? `V dopise zazní ${S.c.duv.length}${N}z${N}${MAX_DUVODU}${N}vět.` : `Zaškrtni nejvýš ${MAX_DUVODU}${N}vět do dopisu.`);
+/** Věty do dopisu jako štítky, které jde zaškrtnout. */
+function kolikDuvodu(): string {
+  const n = S.c.duv.length, zbyva = MAX_DUVODU - n;
+  if (!n) return `Vyber až ${MAX_DUVODU}${N}věcí, které mají v dopise zaznít.`;
+  return `<b>Vybráno ${n}${N}z${N}${MAX_DUVODU}.</b> ${zbyva ? `Můžeš přidat ještě${N}${zbyva}.` : 'Když chceš jinou, jednu odeber.'}`;
+}
 function duvodyHtml(): string {
-  const plno = S.c.duv.length >= MAX_DUVODU;
-  const seznam = (t: string, o: [string, string][]) => `<fieldset><legend>${t}</legend><div class="cky">${o.map(([k, n]) => `<label class="ck"><input type="checkbox" data-duv="${k}"${S.c.duv.includes(k) ? ' checked' : plno ? ' disabled' : ''}><span>${n}</span></label>`).join('')}</div></fieldset>`;
+  const plno = S.c.duv.length >= MAX_DUVODU, r = zena() ? 0 : 1;
   const vse = Object.entries(DUVODY_CS);
-  return `<div class="duv"><p class="mut" role="status">${kolikDuvodu()}</p>${seznam('Chci', vse.slice(0, PROC))}${seznam('Nabízím', vse.slice(PROC))}</div>`;
+  return `<div class="duv"><p class="mut" role="status">${kolikDuvodu()}</p>${DUVODY_SKUPINY.map(([t, konec], i) => `<fieldset><legend>${t[r]}</legend><div class="vety">${vse.slice(i ? DUVODY_SKUPINY[i - 1][1] : 0, konec).map(([k, n]) => `<label><input type="checkbox" data-duv="${k}"${S.c.duv.includes(k) ? ' checked' : plno ? ' disabled' : ''}><span>${typeof n === 'string' ? n : n[r]}</span></label>`).join('')}</div></fieldset>`).join('')}</div>`;
 }
 /** Oslovení v dopise. Příjmení se ptáme, až když je koho oslovit. */
 const osloveni = () => `${vyber('Komu píšeš', 'osl', { '': 'jméno neznám', ...OSLOVENI_CS })}${S.c.osl ? pole('Příjmení', 'kon', 'autocomplete="off" maxlength="40"') : ''}`;
@@ -641,7 +644,7 @@ root.addEventListener('input', (e) => {
     S.c.duv = t.checked ? [...S.c.duv, d.duv] : S.c.duv.filter((k) => k !== d.duv);
     root.querySelectorAll<HTMLInputElement>('[data-duv]').forEach((x) => { x.disabled = !x.checked && S.c.duv.length >= MAX_DUVODU; });
     const kolik = $('.duv > p')!;
-    kolik.textContent = kolikDuvodu();
+    kolik.innerHTML = kolikDuvodu();
     pevneMezery(kolik);
   } else return;
   // Opravené pole už nemá strašit starou chybou.

@@ -34,13 +34,16 @@ export const POCITAC_CS = { office: 'Word a Excel', pokladna: 'Pokladní systém
 export const VOLNO_CS = { hory: 'Turistika', lyze: 'Lyžování', kolo: 'Kolo', beh: 'Běh', lezeni: 'Lezení', fotbal: 'Fotbal', plavani: 'Plavání', vareni: 'Vaření', hudba: 'Hudba', foto: 'Focení', knihy: 'Čtení', cesty: 'Cestování' } as const;
 export const PRILOHY_CS = { posudky: 'Posudky od zaměstnavatelů', diplom: 'Výuční list nebo diplom', kurzy: 'Osvědčení z kurzů' } as const;
 
-/** Věty do dopisu, které si člověk vybere. Popisky navazují na „Chci“ a „Nabízím“ a vejdou se na telefonu do poloviny šířky. */
+/** Věty do dopisu, které si člověk vybere. Dvojice je pro ženu a muže. Popisky navazují na otázku v DUVODY_SKUPINY. */
 export const DUVODY_CS = {
-  hory: 'práci na horách', jazyk: 'zlepšit jazyk', obor: 'růst v oboru', svet: 'zkusit zahraničí', nove: 'učit se nové věci', vracet: 'vracet se', dlouho: 'zůstat déle',
-  spoleh: 'spolehlivost', peclive: 'pečlivost', sam: 'samostatnost', tym: 'práci v týmu', lide: 'práci s lidmi', klid: 'klid v provozu', pomuzu: 'ochotu pomoct', venku: 'práci venku', sila: 'fyzickou práci', brzy: 'brzké vstávání', vikend: 'večery a víkendy', smeny: 'práci na směny', prescas: 'přesčasy',
+  hory: 'kvůli horám', jazyk: 'zlepšit jazyk', dlouho: 'zůstat déle', obor: 'růst v oboru', svet: 'zkusit zahraničí', nove: 'učit se nové věci', vracet: 'jezdit každý rok',
+  spoleh: ['spolehlivá', 'spolehlivý'], peclive: ['pečlivá', 'pečlivý'], sam: ['samostatná', 'samostatný'], tym: ['ráda v týmu', 'rád v týmu'], lide: ['ráda s lidmi', 'rád s lidmi'], venku: ['ráda venku', 'rád venku'], klid: ['klidná ve shonu', 'klidný ve shonu'], pomuzu: ['ochotná', 'ochotný'],
+  sila: 'fyzická práce', brzy: 'brzké vstávání', smeny: 'směny', vikend: 'večery a víkendy', prescas: 'přesčasy',
 } as const;
 /** Prvních pár vět říká, proč tam člověk chce. Zbytek je to, co firmě nabízí. */
 export const PROC = 7;
+/** Otázka nad skupinou a kde v seznamu skupina končí. */
+export const DUVODY_SKUPINY = [[['Proč tam chceš', 'Proč tam chceš'], PROC], [['Jaká jsi', 'Jaký jsi'], 15], [['Co ti nevadí', 'Co ti nevadí'], 20]] as const;
 /** Koho v dopise oslovit. Bez jména stačí pozdrav. */
 export const OSLOVENI_CS = { z: 'paní', m: 'pana' } as const;
 
