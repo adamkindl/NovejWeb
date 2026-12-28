@@ -1,6 +1,6 @@
 // Přenos vyplněných údajů do jiného prohlížeče odkazem. Údaje jsou v části adresy za #, tu prohlížeč na server neposílá.
 import { ctiJazyky } from './jazyky';
-import type { Udaje, Zkusenost } from './typy';
+import { MAX_DUVODU, type Udaje, type Zkusenost } from './typy';
 
 export const PREFIX = '#d=';
 export interface Prenos { text: string; jz: number; jzRucne: boolean; vz: number; c: Udaje }
@@ -36,7 +36,7 @@ function jako<T extends object>(vzor: T, z: unknown, kody: readonly string[]): T
 const KODY = ['poz', 'rod', 'bz', 'nar', 'ss', 'od', 'do', 'sez', 'byt', 'stat', 'pov', 'rid', 'sk', 'sko', 'skz', 'osl'];
 const PRACE: Zkusenost = { t: '', f: '', v: '', m: 'firma', c: '', z: 'cz', a: '', b: '', u: [], g: '' };
 const cisla = (x: unknown) => (Array.isArray(x) ? x.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 200).slice(0, 6) : []);
-const slova = (x: unknown) => (Array.isArray(x) ? x.filter((n): n is string => typeof n === 'string' && kod(n)).slice(0, 3) : []);
+const slova = (x: unknown) => (Array.isArray(x) ? x.filter((n): n is string => typeof n === 'string' && kod(n)).slice(0, MAX_DUVODU) : []);
 
 export function rozbal(s: string, prazdny: Prenos): Prenos | null {
   try {

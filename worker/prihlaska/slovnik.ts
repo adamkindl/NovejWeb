@@ -79,10 +79,23 @@ export const DUVODY = {
   hory: ['Chci pracovat na horách.', 'Ich möchte gerne in den Bergen arbeiten.', 'J’aimerais travailler à la montagne.', 'Vorrei lavorare in montagna.', 'I would like to work in the mountains.'],
   jazyk: ['Chci se zlepšit v jazyce.', 'Mein Deutsch möchte ich weiter verbessern.', 'Je souhaite améliorer mon français.', 'Desidero migliorare il mio italiano.', 'I would like to improve my language skills.'],
   obor: ['Chci v oboru dál růst.', 'Ich möchte mich in meinem Beruf weiterentwickeln.', 'Je souhaite évoluer dans mon métier.', 'Desidero crescere nella mia professione.', 'I would like to develop in my profession.'],
+  svet: ['Chci získat zkušenosti ze zahraničí.', 'Ich möchte Erfahrung im Ausland sammeln.', 'Je souhaite acquérir de l’expérience à l’étranger.', 'Desidero fare esperienza all’estero.', 'I would like to gain experience abroad.'],
+  nove: ['Baví mě učit se nové věci.', 'Ich lerne gerne Neues.', 'J’aime apprendre de nouvelles choses.', 'Mi piace imparare cose nuove.', 'I enjoy learning new things.'],
   vracet: ['Hledám místo, kam se můžu vracet i další sezóny.', 'Ich suche einen Betrieb, in den ich auch in den nächsten Saisons zurückkommen kann.', 'Je cherche un établissement où je pourrai revenir les saisons suivantes.', 'Cerco un’azienda in cui poter tornare anche nelle prossime stagioni.', 'I am looking for an employer I can return to in future seasons.'],
+  dlouho: ['Chci u vás zůstat delší dobu.', 'Ich möchte gerne längere Zeit bei Ihnen arbeiten.', 'J’aimerais travailler chez vous à long terme.', 'Vorrei lavorare da voi a lungo termine.', 'I would like to stay with you long term.'],
+  spoleh: ['Je na mě spoleh a chodím včas.', 'Ich bin zuverlässig und pünktlich.', 'On peut compter sur moi et j’arrive toujours à l’heure.', 'Sono una persona affidabile e puntuale.', 'I am reliable and punctual.'],
+  peclive: ['Záleží mi na pečlivé práci.', 'Sorgfältige Arbeit ist mir wichtig.', 'J’accorde de l’importance au travail soigné.', 'Per me è importante lavorare con cura.', 'I take care to do my work well.'],
+  sam: ['Umím pracovat samostatně.', 'Ich kann selbstständig arbeiten.', 'Je sais travailler de manière autonome.', 'So lavorare in modo autonomo.', 'I can work independently.'],
   tym: ['Baví mě práce v týmu.', 'Ich arbeite gerne im Team.', 'J’aime travailler en équipe.', 'Mi piace lavorare in squadra.', 'I enjoy working in a team.'],
+  lide: ['Baví mě práce s lidmi.', 'Der Kontakt mit Menschen macht mir Freude.', 'J’aime le contact avec les gens.', 'Mi piace il contatto con le persone.', 'I enjoy working with people.'],
   klid: ['I když je hodně práce, zůstávám v klidu.', 'Auch wenn viel los ist, bleibe ich ruhig.', 'Je garde mon calme même quand il y a beaucoup de travail.', 'Mantengo la calma anche quando c’è molto lavoro.', 'I stay calm even when it is busy.'],
+  pomuzu: ['Pomůžu všude, kde je potřeba.', 'Ich helfe gerne überall, wo es nötig ist.', 'J’aide volontiers là où on a besoin de moi.', 'Aiuto volentieri dove serve.', 'I am happy to help wherever I am needed.'],
+  venku: ['Baví mě práce venku.', 'Die Arbeit im Freien gefällt mir.', 'J’aime travailler en plein air.', 'Mi piace lavorare all’aperto.', 'I enjoy working outdoors.'],
+  sila: ['Fyzická práce mi nevadí.', 'Körperliche Arbeit ist für mich kein Problem.', 'Le travail physique ne me pose pas de problème.', 'Il lavoro fisico non è un problema per me.', 'Physical work is no problem for me.'],
+  brzy: ['Brzké vstávání mi nevadí.', 'Auch frühmorgens kann ich arbeiten.', 'Je peux commencer tôt le matin.', 'Posso iniziare presto la mattina.', 'I am happy to start early in the morning.'],
   vikend: ['Můžu pracovat i o víkendech a večer.', 'Ich kann auch am Wochenende und abends arbeiten.', 'Je peux aussi travailler le week-end et le soir.', 'Posso lavorare anche nel fine settimana e la sera.', 'I can also work at weekends and in the evenings.'],
+  smeny: ['Můžu pracovat na směny.', 'Schichtarbeit ist für mich möglich.', 'Je peux aussi travailler en horaires alternés.', 'Sono disponibile anche a lavorare su turni.', 'I can also work shifts.'],
+  prescas: ['Když je potřeba, zůstanu i přesčas.', 'Bei Bedarf leiste ich auch Überstunden.', 'Si nécessaire, je peux faire des heures supplémentaires.', 'Se necessario, posso fare gli straordinari.', 'I can work overtime when needed.'],
 } satisfies Record<keyof typeof DUVODY_CS, Texty>;
 
 /** Věta „chci zlepšit jazyk“ pro toho, kdo jazyk dopisu zatím vůbec neumí. */

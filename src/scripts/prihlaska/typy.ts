@@ -35,7 +35,12 @@ export const VOLNO_CS = { hory: 'Turistika', lyze: 'Lyžování', kolo: 'Kolo', 
 export const PRILOHY_CS = { posudky: 'Posudky od zaměstnavatelů', diplom: 'Výuční list nebo diplom', kurzy: 'Osvědčení z kurzů' } as const;
 
 /** Věty do dopisu, které si člověk vybere. */
-export const DUVODY_CS = { hory: 'Chci na hory', jazyk: 'Chci zlepšit jazyk', obor: 'Chci růst v oboru', vracet: 'Chci se vracet další sezóny', tym: 'Baví mě práce v týmu', klid: 'Zvládám rušný provoz', vikend: 'Můžu i o víkendech' } as const;
+export const DUVODY_CS = {
+  hory: 'Chci pracovat na horách', jazyk: 'Chci zlepšit jazyk', obor: 'Chci růst v oboru', svet: 'Chci zkušenosti ze zahraničí', nove: 'Baví mě učit se nové věci', vracet: 'Chci se vracet další sezóny', dlouho: 'Chci zůstat delší dobu',
+  spoleh: 'Je na mě spoleh a chodím včas', peclive: 'Záleží mi na pečlivé práci', sam: 'Umím pracovat samostatně', tym: 'Baví mě práce v týmu', lide: 'Baví mě práce s lidmi', klid: 'Zvládám rušný provoz', pomuzu: 'Pomůžu, kde je potřeba', venku: 'Baví mě práce venku', sila: 'Nevadí mi fyzická práce', brzy: 'Nevadí mi brzké vstávání', vikend: 'Můžu večer a o víkendech', smeny: 'Můžu na směny', prescas: 'Můžu i přesčas',
+} as const;
+/** Prvních pár vět říká, proč tam člověk chce. Zbytek je to, co firmě nabízí. */
+export const PROC = 7;
 /** Koho v dopise oslovit. Bez jména stačí pozdrav. */
 export const OSLOVENI_CS = { z: 'paní', m: 'pana' } as const;
 
@@ -48,6 +53,7 @@ export const PRACI_S_UKOLY = 3;
 export const MAX_UKOLU = 3;
 export const MAX_UMIM = 6;
 export const MAX_VYBER = 3;
+export const MAX_DUVODU = 5;
 export const MAX_JAZYKU = 6;
 
 /** „5/2024“, „5. 2024“ i „05.2024“ → „05.2024“. Samotný rok zůstane rokem. Jinak null. */
