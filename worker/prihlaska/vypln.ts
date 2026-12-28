@@ -16,13 +16,14 @@ Projdi text větu po větě a vyplň všechno, co v něm je. Co tam není, nech 
 - "hledana": jakou práci hledá, jedna profese v prvním pádě, v rodě, v jakém ji napsal ("číšník", "servírka", "zdravotní sestra"). Když to nepíše, ale hledá totéž, co dělá, je to jeho současná profese.
 - "firma": jméno podniku ve Švýcarsku, kam se hlásí ("Hotel Post"), ne dosavadní zaměstnavatel.
 - "firma_mesto": město nebo obec ve Švýcarsku, kde chce pracovat, i když podnik nejmenuje ("v nemocnici v Luzernu" → Luzern).
-- "prace": každá minulá i současná práce, i když je u ní málo údajů, od nejnovější. "profese" v prvním pádě, v rodě, v jakém ji napsal. "delal" jsou všechny činnosti, které u té práce zmiňuje, každá zvlášť a jeho slovy ("vařím v restauraci, připravuju teplou kuchyni a objednávám suroviny" → "vařím", "připravuju teplou kuchyni", "objednávám suroviny").
+- "prace": každá minulá i současná práce, i když je u ní málo údajů, od nejnovější. "profese" v prvním pádě, v rodě, v jakém ji napsal. Když ji nepojmenuje, poznej ji podle toho, co a kde dělal ("uklízela jsem pokoje v hotelu" → "pokojská"). "delal" jsou všechny činnosti, které u té práce zmiňuje, každá zvlášť a jeho slovy ("vařím v restauraci, připravuju teplou kuchyni a objednávám suroviny" → "vařím", "připravuju teplou kuchyni", "objednávám suroviny").
 - "od" a "do" u práce jako MM.RRRR, nebo jen RRRR. Když tam pracuje dosud, "do" je "".
 - "mesto" tak, jak se píše v místním jazyce (Vídeň → Wien, Curych → Zürich).
 - "narozen", "nastup" a "do_kdy" (dokdy chce v nové práci zůstat) jako RRRR-MM-DD, jen když je v textu celé datum. U nástupu bez dne použij první den měsíce.
 - "ulice" i s číslem, "psc", "bydliste" a "stat" je adresa, kde bydlí. Město vyplň, i když ulici nepíše ("jsem ze Zlína" → Zlín).
 - "sezona": leto nebo zima, když hledá sezónu, stale, když hledá stálou práci.
 - "povoleni": jen když píše, že má švýcarské povolení k pobytu, n, když píše, že žádné nemá.
+- "ridicak_b" a "ubytovani": jen když o tom píše. Když o řidičáku nic není, dej "", ne "ne".
 - "velikost" u práce: počet pokojů hotelu nebo míst v restauraci, jen číslo.
 - "rod" podle toho, jak o sobě píše: "z" žena, "m" muž, "" když to nejde poznat.
 - Jazyky: napsanou úroveň nech. Slovní popis převeď: základy A1, domluvím se A2, celkem dobře B1, dobře B2, výborně C1. Neuvedený jazyk "".
