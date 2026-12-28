@@ -6,7 +6,7 @@ import { JAZYKY_RADKY, ZACATEK, ctiJazyky, nazevJazyka, prazdneJazyky } from './
 import { jazykMista } from './mista';
 import { PREFIX, rozbal, sbal, veVnitrnim } from './prenos';
 import {
-  DUVODY_CS, DUVODY_SKUPINY, JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_DUVODU, MAX_JAZYKU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, MEZERY_CS, MISTA_CS, OSLOVENI_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
+  DUVODY_CS, DUVODY_SKUPINY, JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_DUVODU, MAX_JAZYKU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VLASTNI, MAX_VYBER, MEZERY_CS, MISTA_CS, OSLOVENI_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
   STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS, mesic, mezera, type Udaje, type Zkusenost, type ZnalostJazyka,
 } from './typy';
 import { SIRKA, vejdiSe } from './velikost';
@@ -29,14 +29,14 @@ type Obrazovka = 'napsat' | 'udaje' | 'nahled' | 'odemknout' | 'hotovo';
 /** psat: člověk byl naposledy u psaní textu, po znovunačtení se tam vrátí. */
 interface Stav { text: string; psat: boolean; jz: number; jzRucne: boolean; vz: number; co: 'cv' | 'do' | 'em'; c: Udaje }
 interface Klic { s: string; do: number; odemceno: boolean }
-interface Dokumenty { cele: boolean; cv: string; dopis: string; email?: { predmet: string; telo: string }; duvod?: string }
+interface Dokumenty { cele: boolean; cv: string; dopis: string; email?: { predmet: string; telo: string }; duvod?: string; nejde?: number[] }
 
 const novaPrace = (): Zkusenost => ({ t: '', f: '', v: '', m: 'firma', c: '', z: 'cz', a: '', b: '', u: [], g: '' });
 const novy = (): Stav => ({
   text: '', psat: false, jz: 1, jzRucne: false, vz: 0, co: 'cv',
   c: {
     poz: '', rod: 'z', jm: '', tel: '', em: '', ul: '', psc: '', mes: '', bz: 'cz', nar: '', ss: '', od: '', do: '', sez: '', byt: '', stat: 'cz', pov: 'n', rid: 'ne', foto: '', bezFotky: true,
-    p: [], um: [], pom: [], jaz: prazdneJazyky(), sk: '', sko: '', skn: '', skm: '', skz: 'cz', ska: '', skr: '', kur: [], poc: [], vol: [], pri: [], hotel: '', obec: '', osl: '', kon: '', duv: [],
+    p: [], um: [], pom: [], jaz: prazdneJazyky(), sk: '', sko: '', skn: '', skm: '', skz: 'cz', ska: '', skr: '', kur: [], poc: [], vol: [], pri: [], hotel: '', obec: '', osl: '', kon: '', duv: [], vl: [],
   },
 });
 
@@ -132,7 +132,7 @@ const vporadku = () => !Object.keys(zkontroluj()).length;
 /** Co ještě není vyplněné, ukáže v náhledu vzor, ať je vidět, jak stránka bude vypadat. */
 function proServer(): Udaje {
   const c = S.c;
-  return { ...c, foto: c.foto ? '1' : '', jm: c.jm.trim() || 'Jméno Příjmení', tel: c.tel || '+420 …', em: c.em || 'e-mail', hotel: c.hotel.trim() || 'Firma', ska: mesic(c.ska) ?? '', skr: mesic(c.skr) ?? '', p: c.p.map((x) => ({ ...x, a: mesic(x.a) ?? x.a, b: (x.b && mesic(x.b)) ?? x.b })) };
+  return { ...c, vl: c.vl.map((v) => ({ ...v, cs: ['', ''] })), foto: c.foto ? '1' : '', jm: c.jm.trim() || 'Jméno Příjmení', tel: c.tel || '+420 …', em: c.em || 'e-mail', hotel: c.hotel.trim() || 'Firma', ska: mesic(c.ska) ?? '', skr: mesic(c.skr) ?? '', p: c.p.map((x) => ({ ...x, a: mesic(x.a) ?? x.a, b: (x.b && mesic(x.b)) ?? x.b })) };
 }
 
 /* ---------- dokumenty ze serveru ---------- */
@@ -149,6 +149,12 @@ async function nactiDokumenty(): Promise<void> {
   if (docKlic !== k) return;
   if (status !== 200) { docKlic = ''; throw new Error(String(status)); }
   doc = d;
+  // Vlastní důvod, který server neumí přečíst (změnil se klíč), by z dopisu tiše zmizel. Raději to řekneme.
+  if (d.nejde?.length) {
+    S.c.vl = S.c.vl.filter((_, i) => !d.nejde!.includes(i));
+    hlaska = 'Vlastní důvod do dopisu se nenačetl. Napiš ho prosím znovu.';
+    kresli();
+  }
 }
 let odklad = 0;
 function obnov(cekat = 0) {
@@ -203,16 +209,50 @@ function dalsiHtml(): string {
   const vybrane = DALSI.flatMap(([k, , o, pred]) => S.c[k].filter((a) => o[a]).map((a) => `<button type="button" data-sti="${k}" data-v="${a}" aria-label="Odebrat ${o[a]}">${pred}${o[a]}</button>`));
   return `<label class="fl"><span>Co ještě přidat</span><select data-dalsi><option value="">kurz, průkaz, koníček…</option>${nabidka}</select></label>${vybrane.length ? `<div class="sti">${vybrane.join('')}</div>` : ''}`;
 }
+/** Rozepsaný vlastní důvod: ve které skupině je pole otevřené a co v něm je. */
+let vlastni: { g: number; t: string; chy: string; jede: boolean } | null = null;
+const VLASTNI_TREBA = ['třeba: mám tam kamarády', 'třeba: rychle se učím', 'třeba: práce v zimě'];
+const vybrano = () => S.c.duv.length + S.c.vl.length;
+function vlastniHtml(g: number, plno: boolean): string {
+  const hotove = S.c.vl.map((v, i) => (v.g === g ? `<button type="button" class="moje" data-ubvl="${i}" aria-label="Odebrat z dopisu: ${esc(v.cs[zena() ? 0 : 1])}">${esc(v.cs[zena() ? 0 : 1])}</button>` : '')).join('');
+  const pridat = `<button type="button" class="vl" data-vl="${g}" aria-label="Napsat vlastní důvod" aria-expanded="${vlastni?.g === g}"${plno ? ' disabled' : ''}>vlastní</button>`;
+  return hotove + pridat;
+}
+const vlastniPole = (g: number) => (vlastni?.g !== g ? '' : `<div class="vlp"><div><input data-vlt aria-label="Vlastní důvod" maxlength="${MAX_VLASTNI}" value="${esc(vlastni.t)}" placeholder="${VLASTNI_TREBA[g]}" autocomplete="off"${vlastni.chy ? ' aria-invalid="true" aria-describedby="ch-vl"' : ''}${vlastni.jede ? ' readonly' : ''}><button type="button" class="btn" data-vlok${vlastni.jede ? ' disabled' : ''}>${vlastni.jede ? 'Přidáváme…' : 'Přidat'}</button></div>${vlastni.chy ? `<em class="chy" id="ch-vl" role="alert">${vlastni.chy}</em>` : ''}<p class="mut sm">Napiš to česky. Text jednou zpracuje umělá inteligence, udělá z něj větu do dopisu a my ho neukládáme.</p></div>`);
+async function pridejVlastni() {
+  if (!vlastni || vlastni.jede) return;
+  const v = vlastni;
+  v.t = v.t.trim();
+  if (v.t.length < 3) { v.chy = 'Napiš aspoň pár slov.'; kresli(); $('[data-vlt]')?.focus({ preventScroll: true }); return; }
+  v.jede = true;
+  v.chy = '';
+  kresli();
+  try {
+    const { status, d } = await volej<{ stav?: string; cs?: [string, string]; z?: string }>('veta', { text: v.t, g: v.g });
+    if (status === 200 && d.stav === 'ok' && d.cs && d.z) {
+      if (vybrano() < MAX_DUVODU) S.c.vl.push({ g: v.g, cs: d.cs, z: d.z });
+      if (vlastni === v) vlastni = null;
+    } else v.chy = status === 429 ? 'Dnes už to víckrát nejde. Zítra to půjde znovu.' : d.stav === 'nejasne' ? 'Tomu nerozumíme. Napiš to jinak.' : d.stav === 'nehodi' ? 'Tohle do dopisu nepatří. Zkus něco jiného.' : 'Teď to nejde přidat. Zkus to za chvíli.';
+  } catch { v.chy = 'Nepodařilo se to. Zkontroluj připojení a zkus to znovu.'; }
+  v.jede = false;
+  uloz();
+  if (posledni !== 'udaje') return;
+  // Kdo mezitím píše jinam, tomu se kurzor nebere.
+  const jinde = document.activeElement?.matches('input:not([data-vlt]), select, textarea');
+  kresli();
+  if (jinde) return;
+  $(vlastni ? '[data-vlt]' : `[data-vl="${v.g}"]`)?.focus({ preventScroll: true });
+}
 /** Věty do dopisu jako štítky, které jde zaškrtnout. */
 function kolikDuvodu(): string {
-  const n = S.c.duv.length, zbyva = MAX_DUVODU - n;
+  const n = vybrano(), zbyva = MAX_DUVODU - n;
   if (!n) return `Vyber až ${MAX_DUVODU}${N}věcí, které mají v dopise zaznít.`;
   return `<b>Vybráno ${n}${N}z${N}${MAX_DUVODU}.</b> ${zbyva ? `Můžeš přidat ještě${N}${zbyva}.` : 'Když chceš jinou, jednu odeber.'}`;
 }
 function duvodyHtml(): string {
-  const plno = S.c.duv.length >= MAX_DUVODU, r = zena() ? 0 : 1;
+  const plno = vybrano() >= MAX_DUVODU, r = zena() ? 0 : 1;
   const vse = Object.entries(DUVODY_CS);
-  return `<div class="duv"><p class="mut" role="status">${kolikDuvodu()}</p>${DUVODY_SKUPINY.map(([t, konec], i) => `<fieldset><legend>${t[r]}</legend><div class="vety">${vse.slice(i ? DUVODY_SKUPINY[i - 1][1] : 0, konec).map(([k, n]) => `<label><input type="checkbox" data-duv="${k}"${S.c.duv.includes(k) ? ' checked' : plno ? ' disabled' : ''}><span>${typeof n === 'string' ? n : n[r]}</span></label>`).join('')}</div></fieldset>`).join('')}</div>`;
+  return `<div class="duv"><p class="mut" role="status">${kolikDuvodu()}</p>${DUVODY_SKUPINY.map(([t, konec], i) => `<fieldset><legend>${t[r]}</legend><div class="vety">${vse.slice(i ? DUVODY_SKUPINY[i - 1][1] : 0, konec).map(([k, n]) => `<label><input type="checkbox" data-duv="${k}"${S.c.duv.includes(k) ? ' checked' : plno ? ' disabled' : ''}><span>${typeof n === 'string' ? n : n[r]}</span></label>`).join('')}${vlastniHtml(i, plno)}</div>${vlastniPole(i)}</fieldset>`).join('')}</div>`;
 }
 /** Oslovení v dopise. Příjmení se ptáme, až když je koho oslovit. */
 const osloveni = () => `${vyber('Komu píšeš', 'osl', { '': 'jméno neznám', ...OSLOVENI_CS })}${S.c.osl ? pole('Příjmení', 'kon', 'autocomplete="off" maxlength="40"') : ''}`;
@@ -459,6 +499,9 @@ const AKCE: Record<string, (form: HTMLFormElement) => void> = {
   },
   udaje: () => {
     chyby = zkontroluj();
+    if (vlastni?.jede) return;
+    if (vlastni && !vlastni.t.trim()) vlastni = null;
+    if (vlastni) { vlastni.chy = 'Ještě to není v dopise. Klepni na Přidat, nebo to smaž.'; chyby.vl = vlastni.chy; }
     if (Object.keys(chyby).length) { hlaska = ''; kresli(); $('[aria-invalid]')?.scrollIntoView({ block: 'center' }); $('[aria-invalid]')?.focus({ preventScroll: true }); return; }
     S.c.p.forEach((x) => { x.a = mesic(x.a) ?? x.a; x.b = x.b.trim() ? mesic(x.b) ?? x.b : ''; });
     // Nejnovější práce patří nahoru. Která ještě trvá, je první.
@@ -590,6 +633,11 @@ root.addEventListener('focusout', (e) => {
 });
 root.addEventListener('keydown', (e) => {
   const i = e.target as HTMLInputElement;
+  if (i.dataset?.vlt !== undefined) {
+    // Enter přidá důvod, neodešle celý formulář.
+    if (e.key === 'Enter') { e.preventDefault(); void pridejVlastni(); } else if (e.key === 'Escape' && !vlastni?.jede) { vlastni = null; kresli(); }
+    return;
+  }
   if (i.dataset?.prof === undefined) return;
   const b = [...nabidka(i).querySelectorAll<HTMLElement>('button')];
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -635,6 +683,9 @@ root.addEventListener('input', (e) => {
     const mel = !!chyby[`p${d.i}u`];
     delete chyby[`p${d.i}u`];
     if (mel || byly.length >= max !== jsou.length >= max) { kresli(); return; }
+  } else if ('vlt' in d) {
+    if (vlastni) vlastni.t = t.value;
+    return;
   } else if ('dalsi' in d) {
     const [k, v] = t.value.split('-') as [Vic, string];
     if (v && S.c[k].length < MAX_VYBER) S.c[k] = [...S.c[k], v];
@@ -642,7 +693,8 @@ root.addEventListener('input', (e) => {
     return;
   } else if (d.duv) {
     S.c.duv = t.checked ? [...S.c.duv, d.duv] : S.c.duv.filter((k) => k !== d.duv);
-    root.querySelectorAll<HTMLInputElement>('[data-duv]').forEach((x) => { x.disabled = !x.checked && S.c.duv.length >= MAX_DUVODU; });
+    root.querySelectorAll<HTMLInputElement>('[data-duv]').forEach((x) => { x.disabled = !x.checked && vybrano() >= MAX_DUVODU; });
+    root.querySelectorAll<HTMLButtonElement>('[data-vl]').forEach((x) => { x.disabled = vybrano() >= MAX_DUVODU; });
     const kolik = $('.duv > p')!;
     kolik.innerHTML = kolikDuvodu();
     pevneMezery(kolik);
@@ -702,6 +754,14 @@ root.addEventListener('click', (e) => {
   else if ('prijaz' in d) { S.c.jaz.push({ k: '', u: '' }); kresli(); $(`[data-prof="j${S.c.jaz.length - 1}"]`)?.focus({ preventScroll: true }); }
   else if (d.ubjaz) { S.c.jaz.splice(Number(d.ubjaz), 1); for (const k of Object.keys(chyby)) if (/^j\d/.test(k)) delete chyby[k]; kresli(); }
   else if (d.uber) { S.c.p.splice(Number(d.uber), 1); chyby = {}; kresli(); }
+  else if (d.vl) {
+    if (vlastni?.jede) return;
+    vlastni = vlastni?.g === Number(d.vl) ? null : { g: Number(d.vl), t: '', chy: '', jede: false };
+    kresli();
+    $('[data-vlt]')?.focus({ preventScroll: true });
+  }
+  else if ('vlok' in d) void pridejVlastni();
+  else if (d.ubvl) { S.c.vl.splice(Number(d.ubvl), 1); kresli(); }
   else if (d.vic) { vsechnyUkoly.add(d.vic); kresli(); }
   else if ('vyrez' in d) { if (zdrojFotky) void upravFotku(zdrojFotky); }
   else if ('bez' in d) { zdrojFotky = null; S.c.foto = ''; S.c.bezFotky = true; kresli(); }

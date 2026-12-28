@@ -1,6 +1,7 @@
 // Životopis, dopis a text do e-mailu jako HTML. Stránka má 794 × 1123 px (A4 při 96 dpi), do PDF ji převádí prohlížeč (src/scripts/prihlaska/pdf.ts).
 // Skládá se jen na serveru. Rozvržení životopisu je v sablony.ts. Před zaplacením vrací náhled, kde je místo textu šedá linka: skutečný text v odpovědi vůbec není,
 // takže nejde vytáhnout ze stránky ani odmazat vodoznak ze snímku obrazovky.
+import type { Veta } from './veta';
 import { DUVODY_CS, KURZY_CS, MAX_DUVODU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, POCITAC_CS, POMOC_CS, PRACI_S_UKOLY, PRILOHY_CS, PROC, SABLONY, VOLNO_CS, mesicu, mezera, type Rod, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
 import { ctiJazyky } from '../../src/scripts/prihlaska/jazyky';
 import { JAZYKY } from './jazyky';
@@ -135,7 +136,7 @@ export function zivotopis(c: Udaje, j: number, vzhled: number, pr: Profese, cele
 interface Text { nadpis: string; osloveni: string; vety: string[]; zaver: string }
 
 /** Dopis podle rad kantonálních poraden: kam a na co se hlásím, co umím, proč, od kdy můžu, nabídka rozhovoru. */
-function text(c: Udaje, j: number, pr: Profese): Text {
+function text(c: Udaje, j: number, pr: Profese, vlastni: Veta[] = []): Text {
   // Tři tečky jsou jen v náhledu, dokud práce není vybraná.
   const poz = nazev(pr, c.poz, c.rod, j) || '…';
   // Přednost má práce ve stejném oboru, i když není poslední.
@@ -162,10 +163,11 @@ function text(c: Udaje, j: number, pr: Profese): Text {
   type Vety = (string | false)[];
   const veta = (k: string) => (k !== 'jazyk' || !j ? DUVODY[k as keyof typeof DUVODY][j] : !umiJazyk ? UCIT_SE[j] : umiJazyk === 'C2' || umiJazyk === 'M' ? '' : DUVODY.jazyk[j]);
   const poradi = Object.keys(DUVODY);
-  const proc = c.duv.filter((k) => poradi.indexOf(k) < PROC).map(veta);
-  const nabizi = c.duv.filter((k) => poradi.indexOf(k) >= PROC).map(veta);
+  const moje = (patri: (g: number) => boolean) => vlastni.filter((v) => patri(v.g)).map((v) => v[c.rod][j]);
+  const proc = [...c.duv.filter((k) => poradi.indexOf(k) < PROC).map(veta), ...moje((g) => !g)];
+  const nabizi = [...c.duv.filter((k) => poradi.indexOf(k) >= PROC).map(veta), ...moje((g) => g > 0)];
   // Pár vět se vejde k jazykům. Když jich je víc, má každá skupina svůj odstavec.
-  const dlouze = c.duv.length > 3;
+  const dlouze = c.duv.length + vlastni.length > 3;
   const kJazykum = dlouze ? [] : [...proc, ...nabizi];
   const duvody: Vety[] = dlouze ? [nabizi, proc] : [];
   const jmenem = c.osl && c.kon ? OSLOVENI[c.osl as 'z' | 'm'][j].replace('*', () => c.kon) : '';
@@ -236,8 +238,8 @@ function prilohy(c: Udaje, j: number): string {
   return `${nadpis}${j === 2 ? N : ''}: ${a.join(', ')}`;
 }
 
-export function dopis(c: Udaje, j: number, pr: Profese, cele: boolean): string {
-  const d = text(c, j, pr);
+export function dopis(c: Udaje, j: number, pr: Profese, cele: boolean, vlastni: Veta[] = []): string {
+  const d = text(c, j, pr, vlastni);
   const komu = [c.hotel, c.osl && c.kon ? `${PANI[c.osl as 'z' | 'm'][j]} ${c.kon}` : '', c.obec].filter(Boolean).map(esc).join('<br>');
   return `<div class="cv do"><div class="odes"><div><b>${esc(c.jm)}</b><br>${c.ul ? `${esc(c.ul)}<br>` : ''}${c.mes ? `${esc(`${c.psc} ${c.mes}`.trim())}, ${ZEME[c.bz as keyof typeof ZEME][j]}<br>` : ''}${esc(c.tel)}<br>${esc(c.em)}</div><div>${komu}</div></div><p class="dat">${esc(mistoDatum(c, j))}</p><h4>${esc(d.nadpis)}</h4><p>${esc(d.osloveni)}</p>${d.vety.map((v, i) => `<p>${cele || !i ? esc(v) : linky(v)}</p>`).join('')}<p class="podpis">${esc(d.zaver)}</p><p>${esc(c.jm)}</p><p class="pril">${cele ? esc(prilohy(c, j)) : linky(prilohy(c, j))}</p></div>`;
 }
@@ -280,6 +282,7 @@ export function ocisti(x: unknown): Udaje | null {
     p, um: cisla(o.um, MAX_UMIM), pom: vic(o.pom, POMOC_CS), jaz: ctiJazyky(o).filter((x) => x.k && x.u),
     sk: zi(o.sk, SKOLY), sko: s(o.sko, 12), skn: s(o.skn, 60), skm: s(o.skm, 40), skz: z(o.skz, Object.keys(ZEME)), ska: s(o.ska, 9), skr: s(o.skr, 9),
     kur: vic(o.kur, KURZY_CS), poc: vic(o.poc, POCITAC_CS), vol: vic(o.vol, VOLNO_CS), pri: vic(o.pri, PRILOHY_CS), hotel: s(o.hotel, 60), obec: s(o.obec, 40), osl: z(o.osl, ['', 'z', 'm']), kon: s(o.kon, 40), duv: vic(o.duv, DUVODY_CS, MAX_DUVODU).sort((a, b) => Object.keys(DUVODY_CS).indexOf(a) - Object.keys(DUVODY_CS).indexOf(b)),
+    vl: (Array.isArray(o.vl) ? o.vl : []).slice(0, MAX_DUVODU).map((v: Record<string, unknown> | null) => ({ g: 0, cs: ['', ''], z: s(v?.z, 4000) })),
   };
 }
 export const jeVzhled = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) < SABLONY.length;

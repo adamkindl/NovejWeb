@@ -1,6 +1,6 @@
 // Přenos vyplněných údajů do jiného prohlížeče odkazem. Údaje jsou v části adresy za #, tu prohlížeč na server neposílá.
 import { ctiJazyky } from './jazyky';
-import { MAX_DUVODU, type Udaje, type Zkusenost } from './typy';
+import { MAX_DUVODU, type Udaje, type Vlastni, type Zkusenost } from './typy';
 
 export const PREFIX = '#d=';
 export interface Prenos { text: string; jz: number; jzRucne: boolean; vz: number; c: Udaje }
@@ -38,6 +38,9 @@ const PRACE: Zkusenost = { t: '', f: '', v: '', m: 'firma', c: '', z: 'cz', a: '
 const cisla = (x: unknown) => (Array.isArray(x) ? x.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < 200).slice(0, 6) : []);
 const slova = (x: unknown) => (Array.isArray(x) ? x.filter((n): n is string => typeof n === 'string' && kod(n)).slice(0, MAX_DUVODU) : []);
 
+const vlastni = (x: unknown): Vlastni[] => (Array.isArray(x) ? x : []).filter((v: Vlastni | null) => !!v && [0, 1, 2].includes(v.g) && typeof v.z === 'string' && /^[\w-]{20,4000}$/.test(v.z) && Array.isArray(v.cs) && v.cs.length === 2 && v.cs.every((t) => typeof t === 'string'))
+  .slice(0, MAX_DUVODU).map((v: Vlastni) => ({ g: v.g, cs: [v.cs[0].slice(0, 300), v.cs[1].slice(0, 300)], z: v.z }));
+
 export function rozbal(s: string, prazdny: Prenos): Prenos | null {
   try {
     const b = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
@@ -49,6 +52,7 @@ export function rozbal(s: string, prazdny: Prenos): Prenos | null {
     c.um = cisla(zc.um);
     c.jaz = ctiJazyky(zc);
     for (const k of ['pom', 'kur', 'poc', 'vol', 'pri', 'duv'] as const) c[k] = slova(zc[k]);
+    c.vl = vlastni(zc.vl).slice(0, MAX_DUVODU - c.duv.length);
     const v = jako(prazdny, z, []);
     return { text: v.text, jz: v.jz >= 0 && v.jz <= 4 ? v.jz : 1, jzRucne: v.jzRucne, vz: v.vz, c };
   } catch { return null; }

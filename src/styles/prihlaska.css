@@ -242,13 +242,23 @@
 #prihlaska .vety { display: flex; flex-wrap: wrap; gap: 6px; }
 #prihlaska .vety label { position: relative; cursor: pointer; }
 #prihlaska .vety input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
-#prihlaska .vety span { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 10px; border: 1px solid var(--a-line); border-radius: 999px; color: var(--a-text); font-size: .95rem; font-weight: 500; line-height: 1.2; transition: background-color .2s, color .2s; }
-#prihlaska .vety span::before { content: ""; flex: none; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%239fb6d1' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 2v10M2 7h10'/%3E%3C/svg%3E") center / contain no-repeat; }
-#prihlaska .vety label:hover span { color: #fff; }
-#prihlaska .vety input:checked + span { border-color: #fff; background: #fff; color: var(--navy); }
-#prihlaska .vety input:checked + span::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23021325' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 7.5 3.2 3.2L12 3.6'/%3E%3C/svg%3E"); }
+#prihlaska .vety :is(span, button) { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 10px; border: 1px solid var(--a-line); border-radius: 999px; color: var(--a-text); font-size: .95rem; font-weight: 500; line-height: 1.2; transition: background-color .2s, color .2s; }
+#prihlaska .vety :is(span, button)::before { content: ""; flex: none; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%239fb6d1' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 2v10M2 7h10'/%3E%3C/svg%3E") center / contain no-repeat; }
+#prihlaska .vety :is(label:hover span, .vl:hover) { color: #fff; }
+#prihlaska .vety :is(input:checked + span, .moje) { border-color: #fff; background: #fff; color: var(--navy); }
+#prihlaska .vety :is(input:checked + span, .moje)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23021325' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 7.5 3.2 3.2L12 3.6'/%3E%3C/svg%3E"); }
 #prihlaska .vety input:disabled { cursor: default; }
-#prihlaska .vety input:disabled + span { opacity: .45; }
+#prihlaska .vety button { background: none; font-family: inherit; text-align: left; cursor: pointer; }
+#prihlaska .vety .vl { border-style: dashed; border-color: var(--a-soft); }
+#prihlaska .vety .vl[aria-expanded="true"] { border-style: solid; color: #fff; }
+#prihlaska .vety .vl:disabled { cursor: default; }
+#prihlaska .vety .moje { max-width: 100%; padding-top: 7px; padding-bottom: 7px; border-radius: 18px; line-height: 1.3; }
+#prihlaska .vlp { margin-top: 8px; }
+#prihlaska .vlp > div { display: flex; gap: 8px; }
+#prihlaska .vlp input { flex: 1; min-width: 0; }
+#prihlaska .vlp .btn { flex: none; min-height: 44px; margin: 0; padding: 0 18px; font-size: .95rem; }
+#prihlaska .vlp p:not(.cv p) { margin: .35rem 0 .2rem; font-size: .85rem; }
+#prihlaska .vety :is(input:disabled + span, .vl:disabled) { opacity: .45; }
 #prihlaska .cast .jazy { margin-bottom: .3rem; }
 #prihlaska .cast .jaz { gap: 0 12px; }
 #prihlaska .cast .pryc { height: 44px; }
@@ -275,6 +285,6 @@
   #prihlaska .gx > .fl:has(> [data-c="ul"]) { grid-column: span 8; }
   #prihlaska .gx > .fl:has(> [data-c="psc"]) { grid-column: span 4; }
   #prihlaska .cast .cky { grid-template-columns: minmax(0, 1fr); }
-  #prihlaska .vety span { gap: 5px; padding: 0 10px 0 8px; font-size: .9rem; }
+  #prihlaska .vety :is(span, button) { gap: 5px; padding: 0 10px 0 8px; font-size: .9rem; }
   #prihlaska .cast .jaz { gap: 0 6px; }
 }
