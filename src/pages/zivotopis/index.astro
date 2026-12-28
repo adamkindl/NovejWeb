@@ -9,12 +9,12 @@ import { JAZYK, JAZYK_NAZEV, SABLONY } from '../../scripts/prihlaska/typy';
 const pocet = Math.floor(profese.length / 100) * 100;
 const cislo = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
 const otazky = [
-  ['Musím umět německy?', 'Na vyplnění ne, píšeš česky. V životopise ale uveď pravdu, firma to pozná při prvním telefonátu.'],
-  ['Kdo to překládá?', 'Nejčastější práce máme přeložené ve vlastním slovníku. Názvy ostatních profesí a úkolů jsou z evropské klasifikace povolání ESCO. Vyplníš, co jsi dělal, a systém vezme hotový překlad.'],
-  ['Můžu přidat fotku?', 'Ano. Vybereš ji z galerie nebo ze souboru, na telefonu se můžeš rovnou vyfotit, a posuneš si výřez. Fotka zůstane ve tvém prohlížeči. Povinná není.'],
-  ['Co uvidím před zaplacením?', 'Rozvržení, svoje jméno, hledanou práci a kolik toho na stránce je. Text se ukáže po zaplacení.'],
-  ['Můžu dostat peníze zpátky?', `Dokud dokumenty neodemkneš, můžeš do 14 dnů odstoupit od smlouvy a peníze vrátíme. Když něco nefunguje, opravíme to, nebo ti peníze vrátíme i potom.`],
-  ['Seženete mi práci?', 'Ne. Nejsme agentura. Připravíme ti dokumenty a firmě píšeš ty.'],
+  ['Musím umět německy?', 'Ne, píšeš česky. Jazyky ale uveď podle pravdy, firma to pozná při prvním telefonátu.'],
+  ['Kdo to překládá?', 'Systém skládá hotové překlady. Názvy prací bere z našeho slovníku a z evropské klasifikace povolání ESCO.'],
+  ['Co uvidím v náhledu?', `Rozvržení, svoje jméno, hledanou práci a začátek dopisu. Místo dalšího textu jsou šedé čáry.${prodejOtevren ? ' Celý text se ukáže po zaplacení.' : ''}`],
+  ...(prodejOtevren ? [['Můžu dostat peníze zpátky?', 'Dokud dokumenty neodemkneš, můžeš do 14 dnů odstoupit od smlouvy a peníze vrátíme. Když něco nefunguje, opravíme to, nebo ti peníze vrátíme i potom.']] : []),
+  ['Co se stane s mými údaji?', 'Zůstanou ve tvém prohlížeči. Náš server z nich jen složí dokument a nic si neuloží. Fotka se neposílá vůbec.'],
+  ['Seženete mi práci?', 'Ne, nejsme agentura. Firmě píšeš ty.'],
 ];
 ---
 
@@ -22,7 +22,7 @@ const otazky = [
   <div class="pn">
     <header class="wrap uvod">
       <h1>Vyplň česky, pošli&nbsp;německy</h1>
-      <div><p>Napiš o sobě pár vět.<br />Životopis a dopis složíme za tebe.</p><a class="btn" href="/zivotopis/vyplnit/">Vyplnit zdarma</a>{!prodejOtevren && <p class="mut">Zatím uvidíš jen náhled.</p>}</div>
+      <div><p>Napiš o sobě pár vět.<br />Životopis a dopis složíme za tebe.</p><a class="btn" href="/zivotopis/vyplnit/">Vyzkoušet</a></div>
     </header>
 
     <div class="ram">
@@ -124,7 +124,6 @@ const otazky = [
   .uvod p { font-size: 1.2rem; line-height: 1.5; }
   .uvod .btn, .cena .btn { margin-top: 1.5rem; padding: 1rem 1.9rem; }
 
-  .uvod .mut { margin-top: 1rem; font-size: .95rem; }
 
   .ram { position: relative; max-width: 1560px; margin: 0 auto; padding: 0 clamp(12px, 2cqw, 28px); }
   .ram video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: var(--navy-2); object-fit: cover; cursor: pointer; }
