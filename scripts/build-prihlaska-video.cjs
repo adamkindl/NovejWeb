@@ -63,8 +63,8 @@ function scena(docs, mobil) {
 #kur{position:absolute;width:3px;height:1.2em;background:#fff;border-radius:2px}
 .pap{position:absolute;transform-origin:0 0;border-radius:8px;overflow:hidden;background:#fff;width:794px;height:1123px;box-shadow:0 1px 3px rgba(0,0,0,.5),-10px 8px 22px rgba(0,0,0,.45),-26px 20px 70px rgba(0,0,0,.35)}
 .pap>div{position:absolute;inset:0}
-.let{position:absolute;white-space:nowrap;padding:9px 18px;border-radius:12px;background:#fff;color:#021325;font-weight:600;font-size:${mobil ? 32 : 25}px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transform-origin:50% 50%}
-.let span{position:absolute;inset:0;display:grid;place-items:center}
+.let{position:absolute;white-space:nowrap;padding:0;border-radius:9px;height:1.5em;overflow:hidden;background:#fff;color:#021325;font-weight:600;font-size:${mobil ? 32 : 25}px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transform-origin:50% 50%}
+.let span{position:absolute;left:6px;top:0;line-height:1.5em}
 #slovo{position:absolute;${mobil ? 'left:60px;top:76px;font-size:128px' : 'left:86px;top:330px;font-size:138px'};font-family:Switzer;font-weight:650;letter-spacing:-.045em;line-height:1}
 #slovo span{position:absolute;left:0;top:0;white-space:nowrap}
 #tl{position:absolute;${mobil ? 'left:60px;top:240px;font-size:36px;padding:26px 48px' : 'left:92px;top:510px;font-size:28px;padding:20px 38px'};border-radius:99px;background:#fff;color:#021325;font-weight:700;white-space:nowrap}
@@ -94,7 +94,7 @@ window.priprav=async()=>{
   const nem=['Jana Nováková','14.03.1996','Servicemitarbeiterin','ab 01.06.2027','Servicemitarbeiterin, Restaurant','Bedienung der Gäste','Verkäuferin','A2','B1',r[2].querySelector('b').textContent];
   const zbyle=[q('.pr')[0],dd[2],...fk.slice(1),jz[0],...q('.c-dalsi dd')];zbyle.forEach((x,i)=>{x.dataset.zb=1});
   znaky=$$('#karta i');casti=$$('#karta b').map(b=>b);
-  kusy=casti.map((b,i)=>{const d=document.createElement('div');d.className='let';d.innerHTML='<em style="visibility:hidden;font-style:normal"></em><span></span><span></span>';const [em,x,y]=d.children;x.textContent=b.textContent;y.textContent=nem[i];em.textContent=b.textContent.length>nem[i].length?b.textContent:nem[i];document.body.insertBefore(d,$('#stin'));return d});
+  kusy=casti.map((b,i)=>{const d=document.createElement('div');d.className='let';d.innerHTML='<span></span><span></span>';const [x,y]=d.children;x.textContent=b.textContent;y.textContent=nem[i];document.body.insertBefore(d,$('#stin'));d.sir=y.offsetWidth+12;return d});
 };
 const PSANI=[.35,5],LET=5.5,KROK=.47,DOBA=.95,JAZ=11.2,KON=15.1;
 window.snimek=t=>{
@@ -119,10 +119,11 @@ window.snimek=t=>{
   casti.forEach((el,i)=>{
     const od=LET+i*KROK,q=e(p(t,od,od+DOBA)),hot=t>=od+DOBA-.06,zv=p(t,od-.18,od);el.style.background='rgba(255,255,255,'+(.2*zv)+')';
     const k=kusy[i],r=el.getClientRects()[0],c=cile[i][0].tagName==='H4'?cile[i][0]:cile[i].length>1?cile[i][1]:cile[i][0],rr=document.createRange();rr.selectNodeContents(c);const g=rr.getClientRects()[0]??c.getBoundingClientRect();
-    const kw=k.offsetWidth,kh=k.offsetHeight,ax=r.left+Math.min(r.width,kw)/2,ay=r.top+r.height/2,bx=g.left+g.width/2,by=g.top+g.height/2,m=1-q;
-    const cx=Math.max(kw/2+14,mix(ax,bx,q)),cy=mix(ay,by,q)-Math.sin(q*Math.PI)*(MOBIL?40:70),sc=mix(1,MOBIL?.8:.62,q);
-    k.style.transform='translate('+(cx-kw/2)+'px,'+(cy-kh/2)+'px) scale('+sc+')';k.style.opacity=t<od||hot&&t>od+DOBA+.12?0:Math.min(p(t,od,od+.1),1-p(t,od+DOBA-.08,od+DOBA+.1));
-    k.children[1].style.opacity=1-p(q,.42,.58);k.children[2].style.opacity=p(q,.42,.58);k.style.zIndex=5;
+    // Štítek má na začátku přesně velikost českých slov a na konci přesně velikost řádku v životopise, takže okolní text nezakrývá.
+    const pis=parseFloat(getComputedStyle(k).fontSize),psc=parseFloat(getComputedStyle(c).fontSize)*c.getBoundingClientRect().height/c.offsetHeight,sc0=(MOBIL?37:31)/pis,sc1=psc/pis;
+    const sc=mix(sc0,sc1,q),kw=mix(r.width/sc0,k.sir,p(q,.42,.58)),kh=1.5*pis,cx=mix(r.left+r.width/2,g.left-6*sc1+k.sir*sc1/2,q),cy=mix(r.top+r.height/2,g.top+g.height/2,q);
+    k.style.width=kw+'px';k.style.transform='translate('+(cx-kw/2)+'px,'+(cy-kh/2)+'px) scale('+sc+')';k.style.opacity=t<od||hot&&t>od+DOBA+.12?0:Math.min(p(t,od,od+.1),1-p(t,od+DOBA-.08,od+DOBA+.1));
+    k.children[0].style.opacity=1-p(q,.42,.58);k.children[1].style.opacity=p(q,.42,.58);k.style.zIndex=5;
     const v=t<LET-1?0:p(t,od+DOBA-.1,od+DOBA+.08),zar=1-p(t,od+DOBA,od+DOBA+.9);
     cile[i].forEach(c=>{c.style.opacity=v;c.style.boxShadow=v&&zar?'0 0 0 4px rgba(159,182,209,'+.45*zar+')':'';c.style.background=v&&zar?'rgba(159,182,209,'+.45*zar+')':'';c.style.borderRadius='3px'});
   });
