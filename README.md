@@ -122,7 +122,7 @@ Placený životopis a dopis. `/zivotopis/` je úvodní stránka s videem, `/zivo
 - **Automatické vyplnění** (`worker/prihlaska/vypln.ts`): AI jen vybírá údaje z textu a profese z našeho seznamu, nic nepřekládá. Nejvýš 5× denně na člověka.
 - **Přenos do jiného prohlížeče** (`prenos.ts`): údaje jsou v odkazu za `#`, na server se neposílají. V prohlížeči uvnitř Instagramu, Facebooku a TikToku stránka sama poradí otevřít ji jinde, protože tam nemusí jít stáhnout PDF.
 - **Odstoupení od smlouvy** (`/odstoupeni/`) je od 1. 1. 2027 povinné. Když nejsou dokumenty odemčené, peníze se vrátí samy přes Stripe.
-- **Video a ukázky**: `node scripts/build-prihlaska-video.cjs` (skládá je ze skutečných dokumentů vymyšlené osoby). Stůl na pozadí je `scripts/zivotopis-stul*.jpg`, vlastní obrázek z Blenderu.
+- **Video a ukázky**: `node scripts/build-prihlaska-video.cjs` (skládá je ze skutečných dokumentů vymyšlené osoby). Na pozadí je `scripts/zivotopis-zermatt.jpg`, vlastní obrázek nad daty swisstopo.
 
 Prodej je zavřený, dokud nejsou v `src/data/prodej.ts` vyplněné skutečné údaje prodejce. Než se otevře:
 

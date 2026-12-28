@@ -26,9 +26,10 @@ const otazky = [
     </header>
 
     <div class="ram">
-      <video muted loop playsinline preload="none" poster="/video/zivotopis-stul-1.webp" data-m="/video/zivotopis-stul-m.mp4" data-m-poster="/video/zivotopis-stul-m-1.webp" data-d="/video/zivotopis-stul.mp4" aria-label="Ukázka: český text se rozdělí do políček německého životopisu"></video>
+      <video muted loop playsinline preload="none" poster="/video/zivotopis-zermatt-1.webp" data-m="/video/zivotopis-zermatt-m.mp4" data-m-poster="/video/zivotopis-zermatt-m-1.webp" data-d="/video/zivotopis-zermatt.mp4" aria-label="Ukázka: český text se rozdělí do políček německého životopisu"></video>
       <button type="button" aria-label="Zastavit video"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path class="st" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="hr" d="M8 5v14l11-7z" /></svg></button>
     </div>
+    <p class="zdroj">© swisstopo</p>
 
     <div class="wrap">
       <dl class="cisla">
@@ -129,6 +130,7 @@ const otazky = [
   .ram video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: var(--navy-2); object-fit: cover; cursor: pointer; }
   .ram button { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 50%; background: var(--navy); color: #fff; cursor: pointer; opacity: 0; pointer-events: none; transform: translate(-50%, -50%); transition: opacity .25s ease; }
   .ram button:is(.videt, .stoji, :focus-visible) { opacity: 1; pointer-events: auto; }
+  .zdroj { max-width: 1560px; margin: 8px auto 0; padding: 0 clamp(18px, 2.4cqw, 34px); text-align: right; font-size: .75rem; line-height: 1.3; color: #9fb0c3; }
   .ram .hr, .ram .stoji .st { display: none; }
   .ram .stoji .hr { display: block; }
 

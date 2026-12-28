@@ -1,4 +1,4 @@
-// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-stul*.{mp4,webp} a public/img/prihlaska/*.webp.
+// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-zermatt*.{mp4,webp} a public/img/prihlaska/*.webp.
 // Dokumenty ve videu skládá stejný kód jako zákazníkům (worker/prihlaska/dokumenty.ts), osoba je vymyšlená.
 // Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright a ffmpeg)
 const { spawn } = require('node:child_process');
@@ -12,8 +12,8 @@ const KOREN = path.join(__dirname, '..');
 const PUBLIC = path.join(KOREN, 'public');
 const FPS = 25;
 const DELKA = 19;
-// Tmavý stůl shora, vlastní obrázek z Blenderu. Papír ve videu na něm leží v životní velikosti.
-const stul = (mobil) => `data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, `zivotopis-stul${mobil ? '-m' : ''}.jpg`), 'base64')}`;
+// Večerní Zermatt, vlastní obrázek z Blenderu nad daty swisstopo (na stránce musí být „© swisstopo“).
+const ZERMATT = `data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, 'zivotopis-zermatt.jpg'), 'base64')}`;
 const JAZYKY = ['cs', 'de', 'fr', 'it', 'en'];
 
 const OSOBA = {
@@ -57,19 +57,19 @@ function scena(docs, mobil) {
 @font-face{font-family:Satoshi;src:url(/fonts/Satoshi-Variable.woff2);font-weight:300 900}
 @font-face{font-family:Switzer;src:url(/fonts/Switzer-Variable.woff2);font-weight:100 900}
 *{box-sizing:border-box}html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#0f1f30;color:#fff;font-family:Satoshi;-webkit-font-smoothing:antialiased}
-#pozadi,#zav{background:url(${stul(mobil)}) 0 0/${W}px ${H}px no-repeat}#pozadi{position:absolute;inset:0}
-#karta{position:absolute;${mobil ? 'left:60px;top:64px;width:960px;font-size:37px' : 'left:90px;top:150px;width:680px;font-size:31px'};line-height:1.62;font-weight:500}
+#pozadi,#zav{background:url(${ZERMATT}) 30% 0/cover no-repeat}#pozadi{position:absolute;inset:0 0 ${mobil ? 146 : 0}px}
+#karta{position:absolute;${mobil ? 'left:36px;top:40px;width:1008px;padding:22px 30px;font-size:36px' : 'left:60px;top:140px;width:688px;padding:28px 30px;font-size:31px'};line-height:1.62;font-weight:500;background:#021325;border-radius:28px}
 #karta i{font-style:normal}#karta b{font-weight:500;border-radius:7px;padding:2px 5px;margin:0 -5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #kur{position:absolute;width:3px;height:1.2em;background:#fff;border-radius:2px}
-.pap{position:absolute;transform-origin:0 0;border-radius:8px;overflow:hidden;background:#fff;width:794px;height:1123px;box-shadow:0 1px 3px rgba(0,0,0,.5),-10px 8px 22px rgba(0,0,0,.45),-26px 20px 70px rgba(0,0,0,.35)}
+.pap{position:absolute;transform-origin:0 0;border-radius:8px;overflow:hidden;background:#fff;width:794px;height:1123px;box-shadow:0 2px 6px rgba(2,19,37,.25),0 24px 60px -10px rgba(2,19,37,.5)}
 .pap>div{position:absolute;inset:0}
 .let{position:absolute;white-space:nowrap;padding:0;border-radius:9px;height:1.5em;overflow:hidden;background:#fff;color:#021325;font-weight:600;font-size:${mobil ? 32 : 25}px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transform-origin:50% 50%}
 .let span{position:absolute;left:6px;top:0;line-height:1.5em}
-#slovo{position:absolute;${mobil ? 'left:60px;top:76px;font-size:128px' : 'left:86px;top:330px;font-size:138px'};font-family:Switzer;font-weight:650;letter-spacing:-.045em;line-height:1}
+#slovo{position:absolute;${mobil ? 'left:60px;top:76px;font-size:128px' : 'left:84px;top:92px;font-size:138px'};font-family:Switzer;font-weight:650;letter-spacing:-.045em;line-height:1;color:#021325}
 #slovo span{position:absolute;left:0;top:0;white-space:nowrap}
-#tl{position:absolute;${mobil ? 'left:60px;top:240px;font-size:36px;padding:26px 48px' : 'left:92px;top:510px;font-size:28px;padding:20px 38px'};border-radius:99px;background:#fff;color:#021325;font-weight:700;white-space:nowrap}
+#tl{position:absolute;${mobil ? 'left:60px;top:240px;font-size:36px;padding:26px 48px' : 'left:92px;top:268px;font-size:28px;padding:20px 38px'};border-radius:99px;background:#fff;color:#021325;font-weight:700;white-space:nowrap}
 #mys{position:absolute;width:${mobil ? 54 : 40}px}
-.pop{position:absolute;${mobil ? 'left:60px;bottom:52px;font-size:34px' : 'left:92px;bottom:64px;font-size:25px'};font-weight:600;white-space:nowrap}
+.pop{position:absolute;${mobil ? 'left:60px;bottom:52px;font-size:34px' : 'left:60px;bottom:52px;font-size:25px;padding:12px 26px;border-radius:99px;background:#021325'};font-weight:600;white-space:nowrap}
 #stin{position:absolute;left:0;right:0;bottom:0;height:${mobil ? 146 : 0}px;background:#021325}
 #zav{position:absolute;inset:0 0 ${mobil ? 146 : 0}px}
 </style><body><div id="pozadi"></div>
@@ -102,7 +102,7 @@ window.snimek=t=>{
   const n=Math.floor(p(t,...PSANI)*znaky.length);znaky.forEach((z,i)=>z.style.opacity=i<n?1:0);
   const posuv=MOBIL?e(p(t,LET+3.1*KROK,LET+3.1*KROK+1.1)):0;
   const pryc=e(p(t,JAZ-.35,JAZ+.25)),kar=$('#karta');kar.style.opacity=1-pryc;kar.style.transform=MOBIL?'translateY('+(-190*posuv-60*pryc)+'px)':'translateX('+-90*pryc+'px)';
-  const zr=znaky[Math.max(0,n-1)].getBoundingClientRect(),kur=$('#kur');kur.style.left=(n?zr.right+2:zr.left)+'px';kur.style.top=zr.top+3+'px';kur.style.fontSize=(MOBIL?37:31)+'px';kur.style.opacity=t<LET&&(n<znaky.length&&n>0||Math.floor(t*2.2)%2==0)?1:0;
+  const zr=znaky[Math.max(0,n-1)].getBoundingClientRect(),kur=$('#kur');kur.style.left=(n?zr.right+2:zr.left)+'px';kur.style.top=zr.top+3+'px';kur.style.fontSize=(MOBIL?36:31)+'px';kur.style.opacity=t<LET&&(n<znaky.length&&n>0||Math.floor(t*2.2)%2==0)?1:0;
   // papír
   const nahoru=o(p(t,4.5,5.6)),posun=e(p(t,JAZ-.3,JAZ+.5)),kon=e(p(t,KON,KON+.9));
   const a=MOBIL?{x:mix(110,190,posuv),y:mix(680,310,posuv),s:mix(860,700,posuv)/794}:{x:850,y:56,s:690/794},b=MOBIL?{x:130,y:400,s:820/794}:{x:940,y:54,s:560/794},z=MOBIL?{x:330,y:470,s:700/794}:{x:1050,y:80,s:500/794};
@@ -120,7 +120,7 @@ window.snimek=t=>{
     const od=LET+i*KROK,q=e(p(t,od,od+DOBA)),hot=t>=od+DOBA-.06,zv=p(t,od-.18,od);el.style.background='rgba(255,255,255,'+(.2*zv)+')';
     const k=kusy[i],r=el.getClientRects()[0],c=cile[i][0].tagName==='H4'?cile[i][0]:cile[i].length>1?cile[i][1]:cile[i][0],rr=document.createRange();rr.selectNodeContents(c);const g=rr.getClientRects()[0]??c.getBoundingClientRect();
     // Štítek má na začátku přesně velikost českých slov a na konci přesně velikost řádku v životopise, takže okolní text nezakrývá.
-    const pis=parseFloat(getComputedStyle(k).fontSize),psc=parseFloat(getComputedStyle(c).fontSize)*c.getBoundingClientRect().height/c.offsetHeight,sc0=(MOBIL?37:31)/pis,sc1=psc/pis;
+    const pis=parseFloat(getComputedStyle(k).fontSize),psc=parseFloat(getComputedStyle(c).fontSize)*c.getBoundingClientRect().height/c.offsetHeight,sc0=(MOBIL?36:31)/pis,sc1=psc/pis;
     const sc=mix(sc0,sc1,q),kw=mix(r.width/sc0,k.sir,p(q,.42,.58)),kh=1.5*pis,cx=mix(r.left+r.width/2,g.left-6*sc1+k.sir*sc1/2,q),cy=mix(r.top+r.height/2,g.top+g.height/2,q);
     k.style.width=kw+'px';k.style.transform='translate('+(cx-kw/2)+'px,'+(cy-kh/2)+'px) scale('+sc+')';k.style.opacity=t<od||hot&&t>od+DOBA+.12?0:Math.min(p(t,od,od+.1),1-p(t,od+DOBA-.08,od+DOBA+.1));
     k.children[0].style.opacity=1-p(q,.42,.58);k.children[1].style.opacity=p(q,.42,.58);k.style.zIndex=5;
@@ -130,7 +130,7 @@ window.snimek=t=>{
   const konecLetu=LET+casti.length*KROK+DOBA-.4;de.querySelectorAll('[data-zb]').forEach(q=>q.style.opacity=p(t,konecLetu-.3,konecLetu));
   // stažení
   const tl=$('#tl'),q=o(p(t,KON+.45,KON+.95)),kl=t>KON+2&&t<KON+2.16;tl.style.opacity=q;tl.style.transform='translateY('+(1-q)*30+'px) scale('+(kl?.95:1)+')';if(t>KON+2.16){tl.textContent='Staženo'}else tl.textContent='Stáhnout PDF';
-  const mq=e(p(t,KON+1,KON+1.85)),tr=MOBIL?[60,240]:[92,510],m=$('#mys');m.style.opacity=p(t,KON+1,KON+1.2);m.style.left=mix(MOBIL?820:640,tr[0]+(MOBIL?210:150),mq)+'px';m.style.top=mix(MOBIL?620:800,tr[1]+(MOBIL?62:46),mq)+'px';m.style.transform='scale('+(kl?.88:1)+')';m.style.zIndex=6;tl.style.zIndex=5;
+  const mq=e(p(t,KON+1,KON+1.85)),tr=MOBIL?[60,240]:[92,268],m=$('#mys');m.style.opacity=p(t,KON+1,KON+1.2);m.style.left=mix(MOBIL?820:640,tr[0]+(MOBIL?210:150),mq)+'px';m.style.top=mix(MOBIL?620:800,tr[1]+(MOBIL?62:46),mq)+'px';m.style.transform='scale('+(kl?.88:1)+')';m.style.zIndex=6;tl.style.zIndex=5;
   const pz=[.2,LET-.2,JAZ,KON+.2,99];$$('.pop').forEach((w,i)=>{w.style.zIndex=6;w.style.opacity=p(t,pz[i],pz[i]+.3)*(1-p(t,pz[i+1]-.3,pz[i+1]))});$('#stin').style.zIndex=4;$('#cv').style.zIndex=1;
   $('#zav').style.zIndex=9;$('#zav').style.opacity=Math.max(1-p(t,0,.35),p(t,D-.45,D-.04));
 };
@@ -165,7 +165,7 @@ async function video(browser, docs, mobil) {
     }
     await page.close();
   }));
-  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-stul-m' : 'zivotopis-stul');
+  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-zermatt-m' : 'zivotopis-zermatt');
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(slozka, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${jmeno}.mp4`]);
   // Obrázek před spuštěním: rozdělený text je vidět vlevo i vpravo.
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(slozka, `${String(Math.round(8.6 * FPS)).padStart(4, '0')}.jpg`), '-quality', '80', `${jmeno}-1.webp`]);
