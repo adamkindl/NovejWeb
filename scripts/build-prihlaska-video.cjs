@@ -1,4 +1,4 @@
-// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-obloha*.{mp4,webp} a public/img/prihlaska/*.webp.
+// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-dopis*.{mp4,webp} a public/img/prihlaska/*.webp.
 // Dokumenty ve videu skládá stejný kód jako zákazníkům (worker/prihlaska/dokumenty.ts), osoba je vymyšlená.
 // Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright a ffmpeg)
 const { spawn } = require('node:child_process');
@@ -165,7 +165,7 @@ async function video(browser, docs, mobil) {
     }
     await page.close();
   }));
-  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-obloha-m' : 'zivotopis-obloha');
+  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-dopis-m' : 'zivotopis-dopis');
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(slozka, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${jmeno}.mp4`]);
   // Obrázek před spuštěním: rozdělený text je vidět vlevo i vpravo.
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(slozka, `${String(Math.round(8.6 * FPS)).padStart(4, '0')}.jpg`), '-quality', '80', `${jmeno}-1.webp`]);
