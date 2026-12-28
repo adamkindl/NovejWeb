@@ -173,7 +173,7 @@ function text(c: Udaje, j: number, pr: Profese): Text {
   const byt = (hleda: string, ma: string) => (c.byt === 'hledam' ? hleda : c.byt === 'mam' ? ma : '');
   const sez = (leto: string, zima: string) => (c.sez === 'leto' ? leto : c.sez === 'zima' ? zima : '');
   const stale = c.sez === 'stale';
-  const sestav = (nadpis: string, osloveni: string, odstavce: Vety[], zaver: string): Text => ({ nadpis, osloveni: jmenem || osloveni, vety: odstavce.map((o) => o.filter(Boolean).join(' ')).filter(Boolean), zaver });
+  const sestav = (nadpis: string, osloveni: string, odstavce: Vety[], zaver: string): Text => ({ nadpis, osloveni: jmenem || osloveni, vety: odstavce.map((o) => o.filter(Boolean).join(' ').replace(/…\./g, '…')).filter(Boolean), zaver });
 
   switch (j) {
     case 1: return sestav(`Bewerbung als ${poz}`, 'Sehr geehrte Damen und Herren', [
