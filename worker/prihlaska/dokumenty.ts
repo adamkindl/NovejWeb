@@ -5,7 +5,7 @@ import { DUVODY_CS, KURZY_CS, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, POCITAC
 import { ctiJazyky } from '../../src/scripts/prihlaska/jazyky';
 import { JAZYKY } from './jazyky';
 import { sablona, type Radek } from './sablony';
-import { BYDLENI, DUVODY, KURZY, MEZERY, MISTA, OBCANSTVI, OSLOVENI, PANI, POCITAC, POMOC, POVOLENI, PRILOHY, RIDICAK, SEZONY, SKOLY, STAV, T, UROVEN, VELIKOST, VOLNO, ZEME, type Prace, type Texty } from './slovnik';
+import { BYDLENI, DUVODY, KURZY, MEZERY, MISTA, OBCANSTVI, OSLOVENI, PANI, POCITAC, POMOC, POVOLENI, PRILOHY, RIDICAK, SEZONY, SKOLY, STAV, T, UCIT_SE, UROVEN, VELIKOST, VOLNO, V_MISTE, ZEME, type Prace, type Texty } from './slovnik';
 
 /** Načtené profese, které se v přihlášce vyskytují. */
 export type Profese = Map<string, Prace>;
@@ -28,6 +28,30 @@ export function datum(iso: string, j: number): string {
   return j === 0 ? `${+m[3]}.\u00a0${+m[2]}.\u00a0${m[1]}` : `${m[3]}.${m[2]}.${m[1]}`;
 }
 
+const MESICE = [
+  ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'],
+  ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+  ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+  ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+];
+/** Do dopisu se datum píše slovy: 1. Juni 2027, 1er juin 2027, 1° giugno 2027. */
+function datumSlovy(iso: string, j: number): string {
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso);
+  const mesic = m && MESICE[j][+m[2] - 1];
+  if (!m || !mesic) return '';
+  const d = +m[3];
+  return `${d}${j < 2 ? '.' : d > 1 || j === 4 ? '' : j === 2 ? 'er' : '°'}\u00a0${mesic}\u00a0${m[1]}`;
+}
+/** Německy zůstává velké písmeno jen podstatným jménům: „Mit Kunden sprechen“ → „mit Kunden sprechen“, „Technische Pläne lesen“ → „technische Pläne lesen“. */
+const maleDe = (s: string) => (/^(Mit|Die|Der|Das|Den|Dem|In|Im|Sich|Über|Bei|Beim|Für|Eine?[nmrs]?|Auf|An|Am|Als|Aus|Nach|Zu|Zur|Zum|Von|Per|Unter|Innerhalb|Mehrere|Neue|Schwere|Kleinere?|Erste|Sicher|Aufmerksam|Zuverlässig|Selbstständig|Effektiv|Professionell) /.test(s) || /^(?!(F|Fle|Engl|Französ|Ital|Span)isch)\p{L}+isch /u.test(s) || /^(?!Jugendliche)\p{L}+(isch|lich|ig|ell|iv|al|en|os)e[nmrs]? \p{Lu}/u.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+/** Italsky se člen před 8 a 11 zkracuje: dal 1° giugno, dall’8 giugno. */
+const clenIt = (co: 'dal' | 'al', d: string) => (/^(8|11)\D/.test(d) ? `${co}l’${d}` : `${co} ${d}`);
+/** à Zermatt, au Locle, aux Diablerets */
+const aFr = (m: string) => (/^le /i.test(m) ? `au ${m.slice(3)}` : /^les /i.test(m) ? `aux ${m.slice(4)}` : `à ${m}`);
+/** a waitress, an ICT technician, a user interface designer */
+const clenEn = (s: string) => (/^(?!uni|use|uti|eu)[aeiou]/i.test(s) ? 'an' : 'a');
+
 const ukoly = (pr: Profese, x: Zkusenost, j: number) => x.u.map((i) => pr.get(x.t)?.u[i]?.[j]).filter((s): s is string => !!s);
 const rodny = (c: Udaje) => (c.stat === 'sk' ? 'sk' : 'cs');
 /** Cizí jazyky s úrovní. Rodný se píše zvlášť podle občanství. */
@@ -39,12 +63,12 @@ const A = ['a', 'und', 'et', 'e', 'and'];
 
 /** „přes 2 roky“, „téměř 3 roky“, „8 měsíců“ */
 function delka(mesicu: number, j: number): string {
-  const cs = (n: number, a: string, b: string, c: string) => (n === 1 ? a : n < 5 ? `${n} ${b}` : `${n} ${c}`);
-  const roku = (n: number) => [cs(n, 'rok', 'roky', 'let'), n === 1 ? '1 Jahr' : `${n} Jahre`, n === 1 ? '1 an' : `${n} ans`, n === 1 ? '1 anno' : `${n} anni`, n === 1 ? '1 year' : `${n} years`][j];
+  const cs = (n: number, a: string, b: string, c: string) => (n === 1 ? a : n < 5 ? `${n}${N}${b}` : `${n}${N}${c}`);
+  const roku = (n: number) => [cs(n, 'rok', 'roky', 'let'), n === 1 ? `1${N}Jahr` : `${n}${N}Jahre`, n === 1 ? `1${N}an` : `${n}${N}ans`, n === 1 ? `1${N}anno` : `${n}${N}anni`, n === 1 ? `1${N}year` : `${n}${N}years`][j];
   const zbytek = mesicu % 12;
   const let_ = Math.floor(mesicu / 12);
   if (zbytek >= 10) return `${['téměř', 'fast', 'près de', 'quasi', 'almost'][j]} ${roku(let_ + 1)}`;
-  if (!let_) return [cs(mesicu, '1 měsíc', 'měsíce', 'měsíců'), mesicu === 1 ? '1 Monat' : `${mesicu} Monate`, `${mesicu} mois`, mesicu === 1 ? '1 mese' : `${mesicu} mesi`, mesicu === 1 ? '1 month' : `${mesicu} months`][j];
+  if (!let_) return [cs(mesicu, `1${N}měsíc`, 'měsíce', 'měsíců'), mesicu === 1 ? `1${N}Monat` : `${mesicu}${N}Monate`, `${mesicu}${N}mois`, mesicu === 1 ? `1${N}mese` : `${mesicu}${N}mesi`, mesicu === 1 ? `1${N}month` : `${mesicu}${N}months`][j];
   return zbytek ? `${['přes', 'über', 'plus de', 'oltre', 'over'][j]} ${roku(let_)}` : roku(let_);
 }
 const velke = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -53,11 +77,10 @@ const velke = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 function profil(c: Udaje, j: number, pr: Profese): string {
   const praxe = new Map<string, number>();
   for (const x of c.p) if (pr.has(x.t) && mesicu(x)) praxe.set(x.t, (praxe.get(x.t) ?? 0) + mesicu(x));
-  const clen = (s: string) => (/^[aeiou]/i.test(s) ? 'an' : 'a');
   const casti = [...praxe].slice(0, 2).map(([id, n], i) => {
     const kdo = nazev(pr, id, c.rod, j);
     const d = delka(n, j);
-    return [`${male(kdo)} ${d}`, `${d}${i ? '' : ' Erfahrung'} als ${kdo}`, `${d}${i ? '' : ' d’expérience'} comme ${male(kdo)}`, `${d}${i ? '' : ' di esperienza'} come ${male(kdo)}`, `${d}${i ? '' : ' of experience'} as ${clen(kdo)} ${male(kdo)}`][j];
+    return [`${male(kdo)} ${d}`, `${d}${i ? '' : ' Erfahrung'} als ${kdo}`, `${d}${i ? '' : ' d’expérience'} comme ${male(kdo)}`, `${d}${i ? '' : ' di esperienza'} come ${male(kdo)}`, `${d}${i ? '' : ' of experience'} as ${clenEn(kdo)} ${male(kdo)}`][j];
   });
   const vety: string[] = [];
   if (casti.length) vety.push(j ? velke(spoj(casti, A[j])) : `Praxe: ${casti.join(', ')}`);
@@ -111,78 +134,100 @@ export function zivotopis(c: Udaje, j: number, vzhled: number, pr: Profese, cele
 
 interface Text { nadpis: string; osloveni: string; vety: string[]; zaver: string }
 
+/** Dopis podle rad kantonálních poraden: kam a na co se hlásím, co umím, proč, od kdy můžu, nabídka rozhovoru. */
 function text(c: Udaje, j: number, pr: Profese): Text {
-  const poz = nazev(pr, c.poz, c.rod, j);
-  const p = c.p.find((x) => pr.has(x.t));
+  // Tři tečky jsou jen v náhledu, dokud práce není vybraná.
+  const poz = nazev(pr, c.poz, c.rod, j) || '…';
+  // Přednost má práce ve stejném oboru, i když není poslední.
+  const prace = c.p.filter((x) => pr.has(x.t));
+  const p = prace.find((x) => x.t === c.poz) ?? prace[0];
   const byla = p ? nazev(pr, p.t, c.rod, j) : '';
-  const ted = !!p && !p.b;
-  const m = p?.c ?? '';
-  const od = datum(c.od, j);
-  const do_ = c.do ? datum(c.do, j) : '';
-  const hotel = c.hotel;
-  // Otázka na ubytování, nebo věta, že ho člověk má. Když nic nevybral, v dopise o něm nic není.
-  const byt = (hleda: string, ma: string) => (c.byt === 'hledam' ? ` ${hleda}` : c.byt === 'mam' ? ` ${ma}` : '');
+  /** 0 pracuje tam teď, 1 byla to poslední práce, 2 dřívější */
+  const kdy = !p?.b ? 0 : p === prace[0] ? 1 : 2;
+  const kde = p ? V_MISTE[p.m as keyof typeof V_MISTE][j] : '';
+  const mesto = p ? p.c + (p.z !== c.bz && p.z !== 'ch' ? ` (${ZEME[p.z as keyof typeof ZEME][j]})` : '') : '';
+  const praxe = prace.filter((x) => x.t === c.poz).reduce((n, x) => n + mesicu(x), 0);
+  const let_ = praxe >= 12 ? delka(praxe, j) : '';
   // Jen čárky: v názvech prací už „a“ bývá.
-  const u = p ? ukoly(pr, p, j).slice(0, 3).map((x) => (j === 1 ? x : male(x))).join(', ') : '';
+  const vypis = (a: string[]) => a.map((x) => (j === 1 ? maleDe(x) : male(x))).join(', ');
+  const u = p ? vypis(ukoly(pr, p, j).slice(0, 3)) : '';
+  const um = p?.t !== c.poz && prace.length < 2 ? vypis(c.um.map((i) => pr.get(c.poz)?.u[i]?.[j]).filter((s): s is string => !!s).slice(0, 3)) : '';
   const jz = spoj(znaJazyky(c).map((x) => `${j === 1 || j === 4 ? JAZYKY[x.k][j] : JAZYKY[x.k][j].toLowerCase()} (${x.u === 'M' ? (j === 1 ? T.M[j] : T.M[j].toLowerCase()) : x.u})`), A[j]);
+  const kam = c.obec ? [`, ${c.obec}`, ` in ${c.obec}`, ` ${aFr(c.obec)}`, ` a ${c.obec}`, ` in ${c.obec}`][j] : '';
+  const od = datumSlovy(c.od, j) || '…';
+  const do_ = datumSlovy(c.do, j);
   const samohlaska = /^[aeiouyâéèêîôœh]/i.test(poz);
   const z = c.rod === 'z';
-  const duvody = c.duv.map((k) => DUVODY[k as keyof typeof DUVODY][j]).join(' ');
+  const umiJazyk = c.jaz.find((x) => x.k === ['', 'de', 'fr', 'it', 'en'][j])?.u;
+  const duvody = c.duv.map((k) => (k !== 'jazyk' || !j ? DUVODY[k as keyof typeof DUVODY][j] : !umiJazyk ? UCIT_SE[j] : umiJazyk === 'C2' || umiJazyk === 'M' ? '' : DUVODY.jazyk[j]));
   const jmenem = c.osl && c.kon ? OSLOVENI[c.osl as 'z' | 'm'][j].replace('*', () => c.kon) : '';
-  const sestav = (nadpis: string, osloveni: string, vety: (string | false)[], zaver: string): Text => ({ nadpis, osloveni: jmenem || osloveni, vety: vety.filter((v): v is string => !!v), zaver });
+  // Otázka na ubytování, nebo věta, že ho člověk má. Když nic nevybral, v dopise o něm nic není.
+  const byt = (hleda: string, ma: string) => (c.byt === 'hledam' ? hleda : c.byt === 'mam' ? ma : '');
+  const sez = (leto: string, zima: string) => (c.sez === 'leto' ? leto : c.sez === 'zima' ? zima : '');
+  const stale = c.sez === 'stale';
+  type Vety = (string | false)[];
+  const sestav = (nadpis: string, osloveni: string, odstavce: Vety[], zaver: string): Text => ({ nadpis, osloveni: jmenem || osloveni, vety: odstavce.map((o) => o.filter(Boolean).join(' ')).filter(Boolean), zaver });
 
   switch (j) {
-    case 1: return sestav(`Bewerbung als ${poz}`, 'Guten Tag', [
-      `Ich bewerbe mich als ${poz} in Ihrem Betrieb ${hotel}.`,
-      p ? (ted ? `Zurzeit arbeite ich als ${byla} in ${m}.` : `Zuletzt habe ich als ${byla} in ${m} gearbeitet.`) + (u ? ` Meine Aufgaben: ${u}.` : '') : 'Ich habe noch keine Berufserfahrung und möchte diese Arbeit lernen.',
-      duvody,
-      !!jz && `Meine Sprachkenntnisse: ${jz}.`,
-      `${do_ ? `Ich bin vom ${od} bis ${do_} verfügbar.` : `Ich bin ab ${od} verfügbar.`}${byt('Haben Sie eine Unterkunft für Mitarbeitende?', 'Eine Unterkunft habe ich bereits.')}`,
-      'Meinen Lebenslauf finden Sie im Anhang. Über eine Antwort freue ich mich.'], 'Freundliche Grüsse');
-    case 2: return sestav(`Candidature : ${male(poz)}`, 'Bonjour,', [
-      `Je vous adresse ma candidature pour le poste ${samohlaska ? 'd’' : 'de '}${male(poz)} dans votre établissement ${hotel}.`,
-      p ? (ted ? `Actuellement, je travaille comme ${male(byla)} à ${m}.` : `En dernier lieu, j’ai travaillé comme ${male(byla)} à ${m}.`) + (u ? ` Mes tâches : ${u}.` : '') : 'Je n’ai pas encore d’expérience professionnelle et je souhaite apprendre ce métier.',
-      duvody,
-      !!jz && `Mes connaissances linguistiques : ${jz}.`,
-      `${do_ ? `Je suis disponible du ${od} au ${do_}.` : `Je suis disponible dès le ${od}.`}${byt('Proposez-vous un logement au personnel ?', 'J’ai déjà un logement.')}`,
-      'Vous trouverez mon CV en pièce jointe. Je me réjouis de votre réponse.'], 'Meilleures salutations');
-    case 3: return sestav(`Candidatura come ${male(poz)}`, 'Buongiorno,', [
-      `mi candido come ${male(poz)} presso la vostra azienda ${hotel}.`,
-      p ? (ted ? `Attualmente lavoro come ${male(byla)} a ${m}.` : `In precedenza ho lavorato come ${male(byla)} a ${m}.`) + (u ? ` Le mie mansioni: ${u}.` : '') : 'Non ho ancora esperienza lavorativa e desidero imparare questo lavoro.',
-      duvody,
-      !!jz && `Le mie conoscenze linguistiche: ${jz}.`,
-      `${do_ ? `Sono disponibile dal ${od} al ${do_}.` : `Sono disponibile dal ${od}.`}${byt('Offrite un alloggio al personale?', 'Ho già un alloggio.')}`,
-      'In allegato trovate il mio curriculum. Resto in attesa di una vostra risposta.'], 'Cordiali saluti');
-    case 4: {
-      const clen = (s: string) => (/^[aeiou]/i.test(s) ? 'an' : 'a');
-      return sestav(`Application: ${male(poz)}`, 'Dear Hiring Team,', [
-        `I would like to apply for the position of ${male(poz)} at ${hotel}.`,
-        p ? (ted ? `I currently work as ${clen(byla)} ${male(byla)} in ${m}.` : `Most recently I worked as ${clen(byla)} ${male(byla)} in ${m}.`) + (u ? ` My duties: ${u}.` : '') : 'I have no work experience yet and I would like to learn this job.',
-      duvody,
-      !!jz && `My languages: ${jz}.`,
-        `I am available from ${od}${do_ ? ` to ${do_}` : ''}.${byt('Do you offer staff accommodation?', 'I already have accommodation.')}`,
-        'Please find my CV attached. I look forward to hearing from you.'], 'Kind regards');
+    case 1: return sestav(`Bewerbung als ${poz}`, 'Sehr geehrte Damen und Herren', [
+      [`${stale ? 'Ich suche eine feste Stelle und bewerbe mich' : `${sez('Für die Sommersaison', 'Für die Wintersaison') || 'Gerne'} bewerbe ich mich`} bei Ihnen${kam} als ${poz}.`],
+      p ? [[`Zurzeit arbeite ich als ${byla} ${kde} in ${mesto}.`, `Zuletzt habe ich als ${byla} ${kde} in ${mesto} gearbeitet.`, `Früher habe ich als ${byla} ${kde} in ${mesto} gearbeitet.`][kdy], !!u && `Meine Aufgaben dort: ${u}.`, !!let_ && `In diesem Beruf habe ich ${let_} Erfahrung.`, !!um && `Für die neue Stelle kann ich bereits: ${um}.`]
+        : ['Ich habe noch keine Berufserfahrung und möchte diese Arbeit gerne lernen.', !!um && `Das kann ich bereits: ${um}.`],
+      [!!jz && `Meine Sprachkenntnisse: ${jz}.`, ...duvody],
+      [do_ ? `Ich bin vom ${od} bis ${do_} verfügbar.` : `Ich bin ab ${od} verfügbar.`, byt('Haben Sie eine Unterkunft für Mitarbeitende?', 'Eine Unterkunft habe ich bereits.')],
+      ['Gerne erzähle ich Ihnen in einem Gespräch mehr über mich. Ich freue mich auf Ihre Antwort.']], 'Freundliche Grüsse');
+    case 2: {
+      const osl = jmenem || 'Madame, Monsieur,';
+      const poste = `${samohlaska ? 'd’' : 'de '}${male(poz)}`;
+      return sestav(`Candidature au poste ${poste}`, osl, [
+        [`${stale ? 'Je cherche un emploi fixe et vous' : 'Je vous'} adresse ma candidature au poste ${poste} dans votre établissement${kam}${sez(', pour la saison d’été', ', pour la saison d’hiver')}.`],
+        p ? [[`Je travaille actuellement comme ${male(byla)} ${kde} ${aFr(mesto)}.`, `En dernier lieu, j’ai travaillé comme ${male(byla)} ${kde} ${aFr(mesto)}.`, `Auparavant, j’ai travaillé comme ${male(byla)} ${kde} ${aFr(mesto)}.`][kdy], !!u && `Mes tâches${N}: ${u}.`, !!let_ && `J’ai ${let_} d’expérience dans ce métier.`, !!um && `J’ai déjà des bases pour ce nouveau poste${N}: ${um}.`]
+          : ['Je n’ai pas encore d’expérience professionnelle et je souhaite apprendre ce métier.', !!um && `J’ai déjà des bases${N}: ${um}.`],
+        [!!jz && `Mes connaissances linguistiques${N}: ${jz}.`, ...duvody],
+        [do_ ? `Je suis disponible du ${od} au ${do_}.` : `Je suis disponible dès le ${od}.`, byt(`Proposez-vous un logement au personnel${N}?`, 'J’ai déjà un logement.')],
+        ['Je me tiens volontiers à votre disposition pour un entretien et me réjouis de votre réponse.']], `Je vous prie d’agréer, ${osl} mes meilleures salutations.`);
     }
+    case 3: return sestav(`Candidatura come ${male(poz)}`, 'Gentili signore, egregi signori,', [
+      [`${stale ? 'cerco un posto fisso e mi candido' : 'mi candido'} come ${male(poz)} presso la vostra azienda${kam}${sez(' per la stagione estiva', ' per la stagione invernale')}.`],
+      p ? [[`Attualmente lavoro come ${male(byla)} ${kde} a ${mesto}.`, `Nel mio ultimo impiego ho lavorato come ${male(byla)} ${kde} a ${mesto}.`, `In passato ho lavorato come ${male(byla)} ${kde} a ${mesto}.`][kdy], !!u && `Le mie mansioni: ${u}.`, !!let_ && `Ho ${let_} di esperienza in questa professione.`, !!um && `Per il nuovo lavoro ho già delle basi: ${um}.`]
+        : ['Non ho ancora esperienza lavorativa e desidero imparare questo lavoro.', !!um && `Ho già delle basi: ${um}.`],
+      [!!jz && `Le mie conoscenze linguistiche: ${jz}.`, ...duvody],
+      [`Sono disponibile ${clenIt('dal', od)}${do_ ? ` ${clenIt('al', do_)}` : ''}.`, byt('Offrite un alloggio al personale?', 'Ho già un alloggio.')],
+      ['Sono volentieri a disposizione per un colloquio e resto in attesa di una vostra risposta.']], 'Cordiali saluti');
+    case 4: return sestav(`Application for the position of ${male(poz)}`, 'Dear Hiring Team,', [
+      [`${stale ? 'I am looking for a permanent job and am' : 'I am'} applying for the position of ${male(poz)} at ${c.hotel}${kam}${sez(' for the summer season', ' for the winter season')}.`],
+      p ? [[`I currently work as ${clenEn(byla)} ${male(byla)} ${kde} in ${mesto}.`, `Most recently I worked as ${clenEn(byla)} ${male(byla)} ${kde} in ${mesto}.`, `Previously I worked as ${clenEn(byla)} ${male(byla)} ${kde} in ${mesto}.`][kdy], !!u && `My duties there: ${u}.`, !!let_ && `I have ${let_} of experience in this job.`, !!um && `I already know the basics of the new job: ${um}.`]
+        : ['I have no work experience yet and I would like to learn this job.', !!um && `I already know the basics: ${um}.`],
+      [!!jz && `My languages: ${jz}.`, ...duvody],
+      [`I am available from ${od}${do_ ? ` to ${do_}` : ''}.`, byt('Do you offer staff accommodation?', 'I already have accommodation.')],
+      ['I would be happy to tell you more in an interview and look forward to hearing from you.']], 'Kind regards');
     default: return sestav(`Žádost o místo: ${male(poz)}`, 'Dobrý den,', [
-      `ucházím se o místo ve vašem podniku ${hotel}. Pozice: ${male(poz)}.`,
-      p ? (ted ? `Teď pracuji jako ${male(byla)}, místo: ${m}.` : `Naposledy jsem pracoval${z ? 'a' : ''} jako ${male(byla)}, místo: ${m}.`) + (u ? ` Moje práce: ${u}.` : '') : 'Pracovní zkušenosti zatím nemám a chci se tuhle práci naučit.',
-      duvody,
-      !!jz && `Jazyky: ${jz}.`,
-      `${do_ ? `Pracovat můžu od ${od} do ${do_}.` : `Nastoupit můžu od ${od}.`}${byt('Máte ubytování pro zaměstnance?', 'Ubytování mám.')}`,
-      'Životopis je v příloze. Budu se těšit na odpověď.'], 'S pozdravem');
+      [`${stale ? 'hledám stálé místo a hlásím se k vám' : `hlásím se k vám ${sez('na letní sezónu', 'na zimní sezónu') || 'do práce'}`} jako ${male(poz)}.`],
+      p ? [[`Teď pracuji jako ${male(byla)} ${kde}`, `Naposledy jsem pracoval${z ? 'a' : ''} jako ${male(byla)} ${kde}`, `Dřív jsem pracoval${z ? 'a' : ''} jako ${male(byla)} ${kde}`][kdy] + ` (${[p.f, p.c].filter(Boolean).join(', ')}).`, !!u && `${kdy ? `Co jsem tam dělal${z ? 'a' : ''}` : 'Co tam dělám'}: ${u}.`, !!let_ && `Praxe v oboru: ${let_}.`, !!um && `Co už umím z nové práce: ${um}.`]
+        : ['Pracovní zkušenosti zatím nemám a chci se tuhle práci naučit.', !!um && `Co už umím: ${um}.`],
+      [!!jz && `Jazyky: ${jz}.`, ...duvody],
+      [do_ ? `Pracovat můžu od ${od} do ${do_}.` : `Nastoupit můžu od ${od}.`, byt('Máte ubytování pro zaměstnance?', 'Ubytování mám.')],
+      [`Rád${z ? 'a' : ''} vám o sobě řeknu víc při pohovoru. Budu se těšit na odpověď.`]], 'S pozdravem');
   }
 }
 
-/** „Brno, 27.12.2026“ */
+/** „Brno, 27. Dezember 2026“ */
 function mistoDatum(c: Udaje, j: number): string {
-  const dnes = datum(new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }), j);
+  const dnes = datumSlovy(new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }), j);
   return c.mes ? `${c.mes}, ${j === 2 ? 'le ' : ''}${dnes}` : dnes;
+}
+
+/** „Beilagen: Lebenslauf, Arbeitszeugnisse“. Jen to, co člověk opravdu přiloží. */
+function prilohy(c: Udaje, j: number): string {
+  const a = [['životopis', 'Lebenslauf', 'curriculum vitae', 'curriculum vitae', 'CV'][j], ...c.pri.map((x) => PRILOHY[x as keyof typeof PRILOHY][j]).map((x) => (j === 1 ? x : male(x)))];
+  const nadpis = a.length > 1 ? T.pri[j] : ['Příloha', 'Beilage', 'Annexe', 'Allegato', 'Enclosure'][j];
+  return `${nadpis}${j === 2 ? N : ''}: ${a.join(', ')}`;
 }
 
 export function dopis(c: Udaje, j: number, pr: Profese, cele: boolean): string {
   const d = text(c, j, pr);
   const komu = [c.hotel, c.osl && c.kon ? `${PANI[c.osl as 'z' | 'm'][j]} ${c.kon}` : '', c.obec].filter(Boolean).map(esc).join('<br>');
-  return `<div class="cv do"><div class="odes"><div><b>${esc(c.jm)}</b><br>${c.ul ? `${esc(c.ul)}<br>` : ''}${c.mes ? `${esc(`${c.psc} ${c.mes}`.trim())}, ${ZEME[c.bz as keyof typeof ZEME][j]}<br>` : ''}${esc(c.tel)}<br>${esc(c.em)}</div><div>${komu}</div></div><p class="dat">${esc(mistoDatum(c, j))}</p><h4>${esc(d.nadpis)}</h4><p>${esc(d.osloveni)}</p>${d.vety.map((v, i) => `<p>${cele || !i ? esc(v) : linky(v)}</p>`).join('')}<p class="podpis">${d.zaver}<br>${esc(c.jm)}</p></div>`;
+  return `<div class="cv do"><div class="odes"><div><b>${esc(c.jm)}</b><br>${c.ul ? `${esc(c.ul)}<br>` : ''}${c.mes ? `${esc(`${c.psc} ${c.mes}`.trim())}, ${ZEME[c.bz as keyof typeof ZEME][j]}<br>` : ''}${esc(c.tel)}<br>${esc(c.em)}</div><div>${komu}</div></div><p class="dat">${esc(mistoDatum(c, j))}</p><h4>${esc(d.nadpis)}</h4><p>${esc(d.osloveni)}</p>${d.vety.map((v, i) => `<p>${cele || !i ? esc(v) : linky(v)}</p>`).join('')}<p class="podpis">${esc(d.zaver)}</p><p>${esc(c.jm)}</p><p class="pril">${cele ? esc(prilohy(c, j)) : linky(prilohy(c, j))}</p></div>`;
 }
 
 const PRUVODNI = [
@@ -196,7 +241,7 @@ const PRUVODNI = [
 /** Text do e-mailu: předmět a tělo jako prostý text. */
 export function email(c: Udaje, j: number, pr: Profese): { predmet: string; telo: string } {
   const d = text(c, j, pr);
-  return { predmet: `${d.nadpis}, ${c.jm}`, telo: [d.osloveni, ...PRUVODNI[j], `${d.zaver}\n${c.jm}\n${c.tel}`].join('\n\n') };
+  return { predmet: `${d.nadpis}, ${c.jm}`, telo: [d.osloveni, ...PRUVODNI[j], `${j === 2 ? 'Meilleures salutations' : d.zaver}\n${c.jm}\n${c.tel}`].join('\n\n') };
 }
 
 /** Česká a slovenská čísla po třech: +420 777 000 111. Ostatní zůstanou, jak je člověk napsal. */

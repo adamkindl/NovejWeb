@@ -143,6 +143,7 @@
 .cv.do h4 { font: 400 29px/1.15 'CV Serif', serif; color: #021325; letter-spacing: -.3px; margin-bottom: 26px; }
 .cv.do p { margin-bottom: 17px; }
 .cv.do .podpis { margin-top: 30px; }
+.cv.do .pril { margin-top: 34px; font-size: 15px; color: #4b5866; }
 
 /* Fotku doplní až prohlížeč. Poměr 7 : 9 musí sedět s výřezem v src/scripts/prihlaska/foto.ts. */
 .cv img.ph:not([src]) { visibility: hidden; }

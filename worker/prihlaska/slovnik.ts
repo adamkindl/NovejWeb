@@ -85,6 +85,9 @@ export const DUVODY = {
   vikend: ['Můžu pracovat i o víkendech a večer.', 'Ich kann auch am Wochenende und abends arbeiten.', 'Je peux aussi travailler le week-end et le soir.', 'Posso lavorare anche nel fine settimana e la sera.', 'I can also work at weekends and in the evenings.'],
 } satisfies Record<keyof typeof DUVODY_CS, Texty>;
 
+/** Věta „chci zlepšit jazyk“ pro toho, kdo jazyk dopisu zatím vůbec neumí. */
+export const UCIT_SE: Texty = ['Chci se naučit jazyk.', 'Ich möchte Deutsch lernen.', 'Je souhaite apprendre le français.', 'Desidero imparare l’italiano.', 'I would like to learn English.'];
+
 /** Oslovení konkrétního člověka v dopise. `*` je příjmení. Německy se ve Švýcarsku za oslovením čárka nepíše. */
 export const OSLOVENI = {
   z: ['Vážená paní *,', 'Sehr geehrte Frau *', 'Madame,', 'Gentile signora *,', 'Dear Ms *,'],
@@ -170,6 +173,26 @@ export const MISTA = {
   skola: ['Škola', 'Schule', 'École', 'Scuola', 'School'],
   urad: ['Úřad', 'Behörde', 'Administration publique', 'Ente pubblico', 'Public authority'],
   domacnost: ['Domácnost', 'Privathaushalt', 'Ménage privé', 'Casa privata', 'Private household'],
+} satisfies Record<keyof typeof MISTA_CS, Texty>;
+
+/** Totéž do věty v dopise: „pracuji jako servírka v restauraci“. */
+export const V_MISTE = {
+  hotel: ['v hotelu', 'in einem Hotel', 'dans un hôtel', 'in un hotel', 'in a hotel'],
+  rest: ['v restauraci', 'in einem Restaurant', 'dans un restaurant', 'in un ristorante', 'in a restaurant'],
+  bar: ['v gastronomii', 'in der Gastronomie', 'dans la restauration', 'nella ristorazione', 'in the hospitality trade'],
+  jid: ['v jídelně', 'in einer Kantine', 'dans une cantine', 'in una mensa', 'in a canteen'],
+  lyze: ['v lyžařské škole', 'in einer Skischule', 'dans une école de ski', 'in una scuola di sci', 'at a ski school'],
+  obchod: ['v obchodě', 'in einem Geschäft', 'dans un magasin', 'in un negozio', 'in a shop'],
+  sklad: ['ve skladu', 'in einem Lager', 'dans un entrepôt', 'in un magazzino', 'in a warehouse'],
+  firma: ['ve firmě', 'in einem Unternehmen', 'dans une entreprise', 'in un’azienda', 'at a company'],
+  stavba: ['na stavbě', 'auf einer Baustelle', 'sur un chantier', 'in un cantiere', 'on a construction site'],
+  dilna: ['v dílně', 'in einer Werkstatt', 'dans un atelier', 'in un’officina', 'in a workshop'],
+  tovarna: ['v továrně', 'in einer Fabrik', 'dans une usine', 'in una fabbrica', 'in a factory'],
+  farma: ['na farmě', 'auf einem Bauernhof', 'dans une ferme', 'in una fattoria', 'on a farm'],
+  nemocnice: ['v nemocnici', 'in einem Spital', 'dans un hôpital', 'in un ospedale', 'in a hospital'],
+  skola: ['ve škole', 'in einer Schule', 'dans une école', 'in una scuola', 'in a school'],
+  urad: ['na úřadě', 'bei einer Behörde', 'dans une administration publique', 'in un ente pubblico', 'at a public authority'],
+  domacnost: ['v domácnosti', 'in einem Privathaushalt', 'chez un particulier', 'in una casa privata', 'in a private household'],
 } satisfies Record<keyof typeof MISTA_CS, Texty>;
 
 export const ZEME = {
@@ -333,7 +356,7 @@ export const PRACE = {
     ],
   },
   lanovka: {
-    kde: 'lyze',
+    kde: 'firma',
     z: ['Obsluha lanovky a vleku', 'Mitarbeiterin Seilbahn', 'Employée de remontées mécaniques', 'Addetta agli impianti di risalita', 'Ski lift attendant'],
     m: ['Obsluha lanovky a vleku', 'Mitarbeiter Seilbahn', 'Employé de remontées mécaniques', 'Addetto agli impianti di risalita', 'Ski lift attendant'],
     u: [

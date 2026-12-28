@@ -194,10 +194,10 @@ async function obrazky(browser, docs) {
     if (male) await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-vf', 'scale=300:424:flags=lanczos', '-quality', '82', cil(male)]);
     fs.unlinkSync(png);
   };
-  // cv-<šablona>-<jazyk> a do-<jazyk> pro ukázku, s-<šablona> do výběru šablony.
+  // cv-<šablona>-<jazyk> a dopis-<jazyk> pro ukázku, s-<šablona> do výběru šablony.
   for (const [j, d] of docs.entries()) {
     for (const [v, html] of d.sablony.entries()) await uloz(html, `cv-${v}-${JAZYKY[j]}`, j === 1 && `s-${v}`);
-    await uloz(d.do, `do-${JAZYKY[j]}`);
+    await uloz(d.do, `dopis-${JAZYKY[j]}`);
   }
 }
 

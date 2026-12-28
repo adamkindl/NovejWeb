@@ -44,7 +44,7 @@ const otazky = [
       <div class="sab" role="group" aria-label="Šablona životopisu">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}><img src={`/img/prihlaska/s-${i}.webp`} width="300" height="424" alt="" loading="lazy" /><span>{n}</span></button>)}</div>
       <div class="listy">
         <img src="/img/prihlaska/cv-0-de.webp" data-co="cv" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
-        <img src="/img/prihlaska/do-de.webp" data-co="do" width="1000" height="1414" alt="Ukázka motivačního dopisu" loading="lazy" />
+        <img src="/img/prihlaska/dopis-de.webp" data-co="do" width="1000" height="1414" alt="Ukázka motivačního dopisu" loading="lazy" />
       </div>
       <p class="mut">Jana Nováková je vymyšlená osoba.</p>
     </section>
@@ -107,7 +107,7 @@ const otazky = [
     if (b.dataset.j) volba.j = b.dataset.j; else volba.v = b.dataset.v!;
     b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     document.querySelector<HTMLImageElement>('.uk [data-co=cv]')!.src = `/img/prihlaska/cv-${volba.v}-${volba.j}.webp`;
-    document.querySelector<HTMLImageElement>('.uk [data-co=do]')!.src = `/img/prihlaska/do-${volba.j}.webp`;
+    document.querySelector<HTMLImageElement>('.uk [data-co=do]')!.src = `/img/prihlaska/dopis-${volba.j}.webp`;
   }));
 </script>
 
