@@ -26,13 +26,14 @@ const KLIC = 'wayvya-prihlaska-klic';
 const UKOLU_HNED = 6;
 
 type Obrazovka = 'napsat' | 'udaje' | 'nahled' | 'odemknout' | 'hotovo';
-interface Stav { text: string; jz: number; jzRucne: boolean; vz: number; co: 'cv' | 'do' | 'em'; c: Udaje }
+/** psat: člověk byl naposledy u psaní textu, po znovunačtení se tam vrátí. */
+interface Stav { text: string; psat: boolean; jz: number; jzRucne: boolean; vz: number; co: 'cv' | 'do' | 'em'; c: Udaje }
 interface Klic { s: string; do: number; odemceno: boolean }
 interface Dokumenty { cele: boolean; cv: string; dopis: string; email?: { predmet: string; telo: string }; duvod?: string }
 
 const novaPrace = (): Zkusenost => ({ t: '', f: '', v: '', m: 'firma', c: '', z: 'cz', a: '', b: '', u: [], g: '' });
 const novy = (): Stav => ({
-  text: '', jz: 1, jzRucne: false, vz: 0, co: 'cv',
+  text: '', psat: false, jz: 1, jzRucne: false, vz: 0, co: 'cv',
   c: {
     poz: '', rod: 'z', jm: '', tel: '', em: '', ul: '', psc: '', mes: '', bz: 'cz', nar: '', ss: '', od: '', do: '', sez: '', byt: '', stat: 'cz', pov: 'n', rid: 'ne', foto: '', bezFotky: true,
     p: [], um: [], pom: [], jaz: prazdneJazyky(), sk: '', sko: '', skn: '', skm: '', skz: 'cz', ska: '', skr: '', kur: [], poc: [], vol: [], pri: [], hotel: '', obec: '', osl: '', kon: '', duv: [],
@@ -288,7 +289,7 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <div><div class="pis"><label class="sr-only" for="text">Něco o tobě</label><textarea id="text" maxlength="3000" placeholder="${vzorText}">${esc(S.text)}</textarea>
     <div role="group" aria-labelledby="tipy"><p id="tipy">Co se hodí napsat</p><div class="tipy">${TIPY.map(([n], i) => `<button type="button" data-tip="${i}">${n}</button>`).join('')}</div></div>
     <p class="chy" role="alert">${chyby.text ?? ''}</p>
-    <div class="akce"><button type="submit" class="btn tm">Vyplnit za mě</button><button type="button" class="lnk" data-go="udaje">Vyplním to ručně</button></div></div>
+    <div class="akce"><button type="submit" class="btn tm">Vyplnit za mě</button><button type="button" class="btn ob" data-go="udaje">Vyplnit ručně</button></div></div>
     ${vnitrni()}<p class="mut sm">Text jednou zpracuje umělá inteligence a my ho neukládáme. <a href="/zasady-zpracovani-osobnich-udaju/">Osobní údaje</a></p></div></form>`,
   udaje: () => `<div class="vedle"><form novalidate data-akce="udaje"><div class="nadp"><h1 class="mensi">${zaplaceno() ? '<button type="button" class="zpet" data-go="hotovo" aria-label="Zpět k dokumentům">←</button>' : '<a class="zpet" href="/zivotopis/" aria-label="Zpět na stránku Životopis">←</a>'}Tvoje údaje</h1><button type="button" class="btn ob maly" data-go="napsat">Vyplnit za mě</button></div>
     <div class="casti">${cast('O tobě', `${fotoPole()}<div class="gx">${pole('Jméno a příjmení', 'jm', 'autocomplete="name" maxlength="50"')}${profesePole('Práce, kterou hledáš', 'poz', S.c.poz, 'poz', 'třeba pokojská')}${vyber('Píšeš jako', 'rod', { z: 'žena', m: 'muž' })}${vyber('Hledáš', 'sez', { '': 'nepsat', ...SEZONY_CS })}${pole('Telefon', 'tel', 'type="tel" autocomplete="tel" maxlength="24" placeholder="+420"')}${pole('Datum narození', 'nar', 'type="date" autocomplete="bday"')}${pole('E-mail', 'em', 'type="email" autocomplete="email" maxlength="70"')}${pole('Ulice a číslo', 'ul', 'autocomplete="address-line1" maxlength="60"')}${pole('PSČ', 'psc', 'autocomplete="postal-code" inputmode="numeric" maxlength="10"')}${pole('Město', 'mes', 'autocomplete="address-level2" maxlength="40"')}${vyber('Země', 'bz', ZEME_CS)}${S.c.ss ? vyber('Rodinný stav', 'ss', { '': 'nepsat', ...Object.fromEntries(Object.entries(STAV_CS).map(([k, v]) => [k, v[zena() ? 0 : 1]])) }) : ''}</div>`)}
@@ -352,9 +353,9 @@ let posledni: Obrazovka | '' = '';
 function kresli(nahoru = false) {
   let k = location.hash.slice(1) as Obrazovka | '';
   // Kdo má zaplaceno, dostane se po znovunačtení rovnou k dokumentům.
-  if (!k && !posledni && zaplaceno()) k = 'hotovo';
+  if ((!k || k === 'napsat') && !posledni && zaplaceno()) k = 'hotovo';
   // Rozepsaný formulář se po znovunačtení otevře tam, kde člověk skončil, ne znovu od začátku.
-  if (!k && !posledni && JSON.stringify({ ...novy().c, ...S.c }) !== JSON.stringify(novy().c)) k = 'udaje';
+  if (!k && !posledni && !S.psat && JSON.stringify({ ...novy().c, ...S.c }) !== JSON.stringify(novy().c)) k = 'udaje';
   if (!Object.keys(OBRAZOVKY).includes(k)) k = 'napsat';
   if (k === 'nahled' || k === 'odemknout' || k === 'hotovo') {
     const plne = vporadku();
@@ -370,6 +371,7 @@ function kresli(nahoru = false) {
   if (nahoru || (posledni && posledni !== k)) window.scrollTo({ top: 0, behavior: 'instant' });
   if (mel) $(mel)?.focus({ preventScroll: true });
   posledni = k;
+  S.psat = k === 'napsat';
   uloz();
   if ($('[data-papir]')) { papiry(); obnov(); }
   srovnejText();

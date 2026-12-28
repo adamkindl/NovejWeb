@@ -53,6 +53,9 @@
 #prihlaska .pis .chy:not(.cv p) { margin-top: 1rem; color: var(--navy); }
 #prihlaska .pis .akce { margin: 1.6rem 0 0; }
 #prihlaska .pis .btn.tm:hover { background: var(--navy-2); }
+#prihlaska .pis .btn.ob { border-color: var(--note-line); color: var(--navy); }
+#prihlaska .pis .btn.ob:hover { background: var(--bg-alt); }
+#prihlaska .pis .akce { gap: 10px 12px; }
 #prihlaska .pis .lnk { color: var(--navy); }
 #prihlaska .pis .lnk:hover { text-decoration-color: var(--navy); }
 #prihlaska .pis ~ .mut { margin-top: 1rem; }
