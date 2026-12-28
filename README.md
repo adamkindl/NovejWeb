@@ -124,7 +124,7 @@ Placený životopis a dopis. `/zivotopis/` je úvodní stránka s videem, `/zivo
 - **Přenos do jiného prohlížeče** (`prenos.ts`): údaje jsou v odkazu za `#`, na server se neposílají. V prohlížeči uvnitř Instagramu, Facebooku a TikToku stránka sama poradí otevřít ji jinde, protože tam nemusí jít stáhnout PDF.
 - **Odstoupení od smlouvy** (`/odstoupeni/`) je od 1. 1. 2027 povinné. Když nejsou dokumenty odemčené, peníze se vrátí samy přes Stripe.
 - **Jazyky v životopise**: `node scripts/build-jazyky.mjs` vyrobí seznam (`src/scripts/prihlaska/jazyky-seznam.ts` české názvy, `worker/prihlaska/jazyky.ts` všech pět jazyků). Názvy jsou z databáze Unicode CLDR.
-- **Video a ukázky**: `node scripts/build-prihlaska-video.cjs` (skládá je ze skutečných dokumentů vymyšlené osoby). Na pozadí je `scripts/zivotopis-zermatt.jpg` (telefon `-m`, oblohu prodlužuje `scripts/zivotopis-zermatt.py`), vlastní obrázek nad daty swisstopo.
+- **Video a ukázky**: `node scripts/build-prihlaska-video.cjs` (skládá je ze skutečných dokumentů vymyšlené osoby). Na pozadí je skutečný záběr vodopádu z Mixkitu (č. 50566, licence Mixkit Stock Video Free, i pro komerční weby a bez uvedení zdroje), skript si ho stáhne sám. Není ze Švýcarska, nikde to netvrdit.
 
 Prodej je zavřený, dokud nejsou v `src/data/prodej.ts` vyplněné skutečné údaje prodejce. Než se otevře:
 

@@ -1,4 +1,4 @@
-// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-ukazka*.{mp4,webp} a public/img/prihlaska/*.
+// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-vodopad*.{mp4,webp} a public/img/prihlaska/*.
 // Dokumenty ve videu skládá stejný kód jako zákazníkům (worker/prihlaska/dokumenty.ts), osoba je vymyšlená.
 // Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright, ffmpeg a pdftocairo)
 const { spawn } = require('node:child_process');
@@ -10,13 +10,29 @@ const { chromium } = require('playwright');
 
 const KOREN = path.join(__dirname, '..');
 const PUBLIC = path.join(KOREN, 'public');
-const FPS = 30;
-const DELKA = 15.4;
+// Na pozadí je skutečný záběr vodopádu, Mixkit č. 50566, licence Mixkit Stock Video Free (i pro komerční weby, bez uvedení zdroje):
+// https://mixkit.co/free-stock-video/beautiful-tropical-waterfall-illuminated-by-the-sun-falls-on-a-50566/
+// Záběr má 24 snímků za sekundu. Video jich má 45 a každý snímek vody je v něm dvakrát, voda tak teče plynule a o kousek pomaleji.
+const FPS = 45;
+const VODA = 346;
+const DELKA = (VODA * 2) / FPS;
 // Časy ve scéně jsou v původním tempu, video je přehrává takhle krát rychleji.
 const TEMPO = 1.25;
-// Večerní Zermatt, vlastní obrázek z Blenderu nad daty swisstopo (na stránce musí být „© swisstopo“).
-// Oblohu nahoře prodlužuje scripts/zivotopis-zermatt.py, text tak leží přímo na ní.
-const zermatt = (mobil) => `data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, `zivotopis-zermatt${mobil ? '-m' : ''}.jpg`), 'base64')}`;
+/** Připraví snímky vody. Začátek se prolne s koncem záběru, takže smyčka nemá skok. Výřez je zrcadlově a tak, aby vodopád vyšel mezi text a životopis. */
+async function voda(mobil) {
+  const zdroj = path.join(os.tmpdir(), 'mixkit-50566.mp4');
+  if (!fs.existsSync(zdroj)) {
+    const res = await fetch('https://assets.mixkit.co/videos/50566/50566-2160.mp4');
+    if (!res.ok) throw new Error(`Záběr vodopádu: ${res.status}`);
+    fs.writeFileSync(zdroj, Buffer.from(await res.arrayBuffer()));
+  }
+  const slozka = fs.mkdtempSync(path.join(os.tmpdir(), 'voda-'));
+  const vyrez = mobil ? 'crop=1728:2160:1180:0,scale=1080:1350' : 'crop=2400:1350:1424:330,scale=2560:1440';
+  // Zrno pryč (video je pak poloviční) a celý záběr rovnoměrně ztmavit, aby na něm šel číst bílý text bez podkladu.
+  const uprava = `hflip,${vyrez}:flags=lanczos,hqdn3d=3:3:8:8,format=gbrp,lutrgb=r=val*${mobil ? '.62' : '.74'}:g=val*${mobil ? '.67' : '.79'}:b=val*${mobil ? '.72' : '.84'}`;
+  await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', zdroj, '-filter_complex', `[0]${uprava},split[a][b];[a]trim=start_frame=0:end_frame=${VODA},setpts=PTS-STARTPTS[z];[b]trim=start_frame=${VODA}:end_frame=${VODA + 21},setpts=PTS-STARTPTS[k];[z][k]blend=all_expr='if(lt(N,20),B*(1-N/20)+A*N/20,A)':eof_action=repeat[o]`, '-map', '[o]', '-fps_mode', 'passthrough', '-q:v', '2', path.join(slozka, '%04d.jpg')]);
+  return slozka;
+}
 const JAZYKY = ['cs', 'de', 'fr', 'it', 'en'];
 
 const OSOBA = {
@@ -70,30 +86,29 @@ function scena(docs, mobil) {
 @font-face{font-family:Satoshi;src:url(/fonts/Satoshi-Variable.woff2);font-weight:300 900}
 @font-face{font-family:Switzer;src:url(/fonts/Switzer-Variable.woff2);font-weight:100 900}
 *{box-sizing:border-box}html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:#0f1f30;color:#fff;font-family:Satoshi;-webkit-font-smoothing:antialiased}
-#pozadi,#zav{background:url(${zermatt(mobil)}) 0 0/100% 100% no-repeat}#pozadi{position:absolute;inset:0}
-#karta{position:absolute;${mobil ? 'left:60px;top:112px;width:970px;font-size:37px' : 'left:84px;top:96px;width:730px;font-size:28px'};line-height:1.6;font-weight:600;color:#021325}
+#pozadi{position:absolute;inset:0;width:100%;height:100%}#vse{position:absolute;inset:0}
+#karta{position:absolute;${mobil ? 'left:60px;top:112px;width:970px;font-size:37px' : 'left:84px;top:96px;width:660px;font-size:28px'};line-height:1.6;font-weight:600;color:#fff}
 #karta i{font-style:normal}#karta b{font-weight:600;border-radius:7px;padding:2px 5px;margin:0 -5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#kur{position:absolute;width:3px;height:1.2em;background:#021325;border-radius:2px}
+#kur{position:absolute;width:3px;height:1.2em;background:#fff;border-radius:2px}
 .pap{position:absolute;transform-origin:0 0;border-radius:8px;overflow:hidden;background:#fff;width:794px;height:1123px;box-shadow:0 2px 6px rgba(2,19,37,.25),0 24px 60px -10px rgba(2,19,37,.5)}
 .pap>div{position:absolute;inset:0}
 .let{position:absolute;white-space:nowrap;padding:0;border-radius:9px;height:1.24em;overflow:hidden;background:#fff;color:#021325;font-weight:600;font-size:${mobil ? 32 : 25}px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transform-origin:50% 50%}
 .let span{position:absolute;left:6px;top:0;line-height:1.24em}
-#slovo{position:absolute;${mobil ? 'left:58px;top:108px;font-size:128px' : 'left:80px;top:100px;font-size:138px'};font-family:Switzer;font-weight:650;letter-spacing:-.045em;line-height:1;color:#021325}
+#slovo{position:absolute;${mobil ? 'left:58px;top:108px;font-size:128px' : 'left:80px;top:100px;font-size:138px'};font-family:Switzer;font-weight:650;letter-spacing:-.045em;line-height:1;color:#fff}
 #slovo span{position:absolute;left:0;top:0;white-space:nowrap}
-#tl{position:absolute;${mobil ? 'left:60px;top:266px;font-size:36px;height:104px;padding:0 50px 0 42px' : 'left:84px;top:262px;font-size:28px;height:80px;padding:0 40px 0 32px'};border-radius:99px;overflow:hidden;background:#021325;color:#fff;font-weight:650;white-space:nowrap;box-shadow:0 14px 34px -12px rgba(2,19,37,.6)}
-#tl .pruh{position:absolute;inset:0;background:#24384d;transform-origin:0 0}
-#tl svg{position:absolute;top:50%;width:1.15em;height:1.15em;margin-top:-.575em;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#tl{position:absolute;${mobil ? 'left:60px;top:266px;font-size:36px;height:104px;padding:0 50px 0 42px' : 'left:84px;top:262px;font-size:28px;height:80px;padding:0 40px 0 32px'};border-radius:99px;overflow:hidden;background:#fff;color:#021325;font-weight:650;white-space:nowrap}
+#tl .pruh{position:absolute;inset:0;background:#b9cbe0;transform-origin:0 0}
+#tl svg{position:absolute;top:50%;width:1.15em;height:1.15em;margin-top:-.575em;fill:none;stroke:#021325;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 #tl span{position:absolute;top:0;line-height:${mobil ? 104 : 80}px;margin-left:1.6em}
 #mys{position:absolute;width:${mobil ? 54 : 40}px}
-.pop{position:absolute;${mobil ? 'left:60px;top:46px;font-size:34px' : 'left:84px;top:50px;font-size:24px'};font-weight:600;color:#021325;opacity:.72;white-space:nowrap}
-#zav{position:absolute;inset:0}
-</style><body><div id="pozadi"></div>
+.pop{position:absolute;${mobil ? 'left:60px;top:46px;font-size:34px' : 'left:84px;top:50px;font-size:24px'};font-weight:600;color:#fff;white-space:nowrap}
+</style><body><img id="pozadi" alt=""><div id="vse">
 <div class="pap" id="dop"><div>${docs[1].do}</div></div>
 <div class="pap" id="cv">${docs.map((d, j) => `<div data-j="${j}">${d.cv}</div>`).join('')}</div>
 <div id="karta">${pismena}</div><div id="kur"></div>
 <div id="slovo">${['Německy', 'Francouzsky', 'Italsky', 'Anglicky', 'Hotovo'].map((s) => `<span>${s}</span>`).join('')}</div>
 <div id="tl"><div class="pruh"></div><svg viewBox="0 0 24 24"><path class="sip" d="M12 3v12M6.8 10.2 12 15.4l5.2-5.2"/><path class="dno" d="M4 20.5h16"/><path class="haj" d="M4.5 12.8l5 5L19.8 7" pathLength="1" stroke-dasharray="1"/></svg><span>Stáhnout PDF</span><span>Staženo</span></div><svg id="mys" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 2.9 6.6 3-1.3-2.9-6.5h6.2z" fill="#021325" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-${['Napíšeš o sobě česky', 'Systém to rozdělí do životopisu', 'Vybereš jazyk', 'Stáhneš a pošleš'].map((s) => `<div class="pop">${s}</div>`).join('')}<div id="zav"></div>
+${['Napíšeš o sobě česky', 'Systém to rozdělí do životopisu', 'Vybereš jazyk', 'Stáhneš a pošleš'].map((s) => `<div class="pop">${s}</div>`).join('')}</div>
 <script>
 const MOBIL=${mobil},W=${W},H=${H},D=${DELKA * TEMPO};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -109,10 +124,11 @@ window.priprav=async()=>{
   const nem=['Jana Nováková','14.03.1996','Servicemitarbeiterin','ab 01.06.2027','Servicemitarbeiterin, Restaurant','Bedienung der Gäste','Verkäuferin','A2','B1',r[2].querySelector('b').textContent];
   const zbyle=[q('.pr')[0],dd[2],...fk.slice(1),jz[0],...q('.c-dalsi dd')];zbyle.forEach((x,i)=>{x.dataset.zb=1});
   znaky=$$('#karta i');casti=$$('#karta b').map(b=>b);
-  kusy=casti.map((b,i)=>{const d=document.createElement('div');d.className='let';d.innerHTML='<span></span><span></span>';const [x,y]=d.children;x.textContent=b.textContent;y.textContent=nem[i];document.body.insertBefore(d,$('#slovo'));d.zac=x.offsetWidth+12;d.sir=y.offsetWidth+12;return d});
+  kusy=casti.map((b,i)=>{const d=document.createElement('div');d.className='let';d.innerHTML='<span></span><span></span>';const [x,y]=d.children;x.textContent=b.textContent;y.textContent=nem[i];$('#vse').insertBefore(d,$('#slovo'));d.zac=x.offsetWidth+12;d.sir=y.offsetWidth+12;return d});
 };
 const PSANI=[.35,5],LET=5.5,KROK=.47,DOBA=.95,JAZ=11.2,KON=15.2;
-window.snimek=t=>{
+window.snimek=async(t,v)=>{
+  const poz=$('#pozadi'),cil2='/voda/'+String(v+1).padStart(4,'0')+'.jpg';if(!poz.src.endsWith(cil2)){poz.src=cil2;await poz.decode()}
   // psaní
   const n=Math.floor(p(t,...PSANI)*znaky.length);znaky.forEach((z,i)=>z.style.opacity=i<n?1:0);
   const posuv=MOBIL?e(p(t,LET+3.1*KROK,LET+3.1*KROK+1.1)):0;
@@ -132,7 +148,7 @@ window.snimek=t=>{
   // políčka
   const de=$('[data-j="1"]');
   casti.forEach((el,i)=>{
-    const od=LET+i*KROK,q=e(p(t,od,od+DOBA)),hot=t>=od+DOBA-.06,zv=p(t,od-.18,od);el.style.background='rgba(255,255,255,'+(.5*zv)+')';
+    const od=LET+i*KROK,q=e(p(t,od,od+DOBA)),hot=t>=od+DOBA-.06,zv=p(t,od-.18,od);el.style.background='rgba(159,182,209,'+(.34*zv)+')';
     const k=kusy[i],r=el.getClientRects()[0],c=cile[i][0].tagName==='H4'?cile[i][0]:cile[i].length>1?cile[i][1]:cile[i][0],rr=document.createRange();rr.selectNodeContents(c);const g=rr.getClientRects()[0]??c.getBoundingClientRect();
     // Štítek přijede zprava z prázdné části svého řádku, takže nezakrývá český text, názvy políček ani jiné řádky. Na konci má přesně velikost řádku.
     const pis=parseFloat(getComputedStyle(k).fontSize),sc1=parseFloat(getComputedStyle(c).fontSize)*c.getBoundingClientRect().height/c.offsetHeight/pis,sc=mix(1.03,1,q)*sc1;
@@ -153,19 +169,19 @@ window.snimek=t=>{
   const haj=tl.querySelector('.haj');haj.style.opacity=t>hot+.1?1:0;haj.style.strokeDashoffset=1-o(p(t,hot+.1,hot+.45));
   const mq=e(p(t,KON+.9,KON+1.7)),tr=MOBIL?[60,266]:[84,262],m=$('#mys');m.style.opacity=p(t,KON+.9,KON+1.1)*(1-p(t,hot,hot+.25));m.style.left=mix(MOBIL?820:640,tr[0]+(MOBIL?300:228),mq)+'px';m.style.top=mix(MOBIL?620:800,tr[1]+(MOBIL?66:50),mq)+'px';m.style.transform='scale('+(kl?.88:1)+')';m.style.zIndex=6;tl.style.zIndex=5;
   const pz=[.2,LET-.2,JAZ,KON+.2,99];$$('.pop').forEach((w,i)=>{w.style.zIndex=6;w.style.opacity=p(t,pz[i],pz[i]+.3)*(1-p(t,pz[i+1]-.3,pz[i+1]))});$('#cv').style.zIndex=1;
-  $('#zav').style.zIndex=9;$('#zav').style.opacity=Math.max(1-p(t,0,.35),p(t,D-.45,D-.04));
+  $('#vse').style.opacity=Math.min(p(t,0,.35),1-p(t,D-.45,D-.04));
 };
 </script></body></html>`;
 }
 
-const TYPY = { '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.css': 'text/css' };
-async function stranka(browser, html, [w, h], meritko = 1) {
+const TYPY = { '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.css': 'text/css', '.jpg': 'image/jpeg' };
+async function stranka(browser, html, [w, h], meritko = 1, vodaVe = '') {
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: meritko });
   page.on('pageerror', (e) => { throw e; });
   await page.route('**/*', (r) => {
     const u = new URL(r.request().url()).pathname;
     if (u === '/') return r.fulfill({ contentType: 'text/html', body: html });
-    const f = u === '/cv.css' ? path.join(KOREN, 'src/styles/zivotopis.css') : path.join(PUBLIC, u);
+    const f = u.startsWith('/voda/') ? path.join(vodaVe, path.basename(u)) : u === '/cv.css' ? path.join(KOREN, 'src/styles/zivotopis.css') : path.join(PUBLIC, u);
     return fs.existsSync(f) ? r.fulfill({ contentType: TYPY[path.extname(f)] ?? 'application/octet-stream', body: fs.readFileSync(f) }) : r.abort();
   });
   await page.goto('http://scena.local/');
@@ -177,20 +193,21 @@ async function video(browser, docs, mobil) {
   const html = scena(docs, mobil);
   const pocet = Math.round(DELKA * FPS);
   const slozka = fs.mkdtempSync(path.join(os.tmpdir(), 'snimky-'));
+  const vodaVe = await voda(mobil);
   await Promise.all([0, 1, 2].map(async (v) => {
-    const page = await stranka(browser, html, rozmer, mobil ? 1 : 1.6);
+    const page = await stranka(browser, html, rozmer, mobil ? 1 : 1.6, vodaVe);
     await page.evaluate(() => window.priprav());
     for (let i = v; i < pocet; i += 3) {
-      await page.evaluate((t) => window.snimek(t), (i / FPS) * TEMPO);
+      await page.evaluate(([t, v]) => window.snimek(t, v), [(i / FPS) * TEMPO, Math.floor(i / 2)]);
       await page.screenshot({ path: path.join(slozka, `${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 });
     }
     await page.close();
   }));
-  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-ukazka-m' : 'zivotopis-ukazka');
-  await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(slozka, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${jmeno}.mp4`]);
+  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-vodopad-m' : 'zivotopis-vodopad');
+  await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(slozka, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', mobil ? '26' : '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${jmeno}.mp4`]);
   // Obrázek před spuštěním: rozdělený text je vidět vlevo i vpravo.
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(slozka, `${String(Math.round((8.6 / TEMPO) * FPS)).padStart(4, '0')}.jpg`), '-quality', '80', `${jmeno}-1.webp`]);
-  fs.rmSync(slozka, { recursive: true });
+  for (const x of [slozka, vodaVe]) fs.rmSync(x, { recursive: true });
 }
 const prikaz = (p, a) => new Promise((ok, ne) => spawn(p, a, { stdio: 'inherit' }).on('exit', (k) => (k ? ne(new Error(`${p}: ${k}`)) : ok())));
 
@@ -250,9 +267,9 @@ async function obrazky(browser, docs) {
   const browser = await chromium.launch();
   if (co === 'snimky') {
     for (const mobil of [false, true]) {
-      const page = await stranka(browser, scena(docs, mobil), mobil ? [1080, 1350] : [1600, 900]);
+      const page = await stranka(browser, scena(docs, mobil), mobil ? [1080, 1350] : [1600, 900], 1, await voda(mobil));
       await page.evaluate(() => window.priprav());
-      for (const t of casy) { await page.evaluate((x) => window.snimek(x), Number(t)); await page.screenshot({ path: path.join(os.tmpdir(), `snimek-${mobil ? 'm' : 'd'}-${t}.jpg`), type: 'jpeg' }); }
+      for (const t of casy) { await page.evaluate(([x, v]) => window.snimek(x, v), [Number(t), Math.min(VODA - 1, Math.floor((Number(t) / TEMPO) * FPS / 2))]); await page.screenshot({ path: path.join(os.tmpdir(), `snimek-${mobil ? 'm' : 'd'}-${t}.jpg`), type: 'jpeg' }); }
     }
   }
   if (co === 'vse' || co === 'obrazky') await obrazky(browser, docs);
