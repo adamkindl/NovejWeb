@@ -88,16 +88,21 @@
 #prihlaska .sti button:hover { color: #fff; }
 #prihlaska .sti button[aria-pressed="true"] { border-color: #fff; background: #fff; color: var(--navy); font-weight: 600; }
 #prihlaska .sti button:disabled { opacity: .45; cursor: default; }
-#prihlaska .sab { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 680px; }
+#prihlaska .sab { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 14px; max-width: 760px; }
 #prihlaska .sab button { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0; border: 0; background: none; color: var(--a-text); font: inherit; font-size: .86rem; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
 #prihlaska .sab img { display: block; width: 100%; height: auto; margin-bottom: 8px; border-radius: 6px; background: #fff; }
 #prihlaska .sab span { display: inline-block; padding: 6px 9px; border-radius: 99px; white-space: nowrap; }
 #prihlaska .sab button:hover { color: #fff; }
 #prihlaska .sab button[aria-pressed="true"] span { background: #fff; color: var(--navy); }
+#prihlaska .bar { display: flex; align-items: center; gap: 14px; margin-top: 1.2rem; color: var(--a-text); font-weight: 600; }
+#prihlaska .bar div { display: flex; flex-wrap: wrap; gap: 2px; }
+#prihlaska .bar button { width: 40px; height: 40px; padding: 6px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+#prihlaska .bar button::before { content: ""; display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--o); box-shadow: 0 0 0 1px rgba(255, 255, 255, .4); }
+#prihlaska .bar button[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px #fff; }
 #prihlaska .fl .sab { gap: 12px; }
 #prihlaska .fl .sab button { font-size: .78rem; }
 #prihlaska .fl .sab span { padding: 5px 7px; }
-#prihlaska .sab + .papiry { margin-top: 1.8rem; }
+#prihlaska .bar + .papiry { margin-top: 1.8rem; }
 #prihlaska .prof { position: relative; }
 /* Jazyk, úroveň a křížek v jedné řadě. Popisky stačí nad první. */
 #prihlaska .jazy { margin-bottom: 1.6rem; }

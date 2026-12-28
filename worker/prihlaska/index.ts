@@ -35,7 +35,7 @@ export async function dokument(b: Record<string, unknown> | null, assets: Pick<F
   // Co s duv dá víc než pět, se do dopisu nedostane, stejně jako ve formuláři.
   const vety = await Promise.all(c.vl.slice(0, MAX_DUVODU - c.duv.length).map((v) => odemkni(v.z, tajemstvi)));
   const nejde = vety.flatMap((v, i) => (v ? [] : [i]));
-  return { cele, cv: zivotopis(c, jazyk, b!.vz as number, pr, cele), dopis: dopis(c, jazyk, pr, cele, vety.filter((v): v is Veta => !!v)), ...(nejde.length ? { nejde } : {}), ...(cele ? { email: email(c, jazyk, pr) } : {}) };
+  return { cele, cv: zivotopis(c, jazyk, b!.vz as number, pr, cele), dopis: dopis(c, jazyk, pr, cele, vety.filter((v): v is Veta => !!v), b!.vz as number), ...(nejde.length ? { nejde } : {}), ...(cele ? { email: email(c, jazyk, pr) } : {}) };
 }
 
 async function posliDokument(request: Request, env: PrihlaskaEnv): Promise<Response> {

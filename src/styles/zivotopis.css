@@ -12,6 +12,16 @@
 .cv-list { position: absolute; left: -9999px; top: 0; width: 794px; height: 1123px; }
 
 .cv { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 794px; height: 1123px; margin: 0; overflow: hidden; transform-origin: 0 0; background: #fff; color: #262b31; font: 400 13px/1.48 'CV Inter', sans-serif; text-align: left; }
+/* Barvy šablon: --t tmavá (nadpisy, tmavé plochy), --s střední (drobnosti na bílé), --m světlá na tmavé, --p světlá plocha, --l linka.
+   Text na všech plochách musí mít kontrast aspoň 4,5 : 1, ať jde číst i vytištěný. Hlídá to scripts/zkontroluj-barvy.mjs. */
+.cv { --t: #021325; --s: #2f5c93; --m: #a9bdd4; --p: #e5ebf2; --l: #c5cfdb; }
+.cv.b1 { --t: #123a68; --s: #2b62a6; --m: #b7cde8; --p: #e4edf8; --l: #bfd0e5; }
+.cv.b2 { --t: #0e3b45; --s: #1d6473; --m: #a8ccd3; --p: #e1eef0; --l: #bdd4d9; }
+.cv.b3 { --t: #173a30; --s: #2c6b56; --m: #a9c7bb; --p: #e6eeea; --l: #c4d4cd; }
+.cv.b4 { --t: #4b1526; --s: #8c2c47; --m: #e2bcc7; --p: #f6e9ed; --l: #e3cad1; }
+.cv.b5 { --t: #7c0e13; --s: #c4161c; --m: #f3c3c5; --p: #fbeaeb; --l: #ecccce; }
+.cv.b6 { --t: #46310f; --s: #80612b; --m: #dcc79c; --p: #f5efe2; --l: #d9caa8; }
+.cv.b7 { --t: #1d1d1f; --s: #55595f; --m: #c6c9cd; --p: #eeeeef; --l: #cfd1d4; }
 .cv * { box-sizing: border-box; margin: 0; padding: 0; border: 0; font: inherit; color: inherit; letter-spacing: inherit; }
 .cv, .cv * { font-kerning: none !important; } /* PDF neumí vyrovnání párů, slova by se posunula k sobě */
 .cv .ro + dl { margin-top: 12px; }
@@ -30,70 +40,70 @@
 .cv .dva { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
 .cv .r + .r { margin-top: 12px; }
 
-/* 1. Modrý pás */
+/* 1. Pás */
 .sab-pas { padding: 48px 68px 40px; }
 .sab-pas header { display: grid; grid-template-columns: 1fr 136px; gap: 38px; }
 .sab-pas.bez header { grid-template-columns: 1fr; }
 .sab-pas .cvn, .sab-pas dt, .sab-pas .d, .sab-pas .m { color: #565d66; }
-.sab-pas h4 { font: 400 40px/1.1 'CV Serif', serif; color: #021325; letter-spacing: -.5px; }
-.sab-pas .ro { font: 400 19.5px/1.3 'CV Serif', serif; color: #2f5c93; margin-top: 3px; }
+.sab-pas h4 { font: 400 40px/1.1 'CV Serif', serif; color: var(--t); letter-spacing: -.5px; }
+.sab-pas .ro { font: 400 19.5px/1.3 'CV Serif', serif; color: var(--s); margin-top: 3px; }
 .sab-pas .pr { margin: 9px 0 11px; }
-.sab-pas .fk { display: flex; justify-content: space-between; gap: 9px; margin: 19px 0 4px; padding: 12px 16px 13px; background: #021325; color: #fff; }
-.sab-pas .fk dt { font-size: 10px; line-height: 1.45; color: #a9bdd4; }
+.sab-pas .fk { display: flex; justify-content: space-between; gap: 9px; margin: 19px 0 4px; padding: 12px 16px 13px; background: var(--t); color: #fff; }
+.sab-pas .fk dt { font-size: 10px; line-height: 1.45; color: var(--m); }
 .sab-pas .fk dd { font-size: 12px; font-weight: 650; }
 .sab-pas section { margin-top: 21px; }
-.sab-pas h5 { font: 400 19.5px/1.2 'CV Serif', serif; color: #021325; padding-bottom: 5px; border-bottom: 1px solid #c5cfdb; margin-bottom: 9px; }
-.sab-pas b { color: #021325; }
-.sab-pas li i { color: #2f5c93; }
+.sab-pas h5 { font: 400 19.5px/1.2 'CV Serif', serif; color: var(--t); padding-bottom: 5px; border-bottom: 1px solid var(--l); margin-bottom: 9px; }
+.sab-pas b { color: var(--t); }
+.sab-pas li i { color: var(--s); }
 .sab-pas .r { display: grid; grid-template-columns: 136px 1fr; }
 
 /* 2. Boční sloupec */
 .sab-sloupec { display: grid; grid-template-columns: 238px 1fr; }
-.sab-sloupec aside { background: #e3eaf2; }
+.sab-sloupec aside { background: var(--p); }
 .sab-sloupec .ph { width: 238px; height: 306px; }
 .sab-sloupec .as { padding: 4px 24px 30px 30px; }
 .sab-sloupec.bez .as { padding-top: 26px; }
 .sab-sloupec .as section { margin-top: 22px; }
 .sab-sloupec .hl { padding: 48px 48px 36px 40px; }
-.sab-sloupec .cvn { font-size: 12px; color: #4d6a8c; }
-.sab-sloupec h4 { font: 650 33px/1.14 'CV Inter', sans-serif; letter-spacing: -.9px; color: #12304f; margin-top: 2px; }
-.sab-sloupec .ro { font-size: 16.5px; line-height: 1.4; color: #4d6a8c; margin-top: 4px; }
+.sab-sloupec .cvn { font-size: 12px; color: var(--s); }
+.sab-sloupec h4 { font: 650 33px/1.14 'CV Inter', sans-serif; letter-spacing: -.9px; color: var(--t); margin-top: 2px; }
+.sab-sloupec .ro { font-size: 16.5px; line-height: 1.4; color: var(--s); margin-top: 4px; }
 .sab-sloupec .pr { margin-top: 14px; }
-.sab-sloupec h5 { font: 650 14.5px/1.3 'CV Inter', sans-serif; color: #12304f; margin-bottom: 9px; }
+.sab-sloupec h5 { font: 650 14.5px/1.3 'CV Inter', sans-serif; color: var(--t); margin-bottom: 9px; }
 .sab-sloupec .hl section { margin-top: 24px; }
 .sab-sloupec .hl h5 { font-size: 17px; }
-.sab-sloupec dt, .sab-sloupec .m, .sab-sloupec .d { color: #56667a; }
+.sab-sloupec dt, .sab-sloupec .m, .sab-sloupec .d { color: #565d66; }
 .sab-sloupec .d { font-size: 12px; }
-.sab-sloupec b { color: #12304f; font-size: 13.5px; }
-.sab-sloupec li i { color: #4d6a8c; }
+.sab-sloupec b { color: var(--t); font-size: 13.5px; }
+.sab-sloupec li i { color: var(--s); }
 .sab-sloupec .dva { gap: 24px; }
 
-/* 3. Zelená hlavička */
-.sab-hlavicka header { display: grid; grid-template-columns: 1fr 160px; gap: 30px; padding: 32px 60px 28px; background: #173a30; color: #fff; }
+/* 3. Hlavička */
+.sab-hlavicka header { display: grid; grid-template-columns: 1fr 160px; gap: 30px; padding: 32px 60px 28px; background: var(--t); color: #fff; }
 .sab-hlavicka.bez header { grid-template-columns: 1fr; }
 .sab-hlavicka .ph { width: 160px; height: 206px; }
-.sab-hlavicka .cvn, .sab-hlavicka header dt { color: #a9c7bb; }
+.sab-hlavicka .cvn, .sab-hlavicka header dt { color: var(--m); }
 .sab-hlavicka h4 { font: 400 39px/1.1 'CV Serif', serif; letter-spacing: -.4px; }
-.sab-hlavicka .ro { font: 400 19px/1.3 'CV Serif', serif; color: #cfe2d9; margin-top: 2px; }
+.sab-hlavicka .ro { font: 400 19px/1.3 'CV Serif', serif; color: var(--p); margin-top: 2px; }
 .sab-hlavicka .pr { margin: 9px 0 11px; }
-.sab-hlavicka .fk { display: flex; justify-content: space-between; gap: 14px; padding: 13px 60px 14px; background: #e6eeea; }
-.sab-hlavicka .fk dt { font-size: 10.5px; line-height: 1.45; color: #4c6359; }
-.sab-hlavicka .fk dd { font-size: 12px; font-weight: 650; color: #173a30; }
+.sab-hlavicka .fk { display: flex; justify-content: space-between; gap: 14px; padding: 13px 60px 14px; background: var(--p); }
+.sab-hlavicka .fk dt { font-size: 10.5px; line-height: 1.45; color: #4c5560; }
+.sab-hlavicka .fk dd { font-size: 12px; font-weight: 650; color: var(--t); }
 .sab-hlavicka .in { padding: 6px 60px 30px; }
 .sab-hlavicka section { display: grid; grid-template-columns: 142px 1fr; padding: 15px 0; }
-.sab-hlavicka section + section { border-top: 1px solid #c9d6d0; }
-.sab-hlavicka h5 { font: 400 17px/1.2 'CV Serif', serif; color: #173a30; padding-right: 16px; }
+.sab-hlavicka section + section { border-top: 1px solid var(--l); }
+.sab-hlavicka h5 { font: 400 17px/1.2 'CV Serif', serif; color: var(--t); padding-right: 16px; }
 .sab-hlavicka .r { display: grid; grid-template-columns: 1fr 128px; }
-.sab-hlavicka .r .d { order: 2; text-align: right; color: #56625c; }
-.sab-hlavicka .m, .sab-hlavicka .in dt { color: #56625c; }
-.sab-hlavicka .in b { color: #173a30; }
-.sab-hlavicka li i { color: #3f7a66; }
+.sab-hlavicka .r .d { order: 2; text-align: right; color: #565d66; }
+.sab-hlavicka .m, .sab-hlavicka .in dt { color: #565d66; }
+.sab-hlavicka .in b { color: var(--t); }
+.sab-hlavicka li i { color: var(--s); }
 
 /* 4. Výrazná */
 .sab-vyrazna { font-family: 'CV Archivo', sans-serif; font-size: 13.2px; color: #1d1d1f; }
-.sab-vyrazna .lista { height: 16px; background: #c4161c; }
+.sab-vyrazna .lista { height: 16px; background: var(--s); }
 .sab-vyrazna .mr { display: grid; grid-template-columns: 1fr 186px; gap: 42px; padding: 36px 54px 36px; }
-.sab-vyrazna .cvn { color: #c4161c; font-weight: 700; }
+.sab-vyrazna .cvn { color: var(--s); font-weight: 700; }
 .sab-vyrazna h4 { font: 700 49px/1 'CV Archivo', sans-serif; letter-spacing: -1.6px; margin: 4px 0 8px; }
 .sab-vyrazna .ro { font-size: 20px; line-height: 1.25; }
 .sab-vyrazna .pr { margin-top: 14px; font-size: 14.5px; line-height: 1.45; }
@@ -104,34 +114,191 @@
 .sab-vyrazna.bez aside section:first-child { margin-top: 0; }
 .sab-vyrazna h5 { font-weight: 700; font-size: 17px; line-height: 1.25; margin-bottom: 9px; }
 .sab-vyrazna aside h5 { font-size: 14.5px; margin-bottom: 7px; }
-.sab-vyrazna .d { color: #c4161c; font-weight: 700; font-size: 12px; }
+.sab-vyrazna .d { color: var(--s); font-weight: 700; font-size: 12px; }
 .sab-vyrazna .m, .sab-vyrazna dt { color: #5c5c61; }
-.sab-vyrazna li i { color: #c4161c; }
+.sab-vyrazna li i { color: var(--s); }
 .sab-vyrazna .kv > div { line-height: 1.5; }
 .sab-vyrazna .dva { gap: 24px; }
 
 /* 5. Hotelová: na střed */
-.sab-hotelova { padding: 40px 66px 34px; color: #2a2723; }
+.sab-hotelova { padding: 40px 66px 34px; color: #262b31; }
 .sab-hotelova header { text-align: center; }
 .sab-hotelova .ph { width: 109px; height: 140px; margin: 0 auto 12px; }
-.sab-hotelova .cvn { font-size: 12px; letter-spacing: 1.6px; color: #80612b; }
+.sab-hotelova .cvn { font-size: 12px; letter-spacing: 1.6px; color: var(--s); }
 .sab-hotelova h4 { font: 400 38px/1.15 'CV Serif', serif; }
-.sab-hotelova .ro { font: 400 18px/1.35 'CV Serif', serif; color: #80612b; }
+.sab-hotelova .ro { font: 400 18px/1.35 'CV Serif', serif; color: var(--s); }
 .sab-hotelova .pr { max-width: 520px; margin: 8px auto 0; }
 .sab-hotelova .stred { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 13px; text-align: center; }
-.sab-hotelova .stred dt { font-size: 10.5px; line-height: 1.4; color: #6f6759; }
+.sab-hotelova .stred dt { font-size: 10.5px; line-height: 1.4; color: #5f6268; }
 .sab-hotelova .stred dd { font-size: 12.2px; }
 .sab-hotelova .stred + .stred { margin-top: 7px; }
-.sab-hotelova .stred.fk { flex-wrap: nowrap; gap: 8px; margin-top: 13px; justify-content: space-between; padding: 9px 0 10px; border-top: 1px solid #b39557; border-bottom: 1px solid #b39557; }
+.sab-hotelova .stred.fk { flex-wrap: nowrap; gap: 8px; margin-top: 13px; justify-content: space-between; padding: 9px 0 10px; border-top: 1px solid var(--s); border-bottom: 1px solid var(--s); }
 .sab-hotelova .fk dt { font-size: 10px; }
 .sab-hotelova .fk dd { font-weight: 650; font-size: 11.8px; }
 .sab-hotelova section { margin-top: 18px; }
-.sab-hotelova h5 { font: 400 19px/1.25 'CV Serif', serif; color: #80612b; text-align: center; margin-bottom: 8px; }
+.sab-hotelova h5 { font: 400 19px/1.25 'CV Serif', serif; color: var(--s); text-align: center; margin-bottom: 8px; }
 .sab-hotelova .r { display: grid; grid-template-columns: 136px 1fr; }
-.sab-hotelova .d, .sab-hotelova .m, .sab-hotelova .kv dt { color: #6f6759; }
-.sab-hotelova li i { color: #80612b; }
-.sab-hotelova > .dva { margin-top: 18px; padding-top: 0; border-top: 1px solid #b39557; }
+.sab-hotelova .d, .sab-hotelova .m, .sab-hotelova .kv dt { color: #5f6268; }
+.sab-hotelova li i { color: var(--s); }
+.sab-hotelova > .dva { margin-top: 18px; padding-top: 0; border-top: 1px solid var(--s); }
 .sab-hotelova > .dva section { margin-top: 12px; }
+
+/* 6. Tmavý bok */
+.sab-bok { display: grid; grid-template-columns: 1fr 246px; }
+.sab-bok aside { background: var(--t); color: #fff; }
+.sab-bok .ph { width: 246px; height: 316px; }
+.sab-bok .as { padding: 4px 26px 30px 28px; }
+.sab-bok.bez .as { padding-top: 32px; }
+.sab-bok .as section { margin-top: 23px; }
+.sab-bok .as h5 { font: 400 18px/1.25 'CV Serif', serif; margin-bottom: 8px; }
+.sab-bok .as dt { color: var(--m); }
+.sab-bok .hl { padding: 52px 42px 36px 58px; }
+.sab-bok .cvn { font-size: 12px; color: var(--s); }
+.sab-bok h4 { font: 400 43px/1.04 'CV Serif', serif; letter-spacing: -.8px; color: var(--t); margin: 3px 0 6px; }
+.sab-bok .ro { font: 400 19px/1.3 'CV Serif', serif; color: var(--s); }
+.sab-bok .pr { margin-top: 15px; }
+.sab-bok .hl section { margin-top: 24px; }
+.sab-bok .hl h5 { font: 400 20px/1.2 'CV Serif', serif; color: var(--t); margin-bottom: 9px; }
+.sab-bok .d { font-size: 12px; color: var(--s); }
+.sab-bok .hl b { color: var(--t); font-size: 13.5px; }
+.sab-bok .m, .sab-bok .hl dt { color: #565d66; }
+.sab-bok li i { color: var(--s); }
+.sab-bok .dva { gap: 24px; }
+
+/* 7. Velké jméno */
+.sab-jmeno { padding: 44px 56px 34px; font-family: 'CV Archivo', sans-serif; font-size: 13.2px; color: #1d1d1f; }
+.sab-jmeno header { display: grid; grid-template-columns: 1fr 136px; gap: 26px; align-items: end; }
+.sab-jmeno.bez header { grid-template-columns: 1fr; }
+.sab-jmeno .cvn { font-size: 13px; }
+.sab-jmeno h4 { font: 700 84px/.9 'CV Archivo', sans-serif; letter-spacing: -.045em; color: var(--s); margin: 8px 0 12px -4px; }
+.sab-jmeno .ro { font-size: 23px; line-height: 1.15; font-weight: 700; }
+.sab-jmeno .pr { margin-top: 18px; max-width: 560px; font-size: 14.5px; line-height: 1.45; }
+.sab-jmeno .fk { display: flex; justify-content: space-between; gap: 16px; margin-top: 17px; padding-top: 9px; border-top: 1px solid #1d1d1f; }
+/* Telefon a e-mail na jeden řádek, zalomí se radši adresa. */
+:is(.sab-jmeno, .sab-paticka) .fk > * { flex: none; }
+:is(.sab-jmeno, .sab-paticka) .fk > :nth-child(2) { flex: 0 1 auto; }
+:is(.sab-jmeno, .sab-paticka) .fk > :nth-child(3) { flex: 0 1000 auto; }
+.sab-jmeno .fk + .fk { margin-top: 12px; }
+.sab-jmeno .fk dt { font-size: 10.5px; line-height: 1.45; color: #5c5c61; }
+.sab-jmeno .fk dd { font-size: 12.4px; }
+.sab-jmeno section { display: grid; grid-template-columns: 150px 1fr; gap: 18px; margin-top: 16px; padding-top: 11px; border-top: 1px solid #1d1d1f; }
+.sab-jmeno h5 { font-weight: 700; font-size: 16px; line-height: 1.2; }
+.sab-jmeno b { font-weight: 700; font-size: 14.5px; line-height: 1.35; }
+.sab-jmeno .r { display: grid; grid-template-columns: 1fr 124px; }
+.sab-jmeno .d { order: 2; text-align: right; font-weight: 700; font-size: 12.4px; color: var(--s); }
+.sab-jmeno .m, .sab-jmeno .kv dt { color: #5c5c61; }
+.sab-jmeno li i { color: var(--s); }
+.sab-jmeno .kv > div { line-height: 1.5; }
+
+/* 8. Štítky */
+.sab-stitky { padding: 34px 34px 30px; background: var(--p); }
+.sab-stitky header { display: grid; grid-template-columns: 136px 1fr; gap: 28px; align-items: center; padding: 0 20px 4px 0; }
+.sab-stitky.bez header { grid-template-columns: 1fr; padding-left: 20px; }
+.sab-stitky .cvn { font-size: 12px; color: var(--s); }
+.sab-stitky h4 { font: 650 37px/1.1 'CV Inter', sans-serif; letter-spacing: -1.3px; color: var(--t); margin-top: 1px; }
+.sab-stitky .ro { font-size: 17px; line-height: 1.4; color: var(--s); }
+.sab-stitky .pr { margin-top: 9px; }
+.sab-stitky .mr { display: grid; grid-template-columns: 1fr 226px; gap: 14px; }
+.sab-stitky section { margin-top: 26px; background: #fff; }
+.sab-stitky h5 { position: relative; top: -12px; width: max-content; max-width: 90%; margin: 0 0 -4px 18px; padding: 4px 12px 5px; background: var(--t); color: #fff; font-weight: 650; font-size: 13px; line-height: 1.3; }
+.sab-stitky .ob { padding: 0 20px 16px; }
+.sab-stitky .d { font-size: 12px; color: var(--s); }
+.sab-stitky b { color: var(--t); font-size: 13.5px; }
+.sab-stitky .m, .sab-stitky dt { color: #565d66; }
+.sab-stitky li i { color: var(--s); }
+.sab-stitky .dva { gap: 20px; }
+
+/* 9. Dva sloupce */
+.sab-pulky { font-family: 'CV Archivo', sans-serif; font-size: 13.2px; }
+.sab-pulky header { display: grid; grid-template-columns: 218px 1fr; background: var(--t); color: #fff; }
+.sab-pulky.bez header { grid-template-columns: 1fr; }
+.sab-pulky .ph { width: 218px; height: 280px; }
+.sab-pulky header > div { align-self: end; padding: 34px 48px 30px 36px; }
+.sab-pulky.bez header > div { padding-left: 48px; }
+.sab-pulky .cvn { color: var(--m); }
+.sab-pulky h4 { font: 700 46px/.98 'CV Archivo', sans-serif; letter-spacing: -1.6px; margin: 5px 0 8px; }
+.sab-pulky .ro { font-size: 19px; line-height: 1.25; color: var(--m); }
+.sab-pulky .pr { margin-top: 13px; line-height: 1.45; }
+.sab-pulky .fk { display: flex; justify-content: space-between; gap: 12px; padding: 12px 48px 13px; background: var(--p); }
+.sab-pulky .fk dt { font-size: 10.5px; line-height: 1.45; color: #4c5560; }
+.sab-pulky .fk dd { font-size: 12.2px; font-weight: 700; color: var(--t); }
+.sab-pulky .mr { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 4px 48px 30px; }
+.sab-pulky section { margin-top: 22px; }
+.sab-pulky h5 { font-weight: 700; font-size: 18px; line-height: 1.2; color: var(--s); padding-bottom: 6px; margin-bottom: 10px; border-bottom: 2px solid var(--s); }
+.sab-pulky b { font-weight: 700; font-size: 14px; line-height: 1.35; }
+.sab-pulky .d { font-size: 12px; font-weight: 700; color: var(--s); }
+.sab-pulky .m, .sab-pulky .kv dt { color: #565d66; }
+.sab-pulky li i { color: var(--s); }
+.sab-pulky .dva { gap: 16px; }
+.sab-pulky .kv > div { grid-template-columns: 90px 1fr; line-height: 1.5; }
+
+/* 10. Jemná */
+.sab-jemna { display: grid; grid-template-columns: 12px 1fr; }
+.sab-jemna .lista { background: var(--s); }
+.sab-jemna > .hl { padding: 54px 58px 36px 50px; }
+.sab-jemna header { display: grid; grid-template-columns: 104px 1fr; gap: 26px; align-items: center; }
+.sab-jemna.bez header { grid-template-columns: 1fr; }
+.sab-jemna .ph { width: 104px; height: 134px; }
+.sab-jemna .cvn { font-size: 11.5px; color: #565d66; }
+.sab-jemna h4 { font: 400 32px/1.15 'CV Inter', sans-serif; letter-spacing: -1px; color: var(--t); }
+.sab-jemna .ro { font-size: 15.5px; line-height: 1.45; color: var(--s); }
+.sab-jemna .pr { margin-top: 8px; }
+.sab-jemna .mr { display: grid; grid-template-columns: 1fr 1px 196px; gap: 24px; margin-top: 30px; }
+.sab-jemna .cara { background: var(--l); }
+.sab-jemna section + section { margin-top: 26px; }
+.sab-jemna h5 { font-size: 12.5px; line-height: 1.3; color: var(--s); margin-bottom: 10px; }
+.sab-jemna .d { font-size: 11.5px; color: #565d66; }
+.sab-jemna b { color: var(--t); }
+.sab-jemna .m, .sab-jemna dt { color: #565d66; }
+.sab-jemna li i { color: var(--s); }
+.sab-jemna .dva { gap: 20px; }
+
+/* 11. Pruhy */
+.sab-pruhy header { display: grid; grid-template-columns: 1fr 136px; gap: 34px; align-items: center; padding: 38px 58px 26px; }
+.sab-pruhy.bez header { grid-template-columns: 1fr; }
+.sab-pruhy .cvn { font-size: 12px; color: var(--s); }
+.sab-pruhy h4 { font: 400 46px/1.05 'CV Serif', serif; letter-spacing: -1px; color: var(--t); }
+.sab-pruhy .ro { font: 400 20px/1.35 'CV Serif', serif; color: var(--s); }
+.sab-pruhy .pr { margin-top: 9px; }
+.sab-pruhy section { display: grid; grid-template-columns: 172px 1fr; padding: 15px 58px 16px; }
+.sab-pruhy header + section { background: var(--t); color: #fff; }
+.sab-pruhy header + section h5 { color: #fff; }
+.sab-pruhy header + section dt { color: var(--m); }
+.sab-pruhy section + section { background: var(--p); }
+.sab-pruhy section + section + section { background: #fff; }
+.sab-pruhy section + section + section + section { background: var(--p); }
+.sab-pruhy section + section + section + section + section { background: #fff; }
+.sab-pruhy section + section + section + section + section + section { background: var(--p); }
+.sab-pruhy section + section + section + section + section + section + section { background: #fff; }
+.sab-pruhy h5 { font: 400 19px/1.2 'CV Serif', serif; color: var(--t); padding-right: 16px; }
+.sab-pruhy .r { display: grid; grid-template-columns: 1fr 124px; }
+.sab-pruhy .r .d { order: 2; text-align: right; color: #4f565f; }
+.sab-pruhy b { color: var(--t); }
+.sab-pruhy .m, .sab-pruhy dt { color: #4f565f; }
+.sab-pruhy .kv > div { grid-template-columns: 150px 1fr; line-height: 1.55; }
+.sab-pruhy li i { color: var(--s); }
+
+/* 12. Patička */
+.sab-paticka { display: grid; grid-template-rows: 1fr auto; }
+.sab-paticka .in { padding: 46px 62px 26px; }
+.sab-paticka header { display: grid; grid-template-columns: 136px 1fr; gap: 32px; align-items: center; }
+.sab-paticka.bez header { grid-template-columns: 1fr; }
+.sab-paticka .ph { order: -1; }
+.sab-paticka .cvn { color: var(--s); font-size: 12px; }
+.sab-paticka h4 { font: 400 45px/1.05 'CV Serif', serif; letter-spacing: -.9px; color: var(--t); }
+.sab-paticka .ro { font: 400 20px/1.35 'CV Serif', serif; color: var(--s); }
+.sab-paticka .pr { margin-top: 9px; }
+.sab-paticka section { margin-top: 24px; }
+.sab-paticka h5 { font: 400 21px/1.2 'CV Serif', serif; color: var(--s); margin-bottom: 9px; }
+.sab-paticka .r { display: grid; grid-template-columns: 168px 1fr; }
+.sab-paticka b { color: var(--t); }
+.sab-paticka .d, .sab-paticka .m, .sab-paticka .kv dt { color: #565d66; }
+.sab-paticka li i { color: var(--s); }
+.sab-paticka footer { padding: 18px 62px 22px; background: var(--t); color: #fff; }
+.sab-paticka .fk { display: flex; justify-content: space-between; gap: 14px; }
+.sab-paticka .fk + .fk { margin-top: 12px; }
+.sab-paticka .fk dt { font-size: 10.5px; line-height: 1.45; color: var(--m); }
+.sab-paticka .fk dd { font-size: 12.2px; }
 
 /* Dopis */
 .cv.do { padding: 84px 92px; font-size: 17px; line-height: 1.6; }
@@ -140,7 +307,9 @@
 .cv.do .odes div { overflow-wrap: anywhere; }
 .cv.do .odes div:last-child { flex: none; max-width: 260px; text-align: right; }
 .cv.do .odes b { display: inline; }
-.cv.do h4 { font: 400 29px/1.15 'CV Serif', serif; color: #021325; letter-spacing: -.3px; margin-bottom: 26px; }
+.cv.do h4 { font: 400 29px/1.15 'CV Serif', serif; color: var(--t); letter-spacing: -.3px; margin-bottom: 26px; }
+.cv.f-inter h4 { font: 650 27px/1.2 'CV Inter', sans-serif; letter-spacing: -.7px; }
+.cv.f-archivo h4 { font: 700 29px/1.15 'CV Archivo', sans-serif; letter-spacing: -.8px; }
 .cv.do p { margin-bottom: 17px; }
 .cv.do .podpis { margin-top: 30px; }
 .cv.do .pril { margin-top: 34px; font-size: 15px; color: #4b5866; }

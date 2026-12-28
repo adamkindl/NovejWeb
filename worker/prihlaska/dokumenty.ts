@@ -2,7 +2,7 @@
 // Skládá se jen na serveru. Rozvržení životopisu je v sablony.ts. Před zaplacením vrací náhled, kde je místo textu šedá linka: skutečný text v odpovědi vůbec není,
 // takže nejde vytáhnout ze stránky ani odmazat vodoznak ze snímku obrazovky.
 import type { Veta } from './veta';
-import { DUVODY_CS, KURZY_CS, MAX_DUVODU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, POCITAC_CS, POMOC_CS, PRACI_S_UKOLY, PRILOHY_CS, PROC, SABLONY, VOLNO_CS, mesicu, mezera, type Rod, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
+import { DUVODY_CS, KURZY_CS, MAX_DUVODU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, POCITAC_CS, POMOC_CS, PRACI_S_UKOLY, PISMO_DOPISU, PRILOHY_CS, PROC, SABLONY, VOLNO_CS, mesicu, mezera, type Rod, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
 import { ctiJazyky } from '../../src/scripts/prihlaska/jazyky';
 import { JAZYKY } from './jazyky';
 import { sablona, type Radek } from './sablony';
@@ -238,10 +238,10 @@ function prilohy(c: Udaje, j: number): string {
   return `${nadpis}${j === 2 ? N : ''}: ${a.join(', ')}`;
 }
 
-export function dopis(c: Udaje, j: number, pr: Profese, cele: boolean, vlastni: Veta[] = []): string {
+export function dopis(c: Udaje, j: number, pr: Profese, cele: boolean, vlastni: Veta[] = [], vzhled = 0): string {
   const d = text(c, j, pr, vlastni);
   const komu = [c.hotel, c.osl && c.kon ? `${PANI[c.osl as 'z' | 'm'][j]} ${c.kon}` : '', c.obec].filter(Boolean).map(esc).join('<br>');
-  return `<div class="cv do"><div class="odes"><div><b>${esc(c.jm)}</b><br>${c.ul ? `${esc(c.ul)}<br>` : ''}${c.mes ? `${esc(`${c.psc} ${c.mes}`.trim())}, ${ZEME[c.bz as keyof typeof ZEME][j]}<br>` : ''}${esc(c.tel)}<br>${esc(c.em)}</div><div>${komu}</div></div><p class="dat">${esc(mistoDatum(c, j))}</p><h4>${esc(d.nadpis)}</h4><p>${esc(d.osloveni)}</p>${d.vety.map((v, i) => `<p>${cele || !i ? esc(v) : linky(v)}</p>`).join('')}<p class="podpis">${esc(d.zaver)}</p><p>${esc(c.jm)}</p><p class="pril">${cele ? esc(prilohy(c, j)) : linky(prilohy(c, j))}</p></div>`;
+  return `<div class="cv do f-${PISMO_DOPISU[vzhled]}"><div class="odes"><div><b>${esc(c.jm)}</b><br>${c.ul ? `${esc(c.ul)}<br>` : ''}${c.mes ? `${esc(`${c.psc} ${c.mes}`.trim())}, ${ZEME[c.bz as keyof typeof ZEME][j]}<br>` : ''}${esc(c.tel)}<br>${esc(c.em)}</div><div>${komu}</div></div><p class="dat">${esc(mistoDatum(c, j))}</p><h4>${esc(d.nadpis)}</h4><p>${esc(d.osloveni)}</p>${d.vety.map((v, i) => `<p>${cele || !i ? esc(v) : linky(v)}</p>`).join('')}<p class="podpis">${esc(d.zaver)}</p><p>${esc(c.jm)}</p><p class="pril">${cele ? esc(prilohy(c, j)) : linky(prilohy(c, j))}</p></div>`;
 }
 
 const PRUVODNI = [

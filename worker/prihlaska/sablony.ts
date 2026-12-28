@@ -1,10 +1,10 @@
-// Pět šablon životopisu. Všechny berou stejná data, takže jdou přepínat bez nového vyplňování. Vzhled je v src/styles/zivotopis.css.
+// Šablony životopisu. Všechny berou stejná data, takže jdou přepínat bez nového vyplňování. Vzhled a barvy jsou v src/styles/zivotopis.css.
 // Používá se jen to, co umí nakreslit src/scripts/prihlaska/pdf.ts: plochy, vodorovné linky, text a JPG
 // (žádné zaoblení, ::before, svislé border, text-transform ani SVG).
 import type { Texty } from './slovnik';
 
 /** Pořadí odpovídá SABLONY v src/scripts/prihlaska/typy.ts. */
-const TRIDY = ['pas', 'sloupec', 'hlavicka', 'vyrazna', 'hotelova'] as const;
+const TRIDY = ['pas', 'sloupec', 'hlavicka', 'vyrazna', 'hotelova', 'bok', 'jmeno', 'stitky', 'pulky', 'jemna', 'pruhy', 'paticka'] as const;
 
 const POPISKY = {
   cv: ['Životopis', 'Lebenslauf', 'Curriculum vitae', 'Curriculum vitae', 'CV'],
@@ -68,6 +68,24 @@ export function sablona(c: Obsah, j: number, vzhled: number): string {
       return obal(`<div class="lista"></div><div class="mr"><div class="hl">${jmeno}${profil}${umim}${prace}${skola}${dalsi}</div><aside>${foto}${cast('kon', dl(kontakt, 'pod'))}${cast('prehled', dl(fakta, 'pod'))}${jazPod}</aside></div>`);
     case 'hotelova':
       return obal(`<header>${foto}${jmeno}${profil}</header>${dl(kontakt.slice(0, 3), 'stred')}${dl(kontakt.slice(3), 'stred')}${dl(fakta, 'stred fk')}${umim}${prace}${skola}<div class="dva">${jaz}${dalsi}</div>`);
+    case 'bok':
+      return obal(`<div class="hl">${jmeno}${profil}${umim}${prace}${skola}${dalsi}</div><aside>${foto}<div class="as">${cast('kon', dl(kontakt, 'pod'))}${cast('prehled', dl(fakta, 'pod'))}${jazPod}</div></aside>`);
+    case 'jmeno': {
+      // Nejdelší slovo jména se musí vejít na řádek vedle fotky.
+      const slovo = Math.max(...c.jmeno.replace(/&[^;]+;/g, '-').split(/\s+/).map((x) => x.length));
+      const velke = jmeno.replace('<h4>', `<h4 style="font-size:${Math.min(84, Math.floor(860 / slovo))}px">`);
+      return obal(`<header><div>${velke}</div>${foto}</header>${profil}${dl(kontakt, 'fk')}${dl(fakta, 'fk')}${umim}${prace}${skola}${jaz}${dalsi}`);
+    }
+    case 'stitky':
+      return obal(`<header>${foto}<div>${jmeno}${profil}</div></header><div class="mr"><div>${umim}${prace}${skola}${dalsi}</div><div>${cast('kon', dl(kontakt, 'pod'))}${cast('prehled', dl(fakta, 'pod'))}${jazPod}</div></div>`);
+    case 'pulky':
+      return obal(`<header>${foto}<div>${jmeno}${profil}</div></header>${dl(fakta, 'fk')}<div class="mr"><div>${umim}${prace}</div><div>${cast('kon', dl(kontakt, 'kv'))}${skola}${jaz}${dalsi}</div></div>`);
+    case 'jemna':
+      return obal(`<div class="lista"></div><div class="hl"><header>${foto}<div>${jmeno}${profil}</div></header><div class="mr"><div>${umim}${prace}${skola}${dalsi}</div><div class="cara"></div><div>${cast('kon', dl(kontakt, 'pod'))}${cast('prehled', dl(fakta, 'pod'))}${jazPod}</div></div></div>`);
+    case 'pruhy':
+      return obal(`<header><div>${jmeno}${profil}</div>${foto}</header>${cast('kon', dl(kontakt, 'kv'))}${cast('prehled', dl(fakta, 'kv'))}${umim}${prace}${skola}${jaz}${dalsi}`);
+    case 'paticka':
+      return obal(`<div class="in"><header><div>${jmeno}${profil}</div>${foto}</header>${umim}${prace}${skola}<div class="dva">${jaz}${dalsi}</div></div><footer>${dl(kontakt, 'fk')}${dl(fakta, 'fk')}</footer>`);
     default:
       return obal(`<header><div>${jmeno}${profil}${dl(kontakt, 'kv')}</div>${foto}</header>${dl(fakta, 'fk')}${umim}${prace}${skola}<div class="dva">${jaz}${dalsi}</div>`);
   }

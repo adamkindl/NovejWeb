@@ -4,7 +4,8 @@
 import Base from '../../layouts/Base.astro';
 import { CENA, DNI, prodejOtevren } from '../../data/prodej';
 import profese from '../../../public/data/profese.json';
-import { JAZYK, JAZYK_NAZEV, SABLONY } from '../../scripts/prihlaska/typy';
+import { BARVA_SABLONY, BARVY, JAZYK, JAZYK_NAZEV, SABLONY } from '../../scripts/prihlaska/typy';
+import zivotopisCss from '../../styles/zivotopis.css?raw';
 
 const pocet = Math.floor(profese.length / 100) * 100;
 const cislo = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
@@ -16,6 +17,8 @@ const otazky = [
   ['Co se stane s mými údaji?', 'Zůstanou ve tvém prohlížeči. Náš server z nich jen složí dokument a nic si neuloží. Text, který necháš vyplnit za sebe, a vlastní důvody do dopisu jednou zpracuje umělá inteligence. Fotka se neposílá vůbec.'],
   ['Seženete mi práci?', 'Ne, nejsme agentura. Firmě píšeš ty.'],
 ];
+// Odstíny šablon jsou jen v CSS, ukázka si je bere odtud.
+const paleta = [...zivotopisCss.matchAll(/^\.cv(?:\.b\d)? \{ (--t:.*?) \}/gm)].map((m) => Object.fromEntries([...m[1].matchAll(/--(\w): (#\w{6})/g)].map((x) => [x[1], x[2]])));
 ---
 
 <Base title="Životopis do Švýcarska – Wayvya" description="Napiš o sobě česky a měj životopis i motivační dopis německy, francouzsky, italsky nebo anglicky." noindex={!prodejOtevren} dark>
@@ -40,8 +43,9 @@ const otazky = [
     </div>
 
     <section class="wrap uk" id="ukazka">
-      <div class="hl"><h2>Vyber si z&nbsp;pěti šablon</h2><div class="seg" role="group" aria-label="Jazyk ukázky">{[1, 2, 3, 4, 0].map((j) => <button type="button" data-j={JAZYK[j]} aria-pressed={j === 1 ? 'true' : 'false'}>{JAZYK_NAZEV[j]}</button>)}</div></div>
-      <div class="sab" role="group" aria-label="Šablona životopisu">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}><img src={`/img/prihlaska/s-${i}.webp`} width="300" height="424" alt="" loading="lazy" /><span>{n}</span></button>)}</div>
+      <div class="hl"><h2>Vyber si šablonu a&nbsp;barvu</h2><div class="seg" role="group" aria-label="Jazyk ukázky">{[1, 2, 3, 4, 0].map((j) => <button type="button" data-j={JAZYK[j]} aria-pressed={j === 1 ? 'true' : 'false'}>{JAZYK_NAZEV[j]}</button>)}</div></div>
+      <div class="sab" role="group" aria-label="Šablona životopisu">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}><img src={`/img/prihlaska/t-${i}-${BARVA_SABLONY[i]}.webp`} width="300" height="424" alt="" loading="lazy" /><span>{n}</span></button>)}</div>
+      <div class="bar" data-paleta={JSON.stringify(paleta)}><span aria-hidden="true">Barva</span><div role="group" aria-label="Barva životopisu a dopisu">{BARVY.map(([n, h], i) => <button type="button" data-b={i} aria-pressed={i ? 'false' : 'true'} aria-label={n} title={n} style={`--o:${h}`}></button>)}</div></div>
       <div class="listy">
         <img src="/img/prihlaska/cv-0-de.webp" data-co="cv" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
         <img src="/img/prihlaska/dopis-de.webp" data-co="do" width="1000" height="1414" alt="Ukázka motivačního dopisu" loading="lazy" />
@@ -66,6 +70,7 @@ const otazky = [
 </Base>
 
 <script>
+  import { PISMO_DOPISU, barvaSablony } from '../../scripts/prihlaska/typy';
   const video = document.querySelector<HTMLVideoElement>('.ram video')!;
   const btn = document.querySelector<HTMLButtonElement>('.ram button')!;
   const mobil = matchMedia('(max-width: 700px)').matches;
@@ -101,13 +106,31 @@ const otazky = [
   // Stáhne se a hraje, jen když je vidět.
   new IntersectionObserver(([e]) => { videt = e.isIntersecting; if (videt && !zastavil) void hraj(); else video.pause(); }, { threshold: 0.25 }).observe(video);
 
-  // Ukázka: jazyk platí pro životopis i dopis, šablona jen pro životopis.
-  const volba = { j: 'de', v: '0' };
-  document.querySelectorAll<HTMLButtonElement>('.uk button').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.j) volba.j = b.dataset.j; else volba.v = b.dataset.v!;
-    b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelector<HTMLImageElement>('.uk [data-co=cv]')!.src = `/img/prihlaska/cv-${volba.v}-${volba.j}.webp`;
-    document.querySelector<HTMLImageElement>('.uk [data-co=do]')!.src = `/img/prihlaska/dopis-${volba.j}.webp`;
+  // Ukázka: jazyk a barva platí pro životopis i dopis. Obrázky jsou SVG se značkami místo barev, barva se doplní tady.
+  const volba = { j: 'de', v: 0, b: -1 };
+  const paleta = JSON.parse(document.querySelector<HTMLElement>('.uk .bar')!.dataset.paleta!) as Record<string, string>[];
+  const obraz = async (co: string, jmeno: string, b: number) => {
+    const img = document.querySelector<HTMLImageElement>(`.uk [data-co=${co}]`)!;
+    const klic = `${jmeno}/${b}`;
+    img.dataset.chci = klic;
+    try {
+      const res = await fetch(`/img/prihlaska/u-${jmeno}.svg`);
+      const svg = await res.text();
+      // Mezitím mohl člověk kliknout jinam.
+      if (!res.ok || img.dataset.chci !== klic) return;
+      const stary = img.src;
+      img.src = URL.createObjectURL(new Blob([svg.replace(/\{([tsmpl])\}/g, (_, z: string) => paleta[b][z])], { type: 'image/svg+xml' }));
+      if (stary.startsWith('blob:')) URL.revokeObjectURL(stary);
+    } catch { /* bez připojení zůstane předchozí ukázka */ }
+  };
+  document.querySelectorAll<HTMLButtonElement>('.uk button').forEach((x) => x.addEventListener('click', () => {
+    if (x.dataset.j) volba.j = x.dataset.j; else if (x.dataset.b) volba.b = Number(x.dataset.b); else volba.v = Number(x.dataset.v);
+    const b = barvaSablony(volba.v, volba.b);
+    x.parentElement!.querySelectorAll('button').forEach((y) => y.setAttribute('aria-pressed', String(y === x)));
+    document.querySelectorAll<HTMLButtonElement>('.uk .bar button').forEach((y, i) => y.setAttribute('aria-pressed', String(i === b)));
+    if (x.dataset.b) document.querySelectorAll<HTMLImageElement>('.uk .sab img').forEach((y, i) => { y.src = `/img/prihlaska/t-${i}-${b}.webp`; });
+    void obraz('cv', `${volba.v}-${volba.j}`, b);
+    void obraz('do', `dopis-${PISMO_DOPISU[volba.v]}-${volba.j}`, b);
   }));
 </script>
 
@@ -146,12 +169,17 @@ const otazky = [
   .seg { display: inline-flex; flex-wrap: wrap; padding: 4px; border: 1px solid var(--a-line); border-radius: 24px; }
   .seg button { min-height: 40px; padding: 0 15px; border: 0; border-radius: 99px; background: none; color: var(--a-text); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
   .seg button[aria-pressed="true"] { background: #fff; color: var(--navy); }
-  .sab { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6cqw, 20px); max-width: 760px; margin-top: clamp(1.8rem, 4cqw, 3.2rem); }
+  .sab { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.8cqw, 24px) clamp(12px, 1.6cqw, 20px); max-width: 860px; margin-top: clamp(1.8rem, 4cqw, 3.2rem); }
   .sab button { min-width: 0; padding: 0; border: 0; background: none; color: var(--a-text); font: inherit; font-size: .95rem; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
   .sab img { display: block; width: 100%; height: auto; margin-bottom: 10px; border-radius: 6px; }
   .sab span { display: inline-block; padding: 7px 11px; border-radius: 99px; white-space: nowrap; }
   .sab button:hover { color: #fff; }
   .sab button[aria-pressed="true"] span { background: #fff; color: var(--navy); }
+  .bar { display: flex; align-items: center; gap: 16px; margin-top: 1.6rem; color: var(--a-text); font-weight: 600; }
+  .bar div { display: flex; flex-wrap: wrap; gap: 4px; }
+  .bar button { width: 40px; height: 40px; padding: 6px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .bar button::before { content: ""; display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--o); box-shadow: 0 0 0 1px rgba(255, 255, 255, .4); }
+  .bar button[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px #fff; }
   .listy { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4cqw, 32px); margin: clamp(1.8rem, 4cqw, 3.2rem) 0 1rem; }
   .listy img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
 

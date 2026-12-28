@@ -1,6 +1,6 @@
-// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-ukazka*.{mp4,webp} a public/img/prihlaska/*.webp.
+// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-ukazka*.{mp4,webp} a public/img/prihlaska/*.
 // Dokumenty ve videu skládá stejný kód jako zákazníkům (worker/prihlaska/dokumenty.ts), osoba je vymyšlená.
-// Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright a ffmpeg)
+// Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright, ffmpeg a pdftocairo)
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -37,6 +37,7 @@ const TEXT = [
   '. Od května 2024 ', [4, 'dělám v\u00a0restauraci v\u00a0Brně'], ', ', [5, 'obsluhuju hosty a\u00a0vařím kávu'], '. Předtím jsem ', [6, 'prodávala v\u00a0obchodě'], '. Německy ', [7, 'se\u00a0domluvím'], ', anglicky ', [8, 'celkem dobře'], '. Mám ', [9, 'výuční\u00a0list'], '.',
 ];
 
+let typy;
 async function dokumenty() {
   const esbuild = require(require.resolve('esbuild', { paths: [require.resolve('astro/package.json', { paths: [KOREN] })] }));
   const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'prihlaska-')), 'd.mjs');
@@ -44,11 +45,19 @@ async function dokumenty() {
   const slovnik = out.replace('d.mjs', 's.mjs');
   await esbuild.build({ entryPoints: [path.join(KOREN, 'worker/prihlaska/slovnik.ts')], bundle: true, format: 'esm', platform: 'node', outfile: slovnik, logLevel: 'error' });
   const { zivotopis, dopis } = await import(pathToFileURL(out).href);
+  const nacti = async (zdroj, n) => {
+    const kam = out.replace('d.mjs', n);
+    await esbuild.build({ entryPoints: [path.join(KOREN, zdroj)], bundle: true, format: 'esm', platform: 'node', outfile: kam, logLevel: 'error' });
+    return import(pathToFileURL(kam).href);
+  };
+  typy = await nacti('src/scripts/prihlaska/typy.ts', 't.mjs');
   const { PRACE } = await import(pathToFileURL(slovnik).href);
   const pr = new Map(Object.entries(PRACE));
   return JAZYKY.map((_, j) => {
-    const sablony = [0, 1, 2, 3, 4].map((v) => zivotopis(OSOBA, j, v, pr, true).replace('data-foto', `src="${FOTO}"`));
-    return { sablony, cv: sablony[0], do: dopis(OSOBA, j, pr, true) };
+    const sablony = typy.SABLONY.map((_, v) => zivotopis(OSOBA, j, v, pr, true).replace('data-foto', `src="${FOTO}"`));
+    // Dopisy se mezi šablonami liší jen písmem nadpisu, každý vzhled stačí jednou.
+    const dopisy = new Map(typy.SABLONY.map((_, v) => [typy.PISMO_DOPISU[v], dopis(OSOBA, j, pr, true, [], v)]));
+    return { sablony, dopisy, cv: sablony[0], do: dopis(OSOBA, j, pr, true) };
   });
 }
 
@@ -187,28 +196,47 @@ const prikaz = (p, a) => new Promise((ok, ne) => spawn(p, a, { stdio: 'inherit' 
 const PISMA_CV = ['400 20px "CV Serif"', '400 13px "CV Inter"', '650 13px "CV Inter"', '400 13px "CV Archivo"', '700 13px "CV Archivo"'];
 async function obrazky(browser, docs) {
   const page = await stranka(browser, '<!doctype html><link rel="stylesheet" href="/cv.css"><body style="margin:0"><div id="l" style="position:relative;width:794px;height:1123px;overflow:hidden"></div>', [794, 1123], 1000 / 794);
-  const uloz = async (html, jmeno, male) => {
-    await page.evaluate(async ([html, pisma]) => {
-      const l = document.getElementById('l');
-      l.innerHTML = html;
-      await Promise.all([...pisma.map((f) => document.fonts.load(f, 'Žř')), ...[...l.querySelectorAll('img')].map((i) => i.decode())]);
-      const v = l.firstElementChild;
-      let k = v.classList.contains('do') ? 1 : 0.86;
-      for (; k < 1.6; k += 0.02) { v.style.width = `${794 * k}px`; v.style.height = 'auto'; if (v.scrollHeight <= 1123 * k + 0.5) break; }
-      v.style.height = `${1123 * k}px`;
-      v.style.transform = `scale(${1 / k})`;
-    }, [html, PISMA_CV]);
+  const { optimize } = await import('svgo');
+  const cil = (n) => path.join(PUBLIC, 'img/prihlaska', n);
+  const vloz = (html) => page.evaluate(async ([html, pisma]) => {
+    const l = document.getElementById('l');
+    l.innerHTML = html;
+    await Promise.all([...pisma.map((f) => document.fonts.load(f, 'Žř')), ...[...l.querySelectorAll('img')].map((i) => i.decode())]);
+    const v = l.firstElementChild;
+    let k = v.classList.contains('do') ? 1 : 0.86;
+    for (; k < 1.6; k += 0.02) { v.style.width = `${794 * k}px`; v.style.height = 'auto'; if (v.scrollHeight <= 1123 * k + 0.5) break; }
+    v.style.height = `${1123 * k}px`;
+    v.style.transform = `scale(${1 / k})`;
+  }, [html, PISMA_CV]);
+  const snimek = async (jmeno, sirka) => {
     const png = path.join(os.tmpdir(), `p-${jmeno}.png`);
     await page.screenshot({ path: png });
-    const cil = (n) => path.join(PUBLIC, 'img/prihlaska', `${n}.webp`);
-    await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-quality', '82', cil(jmeno)]);
-    if (male) await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-vf', 'scale=300:424:flags=lanczos', '-quality', '82', cil(male)]);
+    await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, ...(sirka ? ['-vf', `scale=${sirka}:-2:flags=lanczos`] : []), '-quality', '82', cil(`${jmeno}.webp`)]);
     fs.unlinkSync(png);
   };
-  // cv-<šablona>-<jazyk> a dopis-<jazyk> pro ukázku, s-<šablona> do výběru šablony.
+  // Ukázka na stránce mění barvu v prohlížeči: SVG s písmem v křivkách a se značkami místo pěti barev šablony.
+  const ZNACKY = ['t', 's', 'm', 'p', 'l'];
+  await page.addStyleTag({ content: `.cv.znacky { ${ZNACKY.map((z, i) => `--${z}: rgb(255, 0, ${i + 1})`).join('; ')} } @page { size: 794px 1123px; margin: 0 }` });
+  const vektor = async (html, jmeno) => {
+    await vloz(html.replace('class="cv ', 'class="cv znacky '));
+    const pdf = path.join(os.tmpdir(), `p-${jmeno}.pdf`);
+    await page.pdf({ path: pdf, preferCSSPageSize: true, printBackground: true, pageRanges: '1' });
+    const svg = cil(`${jmeno}.svg`);
+    await prikaz('pdftocairo', ['-svg', pdf, svg]);
+    fs.unlinkSync(pdf);
+    const obsah = fs.readFileSync(svg, 'utf8').replace(/rgb\(([\d.]+)%, ([\d.]+)%, ([\d.]+)%\)/g, (_, ...x) => {
+      const [r, g, b] = x.slice(0, 3).map((v) => Math.round(Number(v) * 2.55));
+      return r === 255 && g === 0 && ZNACKY[b - 1] ? `{${ZNACKY[b - 1]}}` : `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+    });
+    fs.writeFileSync(svg, optimize(obsah, { multipass: true, floatPrecision: 2, plugins: ['preset-default'] }).data);
+  };
+  // t-<šablona>-<barva> do výběru, u-<šablona>-<jazyk> a u-dopis-<písmo>-<jazyk> do ukázky, cv-0-de a dopis-de jako první obrázek.
+  for (const [v, html] of docs[1].sablony.entries()) for (const b of typy.BARVY.keys()) { await vloz(typy.obarvi(html, b)); await snimek(`t-${v}-${b}`, 300); }
+  await vloz(docs[1].cv); await snimek('cv-0-de');
+  await vloz(docs[1].do); await snimek('dopis-de');
   for (const [j, d] of docs.entries()) {
-    for (const [v, html] of d.sablony.entries()) await uloz(html, `cv-${v}-${JAZYKY[j]}`, j === 1 && `s-${v}`);
-    await uloz(d.do, `dopis-${JAZYKY[j]}`);
+    for (const [v, html] of d.sablony.entries()) await vektor(html, `u-${v}-${JAZYKY[j]}`);
+    for (const [pismo, html] of d.dopisy) await vektor(html, `u-dopis-${pismo}-${JAZYKY[j]}`);
   }
 }
 
