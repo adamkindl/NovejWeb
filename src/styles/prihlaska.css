@@ -244,7 +244,7 @@
 #prihlaska .vety input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 #prihlaska .vety :is(span, button) { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 10px; border: 1px solid var(--a-line); border-radius: 999px; color: var(--a-text); font-size: .95rem; font-weight: 500; line-height: 1.2; transition: background-color .2s, color .2s; }
 #prihlaska .vety :is(span, button)::before { content: ""; flex: none; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%239fb6d1' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 2v10M2 7h10'/%3E%3C/svg%3E") center / contain no-repeat; }
-#prihlaska .vety :is(label:hover span, .vl:hover) { color: #fff; }
+#prihlaska .vety :is(label:hover input:not(:checked) + span, .vl:hover) { color: #fff; }
 #prihlaska .vety :is(input:checked + span, .moje) { border-color: #fff; background: #fff; color: var(--navy); }
 #prihlaska .vety :is(input:checked + span, .moje)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23021325' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 7.5 3.2 3.2L12 3.6'/%3E%3C/svg%3E"); }
 #prihlaska .vety input:disabled { cursor: default; }
