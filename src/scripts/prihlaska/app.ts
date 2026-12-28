@@ -189,15 +189,26 @@ const prepinac = (k: 'jz' | 'co', o: [string, string][], v: string | number, pop
 const profesePole = (t: string, kam: string, id: string, k: string, priklad: string) => `<div class="fl prof"><label><span>${t}</span><input data-prof="${kam}" value="${esc(nazevPole(kam, id))}" placeholder="${priklad}" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"${aria(k)}></label><div class="nab" role="listbox" hidden></div>${chyba(k)}</div>`;
 
 type Vic = 'pom' | 'kur' | 'poc' | 'vol' | 'pri';
-/** Výběr několika možností najednou. */
-const stitky = (t: string, k: Vic, o: Volby) => `<div class="fl"><span>${t}</span><div class="sti" role="group" aria-label="${t}">${Object.entries(o).map(([a, n]) => `<button type="button" data-sti="${k}" data-v="${a}" aria-pressed="${S.c[k].includes(a)}"${!S.c[k].includes(a) && S.c[k].length >= MAX_VYBER ? ' disabled' : ''}>${n}</button>`).join('')}</div></div>`;
+/** Nepovinné věci se přidávají z jedné nabídky, ve formuláři je vidět jen to, co si člověk vybral. */
+const DALSI: [Vic, string, Volby, string][] = [
+  ['kur', 'Kurzy a průkazy', KURZY_CS, ''], ['poc', 'Počítač', POCITAC_CS, ''], ['vol', 'Volný čas', VOLNO_CS, ''],
+  ['pom', 'Kde ještě pomůžeš', POMOC_CS, 'Pomůžu '], ['pri', 'Co přiložíš', PRILOHY_CS, 'Přiložím: '],
+];
+function dalsiHtml(): string {
+  const nabidka = DALSI.map(([k, t, o]) => {
+    const plno = S.c[k].length >= MAX_VYBER;
+    return `<optgroup label="${t}${plno ? `, nejvýš ${MAX_VYBER}` : ''}">${Object.entries(o).filter(([a]) => !S.c[k].includes(a)).map(([a, n]) => `<option value="${k}-${a}"${plno ? ' disabled' : ''}>${n}</option>`).join('')}</optgroup>`;
+  }).join('');
+  const vybrane = DALSI.flatMap(([k, , o, pred]) => S.c[k].filter((a) => o[a]).map((a) => `<button type="button" data-sti="${k}" data-v="${a}" aria-label="Odebrat ${o[a]}">${pred}${o[a]}</button>`));
+  return `<label class="fl"><span>Co ještě přidat</span><select data-dalsi><option value="">kurz, průkaz, koníček…</option>${nabidka}</select></label>${vybrane.length ? `<div class="sti">${vybrane.join('')}</div>` : ''}`;
+}
 /** Věty do dopisu. Nejdřív proč tam člověk chce, potom co firmě nabízí. */
-const kolikDuvodu = () => `Zaškrtni, co má v dopise zaznít. ${S.c.duv.length ? `Vybráno${N}${S.c.duv.length}${N}z${N}${MAX_DUVODU}.` : `Nejvýš ${MAX_DUVODU}${N}vět.`}`;
+const kolikDuvodu = () => (S.c.duv.length ? `V dopise zazní ${S.c.duv.length}${N}z${N}${MAX_DUVODU}${N}vět.` : `Zaškrtni nejvýš ${MAX_DUVODU}${N}vět do dopisu.`);
 function duvodyHtml(): string {
   const plno = S.c.duv.length >= MAX_DUVODU;
   const seznam = (t: string, o: [string, string][]) => `<fieldset><legend>${t}</legend><div class="cky">${o.map(([k, n]) => `<label class="ck"><input type="checkbox" data-duv="${k}"${S.c.duv.includes(k) ? ' checked' : plno ? ' disabled' : ''}><span>${n}</span></label>`).join('')}</div></fieldset>`;
   const vse = Object.entries(DUVODY_CS);
-  return `<div class="duv"><p class="mut" role="status">${kolikDuvodu()}</p>${seznam('Proč tam chceš', vse.slice(0, PROC))}${seznam('Co firmě nabízíš', vse.slice(PROC))}</div>`;
+  return `<div class="duv"><p class="mut" role="status">${kolikDuvodu()}</p>${seznam('Chci', vse.slice(0, PROC))}${seznam('Nabízím', vse.slice(PROC))}</div>`;
 }
 /** Oslovení v dopise. Příjmení se ptáme, až když je koho oslovit. */
 const osloveni = () => `${vyber('Komu píšeš', 'osl', { '': 'jméno neznám', ...OSLOVENI_CS })}${S.c.osl ? pole('Příjmení', 'kon', 'autocomplete="off" maxlength="40"') : ''}`;
@@ -227,15 +238,15 @@ const mezeraHtml = (i: number) => {
 function praceHtml(x: Zkusenost, i: number): string {
   const velikost = VELIKOST_CS[x.m as keyof typeof VELIKOST_CS];
   return `<div class="prc"><div class="prh"><b>${i ? 'Předchozí práce' : 'Poslední práce'}</b><button type="button" class="lnk" data-uber="${i}">Odebrat</button></div>
-    <div class="g3">${profesePole('Práce', String(i), x.t, `p${i}t`, 'třeba svářeč')}${prac(i, 'Od', 'a', 'inputmode="decimal" maxlength="9" placeholder="05.2024"')}${prac(i, 'Do', 'b', 'inputmode="decimal" maxlength="9" placeholder="dosud"')}${prac(i, 'Název podniku', 'f', 'maxlength="60"')}${pracV(i, 'Druh podniku', 'm', MISTA_CS)}${velikost ? prac(i, velikost, 'v', 'inputmode="numeric" maxlength="4" placeholder="nemusíš"') : ''}${prac(i, 'Město', 'c', 'maxlength="40" placeholder="Brno, Wien…"')}${pracV(i, 'Země', 'z', ZEME_CS)}</div>
+    <div class="gx ${velikost ? 'p8' : 'p7'}">${profesePole('Práce', String(i), x.t, `p${i}t`, 'třeba svářeč')}${prac(i, 'Název podniku', 'f', 'maxlength="60"')}${pracV(i, 'Druh podniku', 'm', MISTA_CS)}${velikost ? prac(i, velikost, 'v', 'inputmode="numeric" maxlength="4" placeholder="nemusíš"') : ''}${prac(i, 'Město', 'c', 'maxlength="40" placeholder="Brno, Wien…"')}${pracV(i, 'Země', 'z', ZEME_CS)}${prac(i, 'Od', 'a', 'inputmode="decimal" maxlength="9" placeholder="05.2024"')}${prac(i, 'Do', 'b', 'inputmode="decimal" maxlength="9" placeholder="dosud"')}</div>
     ${i < PRACI_S_UKOLY ? ukolyHtml(x.t, String(i), x.u, MAX_UKOLU, `Vyber tři hlavní věci, které jsi opravdu dělal${zena() ? 'a' : ''}`) : ''}<div data-mez="${i}">${mezeraHtml(i)}</div></div>`;
 }
 
 const maFotku = () => !!S.c.foto && !S.c.bezFotky;
 const soubor = (popis: string, trida = '', foti = false) => `<label class="btn ob sou-v ${trida}">${popis}<input type="file" accept="image/*"${foti ? ' capture="user"' : ''}></label>`;
 const fotoPole = () => `<div class="fot"><div class="ram">${maFotku() ? `<img src="${esc(S.c.foto)}" alt="Tvoje fotka">` : '<svg viewBox="0 0 70 90" aria-hidden="true"><circle cx="35" cy="37" r="14.5"/><path d="M6 90c1-22 12-31 29-31s28 9 29 31z"/></svg>'}</div>
-  <div><b>Fotka</b><p class="mut sm">${maFotku() ? 'Takhle bude v životopisu.' : 'Nemusíš, ale ve Švýcarsku je běžná. Zůstane jen ve tvém prohlížeči.'}</p>
-  <div class="tla">${soubor(maFotku() ? 'Změnit' : 'Vybrat fotku')}${soubor('Vyfotit', 'vyf', true)}${maFotku() ? `${zdrojFotky ? '<button type="button" class="lnk" data-vyrez>Posunout</button>' : ''}<button type="button" class="lnk" data-bez>Odebrat</button>` : ''}</div>${chyby.foto ? `<p class="chy" role="alert">${chyby.foto}</p>` : ''}</div></div>`;
+  <div><b>Fotka${maFotku() ? '' : ' <span>nemusíš</span>'}</b>
+  <div class="tla">${soubor(maFotku() ? 'Změnit' : 'Vybrat')}${soubor('Vyfotit', 'vyf', true)}${maFotku() ? `${zdrojFotky ? '<button type="button" class="lnk" data-vyrez>Posunout</button>' : ''}<button type="button" class="lnk" data-bez>Odebrat</button>` : ''}</div>${chyby.foto ? `<p class="chy" role="alert">${chyby.foto}</p>` : ''}</div></div>`;
 /** Části jdou ve stejném pořadí jako v hotovém životopisu, poslední je dopis. */
 const cast = (nadpis: string, obsah: string, dopis = false) => `<section class="cast" data-cast="${dopis ? 'do' : 'cv'}"><h2>${nadpis}</h2>${obsah}</section>`;
 /** Prohlížeč uvnitř Instagramu nebo TikToku neumí spolehlivě stahovat soubory a po zavření může údaje zapomenout. */
@@ -279,15 +290,13 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <p class="chy" role="alert">${chyby.text ?? ''}</p>
     <div class="akce"><button type="submit" class="btn tm">Vyplnit za mě</button><button type="button" class="lnk" data-go="udaje">Vyplním to ručně</button></div></div>
     ${vnitrni()}<p class="mut sm">Text jednou zpracuje umělá inteligence a my ho neukládáme. <a href="/zasady-zpracovani-osobnich-udaju/">Osobní údaje</a></p></div></form>`,
-  udaje: () => `<div class="vedle"><form novalidate data-akce="udaje"><div class="nadp"><h1 class="mensi">${zaplaceno() ? '<button type="button" class="zpet" data-go="hotovo" aria-label="Zpět k dokumentům">←</button>' : '<a class="zpet" href="/zivotopis/" aria-label="Zpět na stránku Životopis">←</a>'}${S.c.jm || S.c.poz ? 'Zkontroluj údaje' : 'Vyplň údaje'}</h1><button type="button" class="btn ob maly" data-go="napsat">Vyplnit za mě</button></div>
-    <div class="casti">${cast('Jméno a práce', `${fotoPole()}<div class="g2">${pole('Jméno a příjmení', 'jm', 'autocomplete="name" maxlength="50"')}${profesePole('Práce, kterou hledáš', 'poz', S.c.poz, 'poz', 'třeba pokojská')}${vyber('Píšeš jako', 'rod', { z: 'žena', m: 'muž' })}${vyber('Hledáš', 'sez', { '': 'nepsat', ...SEZONY_CS })}</div>${stitky('S čím ještě pomůžeš, nejvýš tři věci', 'pom', POMOC_CS)}`)}
-    ${cast('Kontakt', `<div class="g2">${pole('Telefon', 'tel', 'type="tel" autocomplete="tel" maxlength="24" placeholder="+420"')}${pole('E-mail', 'em', 'type="email" autocomplete="email" maxlength="70"')}</div><div class="g3">${pole('Ulice a číslo', 'ul', 'autocomplete="address-line1" maxlength="60"')}${pole('PSČ', 'psc', 'autocomplete="postal-code" inputmode="numeric" maxlength="10"')}${pole('Město', 'mes', 'autocomplete="address-level2" maxlength="40"')}${vyber('Země', 'bz', ZEME_CS)}${pole('Datum narození', 'nar', 'type="date" autocomplete="bday"')}${vyber('Rodinný stav', 'ss', { '': 'nepsat', ...Object.fromEntries(Object.entries(STAV_CS).map(([k, v]) => [k, v[zena() ? 0 : 1]])) })}</div>`)}
-    ${cast('Nástup a doklady', `<div class="g3">${pole('Od kdy můžeš', 'od', 'type="date"')}${pole('Do kdy, když to víš', 'do', 'type="date"')}${vyber('Ubytování', 'byt', { '': 'nepsat', hledam: 'hledám pokoj', mam: 'mám vlastní' })}${vyber('Občanství', 'stat', { cz: 'české', sk: 'slovenské' })}${vyber('Povolení', 'pov', POVOLENI_CS)}${vyber('Řidičák', 'rid', { ne: 'nemám', b: 'skupina B' })}</div>`)}
-    ${cast('Kde jsi pracoval' + (zena() ? 'a' : ''), `${S.c.p.length < 2 && S.c.poz ? ukolyHtml(S.c.poz, 'um', S.c.um, MAX_UMIM, 'Co z hledané práce už umíš') : ''}${S.c.p.map(praceHtml).join('')}${S.c.p.length ? '' : '<p class="mut">Když zatím nikde, nech to prázdné.</p>'}${S.c.p.length < MAX_PRACI ? `<button type="button" class="btn ob maly" data-prid>${S.c.p.length ? 'Přidat předchozí práci' : 'Přidat práci'}</button>` : ''}`)}
-    ${cast('Škola', `<div class="g2">${vyber('Nejvyšší vzdělání', 'sk', { '': 'vyber', ...SKOLY_CS })}${S.c.sk && S.c.sk !== 'zs' ? profesePole('Obor jako profese', 'sko', S.c.sko, 'sko', 'nemusíš') : ''}</div>${S.c.sk ? `<div class="g4">${pole('Od', 'ska', 'inputmode="decimal" maxlength="9" placeholder="nemusíš"')}${pole('Do', 'skr', 'inputmode="decimal" maxlength="9" placeholder="06.2019"')}${pole('Název školy', 'skn', 'maxlength="60" placeholder="nemusíš"')}${pole('Město školy', 'skm', 'maxlength="40" placeholder="nemusíš"')}${S.c.skn || S.c.skm ? vyber('Země školy', 'skz', ZEME_CS) : ''}</div>` : ''}`)}
-    ${cast('Jazyky', `<div class="jazy">${S.c.jaz.map(jazykHtml).join('')}${S.c.jaz.length < MAX_JAZYKU ? '<button type="button" class="btn ob maly" data-prijaz>Přidat jazyk</button>' : ''}</div>`)}
-    ${cast('Další znalosti <span>nemusíš</span>', `${stitky('Kurzy a průkazy', 'kur', KURZY_CS)}${stitky('Počítač', 'poc', POCITAC_CS)}${stitky('Volný čas', 'vol', VOLNO_CS)}${stitky('Co opravdu přiložíš', 'pri', PRILOHY_CS)}`)}
-    ${cast('Motivační dopis', `<div class="${S.c.osl ? 'g4' : 'g3'}">${pole('Firma, které píšeš', 'hotel', 'autocomplete="off" maxlength="60"')}${pole('Místo ve Švýcarsku', 'obec', 'autocomplete="off" maxlength="40"')}${osloveni()}</div>${duvodyHtml()}`, true)}
+  udaje: () => `<div class="vedle"><form novalidate data-akce="udaje"><div class="nadp"><h1 class="mensi">${zaplaceno() ? '<button type="button" class="zpet" data-go="hotovo" aria-label="Zpět k dokumentům">←</button>' : '<a class="zpet" href="/zivotopis/" aria-label="Zpět na stránku Životopis">←</a>'}Tvoje údaje</h1><button type="button" class="btn ob maly" data-go="napsat">Vyplnit za mě</button></div>
+    <div class="casti">${cast('O tobě', `${fotoPole()}<div class="gx">${pole('Jméno a příjmení', 'jm', 'autocomplete="name" maxlength="50"')}${profesePole('Práce, kterou hledáš', 'poz', S.c.poz, 'poz', 'třeba pokojská')}${vyber('Píšeš jako', 'rod', { z: 'žena', m: 'muž' })}${vyber('Hledáš', 'sez', { '': 'nepsat', ...SEZONY_CS })}${pole('Telefon', 'tel', 'type="tel" autocomplete="tel" maxlength="24" placeholder="+420"')}${pole('Datum narození', 'nar', 'type="date" autocomplete="bday"')}${pole('E-mail', 'em', 'type="email" autocomplete="email" maxlength="70"')}${pole('Ulice a číslo', 'ul', 'autocomplete="address-line1" maxlength="60"')}${pole('PSČ', 'psc', 'autocomplete="postal-code" inputmode="numeric" maxlength="10"')}${pole('Město', 'mes', 'autocomplete="address-level2" maxlength="40"')}${vyber('Země', 'bz', ZEME_CS)}${S.c.ss ? vyber('Rodinný stav', 'ss', { '': 'nepsat', ...Object.fromEntries(Object.entries(STAV_CS).map(([k, v]) => [k, v[zena() ? 0 : 1]])) }) : ''}</div>`)}
+    ${cast('Nástup a doklady', `<div class="gx">${pole('Od kdy můžeš', 'od', 'type="date"')}${pole('Do kdy, když to víš', 'do', 'type="date"')}${vyber('Ubytování', 'byt', { '': 'nepsat', hledam: 'hledám pokoj', mam: 'mám vlastní' })}${vyber('Občanství', 'stat', { cz: 'české', sk: 'slovenské' })}${vyber('Povolení', 'pov', POVOLENI_CS)}${vyber('Řidičák', 'rid', { ne: 'nemám', b: 'skupina B' })}</div>`)}
+    ${cast('Kde jsi pracoval' + (zena() ? 'a' : ''), `${S.c.p.length < 2 && S.c.poz ? ukolyHtml(S.c.poz, 'um', S.c.um, MAX_UMIM, 'Co z hledané práce už umíš') : ''}${S.c.p.map(praceHtml).join('')}${S.c.p.length < MAX_PRACI ? `<div class="pridej"><button type="button" class="btn ob maly" data-prid>${S.c.p.length ? 'Přidat předchozí práci' : 'Přidat práci'}</button>${S.c.p.length ? '' : '<p class="mut">Když nikde, nevadí.</p>'}</div>` : ''}`)}
+    ${cast('Škola a znalosti', `<div class="gx sko">${vyber('Nejvyšší vzdělání', 'sk', { '': 'vyber', ...SKOLY_CS })}${S.c.sk && S.c.sk !== 'zs' ? profesePole('Obor jako profese', 'sko', S.c.sko, 'sko', 'nemusíš') : ''}${S.c.sk ? `${pole('Od', 'ska', 'inputmode="decimal" maxlength="9" placeholder="nemusíš"')}${pole('Do', 'skr', 'inputmode="decimal" maxlength="9" placeholder="06.2019"')}${pole('Název školy', 'skn', 'maxlength="60" placeholder="nemusíš"')}${pole('Město školy', 'skm', 'maxlength="40" placeholder="nemusíš"')}${S.c.skn || S.c.skm ? vyber('Země školy', 'skz', ZEME_CS) : ''}` : ''}</div>
+    <div class="jazy">${S.c.jaz.map(jazykHtml).join('')}${S.c.jaz.length < MAX_JAZYKU ? '<button type="button" class="lnk" data-prijaz>Přidat jazyk</button>' : ''}</div>${dalsiHtml()}`)}
+    ${cast('Motivační dopis', `<div class="gx${S.c.osl ? ' p8' : ''}">${pole('Firma, které píšeš', 'hotel', 'autocomplete="off" maxlength="60"')}${pole('Místo ve Švýcarsku', 'obec', 'autocomplete="off" maxlength="40"')}${osloveni()}</div>${duvodyHtml()}`, true)}
     </div><div class="akce"><button type="submit" class="btn">${odemceno() ? 'Hotovo' : 'Ukázat náhled'}</button></div>
     <p class="mut sm pod">Údaje jsou uložené jen v tomhle prohlížeči. <button type="button" class="lnk" data-smaz>Smazat všechno</button></p></form>
     <div class="pap prub"><div class="pred">${prepinac('co', [['cv', 'Životopis'], ['do', 'Dopis']], S.co === 'do' ? 'do' : 'cv', 'Co ukázat')}</div><div data-papir="ukaz"></div></div></div>`,
@@ -305,7 +314,7 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <div class="sou"><p><b>Text do e-mailu</b><span>Přilož k němu obě PDF</span></p><button type="button" class="btn ob" data-set="co" data-v="em">Ukázat</button></div>
     <div class="sou"><p><b>Fotka</b><span>${maFotku() ? 'Je v životopisu' : 'Zatím bez fotky'}</span></p>${soubor(maFotku() ? 'Změnit' : 'Přidat')}</div>
     <p class="chy" role="alert" id="zmena">${chyby.foto ?? ''}</p>
-    <h2 class="dalsi">Píšeš i jinam?</h2><p class="ld">Přepiš firmu a dopis se změní. Nic dalšího neplatíš.</p><div class="g2">${pole('Firma', 'hotel', 'maxlength="60"')}${pole('Místo', 'obec', 'maxlength="40"')}${osloveni()}</div>
+    <h2 class="dalsi">Píšeš i jinam?</h2><p class="ld">Přepiš firmu a dopis se změní. Nic dalšího neplatíš.</p><div class="gx dva">${pole('Firma', 'hotel', 'maxlength="60"')}${pole('Místo', 'obec', 'maxlength="40"')}${osloveni()}</div>
     <div class="fl"><span>Jazyk</span>${prepinac('jz', JAZYKY5, S.jz, 'Jazyk')}</div><div class="fl"><span>Šablona životopisu</span>${sablony()}</div><button type="button" class="lnk" data-go="udaje">Upravit svoje údaje</button>
     <h2 class="dalsi">Chceš pokračovat jinde?</h2><p class="ld">Údaje jsou jen v tomhle prohlížeči. Odkaz je přenese třeba z telefonu do počítače. Je v něm všechno kromě fotky, tak ho nikomu neposílej.</p><button type="button" class="btn ob maly" data-prenes>Zkopírovat odkaz s údaji</button></div>
     <div class="pap"><div class="pred">${prepinac('co', [['cv', 'Životopis'], ['do', 'Dopis'], ['em', 'E-mail']], S.co, 'Co ukázat')}</div><div data-papir="ukaz"></div></div></div>`,
@@ -345,7 +354,7 @@ function kresli(nahoru = false) {
   // Kdo má zaplaceno, dostane se po znovunačtení rovnou k dokumentům.
   if (!k && !posledni && zaplaceno()) k = 'hotovo';
   // Rozepsaný formulář se po znovunačtení otevře tam, kde člověk skončil, ne znovu od začátku.
-  if (!k && !posledni && (S.c.jm || S.c.poz || S.c.foto || S.c.p.length || S.c.jaz.some((x) => x.u) || S.c.tel || S.c.hotel || S.c.duv.length)) k = 'udaje';
+  if (!k && !posledni && JSON.stringify({ ...novy().c, ...S.c }) !== JSON.stringify(novy().c)) k = 'udaje';
   if (!Object.keys(OBRAZOVKY).includes(k)) k = 'napsat';
   if (k === 'nahled' || k === 'odemknout' || k === 'hotovo') {
     const plne = vporadku();
@@ -621,6 +630,11 @@ root.addEventListener('input', (e) => {
     const mel = !!chyby[`p${d.i}u`];
     delete chyby[`p${d.i}u`];
     if (mel || byly.length >= max !== jsou.length >= max) { kresli(); return; }
+  } else if ('dalsi' in d) {
+    const [k, v] = t.value.split('-') as [Vic, string];
+    if (v && S.c[k].length < MAX_VYBER) S.c[k] = [...S.c[k], v];
+    kresli();
+    return;
   } else if (d.duv) {
     S.c.duv = t.checked ? [...S.c.duv, d.duv] : S.c.duv.filter((k) => k !== d.duv);
     root.querySelectorAll<HTMLInputElement>('[data-duv]').forEach((x) => { x.disabled = !x.checked && S.c.duv.length >= MAX_DUVODU; });
@@ -656,10 +670,9 @@ root.addEventListener('click', (e) => {
     if (b.closest('.sou')) $('.pap')!.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } else if (d.sti) {
     const k = d.sti as Vic;
-    S.c[k] = S.c[k].includes(d.v!) ? S.c[k].filter((x) => x !== d.v) : [...S.c[k], d.v!];
-    root.querySelectorAll<HTMLButtonElement>(`[data-sti=${k}]`).forEach((x) => { const ma = S.c[k].includes(x.dataset.v!); x.setAttribute('aria-pressed', String(ma)); x.disabled = !ma && S.c[k].length >= MAX_VYBER; });
-    uloz();
-    obnov();
+    S.c[k] = S.c[k].filter((x) => x !== d.v);
+    kresli();
+    $('[data-dalsi]')?.focus({ preventScroll: true });
   } else if (d.tip) {
     const t = $<HTMLTextAreaElement>('#text')!, [, zacatek] = TIPY[Number(d.tip)];
     if (!b.classList.contains('ma') && !t.value.includes(zacatek)) {

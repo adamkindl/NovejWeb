@@ -21,7 +21,7 @@
 #prihlaska .zpet { flex: none; width: 44px; height: 44px; margin-left: -10px; border: 0; background: none; color: #fff; font: 400 26px/1 var(--font-body); cursor: pointer; }
 #prihlaska a.zpet { display: grid; place-items: center; text-decoration: none; }
 #prihlaska .nadp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-#prihlaska .nadp .btn { margin: 0; }
+#prihlaska .nadp .btn.maly { margin: 0; }
 #prihlaska .akce { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 1.6rem 0 1rem; }
 #prihlaska .hla .lnk { min-height: 0; }
 #prihlaska .hla:not(.cv p) { margin-top: 1.4rem; padding: 1rem 1.2rem; border: 1px solid var(--a-line); border-radius: 14px; color: #fff; }
@@ -57,23 +57,18 @@
 #prihlaska .pis .lnk:hover { text-decoration-color: var(--navy); }
 #prihlaska .pis ~ .mut { margin-top: 1rem; }
 /* Formulář leží přímo na tmavém pozadí, světlá jsou jen okénka. Pořadí částí je stejné jako v životopisu. */
-#prihlaska .casti { margin-top: 1.8rem; }
-#prihlaska .cast { padding: 1.7rem 0 .7rem; border-top: 1px solid var(--a-line); }
+#prihlaska .cast { border-top: 1px solid var(--a-line); }
 #prihlaska .cast .ck:has(:checked) { color: #fff; font-weight: 600; }
 #prihlaska .cast .ck { color: var(--a-text); }
 #prihlaska .cast .ck input { border-color: transparent; background-color: var(--bg-alt); }
 #prihlaska .cast .ck input:checked { background-color: #fff; }
-#prihlaska .duv > p:not(.cv p) { margin: .3rem 0 1rem; }
 #prihlaska .cast :is(input:not([type="checkbox"], [type="file"]), select) { border-color: transparent; background-color: var(--bg-alt); color: var(--navy); color-scheme: light; }
 #prihlaska .cast :is(input, select):focus { background-color: #fff; }
 #prihlaska .cast :is(input, select)[aria-invalid] { border-color: #fff; background-color: #fff; }
 #prihlaska .cast ::placeholder { color: var(--muted); opacity: 1; }
 #prihlaska .cast option { background: #fff; color: var(--navy); }
-#prihlaska .cast .sti button { min-height: 38px; padding: 0 14px; }
-#prihlaska .cast .fot { grid-template-columns: 84px minmax(0, 1fr); gap: 18px; }
 #prihlaska .cast .fot .ram { height: 108px; border: 0; background: var(--bg-alt); }
 #prihlaska .cast .fot svg { fill: var(--a-soft); }
-#prihlaska .cast .fot b { font-size: 1rem; }
 #prihlaska .cast :is(select, .jaz .prof input) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2324384d' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); }
 #prihlaska .ck { display: flex; gap: 12px; padding: 9px 0; color: #fff; cursor: pointer; }
 #prihlaska .ck input { flex: none; appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 1px solid var(--a-soft); border-radius: 6px; background: center / 14px no-repeat; cursor: pointer; }
@@ -81,9 +76,6 @@
 #prihlaska .ld + .ck { margin-top: 1.4rem; }
 #prihlaska .ck:has(input:disabled) { opacity: .45; cursor: default; }
 #prihlaska fieldset { min-width: 0; margin: 0 0 1rem; padding: 0; border: 0; }
-#prihlaska .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; align-items: start; }
-#prihlaska .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; align-items: start; }
-#prihlaska .g2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: start; }
 #prihlaska .seg { display: inline-flex; flex-wrap: wrap; padding: 4px; border: 1px solid var(--a-line); border-radius: 999px; }
 #prihlaska .seg button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--a-text); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
 #prihlaska .seg button:hover { color: #fff; }
@@ -113,7 +105,7 @@
 #prihlaska .pryc { width: 44px; height: 50px; margin-left: -8px; padding: 0; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%239fb6d1' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m2 2 10 10M12 2 2 12'/%3E%3C/svg%3E") center no-repeat; cursor: pointer; }
 #prihlaska .jaz:first-child .pryc { margin-top: calc(.95rem * 1.6 + .4rem); }
 #prihlaska .jaz select { text-overflow: ellipsis; }
-#prihlaska :is(.jaz, .g3) .nab { right: auto; width: max-content; min-width: 100%; max-width: 280px; }
+#prihlaska .jaz .nab { right: auto; width: max-content; min-width: 100%; max-width: 280px; }
 #prihlaska .jazy > .btn { margin-top: .3rem; }
 #prihlaska .nab { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; max-height: 330px; margin-top: 6px; padding: 6px; overflow-y: auto; border-radius: 14px; background: #fff; box-shadow: 0 18px 50px -12px #000; color: var(--navy); }
 #prihlaska .nab button { display: block; width: 100%; min-height: 42px; padding: 8px 12px; border: 0; border-radius: 9px; background: none; color: inherit; font: inherit; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
@@ -155,20 +147,9 @@
 #prihlaska .vedle { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 3.5cqw, 48px); align-items: start; padding-top: clamp(1.8rem, 4cqw, 3.4rem); }
 #prihlaska .cast h2 { margin-bottom: 1.1rem; font-size: 1.45rem; line-height: 1.2; }
 #prihlaska .cast h2 span { margin-left: .3em; color: var(--a-soft); font: 400 1rem/1 var(--font-body); letter-spacing: 0; }
-#prihlaska .cast .fl { margin-bottom: .8rem; }
-#prihlaska .cast :is(input:not([type="checkbox"], [type="file"]), select) { height: 46px; }
-#prihlaska .cast :is(.fl > span, .fl > label > span, legend) { margin-bottom: .25rem; }
-#prihlaska .cast .cky { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
-#prihlaska .cast .ck { padding: 6px 0; line-height: 1.4; }
-#prihlaska .cast .pryc { height: 46px; }
-#prihlaska .cast .jaz:first-child .pryc { margin-top: calc(.95rem * 1.6 + .25rem); }
-#prihlaska .cast .jazy { margin-bottom: .9rem; }
 #prihlaska .cast .nab { box-shadow: 0 0 0 1px var(--line), 0 14px 34px -10px rgba(2, 19, 37, .35); }
-#prihlaska .cast > .btn { margin: 0 0 1.2rem; }
 #prihlaska .prc + .prc { padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .1); }
-#prihlaska .prc fieldset { margin-bottom: .9rem; }
 #prihlaska [data-mez]:not(:empty) { margin-top: .8rem; }
-#prihlaska .cast .mut + .btn { margin-top: .9rem; }
 #prihlaska .pod:not(.cv p) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 1rem; }
 #prihlaska .pod .lnk { font-size: inherit; }
 #prihlaska .prh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
@@ -191,7 +172,7 @@
 #prihlaska .sou p { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
 #prihlaska .sou b { display: block; color: #fff; font-size: 1.15rem; }
 #prihlaska .dalsi { margin-top: 2.6rem !important; font-size: 1.6rem; }
-#prihlaska .dalsi ~ .g2 { margin-top: 1.4rem; }
+#prihlaska .dalsi ~ .gx { margin-top: 1.4rem; }
 #prihlaska .mejl { padding: 28px; border-radius: 10px; background: #fff; color: var(--text); overflow-wrap: anywhere; }
 #prihlaska .mejl p + p:not(.cv p) { margin-top: 12px; }
 #prihlaska .mejl .pre { padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--navy); font-weight: 700; }
@@ -219,15 +200,67 @@
   #prihlaska .sab button { flex: 0 0 122px; scroll-snap-align: start; }
   #prihlaska .seg { border-radius: 24px; }
   #prihlaska .seg button { padding: 0 12px; }
-  #prihlaska .cast .cky { grid-template-columns: minmax(0, 1fr); }
-  #prihlaska .cast .sti { gap: 7px; }
   #prihlaska .cast .sti button { min-height: 36px; padding: 0 11px; font-size: .9rem; }
-  #prihlaska .g2 > .g2 { display: contents; }
-  #prihlaska :is(.g2, .g3, .g4) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }
-  #prihlaska :is(.g3 .prof, .prof:has([data-prof="poz"]), .fl:has(> [autocomplete="name"])) { grid-column: 1 / -1; }
-  /* Celé číslo i dlouhý e-mail se do poloviny displeje nevejdou. */
-  #prihlaska .fl:has(> :is([type="tel"], [type="email"])) { grid-column: 1 / -1; }
   #prihlaska .akce .btn { width: 100%; }
   #prihlaska .fot { align-items: start; }
   #prihlaska .orez { padding: 18px; }
+}
+
+/* Krátký formulář: dvanáctinová mřížka, na počítači políčka po třech, na telefonu po dvou. */
+#prihlaska .casti { margin-top: 1.1rem; }
+#prihlaska .cast { padding: 1.15rem 0 .45rem; }
+#prihlaska .cast h2 { margin-bottom: .7rem; font-size: 1.25rem; }
+#prihlaska .cast .fl { margin-bottom: .6rem; }
+#prihlaska .cast :is(.fl > span, .fl > label > span, legend) { margin-bottom: .2rem; font-size: .88rem; line-height: 1.35; white-space: nowrap; }
+#prihlaska .cast [data-mez] .fl > span { white-space: normal; }
+#prihlaska .cast :is(input:not([type="checkbox"], [type="file"]), select) { height: 44px; padding-left: 12px; }
+#prihlaska .cast select { padding-right: 30px; background-position: right 11px center; text-overflow: ellipsis; }
+#prihlaska .gx { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 12px; align-items: start; }
+#prihlaska .gx > * { grid-column: span 4; }
+#prihlaska .gx > .fl:has(> :is([data-c="em"], [data-c="ul"])), #prihlaska .gx.sko > :is(:nth-child(1), :nth-child(2)) { grid-column: span 6; }
+#prihlaska .gx.dva > * { grid-column: span 6; }
+#prihlaska .gx.p8 > *, #prihlaska .gx.p7 > :nth-child(n + 4), #prihlaska .gx.sko > :nth-child(n + 3) { grid-column: span 3; }
+#prihlaska .gx .nab { right: auto; width: max-content; min-width: 100%; max-width: 280px; }
+#prihlaska .cast .fot { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; margin: 0 0 .8rem; }
+#prihlaska .cast .fot .ram { height: 72px; border-radius: 10px; }
+#prihlaska .cast .fot b { font-size: .95rem; }
+#prihlaska .cast .fot b span { margin-left: .2em; color: var(--a-soft); font-weight: 400; }
+#prihlaska .cast .fot .tla { gap: 6px 10px; margin-top: .35rem; }
+#prihlaska .cast .fot .btn { min-height: 38px; padding: 0 16px; font-size: .92rem; }
+#prihlaska .cast .fot .lnk { min-height: 38px; }
+#prihlaska .cast .cky { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+#prihlaska .cast .duv .cky { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#prihlaska .cast .ck { gap: 10px; padding: 5px 0; font-size: .95rem; line-height: 1.35; }
+#prihlaska .cast .ck input { width: 20px; height: 20px; }
+#prihlaska .cast fieldset { margin-bottom: .6rem; }
+#prihlaska .duv > p:not(.cv p) { margin: .1rem 0 .5rem; font-size: .92rem; }
+#prihlaska .cast .duv legend { color: #fff; font-weight: 600; }
+#prihlaska .cast .jazy { margin-bottom: .3rem; }
+#prihlaska .cast .jaz { gap: 0 12px; }
+#prihlaska .cast .pryc { height: 44px; }
+#prihlaska .cast .jaz:first-child .pryc { margin-top: calc(.88rem * 1.35 + .2rem); }
+#prihlaska .cast .sti { margin-bottom: .6rem; }
+#prihlaska .cast .sti button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; }
+#prihlaska .cast .sti button::after { content: ""; width: 9px; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' fill='none' stroke='%239fb6d1' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m1 1 7 7M8 1 1 8'/%3E%3C/svg%3E"); }
+#prihlaska .pridej { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: .7rem; }
+#prihlaska .pridej .btn { min-height: 40px; margin: 0; }
+#prihlaska .pridej p:not(.cv p) { margin: 0; font-size: .92rem; }
+#prihlaska .jazy .lnk { min-height: 36px; }
+#prihlaska .prc + .prc { padding-top: .8rem; }
+#prihlaska .casti + .akce { margin: .8rem 0 .4rem; }
+#prihlaska .pod:not(.cv p) { margin-top: .4rem; }
+@media (max-width: 560px) {
+  #prihlaska .vedle { padding-top: 1.1rem; }
+  #prihlaska .nadp { flex-wrap: nowrap; gap: 6px; }
+  #prihlaska .nadp h1 { gap: 2px; margin: 0; font-size: clamp(1.3rem, 6.6cqw, 1.6rem); white-space: nowrap; }
+  #prihlaska .nadp .btn { min-height: 40px; padding: 0 14px; white-space: nowrap; }
+  #prihlaska .gx { gap: 0 10px; }
+  #prihlaska .gx > *, #prihlaska .gx.p8 > *, #prihlaska .gx.p7 > :nth-child(n + 4), #prihlaska .gx.sko > :nth-child(n) { grid-column: span 6; }
+  #prihlaska .gx.p7 > :nth-child(n + 5) { grid-column: span 4; }
+  #prihlaska .gx > .fl:has(> [data-c="em"]) { grid-column: 1 / -1; }
+  #prihlaska .gx > .fl:has(> [data-c="ul"]) { grid-column: span 8; }
+  #prihlaska .gx > .fl:has(> [data-c="psc"]) { grid-column: span 4; }
+  #prihlaska .cast .cky { grid-template-columns: minmax(0, 1fr); }
+  #prihlaska .cast .duv .cky { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #prihlaska .cast .jaz { gap: 0 6px; }
 }

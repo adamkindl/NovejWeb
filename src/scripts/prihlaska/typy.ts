@@ -34,10 +34,10 @@ export const POCITAC_CS = { office: 'Word a Excel', pokladna: 'Pokladní systém
 export const VOLNO_CS = { hory: 'Turistika', lyze: 'Lyžování', kolo: 'Kolo', beh: 'Běh', lezeni: 'Lezení', fotbal: 'Fotbal', plavani: 'Plavání', vareni: 'Vaření', hudba: 'Hudba', foto: 'Focení', knihy: 'Čtení', cesty: 'Cestování' } as const;
 export const PRILOHY_CS = { posudky: 'Posudky od zaměstnavatelů', diplom: 'Výuční list nebo diplom', kurzy: 'Osvědčení z kurzů' } as const;
 
-/** Věty do dopisu, které si člověk vybere. */
+/** Věty do dopisu, které si člověk vybere. Popisky navazují na „Chci“ a „Nabízím“ a vejdou se na telefonu do poloviny šířky. */
 export const DUVODY_CS = {
-  hory: 'Chci pracovat na horách', jazyk: 'Chci zlepšit jazyk', obor: 'Chci růst v oboru', svet: 'Chci zkušenosti ze zahraničí', nove: 'Baví mě učit se nové věci', vracet: 'Chci se vracet další sezóny', dlouho: 'Chci zůstat delší dobu',
-  spoleh: 'Je na mě spoleh a chodím včas', peclive: 'Záleží mi na pečlivé práci', sam: 'Umím pracovat samostatně', tym: 'Baví mě práce v týmu', lide: 'Baví mě práce s lidmi', klid: 'Zvládám rušný provoz', pomuzu: 'Pomůžu, kde je potřeba', venku: 'Baví mě práce venku', sila: 'Nevadí mi fyzická práce', brzy: 'Nevadí mi brzké vstávání', vikend: 'Můžu večer a o víkendech', smeny: 'Můžu na směny', prescas: 'Můžu i přesčas',
+  hory: 'práci na horách', jazyk: 'zlepšit jazyk', obor: 'růst v oboru', svet: 'zkusit zahraničí', nove: 'učit se nové věci', vracet: 'vracet se', dlouho: 'zůstat déle',
+  spoleh: 'spolehlivost', peclive: 'pečlivost', sam: 'samostatnost', tym: 'práci v týmu', lide: 'práci s lidmi', klid: 'klid v provozu', pomuzu: 'ochotu pomoct', venku: 'práci venku', sila: 'fyzickou práci', brzy: 'brzké vstávání', vikend: 'večery a víkendy', smeny: 'práci na směny', prescas: 'přesčasy',
 } as const;
 /** Prvních pár vět říká, proč tam člověk chce. Zbytek je to, co firmě nabízí. */
 export const PROC = 7;
