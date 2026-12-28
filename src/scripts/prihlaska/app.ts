@@ -225,16 +225,44 @@ const cast = (nadpis: string, obsah: string) => `<section class="cast"><h2>${nad
 /** Prohlížeč uvnitř Instagramu nebo TikToku neumí spolehlivě stahovat soubory a po zavření může údaje zapomenout. */
 const APLIKACE = veVnitrnim(navigator.userAgent);
 const vnitrni = () => (APLIKACE ? `<p class="hla sm">Stránka je otevřená uvnitř ${APLIKACE} a hotové PDF se tu nemusí stáhnout. Zkopíruj si odkaz a vlož ho do Safari nebo Chromu. <button type="button" class="lnk" data-prenes>Zkopírovat odkaz</button></p>` : '');
-const vzorText = 'Třeba: Jmenuju se Jana Nováková, narodila jsem se 14.\u00a03.\u00a01996. Hledám práci jako servírka, nastoupit můžu 1.\u00a06.\u00a02027. Od května 2024 dělám v\u00a0restauraci v\u00a0Brně, obsluhuju hosty a\u00a0dělám kávu. Německy se domluvím, anglicky mluvím celkem dobře. Mám výuční list.';
+const vzorText = 'Třeba: Jmenuju se Jana Nováková, narodila jsem se 14.\u00a03.\u00a01996. Hledám práci jako servírka, nastoupit můžu 1.\u00a06.\u00a02027. Od května 2024 dělám v\u00a0restauraci v\u00a0Brně, obsluhuju hosty a\u00a0dělám kávu. Německy se domluvím. Mám výuční list.';
+
+// Co do textu napsat: název, začátek věty po klepnutí a podle čeho poznáme, že to v textu už je.
+const TIPY: [string, string, RegExp][] = [
+  ['Jméno', 'Jmenuju se ', /[Jj]menuj|[Jj]méno|[Jj]sem \p{Lu}\p{L}+ \p{Lu}/u],
+  ['Datum narození', 'Datum narození: ', /naro[zd]|\d{1,2}\.\s*\d{1,2}\.\s*(19[4-9]\d|200\d)/i],
+  ['Hledaná práce', 'Hledám práci jako ', /hled[aá]m|cht[eě]l|chci|zájem o|ráda? bych/i],
+  ['Nástup', 'Nastoupit můžu ', /n[aá]stoup|nástup|můžu od|volná? od/i],
+  ['Dosavadní práce', 'Moje dosavadní práce: ', /pracoval|pracuj|děl[aá](m|l)|dosavadní práce|praxi|brigád/i],
+  ['Jazyky', 'Německy umím ', /n[eě]m(ecky|čin)|angli|francouz|ital(sk|št)/i],
+  ['Škola', 'Škola: ', /škol|výuční|vyuč|maturi|gympl|gymn[aá]z|učili|učňák/i],
+];
+/** Začátek věty, za kterým ještě nic není, se nepočítá. */
+function maTip(text: string, [, , re]: (typeof TIPY)[number]) {
+  const zacatky = TIPY.map((t) => t[1].trim()).join('|');
+  return re.test(text.replace(new RegExp(`(${zacatky})[\\s.,]*(?=$|${zacatky})`, 'g'), ''));
+}
+function srovnejText() {
+  const t = $<HTMLTextAreaElement>('#text');
+  if (!t) return;
+  t.style.height = 'auto';
+  t.style.height = `${t.scrollHeight}px`;
+  root.querySelectorAll<HTMLElement>('[data-tip]').forEach((b) => {
+    const tip = TIPY[Number(b.dataset.tip)], ma = maTip(t.value, tip);
+    b.classList.toggle('ma', ma);
+    b.setAttribute('aria-label', ma ? `${tip[0]}: už v textu je` : `Přidat do textu: ${tip[0]}`);
+  });
+}
 
 /* ---------- obrazovky ---------- */
 
 const OBRAZOVKY: Record<Obrazovka, () => string> = {
-  napsat: () => `<form class="nap" novalidate data-akce="vypln"><h1>Napiš něco o sobě</h1><p class="ld">Piš česky a vlastními slovy: co hledáš, kde jsi už pracoval, jaké umíš jazyky. My to rozdělíme do životopisu.</p>
-    <label class="sr-only" for="text">Něco o tobě</label><textarea id="text" maxlength="3000" placeholder="${vzorText}">${esc(S.text)}</textarea>
-    ${vnitrni()}<div class="akce"><button type="submit" class="btn">Vyplnit za mě</button><button type="button" class="lnk" data-go="udaje">Vyplním to ručně</button></div>
+  napsat: () => `<form class="nap psat" novalidate data-akce="vypln"><div><h1>Napiš něco o sobě</h1><p class="ld">Stačí pár vět česky. My je rozdělíme do životopisu a ty ho pak zkontroluješ.</p></div>
+    <div><div class="pis"><label class="sr-only" for="text">Něco o tobě</label><textarea id="text" maxlength="3000" placeholder="${vzorText}">${esc(S.text)}</textarea>
+    <div role="group" aria-labelledby="tipy"><p id="tipy">Co se hodí napsat</p><div class="tipy">${TIPY.map(([n], i) => `<button type="button" data-tip="${i}">${n}</button>`).join('')}</div></div>
     <p class="chy" role="alert">${chyby.text ?? ''}</p>
-    <p class="mut sm">Text jednou zpracuje umělá inteligence a my ho neukládáme. <a href="/zasady-zpracovani-osobnich-udaju/">Osobní údaje</a></p></form>`,
+    <div class="akce"><button type="submit" class="btn tm">Vyplnit za mě</button><button type="button" class="lnk" data-go="udaje">Vyplním to ručně</button></div></div>
+    ${vnitrni()}<p class="mut sm">Text jednou zpracuje umělá inteligence a my ho neukládáme. <a href="/zasady-zpracovani-osobnich-udaju/">Osobní údaje</a></p></div></form>`,
   udaje: () => `<div class="vedle"><form novalidate data-akce="udaje"><h1 class="mensi"><button type="button" class="zpet" data-go="napsat" aria-label="Zpět na text">←</button>Zkontroluj údaje</h1>
     ${cast('Co hledáš', `${profesePole('Práce', 'poz', S.c.poz, 'poz', 'třeba pokojská')}<div class="g2">${pole('Firma, které píšeš', 'hotel', 'autocomplete="off" maxlength="60"')}${pole('Místo ve Švýcarsku', 'obec', 'autocomplete="off" maxlength="40"')}</div>${osloveni()}<div class="g2">${pole('Od kdy můžeš', 'od', 'type="date"')}${pole('Do kdy, když to víš', 'do', 'type="date"')}${vyber('Hledáš', 'sez', { '': 'nepsat', ...SEZONY_CS })}${vyber('Ubytování', 'byt', { '': 'nepsat', hledam: 'hledám pokoj', mam: 'mám vlastní' })}</div><div class="fl"><span>Jazyk dokumentů</span>${prepinac('jz', JAZYKY4, S.jz, 'Jazyk dokumentů')}</div>${stitky('Co má v dopise zaznít, nejvýš tři věci', 'duv', DUVODY_CS)}`)}
     ${cast('Kdo jsi', `${pole('Jméno a příjmení', 'jm', 'autocomplete="name" maxlength="50"')}<div class="g2">${pole('Telefon', 'tel', 'type="tel" autocomplete="tel" maxlength="24" placeholder="+420"')}${pole('E-mail', 'em', 'type="email" autocomplete="email" maxlength="70"')}</div>${pole('Ulice a číslo', 'ul', 'autocomplete="address-line1" maxlength="60"')}<div class="g2">${pole('PSČ', 'psc', 'autocomplete="postal-code" inputmode="numeric" maxlength="10"')}${pole('Město', 'mes', 'autocomplete="address-level2" maxlength="40"')}${vyber('Země', 'bz', ZEME_CS)}${pole('Datum narození', 'nar', 'type="date" autocomplete="bday"')}${vyber('Píšeš jako', 'rod', { z: 'žena', m: 'muž' })}${vyber('Občanství', 'stat', { cz: 'české', sk: 'slovenské' })}${vyber('Švýcarské povolení', 'pov', POVOLENI_CS)}${vyber('Řidičák', 'rid', { ne: 'nemám', b: 'skupina B' })}</div>
@@ -283,6 +311,8 @@ function srovnej() {
   });
 }
 new ResizeObserver(srovnej).observe(root);
+window.addEventListener('resize', () => srovnejText());
+void document.fonts?.ready.then(() => srovnejText());
 
 /** Po překreslení se kurzor vrátí na stejné pole. Pole s nabídkou profesí ne, otevřela by se znovu. */
 function kdeJeKurzor(): string {
@@ -315,6 +345,7 @@ function kresli(nahoru = false) {
   posledni = k;
   uloz();
   if ($('[data-papir]')) { papiry(); obnov(); }
+  srovnejText();
 }
 function jdi(k: Obrazovka) { hlaska = ''; chyby = {}; if (location.hash === `#${k}`) kresli(true); else location.hash = k; }
 
@@ -517,7 +548,7 @@ root.addEventListener('input', (e) => {
   const t = e.target as HTMLInputElement;
   const d = t.dataset;
   if (d.prof !== undefined) { ukazNabidku(t, t.value); return; }
-  if (t.id === 'text') { S.text = t.value; uloz(); return; }
+  if (t.id === 'text') { S.text = t.value; uloz(); srovnejText(); return; }
   if (t.type === 'file') { const f = t.files?.[0]; t.value = ''; void nactiFotku(f); return; }
   if (d.c) {
     (S.c as unknown as Record<string, unknown>)[d.c] = t.value;
@@ -575,6 +606,19 @@ root.addEventListener('click', (e) => {
     root.querySelectorAll<HTMLButtonElement>(`[data-sti=${k}]`).forEach((x) => { const ma = S.c[k].includes(x.dataset.v!); x.setAttribute('aria-pressed', String(ma)); x.disabled = !ma && S.c[k].length >= MAX_VYBER; });
     uloz();
     obnov();
+  } else if (d.tip) {
+    const t = $<HTMLTextAreaElement>('#text')!, [, zacatek] = TIPY[Number(d.tip)];
+    if (!b.classList.contains('ma') && !t.value.includes(zacatek)) {
+      const pred = t.value.trim();
+      t.value = `${pred}${pred && !/[.!?:,]$/.test(pred) ? '.' : ''}${pred ? ' ' : ''}${zacatek}`;
+      S.text = t.value;
+      uloz();
+      srovnejText();
+    }
+    const za = t.value.indexOf(zacatek) + zacatek.length;
+    const kam = za >= zacatek.length ? za : t.value.length;
+    t.focus();
+    t.setSelectionRange(kam, kam);
   } else if (d.go) jdi(d.go as Obrazovka);
   else if ('prid' in d) { S.c.p.push(novaPrace()); kresli(); }
   else if (d.uber) { S.c.p.splice(Number(d.uber), 1); chyby = {}; kresli(); }

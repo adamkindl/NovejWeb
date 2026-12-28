@@ -35,7 +35,24 @@
 #prihlaska ::placeholder { color: var(--a-soft); opacity: .8; }
 #prihlaska select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239fb6d1' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
 #prihlaska option { background: var(--navy); color: #fff; }
-#prihlaska .nap textarea { height: auto; min-height: 270px; margin-top: 2rem; padding: 22px 24px; border-radius: 18px; font-size: 1.15rem; line-height: 1.6; resize: vertical; }
+/* Psaní vlastními slovy: vlevo nadpis, vpravo bílý list */
+#prihlaska .nap.psat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5cqw, 4.5rem); align-items: start; max-width: none; }
+#prihlaska .pis { padding: clamp(20px, 3cqw, 32px); border-radius: 22px; background: #fff; color: var(--navy); color-scheme: light; }
+#prihlaska .pis textarea { display: block; height: auto; min-height: 230px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--navy); font-size: 1.15rem; line-height: 1.6; resize: none; overflow: hidden; }
+#prihlaska .pis ::placeholder { color: var(--muted); opacity: .85; }
+#prihlaska .pis #tipy { margin: 1.4rem 0 .7rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .95rem; font-weight: 600; }
+#prihlaska .tipy { display: flex; flex-wrap: wrap; gap: 8px; }
+#prihlaska .tipy button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px 0 13px; border: 1px solid var(--note-line); border-radius: 999px; background: none; color: var(--navy-2); font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; transition: background-color .2s; }
+#prihlaska .tipy button::before { content: ""; width: 14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%2324384d' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 2v10M2 7h10'/%3E%3C/svg%3E") center / contain no-repeat; }
+#prihlaska .tipy button:hover { background: var(--bg-alt); }
+#prihlaska .tipy .ma { border-color: transparent; background: var(--bg-alt); color: var(--navy); font-weight: 600; }
+#prihlaska .tipy .ma::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23021325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 7.5 3.2 3.2L12 3.6'/%3E%3C/svg%3E"); }
+#prihlaska .pis .chy:not(.cv p) { margin-top: 1rem; color: var(--navy); }
+#prihlaska .pis .akce { margin: 1.6rem 0 0; }
+#prihlaska .pis .btn.tm:hover { background: var(--navy-2); }
+#prihlaska .pis .lnk { color: var(--navy); }
+#prihlaska .pis .lnk:hover { text-decoration-color: var(--navy); }
+#prihlaska .pis ~ .mut { margin-top: 1rem; }
 #prihlaska .ck { display: flex; gap: 12px; padding: 9px 0; color: #fff; cursor: pointer; }
 #prihlaska .ck input { flex: none; appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 1px solid var(--a-soft); border-radius: 6px; background: center / 14px no-repeat; cursor: pointer; }
 #prihlaska .ck input:checked { border-color: #fff; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23021325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 7.5 3 3 6-7'/%3E%3C/svg%3E"); }
@@ -138,6 +155,7 @@
   #prihlaska .kup { position: static; max-width: 520px; }
 }
 @media (max-width: 820px) {
+  #prihlaska .nap.psat { grid-template-columns: minmax(0, 1fr); }
   #prihlaska .vedle { grid-template-columns: minmax(0, 1fr); }
   #prihlaska .pap { position: static; }
   /* Průběžný náhled by byl až pod dlouhým formulářem. Celý se ukáže na další obrazovce. */
