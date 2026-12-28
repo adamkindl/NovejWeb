@@ -278,23 +278,25 @@ p { margin: 0 0 1rem; }
 /* Footer */
 
 /* Patička: světle modrošedá jako pozadí webu (tmavá by splynula s checklistem nad ní). Logo vlevo, sloupce odkazů, dole copyright a zásady. */
-.site-footer { padding: clamp(2.8rem, 6cqw, 4.5rem) 0 2rem; font-size: .92rem; color: var(--muted); background: var(--bg-alt); border-top: 1px solid var(--line); }
+.site-footer { padding: clamp(1.5rem, 3cqw, 2rem) 0 1rem; font-size: .92rem; color: var(--muted); background: var(--bg-alt); border-top: 1px solid var(--line); }
 .site-footer a { color: var(--text); text-decoration: none; }
 .site-footer a:hover { color: var(--navy); }
-.f-top { display: grid; gap: 2.2rem; }
+.f-top { display: grid; gap: 1.3rem; }
 @media (min-width: 760px) { .f-top { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 3rem; } }
 .f-logo.f-logo { font-family: "Lexend Logo", var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1; letter-spacing: -0.04em; color: var(--navy); }
 .f-logo:hover { text-decoration: none; }
 .f-logo.f-logo { padding: .3rem 0; margin: -.3rem 0; }
-.f-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.f-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1.5rem; }
 @media (min-width: 760px) { .f-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.f-cols div { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; min-width: 0; }
+.f-cols div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 /* Odkazy mají na telefonu dost vysokou plochu na klepnutí (aspoň 32 px). */
 .f-cols a { padding: .3rem 1.6rem .3rem 0; overflow-wrap: anywhere; }
+/* Na počítači se kliká myší, řádky můžou být těsnější. */
+@media (min-width: 900px) and (pointer: fine) { .f-cols a { padding-top: .1rem; padding-bottom: .1rem; } }
 .f-bottom a { display: inline-block; padding: .3rem 0; }
-.f-h { margin: 0 0 .5rem; font-weight: 700; color: var(--navy); }
-.f-bottom { display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between; align-items: baseline; margin-top: clamp(2.5rem, 5cqw, 3.5rem); padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .84rem; }
-.f-bottom span { max-width: 60ch; }
+.f-h { margin: 0 0 .25rem; font-weight: 700; color: var(--navy); }
+.f-bottom { display: flex; flex-wrap: wrap; gap: .3rem 2rem; justify-content: space-between; align-items: baseline; margin-top: 1.2rem; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .84rem; }
+.f-bottom span { max-width: 110ch; }
 
 /* Simple text page */
 .page { padding: 3rem 0 5rem; }
