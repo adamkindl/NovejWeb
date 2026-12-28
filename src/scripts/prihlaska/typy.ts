@@ -4,10 +4,12 @@
 export type Rod = 'z' | 'm';
 /** t profese, f podnik, v velikost, m druh podniku, c město, z země, a–b od–do, u úkoly, g čím je vyplněná mezera po téhle práci */
 export interface Zkusenost { t: string; f: string; v: string; m: string; c: string; z: string; a: string; b: string; u: number[]; g: string }
+/** k kód jazyka ze seznamu (jazyky-seznam.ts), u úroveň A1 až C2 nebo M jako rodný */
+export interface ZnalostJazyka { k: string; u: string }
 export interface Udaje {
   poz: string; rod: Rod; jm: string; tel: string; em: string; ul: string; psc: string; mes: string; bz: string; nar: string; ss: string;
   od: string; do: string; sez: string; byt: string; stat: string; pov: string; rid: string; foto: string; bezFotky: boolean;
-  p: Zkusenost[]; um: number[]; pom: string[]; de: string; en: string; fr: string; it: string;
+  p: Zkusenost[]; um: number[]; pom: string[]; jaz: ZnalostJazyka[];
   sk: string; sko: string; skn: string; skm: string; skz: string; ska: string; skr: string;
   kur: string[]; poc: string[]; vol: string[]; pri: string[]; hotel: string; obec: string; osl: string; kon: string; duv: string[];
 }
@@ -46,6 +48,7 @@ export const PRACI_S_UKOLY = 3;
 export const MAX_UKOLU = 3;
 export const MAX_UMIM = 6;
 export const MAX_VYBER = 3;
+export const MAX_JAZYKU = 6;
 
 /** „5/2024“, „5. 2024“ i „05.2024“ → „05.2024“. Samotný rok zůstane rokem. Jinak null. */
 export function mesic(s: string): string | null {

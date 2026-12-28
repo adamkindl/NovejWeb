@@ -2,11 +2,12 @@
 // Vyplněné údaje a fotka jsou uložené jen v prohlížeči. Dokumenty skládá server (worker/prihlaska), před zaplacením bez textu.
 import { orez, otevri } from './foto';
 import { najdi } from './hledani';
+import { JAZYKY_RADKY, ZACATEK, ctiJazyky, nazevJazyka, prazdneJazyky } from './jazyky';
 import { jazykMista } from './mista';
 import { PREFIX, rozbal, sbal, veVnitrnim } from './prenos';
 import {
-  DUVODY_CS, JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, MEZERY_CS, MISTA_CS, OSLOVENI_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
-  STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS, mesic, mezera, type Udaje, type Zkusenost,
+  DUVODY_CS, JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_JAZYKU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, MEZERY_CS, MISTA_CS, OSLOVENI_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
+  STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS, mesic, mezera, type Udaje, type Zkusenost, type ZnalostJazyka,
 } from './typy';
 import { SIRKA, vejdiSe } from './velikost';
 import type { Radek } from '../../../worker/prihlaska/profese';
@@ -34,7 +35,7 @@ const novy = (): Stav => ({
   text: '', jz: 1, jzRucne: false, vz: 0, co: 'cv',
   c: {
     poz: '', rod: 'z', jm: '', tel: '', em: '', ul: '', psc: '', mes: '', bz: 'cz', nar: '', ss: '', od: '', do: '', sez: '', byt: '', stat: 'cz', pov: 'n', rid: 'ne', foto: '', bezFotky: true,
-    p: [], um: [], pom: [], de: '', en: '', fr: '', it: '', sk: '', sko: '', skn: '', skm: '', skz: 'cz', ska: '', skr: '', kur: [], poc: [], vol: [], pri: [], hotel: '', obec: '', osl: '', kon: '', duv: [],
+    p: [], um: [], pom: [], jaz: prazdneJazyky(), sk: '', sko: '', skn: '', skm: '', skz: 'cz', ska: '', skr: '', kur: [], poc: [], vol: [], pri: [], hotel: '', obec: '', osl: '', kon: '', duv: [],
   },
 });
 
@@ -44,7 +45,8 @@ const pis = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stri
 let S = novy();
 {
   const u = cti<Partial<Stav>>(ULOZENO);
-  if (u?.c && Array.isArray(u.c.p)) S = { ...S, ...u, c: { ...S.c, ...u.c, p: u.c.p.map((x) => ({ ...novaPrace(), ...x, u: x.u.slice(0, MAX_UKOLU) })) } };
+  if (u?.c && Array.isArray(u.c.p)) S = { ...S, ...u, c: { ...S.c, ...u.c, p: u.c.p.map((x) => ({ ...novaPrace(), ...x, u: x.u.slice(0, MAX_UKOLU) })), jaz: ctiJazyky(u.c as unknown as Record<string, unknown>) } };
+  for (const k of ['de', 'en', 'fr', 'it']) delete (S.c as unknown as Record<string, unknown>)[k];
   if (!SABLONY[S.vz]) S.vz = 0;
 }
 let klic = cti<Klic>(KLIC);
@@ -71,6 +73,9 @@ const volej = async <X,>(adresa: string, telo?: unknown): Promise<{ status: numb
 
 const profese = (id: string) => radky.find((r) => r[0] === id);
 const nazev = (id: string) => profese(id)?.[S.c.rod === 'z' ? 2 : 1] ?? '';
+/** Pole se seznamem je na profesi, nebo na jazyk („j“ a pořadí). */
+const jeJazyk = (kam: string) => /^j\d$/.test(kam);
+const nazevPole = (kam: string, id: string) => (jeJazyk(kam) ? nazevJazyka(id) : nazev(id));
 async function nactiUkoly(id: string) {
   if (!id || ukolyPrace.has(id)) return;
   const { status, d } = await volej<{ kde?: string; u: string[] }>(`profese?id=${id}`);
@@ -111,6 +116,10 @@ function zkontroluj(): Record<string, string> {
     if (!a) e[`p${i}a`] = 'Napiš měsíc a rok, třeba 05.2024.';
     if (b === null) e[`p${i}b`] = 'Napiš měsíc a rok, nebo nech prázdné.';
     if (a && b && poradi(b) < poradi(a)) e[`p${i}b`] = 'Konec je dřív než začátek.';
+  });
+  c.jaz.forEach((x, i) => {
+    if (x.u && !x.k) e[`j${i}`] = 'Vyber jazyk ze seznamu.';
+    if (x.k && !x.u && !ZACATEK.includes(x.k)) e[`j${i}u`] = 'Vyber, jak ho umíš.';
   });
   povinne('sk', 'Vyber vzdělání.');
   if (c.sk && !mesic(c.skr)) e.skr = 'Napiš rok nebo měsíc a rok, třeba 06.2019.';
@@ -178,7 +187,7 @@ const prac = (i: number, t: string, k: 'f' | 'v' | 'c' | 'a' | 'b', x = '') => `
 const pracV = (i: number, t: string, k: 'm' | 'z', o: Volby) => `<label class="fl"><span>${t}</span><select data-p="${k}" data-i="${i}">${opt(o, S.c.p[i][k])}</select></label>`;
 const prepinac = (k: 'jz' | 'co', o: [string, string][], v: string | number, popis: string) => `<div class="seg" role="group" aria-label="${popis}">${o.map(([a, t]) => `<button type="button" data-set="${k}" data-v="${a}" aria-pressed="${a === String(v)}">${t}</button>`).join('')}</div>`;
 /** Pole na profesi: píše se do něj a pod ním se ukazují názvy ze seznamu. */
-const profesePole = (t: string, kam: string, id: string, k: string, priklad: string) => `<div class="fl prof"><label><span>${t}</span><input data-prof="${kam}" value="${esc(nazev(id))}" placeholder="${priklad}" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"${aria(k)}></label><div class="nab" role="listbox" hidden></div>${chyba(k)}</div>`;
+const profesePole = (t: string, kam: string, id: string, k: string, priklad: string) => `<div class="fl prof"><label><span>${t}</span><input data-prof="${kam}" value="${esc(nazevPole(kam, id))}" placeholder="${priklad}" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"${aria(k)}></label><div class="nab" role="listbox" hidden></div>${chyba(k)}</div>`;
 
 type Vic = 'duv' | 'pom' | 'kur' | 'poc' | 'vol' | 'pri';
 /** Výběr několika možností najednou. */
@@ -189,7 +198,8 @@ const sablony = () => `<div class="sab" role="group" aria-label="Šablona život
 
 const JAZYKY4 = [1, 2, 3, 4].map((j): [string, string] => [String(j), JAZYK_NAZEV[j]]);
 const JAZYKY5: [string, string][] = [...JAZYKY4, ['0', JAZYK_NAZEV[0]]];
-const UROVEN: Volby = { '': 'neumím', A1: 'A1, základy', A2: 'A2, domluvím se', B1: 'B1, mluvím celkem dobře', B2: 'B2, mluvím dobře', C1: 'C1, mluvím výborně', C2: 'C2, skoro jako rodilý' };
+const UROVEN: Volby = { '': 'neumím', A1: 'A1, základy', A2: 'A2, domluvím se', B1: 'B1, celkem dobře', B2: 'B2, dobře', C1: 'C1, výborně', C2: 'C2, jako rodilý', M: 'rodný jazyk' };
+const jazykHtml = (x: ZnalostJazyka, i: number) => `<div class="jaz">${profesePole('Jazyk', `j${i}`, x.k, `j${i}`, 'třeba španělština')}<label class="fl"><span>Jak ho umíš</span><select data-j="${i}"${aria(`j${i}u`)}>${opt({ ...UROVEN, '': ZACATEK.includes(x.k) ? 'neumím' : 'vyber' }, x.u)}</select>${chyba(`j${i}u`)}</label><button type="button" class="pryc" data-ubjaz="${i}" aria-label="Odebrat ${esc(nazevJazyka(x.k).toLowerCase() || 'jazyk')}"></button></div>`;
 
 const zena = () => S.c.rod === 'z';
 /** Zaškrtávací seznam úkolů. `kam` je pořadí práce, nebo „um“ pro to, co člověk umí i bez praxe. */
@@ -268,7 +278,7 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     ${cast('Kdo jsi', `${pole('Jméno a příjmení', 'jm', 'autocomplete="name" maxlength="50"')}<div class="g2">${pole('Telefon', 'tel', 'type="tel" autocomplete="tel" maxlength="24" placeholder="+420"')}${pole('E-mail', 'em', 'type="email" autocomplete="email" maxlength="70"')}</div>${pole('Ulice a číslo', 'ul', 'autocomplete="address-line1" maxlength="60"')}<div class="g2">${pole('PSČ', 'psc', 'autocomplete="postal-code" inputmode="numeric" maxlength="10"')}${pole('Město', 'mes', 'autocomplete="address-level2" maxlength="40"')}${vyber('Země', 'bz', ZEME_CS)}${pole('Datum narození', 'nar', 'type="date" autocomplete="bday"')}${vyber('Píšeš jako', 'rod', { z: 'žena', m: 'muž' })}${vyber('Občanství', 'stat', { cz: 'české', sk: 'slovenské' })}${vyber('Švýcarské povolení', 'pov', POVOLENI_CS)}${vyber('Řidičák', 'rid', { ne: 'nemám', b: 'skupina B' })}</div>
       ${fotoPole()}`)}
     ${cast('Kde jsi pracoval' + (zena() ? 'a' : ''), `${S.c.p.map(praceHtml).join('')}${S.c.p.length ? '' : '<p class="mut">Zatím nic. V dopise pak bude, že se chceš práci naučit.</p>'}${S.c.p.length < MAX_PRACI ? `<button type="button" class="btn ob" data-prid>${S.c.p.length ? 'Přidat předchozí práci' : 'Přidat práci'}</button>` : ''}${S.c.p.length < 2 && S.c.poz ? ukolyHtml(S.c.poz, 'um', S.c.um, MAX_UMIM, `Co z téhle práce už umíš? Hodí se, když máš málo praxe.`) : ''}`)}
-    ${cast('Jazyky a škola', `<div class="g2">${vyber('Němčina', 'de', UROVEN)}${vyber('Angličtina', 'en', UROVEN)}${vyber('Francouzština', 'fr', UROVEN)}${vyber('Italština', 'it', UROVEN)}${vyber('Nejvyšší vzdělání', 'sk', { '': 'vyber', ...SKOLY_CS })}</div>${S.c.sk ? `${S.c.sk === 'zs' ? '' : profesePole('Obor jako profese', 'sko', S.c.sko, 'sko', 'nemusíš')}<div class="g2">${pole('Od', 'ska', 'inputmode="decimal" maxlength="9" placeholder="nemusíš"')}${pole('Do', 'skr', 'inputmode="decimal" maxlength="9" placeholder="06.2019"')}${pole('Název školy', 'skn', 'maxlength="60" placeholder="nemusíš"')}${pole('Město školy', 'skm', 'maxlength="40" placeholder="nemusíš"')}${S.c.skn || S.c.skm ? vyber('Země školy', 'skz', ZEME_CS) : ''}</div>` : ''}`)}
+    ${cast('Jazyky a škola', `<div class="jazy">${S.c.jaz.map(jazykHtml).join('')}${S.c.jaz.length < MAX_JAZYKU ? '<button type="button" class="btn ob" data-prijaz>Přidat jazyk</button>' : ''}</div><div class="g2">${vyber('Nejvyšší vzdělání', 'sk', { '': 'vyber', ...SKOLY_CS })}</div>${S.c.sk ? `${S.c.sk === 'zs' ? '' : profesePole('Obor jako profese', 'sko', S.c.sko, 'sko', 'nemusíš')}<div class="g2">${pole('Od', 'ska', 'inputmode="decimal" maxlength="9" placeholder="nemusíš"')}${pole('Do', 'skr', 'inputmode="decimal" maxlength="9" placeholder="06.2019"')}${pole('Název školy', 'skn', 'maxlength="60" placeholder="nemusíš"')}${pole('Město školy', 'skm', 'maxlength="40" placeholder="nemusíš"')}${S.c.skn || S.c.skm ? vyber('Země školy', 'skz', ZEME_CS) : ''}</div>` : ''}`)}
     <details class="cast vic"${dalsiOtevrene || S.c.ss || [S.c.pom, S.c.kur, S.c.poc, S.c.vol, S.c.pri].some((x) => x.length) ? ' open' : ''}><summary><h2>Co ještě můžeš přidat</h2><span>nemusíš</span></summary><div>${stitky('S čím ještě pomůžeš', 'pom', POMOC_CS)}${stitky('Kurzy a průkazy', 'kur', KURZY_CS)}${stitky('Počítač', 'poc', POCITAC_CS)}${stitky('Volný čas', 'vol', VOLNO_CS)}${stitky('Co k tomu opravdu přiložíš', 'pri', PRILOHY_CS)}<div class="g2">${vyber('Rodinný stav', 'ss', { '': 'nepsat', ...Object.fromEntries(Object.entries(STAV_CS).map(([k, v]) => [k, v[zena() ? 0 : 1]])) })}</div></div></details>
     <div class="akce"><button type="submit" class="btn">${odemceno() ? 'Hotovo' : 'Ukázat náhled'}</button><button type="button" class="lnk" data-smaz>Smazat všechno</button></div>
     <p class="mut sm">Údaje jsou uložené jen v tomhle prohlížeči.</p></form>
@@ -327,7 +337,7 @@ function kresli(nahoru = false) {
   // Kdo má zaplaceno, dostane se po znovunačtení rovnou k dokumentům.
   if (!k && !posledni && zaplaceno()) k = 'hotovo';
   // Rozepsaný formulář se po znovunačtení otevře tam, kde člověk skončil, ne znovu od začátku.
-  if (!k && !posledni && (S.c.jm || S.c.poz || S.c.foto || S.c.p.length)) k = 'udaje';
+  if (!k && !posledni && (S.c.jm || S.c.poz || S.c.foto || S.c.p.length || S.c.jaz.some((x) => x.u))) k = 'udaje';
   if (!Object.keys(OBRAZOVKY).includes(k)) k = 'napsat';
   if (k === 'nahled' || k === 'odemknout' || k === 'hotovo') {
     const plne = vporadku();
@@ -409,7 +419,10 @@ const AKCE: Record<string, (form: HTMLFormElement) => void> = {
       const { status, d } = await volej<{ c?: Partial<Udaje> }>('vypln', { text: S.text });
       if (status === 429) return 'Dnes už jsi to zkusil několikrát. Zítra to půjde znovu, nebo to vyplň ručně.';
       if (status !== 200 || !d.c) return 'Teď to samo vyplnit nejde. Vyplň to prosím ručně.';
-      Object.assign(S.c, d.c);
+      const { jaz = [], ...ostatni } = d.c;
+      Object.assign(S.c, ostatni);
+      // Co v textu bylo, přepíše úroveň. Jazyky, které už člověk vybral a v textu nejsou, zůstanou.
+      S.c.jaz = ctiJazyky({ jaz: [...S.c.jaz.map((x) => jaz.find((y) => y.k === x.k) ?? x), ...jaz] });
       S.c.p = S.c.p.map((x) => ({ ...novaPrace(), ...x }));
       if (d.c.obec && !S.jzRucne) S.jz = jazykMista(d.c.obec);
       await Promise.all([S.c.poz, ...S.c.p.map((x) => x.t)].map(nactiUkoly));
@@ -482,7 +495,11 @@ let aktivni = -1;
 const nabidka = (i: HTMLInputElement) => i.closest('.prof')!.querySelector<HTMLElement>('.nab')!;
 function ukazNabidku(i: HTMLInputElement, dotaz: string) {
   const n = nabidka(i);
-  const nalez = najdi(radky, dotaz, dotaz ? 8 : 14);
+  const kam = i.dataset.prof!;
+  // Jazyk, který už v životopisu je, se znovu nenabízí. Rodný se tam píše sám podle občanství.
+  const nalez = jeJazyk(kam)
+    ? najdi(JAZYKY_RADKY.filter((r) => r[0] !== (S.c.stat === 'sk' ? 'sk' : 'cs') && !S.c.jaz.some((x, n) => x.k === r[0] && `j${n}` !== kam)), dotaz, dotaz ? 12 : 30)
+    : najdi(radky, dotaz, dotaz ? 8 : 14);
   aktivni = -1;
   n.innerHTML = nalez.length
     ? nalez.map((r) => `<button type="button" role="option" tabindex="-1" data-prof-id="${r[0]}">${esc(r[1])}${r[1] === r[2] ? '' : ` <span>${esc(r[2].toLowerCase())}</span>`}</button>`).join('')
@@ -506,6 +523,15 @@ function vyberProfesi(i: HTMLInputElement, id: string) {
     obnov();
     return;
   }
+  if (jeJazyk(kam)) {
+    const n = Number(kam.slice(1));
+    S.c.jaz[n].k = id;
+    delete chyby[kam];
+    delete chyby[`j${n}u`];
+    kresli();
+    $(`[data-j="${n}"]`)?.focus({ preventScroll: true });
+    return;
+  }
   const x = S.c.p[Number(kam)];
   x.t = id;
   x.u = [];
@@ -523,9 +549,9 @@ root.addEventListener('focusout', (e) => {
   if (i.dataset?.prof === undefined) return;
   const kam = i.dataset.prof!;
   zavriNabidky();
-  const id = kam === 'poz' || kam === 'sko' ? S.c[kam] : S.c.p[Number(kam)]?.t ?? '';
+  const id = jeJazyk(kam) ? S.c.jaz[Number(kam.slice(1))]?.k ?? '' : kam === 'poz' || kam === 'sko' ? S.c[kam] : S.c.p[Number(kam)]?.t ?? '';
   // Nedopsaný text by mátl, platí jen vybraná položka. Obor jde i smazat.
-  if (kam === 'sko' && !i.value.trim() && id) { S.c.sko = ''; uloz(); obnov(); } else i.value = nazev(id);
+  if (kam === 'sko' && !i.value.trim() && id) { S.c.sko = ''; uloz(); obnov(); } else i.value = nazevPole(kam, id);
 });
 root.addEventListener('keydown', (e) => {
   const i = e.target as HTMLInputElement;
@@ -557,6 +583,9 @@ root.addEventListener('input', (e) => {
       if (j !== S.jz && posledni === 'udaje') { S.jz = j; root.querySelectorAll<HTMLElement>('[data-set=jz]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === String(j)))); }
     }
     if (d.c === 'rod' || d.c === 'sk' || d.c === 'osl') { delete chyby[d.c]; kresli(); return; }
+  } else if (d.j) {
+    S.c.jaz[Number(d.j)].u = t.value;
+    delete chyby[`j${d.j}u`];
   } else if (d.p) {
     (S.c.p[Number(d.i)] as unknown as Record<string, unknown>)[d.p] = t.value;
     // Už při psaní, ne až po opuštění pole: jinak by se stránka posunula pod kurzorem a klik na tlačítko pod tím by minul.
@@ -621,6 +650,8 @@ root.addEventListener('click', (e) => {
     t.setSelectionRange(kam, kam);
   } else if (d.go) jdi(d.go as Obrazovka);
   else if ('prid' in d) { S.c.p.push(novaPrace()); kresli(); }
+  else if ('prijaz' in d) { S.c.jaz.push({ k: '', u: '' }); kresli(); $(`[data-prof="j${S.c.jaz.length - 1}"]`)?.focus({ preventScroll: true }); }
+  else if (d.ubjaz) { S.c.jaz.splice(Number(d.ubjaz), 1); for (const k of Object.keys(chyby)) if (/^j\d/.test(k)) delete chyby[k]; kresli(); }
   else if (d.uber) { S.c.p.splice(Number(d.uber), 1); chyby = {}; kresli(); }
   else if (d.vic) { vsechnyUkoly.add(d.vic); kresli(); }
   else if ('vyrez' in d) { if (zdrojFotky) void upravFotku(zdrojFotky); }

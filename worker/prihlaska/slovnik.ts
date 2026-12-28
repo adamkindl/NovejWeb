@@ -16,12 +16,6 @@ export const T = {
   ref: ['Reference', 'Referenzen', 'Références', 'Referenze', 'References'],
   refv: ['Na vyžádání', 'Auf Anfrage', 'Sur demande', 'Su richiesta', 'On request'],
   pri: ['Přílohy', 'Beilagen', 'Annexes', 'Allegati', 'Enclosures'],
-  cestina: ['Čeština', 'Tschechisch', 'Tchèque', 'Ceco', 'Czech'],
-  slovencina: ['Slovenština', 'Slowakisch', 'Slovaque', 'Slovacco', 'Slovak'],
-  de: ['Němčina', 'Deutsch', 'Allemand', 'Tedesco', 'German'],
-  en: ['Angličtina', 'Englisch', 'Anglais', 'Inglese', 'English'],
-  fr: ['Francouzština', 'Französisch', 'Français', 'Francese', 'French'],
-  it: ['Italština', 'Italienisch', 'Italien', 'Italiano', 'Italian'],
   M: ['Rodný jazyk', 'Muttersprache', 'Langue maternelle', 'Lingua madre', 'Native language'],
 } satisfies Record<string, Texty>;
 

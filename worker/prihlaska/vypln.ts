@@ -2,7 +2,8 @@
 // 1. dotaz vytáhne údaje, 2. dotaz vybere profese a úkoly, ale jen z našeho seznamu. AI tak sama nic nepřekládá ani nepřidává
 // a výsledek si člověk ve formuláři zkontroluje. Text neukládáme ani nelogujeme.
 import Anthropic from '@anthropic-ai/sdk';
-import { KURZY_CS, MAX_PRACI, MAX_UKOLU, MAX_VYBER, MISTA_CS, POCITAC_CS, POVOLENI_CS, SEZONY_CS, SKOLY_CS, STAV_CS, UROVNE, VOLNO_CS, ZEME_CS, mesic, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
+import { JAZYKY_RADKY } from '../../src/scripts/prihlaska/jazyky';
+import { KURZY_CS, MAX_JAZYKU, MAX_PRACI, MAX_UKOLU, MAX_VYBER, MISTA_CS, POCITAC_CS, POVOLENI_CS, SEZONY_CS, SKOLY_CS, STAV_CS, UROVNE, VOLNO_CS, ZEME_CS, mesic, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
 import { bezDiakritiky, najdi } from '../../src/scripts/prihlaska/hledani';
 import { nactiPraci, nactiRejstrik } from './profese';
 
@@ -25,6 +26,7 @@ Projdi text větu po větě a vyplň všechno, co v něm je. Co tam není, nech 
 - "velikost" u práce: počet pokojů hotelu nebo míst v restauraci, jen číslo.
 - "rod" podle toho, jak o sobě píše: "z" žena, "m" muž, "" když to nejde poznat.
 - Jazyky: napsanou úroveň nech. Slovní popis převeď: základy A1, domluvím se A2, celkem dobře B1, dobře B2, výborně C1. Neuvedený jazyk "".
+- "dalsi_jazyky": ostatní cizí jazyky, které umí, názvem v prvním pádě ("španělština"). M dej, jen když píše, že je to jeho rodný jazyk. Když úroveň nepíše, dej uroven "". Rodnou češtinu nebo slovenštinu vynech.
 - "skola_od" a "skola_do" jako MM.RRRR, nebo jen RRRR.
 - "obor": vyučení nebo obor školy jako název profese v prvním pádě.`;
 
@@ -38,6 +40,7 @@ const SCHEMA = objekt({
   hledana: s, firma: s, firma_mesto: s,
   prace: { type: 'array', items: objekt({ profese: s, firma: s, velikost: s, misto: e(Object.keys(MISTA_CS)), mesto: s, zeme: e(Object.keys(ZEME_CS)), od: s, do: s, delal: { type: 'array', items: s } }) },
   nemcina: e(UROVNE), anglictina: e(UROVNE), francouzstina: e(UROVNE), italstina: e(UROVNE),
+  dalsi_jazyky: { type: 'array', items: objekt({ jazyk: s, uroven: e([...UROVNE, 'M']) }) },
   skola: e(Object.keys(SKOLY_CS)), obor: s, skola_nazev: s, skola_mesto: s, skola_od: s, skola_do: s,
   kurzy: seznam(KURZY_CS), pocitac: seznam(POCITAC_CS), volny_cas: seznam(VOLNO_CS),
 });
@@ -46,7 +49,7 @@ interface Vytah {
   ulice: string; psc: string; bydliste: string; stat: string; do_kdy: string; sezona: string; povoleni: string; rodinny_stav: string;
   hledana: string; firma: string; firma_mesto: string;
   prace: { profese: string; firma: string; velikost: string; misto: string; mesto: string; zeme: string; od: string; do: string; delal: string[] }[];
-  nemcina: string; anglictina: string; francouzstina: string; italstina: string; skola: string; obor: string;
+  nemcina: string; anglictina: string; francouzstina: string; italstina: string; dalsi_jazyky: { jazyk: string; uroven: string }[]; skola: string; obor: string;
   skola_nazev: string; skola_mesto: string; skola_od: string; skola_do: string; kurzy: string[]; pocitac: string[]; volny_cas: string[];
 }
 
@@ -127,12 +130,20 @@ export async function vypln(text: string, assets: Pick<Fetcher, 'fetch'>, dotaz:
     const v1 = vyber[`prace${i}`] ?? { id: '', ukoly: [] };
     return x.profese || x.firma ? [{ t: v1.id, f: x.firma, v: x.velikost.replace(/\D/g, '').slice(0, 4), m: x.misto || 'firma', c: x.mesto, z: x.zeme || 'cz', a: mesic(x.od) ?? '', b: mesic(x.do) ?? '', u: [...new Set(v1.ukoly)].slice(0, MAX_UKOLU).sort((a, b) => a - b), g: '' }] : [];
   });
+  // Další jazyky model píše slovy, platí jen ty ze seznamu. Úroveň, kterou nenapsal, si člověk doplní.
+  const jaz = [
+    ...Object.entries({ de: v.nemcina, en: v.anglictina, fr: v.francouzstina, it: v.italstina }).filter(([, u]) => u).map(([k, u]) => ({ k, u })),
+    ...v.dalsi_jazyky.flatMap((x) => {
+      const n = bezDiakritiky(x.jazyk.trim());
+      return JAZYKY_RADKY.filter((r) => bezDiakritiky(r[1]) === n || r[3].split(' | ').includes(n)).slice(0, 1).map((r) => ({ k: r[0], u: x.uroven }));
+    }),
+  ].filter((x, i, a) => x.k !== (v.obcanstvi === 'sk' ? 'sk' : 'cs') && a.findIndex((y) => y.k === x.k) === i).slice(0, MAX_JAZYKU);
   // Kdo nenapsal, co hledá, hledá nejspíš to, co dělá teď.
   const soucasna = v.hledana ? '' : p.find((x) => x.a && !x.b)?.t ?? '';
   const c: Partial<Udaje> = {
     jm: v.jmeno, tel: telefon(v.telefon, v.obcanstvi), em: v.email, nar: datum(v.narozen), od: datum(v.nastup), stat: v.obcanstvi, byt: v.ubytovani,
     rid: v.ridicak_b === 'ano' ? 'b' : v.ridicak_b === 'ne' ? 'ne' : '', poz: vyber.hledana?.id ?? soucasna, hotel: v.firma, obec: v.firma_mesto,
-    de: v.nemcina, en: v.anglictina, fr: v.francouzstina, it: v.italstina, sk: v.skola, sko: vyber.obor?.id ?? '', skn: v.skola_nazev, skm: v.skola_mesto, ska: mesic(v.skola_od) ?? '', skr: mesic(v.skola_do) ?? '',
+    jaz, sk: v.skola, sko: vyber.obor?.id ?? '', skn: v.skola_nazev, skm: v.skola_mesto, ska: mesic(v.skola_od) ?? '', skr: mesic(v.skola_do) ?? '',
     ul: v.ulice, psc: v.psc, mes: v.bydliste, bz: v.stat, do: datum(v.do_kdy), sez: v.sezona, pov: v.povoleni, ss: v.rodinny_stav,
     kur: v.kurzy.slice(0, MAX_VYBER), poc: v.pocitac.slice(0, MAX_VYBER), vol: v.volny_cas.slice(0, MAX_VYBER),
   };

@@ -23,6 +23,8 @@
 .cv .ph { display: block; width: 136px; height: 175px; object-fit: cover; }
 .cv dd, .cv li, .cv .o { overflow-wrap: anywhere; }
 .cv .kv > div { display: grid; grid-template-columns: 108px 1fr; line-height: 1.6; }
+.cv .kv.sirsi > div { grid-template-columns: 128px 1fr; }
+.cv .kv.sirsi dt { padding-right: 8px; overflow-wrap: anywhere; }
 .cv .pod > div + div { margin-top: 7px; }
 .cv .pod dt { font-size: 11px; line-height: 1.4; }
 .cv .dva { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }

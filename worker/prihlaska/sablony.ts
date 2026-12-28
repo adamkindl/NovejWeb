@@ -53,7 +53,8 @@ export function sablona(c: Obsah, j: number, vzhled: number): string {
   const umim = cast('umim', c.umim.length ? `<div class="dva"><div>${ul(c.umim.slice(0, pul))}</div><div>${ul(c.umim.slice(pul))}</div></div>` : '');
   const prace = cast('prace', mista(c.prace));
   const skola = cast('skola', mista(c.skola));
-  const jaz = cast('jaz', dl(c.jazyky, 'kv'));
+  // Dlouhý název (Schweizerdeutsch) by jinak zasahoval do úrovně.
+  const jaz = cast('jaz', dl(c.jazyky, c.jazyky.some(([n]) => n.length > 13) ? 'kv sirsi' : 'kv'));
   const jazPod = cast('jaz', dl(c.jazyky, 'pod')); // do úzkého sloupce
   const dalsi = cast('dalsi', dl(c.dalsi, 'kv'));
   const obal = (s: string) => `<div class="cv sab-${TRIDY[vzhled]}${foto ? '' : ' bez'}">${s}</div>`;

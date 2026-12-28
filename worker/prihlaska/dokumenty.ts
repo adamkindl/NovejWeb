@@ -2,6 +2,8 @@
 // Skládá se jen na serveru. Rozvržení životopisu je v sablony.ts. Před zaplacením vrací náhled, kde je místo textu šedá linka: skutečný text v odpovědi vůbec není,
 // takže nejde vytáhnout ze stránky ani odmazat vodoznak ze snímku obrazovky.
 import { DUVODY_CS, KURZY_CS, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VYBER, POCITAC_CS, POMOC_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, VOLNO_CS, mesicu, mezera, type Rod, type Udaje, type Zkusenost } from '../../src/scripts/prihlaska/typy';
+import { ctiJazyky } from '../../src/scripts/prihlaska/jazyky';
+import { JAZYKY } from './jazyky';
 import { sablona, type Radek } from './sablony';
 import { BYDLENI, DUVODY, KURZY, MEZERY, MISTA, OBCANSTVI, OSLOVENI, PANI, POCITAC, POMOC, POVOLENI, PRILOHY, RIDICAK, SEZONY, SKOLY, STAV, T, UROVEN, VELIKOST, VOLNO, ZEME, type Prace, type Texty } from './slovnik';
 
@@ -27,7 +29,9 @@ export function datum(iso: string, j: number): string {
 }
 
 const ukoly = (pr: Profese, x: Zkusenost, j: number) => x.u.map((i) => pr.get(x.t)?.u[i]?.[j]).filter((s): s is string => !!s);
-const znaJazyky = (c: Udaje) => (['de', 'en', 'fr', 'it'] as const).filter((k) => c[k]);
+const rodny = (c: Udaje) => (c.stat === 'sk' ? 'sk' : 'cs');
+/** Cizí jazyky s úrovní. Rodný se píše zvlášť podle občanství. */
+const znaJazyky = (c: Udaje) => c.jaz.filter((x) => x.u && x.k !== rodny(c));
 
 const spoj = (a: string[], i: string) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} ${i} ${a.at(-1)}` : a[0] ?? '');
 const N = '\u00a0';
@@ -100,7 +104,7 @@ export function zivotopis(c: Udaje, j: number, vzhled: number, pr: Profese, cele
     fakta: { od: k(nastup), byt: c.byt ? k(BYDLENI[c.byt as keyof typeof BYDLENI][j]) : '', stat: k(OBCANSTVI[c.stat as keyof typeof OBCANSTVI][j]), pov: k(POVOLENI[c.pov as keyof typeof POVOLENI][j]), rid: k(RIDICAK[c.rid as keyof typeof RIDICAK][j]) },
     umim: jobs.length < 2 ? c.um.map((i) => pr.get(c.poz)?.u[i]?.[j]).filter((s): s is string => !!s).map(k) : [],
     prace, skola,
-    jazyky: [[t(c.stat === 'sk' ? 'slovencina' : 'cestina'), k(t('M'))], ...znaJazyky(c).map((x): [string, string] => [t(x), k(`${c[x]}, ${UROVEN[c[x] as keyof typeof UROVEN][j]}`)])],
+    jazyky: [[JAZYKY[rodny(c)][j], k(t('M'))], ...znaJazyky(c).map((x): [string, string] => [esc(JAZYKY[x.k][j]), k(x.u === 'M' ? t('M') : `${x.u}, ${UROVEN[x.u as keyof typeof UROVEN][j]}`)])],
     dalsi: ([[t('kurzy'), vyber(c.kur, KURZY)], [t('poc'), vyber(c.poc, POCITAC)], [t('vol'), vyber(c.vol, VOLNO)], [t('ref'), k(t('refv'))], [t('pri'), vyber(c.pri, PRILOHY)]] as [string, string][]).filter((x) => x[1]),
   }, j, vzhled);
 }
@@ -120,7 +124,7 @@ function text(c: Udaje, j: number, pr: Profese): Text {
   const byt = (hleda: string, ma: string) => (c.byt === 'hledam' ? ` ${hleda}` : c.byt === 'mam' ? ` ${ma}` : '');
   // Jen čárky: v názvech prací už „a“ bývá.
   const u = p ? ukoly(pr, p, j).slice(0, 3).map((x) => (j === 1 ? x : male(x))).join(', ') : '';
-  const jz = spoj(znaJazyky(c).map((k) => `${j === 1 || j === 4 ? T[k][j] : T[k][j].toLowerCase()} (${c[k]})`), A[j]);
+  const jz = spoj(znaJazyky(c).map((x) => `${j === 1 || j === 4 ? JAZYKY[x.k][j] : JAZYKY[x.k][j].toLowerCase()} (${x.u === 'M' ? (j === 1 ? T.M[j] : T.M[j].toLowerCase()) : x.u})`), A[j]);
   const samohlaska = /^[aeiouyâéèêîôœh]/i.test(poz);
   const z = c.rod === 'z';
   const duvody = c.duv.map((k) => DUVODY[k as keyof typeof DUVODY][j]).join(' ');
@@ -201,7 +205,6 @@ const telefon = (t: string) => {
   return /^\+42[01]\d{9}$/.test(x) ? x.replace(/^(.{4})(...)(...)(...)$/, '$1 $2 $3 $4') : t;
 };
 
-const UROVNE = ['', ...Object.keys(UROVEN)];
 /** Zkontroluje a ořízne údaje z prohlížeče. Vrací null, když nejde o vyplněný formulář. */
 export function ocisti(x: unknown): Udaje | null {
   if (!x || typeof x !== 'object') return null;
@@ -217,7 +220,7 @@ export function ocisti(x: unknown): Udaje | null {
   return {
     poz: s(o.poz, 12), rod: z(o.rod, ['z', 'm'] as const), jm: s(o.jm, 50), tel: telefon(s(o.tel, 24)), em: s(o.em, 70), ul: s(o.ul, 60), psc: s(o.psc, 10), mes: s(o.mes, 40), bz: z(o.bz, Object.keys(ZEME)), nar: s(o.nar, 10), ss: zi(o.ss, STAV),
     od: s(o.od, 10), do: s(o.do, 10), sez: zi(o.sez, SEZONY), byt: zi(o.byt, BYDLENI), stat: z(o.stat, Object.keys(OBCANSTVI)), pov: z(o.pov, Object.keys(POVOLENI)), rid: z(o.rid, Object.keys(RIDICAK)), foto: o.foto ? '1' : '', bezFotky: o.bezFotky === true,
-    p, um: cisla(o.um, MAX_UMIM), pom: vic(o.pom, POMOC_CS), de: z(o.de, UROVNE), en: z(o.en, UROVNE), fr: z(o.fr, UROVNE), it: z(o.it, UROVNE),
+    p, um: cisla(o.um, MAX_UMIM), pom: vic(o.pom, POMOC_CS), jaz: ctiJazyky(o).filter((x) => x.k && x.u),
     sk: zi(o.sk, SKOLY), sko: s(o.sko, 12), skn: s(o.skn, 60), skm: s(o.skm, 40), skz: z(o.skz, Object.keys(ZEME)), ska: s(o.ska, 9), skr: s(o.skr, 9),
     kur: vic(o.kur, KURZY_CS), poc: vic(o.poc, POCITAC_CS), vol: vic(o.vol, VOLNO_CS), pri: vic(o.pri, PRILOHY_CS), hotel: s(o.hotel, 60), obec: s(o.obec, 40), osl: z(o.osl, ['', 'z', 'm']), kon: s(o.kon, 40), duv: vic(o.duv, DUVODY_CS),
   };
