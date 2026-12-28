@@ -59,20 +59,6 @@
 #prihlaska .pis .lnk { color: var(--navy); }
 #prihlaska .pis .lnk:hover { text-decoration-color: var(--navy); }
 #prihlaska .pis ~ .mut { margin-top: 1rem; }
-/* Formulář leží přímo na tmavém pozadí, světlá jsou jen okénka. Pořadí částí je stejné jako v životopisu. */
-#prihlaska .cast { border-top: 1px solid var(--a-line); }
-#prihlaska .cast .ck:has(:checked) { color: #fff; font-weight: 600; }
-#prihlaska .cast .ck { color: var(--a-text); }
-#prihlaska .cast .ck input { border-color: transparent; background-color: var(--bg-alt); }
-#prihlaska .cast .ck input:checked { background-color: #fff; }
-#prihlaska .cast :is(input:not([type="checkbox"], [type="file"]), select) { border-color: transparent; background-color: var(--bg-alt); color: var(--navy); color-scheme: light; }
-#prihlaska .cast :is(input, select):focus { background-color: #fff; }
-#prihlaska .cast :is(input, select)[aria-invalid] { border-color: #fff; background-color: #fff; }
-#prihlaska .cast ::placeholder { color: var(--muted); opacity: 1; }
-#prihlaska .cast option { background: #fff; color: var(--navy); }
-#prihlaska .cast .fot .ram { height: 108px; border: 0; background: var(--bg-alt); }
-#prihlaska .cast .fot svg { fill: var(--a-soft); }
-#prihlaska .cast :is(select, .jaz .prof input) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2324384d' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); }
 #prihlaska .ck { display: flex; gap: 12px; padding: 9px 0; color: #fff; cursor: pointer; }
 #prihlaska .ck input { flex: none; appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 1px solid var(--a-soft); border-radius: 6px; background: center / 14px no-repeat; cursor: pointer; }
 #prihlaska .ck input:checked { border-color: #fff; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23021325' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 7.5 3 3 6-7'/%3E%3C/svg%3E"); }
@@ -99,22 +85,8 @@
 #prihlaska .bar button { width: 40px; height: 40px; padding: 6px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
 #prihlaska .bar button::before { content: ""; display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--o); box-shadow: 0 0 0 1px rgba(255, 255, 255, .4); }
 #prihlaska .bar button[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px #fff; }
-#prihlaska .fl .sab { gap: 12px; }
-#prihlaska .fl .sab button { font-size: .78rem; }
-#prihlaska .fl .sab span { padding: 5px 7px; }
 #prihlaska .bar + .papiry { margin-top: 1.8rem; }
 #prihlaska .prof { position: relative; }
-/* Jazyk, úroveň a křížek v jedné řadě. Popisky stačí nad první. */
-#prihlaska .jazy { margin-bottom: 1.6rem; }
-#prihlaska .jaz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 0 16px; align-items: start; }
-#prihlaska .jaz .fl { margin-bottom: .7rem; }
-#prihlaska .jaz .prof input { padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239fb6d1' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
-#prihlaska .jaz + .jaz :is(.fl > span, .fl > label > span) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
-#prihlaska .pryc { width: 44px; height: 50px; margin-left: -8px; padding: 0; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%239fb6d1' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m2 2 10 10M12 2 2 12'/%3E%3C/svg%3E") center no-repeat; cursor: pointer; }
-#prihlaska .jaz:first-child .pryc { margin-top: calc(.95rem * 1.6 + .4rem); }
-#prihlaska .jaz select { text-overflow: ellipsis; }
-#prihlaska .jaz .nab { right: auto; width: max-content; min-width: 100%; max-width: 280px; }
-#prihlaska .jazy > .btn { margin-top: .3rem; }
 #prihlaska .nab { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; max-height: 330px; margin-top: 6px; padding: 6px; overflow-y: auto; border-radius: 14px; background: #fff; box-shadow: 0 18px 50px -12px #000; color: var(--navy); }
 #prihlaska .nab button { display: block; width: 100%; min-height: 42px; padding: 8px 12px; border: 0; border-radius: 9px; background: none; color: inherit; font: inherit; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
 #prihlaska .nab button span { color: var(--muted); font-weight: 400; }
@@ -123,14 +95,6 @@
 #prihlaska .btn.sou-v { position: relative; overflow: hidden; cursor: pointer; }
 #prihlaska [type="file"] { position: absolute; inset: 0; opacity: 0; font-size: 0; pointer-events: none; }
 #prihlaska .btn.maly { min-height: 44px; margin-top: 14px; padding: 0 20px; font-size: .95rem; }
-#prihlaska .fot { display: grid; grid-template-columns: 126px minmax(0, 1fr); gap: 22px; align-items: center; margin: .5rem 0 1.2rem; }
-#prihlaska .fot .ram { height: 162px; overflow: hidden; border: 1px solid var(--a-line); border-radius: 12px; background: rgba(255, 255, 255, .06); transition: border-color .2s; }
-#prihlaska .fot.nad .ram { border-color: #fff; }
-#prihlaska .fot .ram :is(img, svg) { display: block; width: 100%; height: 100%; }
-#prihlaska .fot svg { fill: rgba(255, 255, 255, .16); }
-#prihlaska .fot b { color: #fff; font-size: 1.15rem; }
-#prihlaska .fot .tla { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: .8rem; }
-#prihlaska .fot .btn { min-height: 46px; padding: 0 20px; }
 /* Foťák nabízíme jen tam, kde ho tlačítko opravdu otevře: na telefonu a tabletu. */
 #prihlaska .vyf { display: none; }
 @media (hover: none) and (pointer: coarse) { #prihlaska .vyf { display: inline-flex; } }
@@ -153,14 +117,8 @@
 /* Obrazovky */
 #prihlaska .nap { max-width: 820px; padding-top: clamp(2.5rem, 7cqw, 6rem); }
 #prihlaska .vedle { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 3.5cqw, 48px); align-items: start; padding-top: clamp(1.8rem, 4cqw, 3.4rem); }
-#prihlaska .cast h2 { margin-bottom: 1.1rem; font-size: 1.45rem; line-height: 1.2; }
-#prihlaska .cast h2 span { margin-left: .3em; color: var(--a-soft); font: 400 1rem/1 var(--font-body); letter-spacing: 0; }
-#prihlaska .cast .nab { box-shadow: 0 0 0 1px var(--line), 0 14px 34px -10px rgba(2, 19, 37, .35); }
-#prihlaska .prc + .prc { padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .1); }
-#prihlaska [data-mez]:not(:empty) { margin-top: .8rem; }
 #prihlaska .pod:not(.cv p) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 1rem; }
 #prihlaska .pod .lnk { font-size: inherit; }
-#prihlaska .prh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 #prihlaska .pap { position: sticky; top: 24px; }
 #prihlaska .pred { margin-bottom: 16px; }
 #prihlaska .cv-obal { border-radius: 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
@@ -180,7 +138,6 @@
 #prihlaska .sou p { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
 #prihlaska .sou b { display: block; color: #fff; font-size: 1.15rem; }
 #prihlaska .dalsi { margin-top: 2.6rem !important; font-size: 1.6rem; }
-#prihlaska .dalsi ~ .gx { margin-top: 1.4rem; }
 #prihlaska .mejl { padding: 28px; border-radius: 10px; background: #fff; color: var(--text); overflow-wrap: anywhere; }
 #prihlaska .mejl p + p:not(.cv p) { margin-top: 12px; }
 #prihlaska .mejl .pre { padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--navy); font-weight: 700; }
@@ -194,13 +151,8 @@
   #prihlaska .nap.psat { grid-template-columns: minmax(0, 1fr); }
   #prihlaska .vedle { grid-template-columns: minmax(0, 1fr); }
   #prihlaska .pap { position: static; }
-  /* Průběžný náhled by byl až pod dlouhým formulářem. Celý se ukáže na další obrazovce. */
-  #prihlaska .prub { display: none; }
 }
 @media (max-width: 560px) {
-  #prihlaska .jaz { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 30px; gap: 0 6px; }
-  #prihlaska .jaz :is(.prof input, select) { padding: 0 28px 0 12px; background-position: right 11px center; }
-  #prihlaska .pryc { width: 40px; margin-left: -4px; }
   #prihlaska .papiry { gap: 14px; }
   #prihlaska .horni h1 { flex-basis: calc(100% - 60px); }
   /* Šablony jdou posouvat prstem do strany, okraj stránky je neuřízne. */
@@ -208,88 +160,120 @@
   #prihlaska .sab button { flex: 0 0 122px; scroll-snap-align: start; }
   #prihlaska .seg { border-radius: 24px; }
   #prihlaska .seg button { padding: 0 12px; }
-  #prihlaska .cast .sti button { min-height: 36px; padding: 0 11px; font-size: .9rem; }
   #prihlaska .akce .btn { width: 100%; }
-  #prihlaska .fot { align-items: start; }
   #prihlaska .orez { padding: 18px; }
 }
 
-/* Krátký formulář: dvanáctinová mřížka, na počítači políčka po třech, na telefonu po dvou. */
-#prihlaska .casti { margin-top: 1.1rem; }
-#prihlaska .cast { padding: 1.15rem 0 .45rem; }
-#prihlaska .cast h2 { margin-bottom: .7rem; font-size: 1.25rem; }
-#prihlaska .cast .fl { margin-bottom: .6rem; }
-#prihlaska .cast :is(.fl > span, .fl > label > span, legend) { margin-bottom: .2rem; font-size: .88rem; line-height: 1.35; white-space: nowrap; }
-#prihlaska .cast [data-mez] .fl > span { white-space: normal; }
-#prihlaska .cast :is(input:not([type="checkbox"], [type="file"]), select) { height: 44px; padding-left: 12px; }
-#prihlaska .cast select { padding-right: 30px; background-position: right 11px center; text-overflow: ellipsis; }
-#prihlaska .gx { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 12px; align-items: start; }
-#prihlaska .gx > * { grid-column: span 4; }
-#prihlaska .gx > .fl:has(> :is([data-c="em"], [data-c="ul"])), #prihlaska .gx.sko > :is(:nth-child(1), :nth-child(2)) { grid-column: span 6; }
-#prihlaska .gx.dva > * { grid-column: span 6; }
-#prihlaska .gx.p8 > *, #prihlaska .gx.p7 > :nth-child(n + 4), #prihlaska .gx.sko > :nth-child(n + 3) { grid-column: span 3; }
-#prihlaska .gx .nab { right: auto; width: max-content; min-width: 100%; max-width: 280px; }
-#prihlaska .cast .fot { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; margin: 0 0 .8rem; }
-#prihlaska .cast .fot .ram { height: 72px; border-radius: 10px; }
-#prihlaska .cast .fot b { font-size: .95rem; }
-#prihlaska .cast .fot b span { margin-left: .2em; color: var(--a-soft); font-weight: 400; }
-#prihlaska .cast .fot .tla { gap: 6px 10px; margin-top: .35rem; }
-#prihlaska .cast .fot .btn { min-height: 38px; padding: 0 16px; font-size: .92rem; }
-#prihlaska .cast .fot .lnk { min-height: 38px; }
-#prihlaska .cast .cky { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
-#prihlaska .cast .ck { gap: 10px; padding: 5px 0; font-size: .95rem; line-height: 1.35; }
-#prihlaska .cast .ck input { width: 20px; height: 20px; }
-#prihlaska .cast fieldset { margin-bottom: .6rem; }
-#prihlaska .duv > p:not(.cv p) { margin: .1rem 0 .5rem; font-size: .95rem; }
-#prihlaska .duv > p b { color: #fff; font-weight: 600; }
-#prihlaska .cast .duv legend { margin-bottom: .3rem; }
-/* Vybraný štítek je bílý s fajfkou. Plus a fajfka jsou stejně široké, takže se řádek po klepnutí nepřeskládá. */
-#prihlaska .vety { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Vyplňování: životopis uprostřed, políčka kolem něj, z každé části vede čára na její místo. */
+#prihlaska .okolo { padding-top: 1.4rem; }
+#prihlaska .nadp h1 { flex: 1; }
+#prihlaska .tri { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr) 300px; gap: 62px; margin-top: 1.4rem; }
+#prihlaska .str > div { position: sticky; top: 20px; max-width: max(380px, calc((100vh - 40px) / 1.4143)); margin: 0 auto; }
+#prihlaska .cary { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 1.5; pointer-events: none; }
+#prihlaska .cast { padding: 0; }
+#prihlaska .sl .cast { margin-bottom: 1.6rem; }
+#prihlaska .cast h2 { margin-bottom: .6rem; font-size: 1.2rem; line-height: 1.25; letter-spacing: -.02em; }
+#prihlaska .vyr { display: none; }
+/* Políčko: popisek je uvnitř nahoře, celé se dá klepnout. */
+#prihlaska .g { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+#prihlaska p + .g { margin-top: .8rem; }
+#prihlaska .g > * { grid-column: span 6; }
+#prihlaska .g > .h { grid-column: span 3; }
+#prihlaska .g > .t { grid-column: span 2; }
+#prihlaska .g > .c { grid-column: span 4; }
+#prihlaska :is(.cast, .g) .fl { position: relative; margin: 0; }
+#prihlaska :is(.cast, .g) :is(.fl > span, .fl > label > span) { position: absolute; z-index: 1; top: 6px; left: 12px; right: 20px; margin: 0; overflow: hidden; color: var(--muted); font-size: .76rem; font-weight: 400; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
+#prihlaska :is(.cast, .g) :is(input:not([type="checkbox"], [type="file"]), select) { display: block; height: 47px; padding: 19px 12px 3px; border-color: transparent; border-radius: 11px; background-color: var(--bg-alt); color: var(--navy); font-weight: 600; font-size: .98rem; text-overflow: ellipsis; color-scheme: light; }
+#prihlaska :is(.cast, .g) :is(input, select):focus { background-color: #fff; }
+#prihlaska :is(.cast, .g) :is(input, select)[aria-invalid] { border-color: #fff; background-color: #fff; }
+#prihlaska :is(.cast, .g) ::placeholder { color: #67788b; font-weight: 500; opacity: 1; }
+#prihlaska :is(.cast, .g) option { background: #fff; color: var(--navy); }
+#prihlaska :is(.cast, .g) select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' fill='none' stroke='%2324384d' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='m1 1 3.5 3.5L8 1'/%3E%3C/svg%3E"); background-position: right 10px top 11px; }
+#prihlaska .cast select { padding-top: 18px; }
+#prihlaska .cast select[data-j] { padding-right: 20px; background-position: right 8px top 11px; font-size: .92rem; letter-spacing: -.01em; }
+#prihlaska .cast .chy:not(.cv p) { margin: .25rem 0 .3rem; font-size: .86rem; line-height: 1.35; }
+#prihlaska .nab { right: auto; width: max-content; min-width: 100%; max-width: 300px; }
+#prihlaska .sl:last-of-type .h .nab { max-width: 270px; }
+#prihlaska .nov { display: grid; grid-template-columns: minmax(0, 1fr) 44px; }
+#prihlaska .pryc { width: 44px; height: 47px; padding: 0; border: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%239fb6d1' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m2 2 10 10M12 2 2 12'/%3E%3C/svg%3E") center no-repeat; cursor: pointer; }
+/* Přidávání je jen text s pluskem. Pod „Jazyk, kurz, koníček“ je průhledný seznam. */
+#prihlaska :is(.plus, .fot .btn.text) { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; font: inherit; font-size: .95rem; font-weight: 600; text-align: left; cursor: pointer; }
+#prihlaska :is(.plus, .fot .btn.text, .cast .lnk):hover { background: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+#prihlaska .cast .plus select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+#prihlaska .fot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 2px; }
+#prihlaska .fot img { width: 42px; height: 54px; margin: 6px 0; border-radius: 8px; object-fit: cover; }
+#prihlaska .fot .btn.text.vyf { display: none; }
+@media (hover: none) and (pointer: coarse) { #prihlaska .fot .btn.text.vyf { display: inline-flex; } }
+#prihlaska .cast .lnk { min-height: 40px; color: var(--a-text); font-size: .92rem; font-weight: 500; text-decoration: none; }
+#prihlaska .prh { display: flex; align-items: center; justify-content: space-between; color: var(--a-soft); font-size: .92rem; line-height: 1.3; }
+#prihlaska .prh .lnk { min-height: 32px; font-size: inherit; }
+#prihlaska .prc:first-of-type .prh { margin-top: -4px; }
+#prihlaska .prc + .prc { margin-top: .7rem; }
+#prihlaska [data-mez]:not(:empty) { margin-top: 10px; }
+#prihlaska [data-mez] .mut:not(.cv p) { margin-bottom: 6px; font-size: .9rem; line-height: 1.4; }
+#prihlaska .plus + .mut:not(.cv p) { font-size: .92rem; }
+#prihlaska .cast fieldset { margin: 14px 0 0; }
+#prihlaska .cast legend { margin: 0 0 7px; font-size: .9rem; line-height: 1.35; }
+/* Vybraný štítek je bílý. */
+#prihlaska :is(.vety, .cast .sti) { display: flex; flex-wrap: wrap; gap: 5px; }
 #prihlaska .vety label { position: relative; cursor: pointer; }
 #prihlaska .vety input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
-#prihlaska .vety :is(span, button) { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px 0 10px; border: 1px solid var(--a-line); border-radius: 999px; color: var(--a-text); font-size: .95rem; font-weight: 500; line-height: 1.2; transition: background-color .2s, color .2s; }
-#prihlaska .vety :is(span, button)::before { content: ""; flex: none; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%239fb6d1' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 2v10M2 7h10'/%3E%3C/svg%3E") center / contain no-repeat; }
-#prihlaska .vety :is(label:hover input:not(:checked) + span, .vl:hover) { color: #fff; }
-#prihlaska .vety :is(input:checked + span, .moje) { border-color: #fff; background: #fff; color: var(--navy); }
-#prihlaska .vety :is(input:checked + span, .moje)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23021325' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 7.5 3.2 3.2L12 3.6'/%3E%3C/svg%3E"); }
-#prihlaska .vety input:disabled { cursor: default; }
-#prihlaska .vety button { background: none; font-family: inherit; text-align: left; cursor: pointer; }
-#prihlaska .vety .vl { border-style: dashed; border-color: var(--a-soft); }
-#prihlaska .vety .vl[aria-expanded="true"] { border-style: solid; color: #fff; }
-#prihlaska .vety .vl:disabled { cursor: default; }
-#prihlaska .vety .moje { max-width: 100%; padding-top: 7px; padding-bottom: 7px; border-radius: 18px; line-height: 1.3; }
+#prihlaska :is(.vety :is(span, button), .cast .sti button) { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 12px; border: 0; border-radius: 18px; background: rgba(255, 255, 255, .09); color: #dbe4ee; font: inherit; font-size: .9rem; font-weight: 500; line-height: 1.25; text-align: left; transition: background-color .2s, color .2s; }
+#prihlaska .vety :is(label:hover input:not(:checked, :disabled) + span, .vl:not(:disabled):hover, .vl[aria-expanded="true"]) { background: rgba(255, 255, 255, .17); color: #fff; }
+#prihlaska :is(.vety :is(input:checked + span, .moje), .cast .sti button) { background: #fff; color: var(--navy); font-weight: 600; }
+#prihlaska .vety :is(input:disabled, .vl:disabled) { cursor: default; }
+#prihlaska .vety :is(input:disabled + span, .vl:disabled) { opacity: .45; }
+#prihlaska .vety button { cursor: pointer; }
+#prihlaska .cast .sti { margin-top: 6px; }
+#prihlaska .cast .sti button { gap: 8px; }
+#prihlaska .cast .sti button::after { content: ""; flex: none; width: 8px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' fill='none' stroke='%2324384d' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m1 1 7 7M8 1 1 8'/%3E%3C/svg%3E"); }
 #prihlaska .vlp { margin-top: 8px; }
 #prihlaska .vlp > div { display: flex; gap: 8px; }
-#prihlaska .vlp input { flex: 1; min-width: 0; }
+#prihlaska .cast .vlp input:not([type="checkbox"], [type="file"]) { flex: 1; min-width: 0; height: 44px; padding: 0 12px; font-weight: 500; }
 #prihlaska .vlp .btn { flex: none; min-height: 44px; margin: 0; padding: 0 18px; font-size: .95rem; }
 #prihlaska .vlp p:not(.cv p) { margin: .35rem 0 .2rem; font-size: .85rem; }
-#prihlaska .vety :is(input:disabled + span, .vl:disabled) { opacity: .45; }
-#prihlaska .cast .jazy { margin-bottom: .3rem; }
-#prihlaska .cast .jaz { gap: 0 12px; }
-#prihlaska .cast .pryc { height: 44px; }
-#prihlaska .cast .jaz:first-child .pryc { margin-top: calc(.88rem * 1.35 + .2rem); }
-#prihlaska .cast .sti { margin-bottom: .6rem; }
-#prihlaska .cast .sti button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; }
-#prihlaska .cast .sti button::after { content: ""; width: 9px; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' fill='none' stroke='%239fb6d1' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m1 1 7 7M8 1 1 8'/%3E%3C/svg%3E"); }
-#prihlaska .pridej { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: .7rem; }
-#prihlaska .pridej .btn { min-height: 40px; margin: 0; }
-#prihlaska .pridej p:not(.cv p) { margin: 0; font-size: .92rem; }
-#prihlaska .jazy .lnk { min-height: 36px; }
-#prihlaska .prc + .prc { padding-top: .8rem; }
-#prihlaska .casti + .akce { margin: .8rem 0 .4rem; }
+/* Dopis pod tím přes celou šířku */
+#prihlaska .dop { margin-top: .4rem; padding-top: 1.5rem; border-top: 1px solid var(--a-line); }
+#prihlaska .dop > .g { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+#prihlaska .dop > .g > * { grid-column: span 4; }
+#prihlaska .dop > .g > .h, #prihlaska .dop > .g:has(> .h) > * { grid-column: span 3; }
+#prihlaska .duv > p:not(.cv p) { margin: .8rem 0 .1rem; font-size: .95rem; }
+#prihlaska .duv > p b { color: #fff; font-weight: 600; }
+#prihlaska .trj { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; }
+#prihlaska .cast .trj legend { margin-bottom: 9px; color: #fff; font-size: 1rem; font-weight: 600; }
+#prihlaska .dop + .akce { margin: 1.6rem 0 .4rem; }
 #prihlaska .pod:not(.cv p) { margin-top: .4rem; }
-@media (max-width: 560px) {
-  #prihlaska .vedle { padding-top: 1.1rem; }
-  #prihlaska .nadp { flex-wrap: nowrap; gap: 6px; }
-  #prihlaska .nadp h1 { gap: 2px; margin: 0; font-size: clamp(1.3rem, 6.6cqw, 1.6rem); white-space: nowrap; }
-  #prihlaska .nadp .btn { min-height: 40px; padding: 0 14px; white-space: nowrap; }
-  #prihlaska .gx { gap: 0 10px; }
-  #prihlaska .gx > *, #prihlaska .gx.p8 > *, #prihlaska .gx.p7 > :nth-child(n + 4), #prihlaska .gx.sko > :nth-child(n) { grid-column: span 6; }
-  #prihlaska .gx.p7 > :nth-child(n + 5) { grid-column: span 4; }
-  #prihlaska .gx > .fl:has(> [data-c="em"]) { grid-column: 1 / -1; }
-  #prihlaska .gx > .fl:has(> [data-c="ul"]) { grid-column: span 8; }
-  #prihlaska .gx > .fl:has(> [data-c="psc"]) { grid-column: span 4; }
-  #prihlaska .cast .cky { grid-template-columns: minmax(0, 1fr); }
-  #prihlaska .vety :is(span, button) { gap: 5px; padding: 0 10px 0 8px; font-size: .9rem; }
-  #prihlaska .cast .jaz { gap: 0 6px; }
+#prihlaska .vol { margin-top: 1.3rem; }
+#prihlaska .vol > span { display: block; margin-bottom: .5rem; color: var(--a-text); font-size: .95rem; font-weight: 500; }
+#prihlaska .vol .sab { gap: 12px; }
+#prihlaska .vol .sab button { font-size: .78rem; }
+#prihlaska .vol .sab span { padding: 5px 7px; }
+@media (min-width: 1120px) {
+  #prihlaska .okolo { width: min(1300px, 100vw - 60px); margin-left: calc(50% - min(1300px, 100vw - 60px) / 2); }
+}
+/* Kde se tři sloupce nevejdou, je nad každou částí výřez životopisu. */
+@media (max-width: 1119px) {
+  #prihlaska .tri { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  #prihlaska :is(.str, .cary) { display: none; }
+  #prihlaska .vyr { position: relative; display: block; height: 118px; margin-bottom: 7px; overflow: hidden; border-radius: 12px; background: #fff; }
+  #prihlaska .vyr .cv-obal { height: 100%; box-shadow: none; }
+  #prihlaska .vyr .cv-papir { position: absolute; width: 135%; border-radius: 0; }
+}
+@media (max-width: 1119px) and (pointer: coarse), (max-width: 700px) {
+  /* Menší písmo než 16 px by iPhone při klepnutí přiblížil. */
+  #prihlaska :is(.cast, .g) :is(input:not([type="checkbox"], [type="file"]), select) { height: 51px; padding-top: 21px; font-size: 16px; }
+  #prihlaska :is(.vety :is(span, button), .cast .sti button) { min-height: 38px; font-size: .94rem; }
+}
+@media (max-width: 700px) {
+  #prihlaska .okolo { padding-top: 1.1rem; }
+  #prihlaska .nadp { gap: 10px 8px; }
+  #prihlaska .nadp h1 { flex: 0 0 100%; }
+  #prihlaska .nadp .btn { flex: 1; }
+  #prihlaska .tri { display: block; }
+  #prihlaska .cast h2 { font-size: 1.4rem; }
+  #prihlaska .dop > .g { gap: 6px; }
+  #prihlaska .dop > .g > :nth-child(n) { grid-column: span 6; }
+  #prihlaska .dop > .g:not(:has(> .h)) > :last-child { grid-column: 1 / -1; }
+  #prihlaska .trj { display: block; }
+  #prihlaska .trj fieldset { margin-top: 20px; }
 }
