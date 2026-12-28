@@ -4,8 +4,9 @@
 import Base from '../../layouts/Base.astro';
 import { CENA, DNI, prodejOtevren } from '../../data/prodej';
 import profese from '../../../public/data/profese.json';
-import { BARVA_SABLONY, BARVY, JAZYK, JAZYK_NAZEV, SABLONY } from '../../scripts/prihlaska/typy';
-import zivotopisCss from '../../styles/zivotopis.css?raw';
+import { JAZYK, JAZYK_NAZEV, SABLONY } from '../../scripts/prihlaska/typy';
+import { paletaHtml } from '../../scripts/prihlaska/barvy';
+import '../../styles/paleta.css';
 
 const pocet = Math.floor(profese.length / 100) * 100;
 const cislo = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
@@ -17,8 +18,6 @@ const otazky = [
   ['Co se stane s mými údaji?', 'Zůstanou ve tvém prohlížeči. Náš server z nich jen složí dokument a nic si neuloží. Text, který necháš vyplnit za sebe, a vlastní důvody do dopisu jednou zpracuje umělá inteligence. Fotka se neposílá vůbec.'],
   ['Seženete mi práci?', 'Ne, nejsme agentura. Firmě píšeš ty.'],
 ];
-// Odstíny šablon jsou jen v CSS, ukázka si je bere odtud.
-const paleta = [...zivotopisCss.matchAll(/^\.cv(?:\.b\d)? \{ (--t:.*?) \}/gm)].map((m) => Object.fromEntries([...m[1].matchAll(/--(\w): (#\w{6})/g)].map((x) => [x[1], x[2]])));
 ---
 
 <Base title="Životopis do Švýcarska – Wayvya" description="Napiš o sobě česky a měj životopis i motivační dopis německy, francouzsky, italsky nebo anglicky." noindex={!prodejOtevren} dark>
@@ -44,11 +43,11 @@ const paleta = [...zivotopisCss.matchAll(/^\.cv(?:\.b\d)? \{ (--t:.*?) \}/gm)].m
 
     <section class="wrap uk" id="ukazka">
       <div class="hl"><h2>Vyber si šablonu a&nbsp;barvu</h2><div class="seg" role="group" aria-label="Jazyk ukázky">{[1, 2, 3, 4, 0].map((j) => <button type="button" data-j={JAZYK[j]} aria-pressed={j === 1 ? 'true' : 'false'}>{JAZYK_NAZEV[j]}</button>)}</div></div>
-      <div class="sab" role="group" aria-label="Šablona životopisu">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}><img src={`/img/prihlaska/t-${i}-${BARVA_SABLONY[i]}.webp`} width="300" height="424" alt="" loading="lazy" /><span>{n}</span></button>)}</div>
-      <div class="bar" data-paleta={JSON.stringify(paleta)}><span aria-hidden="true">Barva</span><div role="group" aria-label="Barva životopisu a dopisu">{BARVY.map(([n, h], i) => <button type="button" data-b={i} aria-pressed={i ? 'false' : 'true'} aria-label={n} title={n} style={`--o:${h}`}></button>)}</div></div>
+      <div class="sab" role="group" aria-label="Šablona životopisu">{SABLONY.map((n, i) => <button type="button" data-v={i} aria-pressed={i ? 'false' : 'true'}><img src={`/img/prihlaska/m-${i}.webp`} width="300" height="424" alt="" loading="lazy" /><span>{n}</span></button>)}</div>
+      <Fragment set:html={paletaHtml()} />
       <div class="listy">
-        <img src="/img/prihlaska/cv-0-de.webp" data-co="cv" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
-        <img src="/img/prihlaska/dopis-de.webp" data-co="do" width="1000" height="1414" alt="Ukázka motivačního dopisu" loading="lazy" />
+        <img src="/img/prihlaska/prvni-cv.webp" data-co="cv" width="1000" height="1414" alt="Ukázka životopisu" loading="lazy" />
+        <img src="/img/prihlaska/prvni-dopis.webp" data-co="do" width="1000" height="1414" alt="Ukázka motivačního dopisu" loading="lazy" />
       </div>
       <p class="mut">Jana Nováková je vymyšlená osoba.</p>
     </section>
@@ -70,7 +69,8 @@ const paleta = [...zivotopisCss.matchAll(/^\.cv(?:\.b\d)? \{ (--t:.*?) \}/gm)].m
 </Base>
 
 <script>
-  import { PISMO_DOPISU, barvaSablony } from '../../scripts/prihlaska/typy';
+  import { PISMO_DOPISU } from '../../scripts/prihlaska/typy';
+  import { barvaSablony, odstiny, ukazPaletu, vymen } from '../../scripts/prihlaska/barvy';
   const video = document.querySelector<HTMLVideoElement>('.ram video')!;
   const btn = document.querySelector<HTMLButtonElement>('.ram button')!;
   const mobil = matchMedia('(max-width: 700px)').matches;
@@ -106,32 +106,30 @@ const paleta = [...zivotopisCss.matchAll(/^\.cv(?:\.b\d)? \{ (--t:.*?) \}/gm)].m
   // Stáhne se a hraje, jen když je vidět.
   new IntersectionObserver(([e]) => { videt = e.isIntersecting; if (videt && !zastavil) void hraj(); else video.pause(); }, { threshold: 0.25 }).observe(video);
 
-  // Ukázka: jazyk a barva platí pro životopis i dopis. Obrázky jsou SVG se značkami místo barev, barva se doplní tady.
-  const volba = { j: 'de', v: 0, b: -1 };
-  const paleta = JSON.parse(document.querySelector<HTMLElement>('.uk .bar')!.dataset.paleta!) as Record<string, string>[];
-  const obraz = async (co: string, jmeno: string, b: number) => {
-    const img = document.querySelector<HTMLImageElement>(`.uk [data-co=${co}]`)!;
-    const klic = `${jmeno}/${b}`;
-    img.dataset.chci = klic;
-    try {
-      const res = await fetch(`/img/prihlaska/u-${jmeno}.svg`);
-      const svg = await res.text();
-      // Mezitím mohl člověk kliknout jinam.
-      if (!res.ok || img.dataset.chci !== klic) return;
-      const stary = img.src;
-      img.src = URL.createObjectURL(new Blob([svg.replace(/\{([tsmpl])\}/g, (_, z: string) => paleta[b][z])], { type: 'image/svg+xml' }));
-      if (stary.startsWith('blob:')) URL.revokeObjectURL(stary);
-    } catch { /* bez připojení zůstane předchozí ukázka */ }
+  // Ukázka: jazyk a barva platí pro životopis i dopis. Obrázky jsou SVG se značkami místo barev, barva se doplní až tady.
+  const uk = document.querySelector<HTMLElement>('.uk')!;
+  const volba = { j: 'de', v: 0, barva: '' };
+  const list = (co: string) => uk.querySelector<HTMLImageElement>(`[data-co=${co}]`)!;
+  const ukaz2 = (sMiniaturami = true) => {
+    const b = barvaSablony(volba.v, volba.barva), o = odstiny(b);
+    ukazPaletu(uk, b);
+    void vymen(list('cv'), `v-${volba.v}-${volba.j}`, o);
+    void vymen(list('do'), `v-dopis-${PISMO_DOPISU[volba.v]}-${volba.j}`, o);
+    if (volba.barva && sMiniaturami) uk.querySelectorAll<HTMLImageElement>('.sab img').forEach((x, i) => void vymen(x, `m-${i}`, o));
   };
-  document.querySelectorAll<HTMLButtonElement>('.uk button').forEach((x) => x.addEventListener('click', () => {
-    if (x.dataset.j) volba.j = x.dataset.j; else if (x.dataset.b) volba.b = Number(x.dataset.b); else volba.v = Number(x.dataset.v);
-    const b = barvaSablony(volba.v, volba.b);
-    x.parentElement!.querySelectorAll('button').forEach((y) => y.setAttribute('aria-pressed', String(y === x)));
-    document.querySelectorAll<HTMLButtonElement>('.uk .bar button').forEach((y, i) => y.setAttribute('aria-pressed', String(i === b)));
-    if (x.dataset.b) document.querySelectorAll<HTMLImageElement>('.uk .sab img').forEach((y, i) => { y.src = `/img/prihlaska/t-${i}-${b}.webp`; });
-    void obraz('cv', `${volba.v}-${volba.j}`, b);
-    void obraz('do', `dopis-${PISMO_DOPISU[volba.v]}-${volba.j}`, b);
+  ukazPaletu(uk, barvaSablony(0, ''));
+  uk.querySelectorAll<HTMLButtonElement>('button').forEach((x) => x.addEventListener('click', () => {
+    if (x.dataset.b) volba.barva = `${x.dataset.b}-50`;
+    else {
+      if (x.dataset.j) volba.j = x.dataset.j; else volba.v = Number(x.dataset.v);
+      x.parentElement!.querySelectorAll('button').forEach((y) => y.setAttribute('aria-pressed', String(y === x)));
+    }
+    ukaz2();
   }));
+  const svetlost = uk.querySelector<HTMLInputElement>('.svet input')!;
+  const posun = (hotovo: boolean) => { volba.barva = `${barvaSablony(volba.v, volba.barva)[0]}-${svetlost.value}`; ukaz2(hotovo); };
+  svetlost.addEventListener('input', () => posun(false));
+  svetlost.addEventListener('change', () => posun(true));
 </script>
 
 <style>
@@ -175,11 +173,6 @@ const paleta = [...zivotopisCss.matchAll(/^\.cv(?:\.b\d)? \{ (--t:.*?) \}/gm)].m
   .sab span { display: inline-block; padding: 7px 11px; border-radius: 99px; white-space: nowrap; }
   .sab button:hover { color: #fff; }
   .sab button[aria-pressed="true"] span { background: #fff; color: var(--navy); }
-  .bar { display: flex; align-items: center; gap: 16px; margin-top: 1.6rem; color: var(--a-text); font-weight: 600; }
-  .bar div { display: flex; flex-wrap: wrap; gap: 4px; }
-  .bar button { width: 40px; height: 40px; padding: 6px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-  .bar button::before { content: ""; display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--o); box-shadow: 0 0 0 1px rgba(255, 255, 255, .4); }
-  .bar button[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--navy), 0 0 0 5px #fff; }
   .listy { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4cqw, 32px); margin: clamp(1.8rem, 4cqw, 3.2rem) 0 1rem; }
   .listy img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
 

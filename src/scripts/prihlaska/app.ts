@@ -6,9 +6,10 @@ import { JAZYKY_RADKY, ZACATEK, ctiJazyky, nazevJazyka, prazdneJazyky } from './
 import { jazykMista } from './mista';
 import { PREFIX, rozbal, sbal, veVnitrnim } from './prenos';
 import {
-  BARVY, barvaSablony, DUVODY_CS, DUVODY_SKUPINY, JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_DUVODU, MAX_JAZYKU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VLASTNI, MAX_VYBER, MEZERY_CS, MISTA_CS, OSLOVENI_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
-  STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS, mesic, mezera, obarvi, type Udaje, type Zkusenost, type ZnalostJazyka,
+  DUVODY_CS, DUVODY_SKUPINY, JAZYK, JAZYK_NAZEV, KURZY_CS, MAX_DUVODU, MAX_JAZYKU, MAX_PRACI, MAX_UKOLU, MAX_UMIM, MAX_VLASTNI, MAX_VYBER, MEZERY_CS, MISTA_CS, OSLOVENI_CS, POCITAC_CS, POMOC_CS, POVOLENI_CS, PRACI_S_UKOLY, PRILOHY_CS, SABLONY, SEZONY_CS, SKOLY_CS,
+  STAV_CS, VELIKOST_CS, VOLNO_CS, ZEME_CS, mesic, mezera, type Udaje, type Zkusenost, type ZnalostJazyka,
 } from './typy';
+import { barvaSablony, obarvi, odstiny, paletaHtml, prebarvi, ukazPaletu, vymen } from './barvy';
 import { SIRKA, vejdiSe } from './velikost';
 import type { Radek } from '../../../worker/prihlaska/profese';
 
@@ -27,13 +28,13 @@ const UKOLU_HNED = 6;
 
 type Obrazovka = 'napsat' | 'udaje' | 'nahled' | 'odemknout' | 'hotovo';
 /** psat: člověk byl naposledy u psaní textu, po znovunačtení se tam vrátí. */
-interface Stav { text: string; psat: boolean; jz: number; jzRucne: boolean; vz: number; ba: number; co: 'cv' | 'do' | 'em'; c: Udaje }
+interface Stav { text: string; psat: boolean; jz: number; jzRucne: boolean; vz: number; barva: string; co: 'cv' | 'do' | 'em'; c: Udaje }
 interface Klic { s: string; do: number; odemceno: boolean }
 interface Dokumenty { cele: boolean; cv: string; dopis: string; email?: { predmet: string; telo: string }; duvod?: string; nejde?: number[] }
 
 const novaPrace = (): Zkusenost => ({ t: '', f: '', v: '', m: 'firma', c: '', z: 'cz', a: '', b: '', u: [], g: '' });
 const novy = (): Stav => ({
-  text: '', psat: false, jz: 1, jzRucne: false, vz: 0, ba: -1, co: 'cv',
+  text: '', psat: false, jz: 1, jzRucne: false, vz: 0, barva: '', co: 'cv',
   c: {
     poz: '', rod: 'z', jm: '', tel: '', em: '', ul: '', psc: '', mes: '', bz: 'cz', nar: '', ss: '', od: '', do: '', sez: '', byt: '', stat: 'cz', pov: 'n', rid: 'ne', foto: '', bezFotky: true,
     p: [], um: [], pom: [], jaz: prazdneJazyky(), sk: '', sko: '', skn: '', skm: '', skz: 'cz', ska: '', skr: '', kur: [], poc: [], vol: [], pri: [], hotel: '', obec: '', osl: '', kon: '', duv: [], vl: [],
@@ -49,7 +50,6 @@ let S = novy();
   if (u?.c && Array.isArray(u.c.p)) S = { ...S, ...u, c: { ...S.c, ...u.c, p: u.c.p.map((x) => ({ ...novaPrace(), ...x, u: x.u.slice(0, MAX_UKOLU) })), jaz: ctiJazyky(u.c as unknown as Record<string, unknown>) } };
   for (const k of ['de', 'en', 'fr', 'it']) delete (S.c as unknown as Record<string, unknown>)[k];
   if (!SABLONY[S.vz]) S.vz = 0;
-  if (!BARVY[S.ba]) S.ba = -1;
 }
 let klic = cti<Klic>(KLIC);
 let hlaska = '';
@@ -173,7 +173,7 @@ function papiry() {
     const m = doc!.email;
     el.innerHTML = co === 'em' && m
       ? `<div class="mejl" lang="${JAZYK[S.jz]}"><p class="pre">${esc(m.predmet)}</p>${m.telo.split('\n\n').map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}<button type="button" class="btn tm" data-kopie lang="cs">Zkopírovat text</button></div>`
-      : list(obarvi(co === 'do' ? doc!.dopis : doc!.cv, barva()));
+      : list(obarvi(co === 'do' ? doc!.dopis : doc!.cv, odstiny(barva())));
     fotka(el);
   });
   srovnej();
@@ -258,11 +258,14 @@ function duvodyHtml(): string {
 }
 /** Oslovení v dopise. Příjmení se ptáme, až když je koho oslovit. */
 const osloveni = () => `${vyber('Komu píšeš', 'osl', { '': 'jméno neznám', ...OSLOVENI_CS }, S.c.osl ? 'h' : '')}${S.c.osl ? pole('Příjmení', 'kon', 'autocomplete="off" maxlength="40"', 'h') : ''}`;
-const barva = () => barvaSablony(S.vz, S.ba);
-/** Obrázek šablony je v barvě, kterou by po kliknutí opravdu měla. */
-const obrazekSablony = (vz: number) => `/img/prihlaska/t-${vz}-${barvaSablony(vz, S.ba)}.webp`;
-const sablony = () => `<div class="sab" role="group" aria-label="Šablona životopisu">${SABLONY.map((n, i) => `<button type="button" data-set="vz" data-v="${i}" aria-pressed="${i === S.vz}"><img src="${obrazekSablony(i)}" alt="" width="300" height="424"><span>${n}</span></button>`).join('')}</div>
-  <div class="bar"><span aria-hidden="true">Barva</span><div role="group" aria-label="Barva životopisu a dopisu">${BARVY.map(([n, h], i) => `<button type="button" data-set="ba" data-v="${i}" aria-pressed="${i === barva()}" aria-label="${n}" title="${n}" style="--o:${h}"></button>`).join('')}</div></div>`;
+const barva = () => barvaSablony(S.vz, S.barva);
+/** Paleta ukazuje barvu vybrané šablony. Jakmile si člověk vybere svou, dostanou ji i obrázky všech šablon. */
+function ukazBarvu() {
+  ukazPaletu(root, barva());
+  if (S.barva) root.querySelectorAll<HTMLImageElement>('.sab img').forEach((x, i) => void vymen(x, `m-${i}`, odstiny(barva())));
+}
+const sablony = () => `<div class="sab" role="group" aria-label="Šablona životopisu">${SABLONY.map((n, i) => `<button type="button" data-set="vz" data-v="${i}" aria-pressed="${i === S.vz}"><img src="/img/prihlaska/m-${i}.webp" alt="" width="300" height="424"><span>${n}</span></button>`).join('')}</div>
+  ${paletaHtml()}`;
 
 const JAZYKY4 = [1, 2, 3, 4].map((j): [string, string] => [String(j), JAZYK_NAZEV[j]]);
 const JAZYKY5: [string, string][] = [...JAZYKY4, ['0', JAZYK_NAZEV[0]]];
@@ -506,6 +509,7 @@ function kresli(nahoru = false) {
   S.psat = k === 'napsat';
   uloz();
   if ($('[data-papir]')) { papiry(); obnov(); }
+  if ($('.bar')) ukazBarvu();
   srovnejText();
 }
 function jdi(k: Obrazovka, zprava = '') {
@@ -629,7 +633,7 @@ async function stahni(co: 'cv' | 'do', btn: HTMLButtonElement) {
     if (!doc?.cele) { hlas.textContent = DUVODY[doc?.duvod ?? 'odkaz'] ?? DUVODY.odkaz; return; }
     const { vyrobPdf } = await import('./pdf');
     const soubor = jmenoSouboru(S.c.jm, co, S.jz);
-    const data = await vyrobPdf(obarvi(co === 'cv' ? doc.cv : doc.dopis, barva()), { nazev: soubor.replace(/\.pdf$/, '').replace(/-/g, ' '), autor: S.c.jm, jazyk: JAZYK[S.jz], foto: S.c.foto });
+    const data = await vyrobPdf(obarvi(co === 'cv' ? doc.cv : doc.dopis, odstiny(barva())), { nazev: soubor.replace(/\.pdf$/, '').replace(/-/g, ' '), autor: S.c.jm, jazyk: JAZYK[S.jz], foto: S.c.foto });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([data as BlobPart], { type: 'application/pdf' }));
     a.download = soubor;
@@ -745,11 +749,13 @@ function odeberJazyk(i: number) {
 
 /* ---------- události ---------- */
 
+root.addEventListener('change', (e) => { if ((e.target as Element).closest('.svet')) { ukazBarvu(); uloz(); } });
 root.addEventListener('input', (e) => {
   const t = e.target as HTMLInputElement;
   const d = t.dataset;
   if (d.prof !== undefined) { ukazNabidku(t, t.value); return; }
   if (t.id === 'text') { S.text = t.value; uloz(); srovnejText(); return; }
+  if (t.closest('.svet')) { S.barva = `${barva()[0]}-${t.value}`; prebarvi(root, odstiny(barva())); ukazPaletu(root, barva()); return; }
   if (t.type === 'file') { const f = t.files?.[0]; t.value = ''; void nactiFotku(f); return; }
   if (d.c) {
     (S.c as unknown as Record<string, unknown>)[d.c] = t.value;
@@ -812,15 +818,20 @@ root.addEventListener('click', (e) => {
   if (d.profId) vyberProfesi(b.closest('.prof')!.querySelector('input')!, d.profId);
   else if (d.set) {
     if (d.set === 'co') S.co = d.v as Stav['co'];
-    else if (d.set === 'vz') { S.vz = Number(d.v); S.co = 'cv'; } else if (d.set === 'ba') S.ba = Number(d.v);
+    else if (d.set === 'vz') { S.vz = Number(d.v); S.co = 'cv'; }
     else { S.jz = Number(d.v); S.jzRucne = true; }
-    root.querySelectorAll<HTMLElement>('[data-set]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === String(x.dataset.set === 'ba' ? barva() : S[x.dataset.set as 'co' | 'vz' | 'jz']))));
-    if (d.set === 'ba') root.querySelectorAll<HTMLImageElement>('.sab img').forEach((x, i) => { x.src = obrazekSablony(i); });
+    root.querySelectorAll<HTMLElement>('[data-set]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === String(S[x.dataset.set as 'co' | 'vz' | 'jz']))));
+    ukazBarvu();
     root.querySelectorAll<HTMLElement>('.sou p span').forEach((x, i) => { if (i < 2) x.textContent = i ? JAZYK_NAZEV[S.jz] : `${JAZYK_NAZEV[S.jz]}, ${SABLONY[S.vz].toLowerCase()}`; });
     uloz();
     papiry();
     obnov();
     if (b.closest('.sou')) $('.pap')!.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else if (d.b) {
+    S.barva = `${d.b}-50`;
+    prebarvi(root, odstiny(barva()));
+    ukazBarvu();
+    uloz();
   } else if (d.sti) {
     const k = d.sti as Vic;
     S.c[k] = S.c[k].filter((x) => x !== d.v);
@@ -862,7 +873,7 @@ root.addEventListener('click', (e) => {
   else if ('bez' in d) { zdrojFotky = null; S.c.foto = ''; S.c.bezFotky = true; kresli(); }
   else if (d.pdf) void stahni(d.pdf as 'cv' | 'do', b);
   else if ('kopie' in d) void zkopiruj(doc!.email!.telo).then((ok) => { b.textContent = ok ? 'Zkopírováno' : 'Nejde to, označ text ručně'; });
-  else if ('prenes' in d) void zkopiruj(`${location.origin}${location.pathname}${zaplaceno() ? `?s=${encodeURIComponent(klic!.s)}` : ''}${PREFIX}${sbal({ text: S.text, jz: S.jz, jzRucne: S.jzRucne, vz: S.vz, ba: S.ba, c: S.c }, novy())}`).then((ok) => { b.textContent = ok ? 'Zkopírováno' : 'Nejde to zkopírovat'; });
+  else if ('prenes' in d) void zkopiruj(`${location.origin}${location.pathname}${zaplaceno() ? `?s=${encodeURIComponent(klic!.s)}` : ''}${PREFIX}${sbal({ text: S.text, jz: S.jz, jzRucne: S.jzRucne, vz: S.vz, barva: S.barva, c: S.c }, novy())}`).then((ok) => { b.textContent = ok ? 'Zkopírováno' : 'Nejde to zkopírovat'; });
   else if ('smaz' in d) { S = novy(); zdrojFotky = null; chyby = {}; hlaska = ''; doc = null; docKlic = ''; try { localStorage.removeItem(ULOZENO); } catch { /* nic */ } jdi('napsat'); }
 });
 // Na počítači jde fotku na formulář i přetáhnout.
@@ -909,7 +920,6 @@ function prijmi(): void {
   if (S.c.jm && S.c.jm !== u.c.jm && !confirm('V tomhle prohlížeči už máš rozepsaný jiný životopis. Nahradit ho údaji z odkazu?')) return;
   S = { ...S, ...u, c: { ...u.c, foto: '', bezFotky: true } };
   if (!SABLONY[S.vz]) S.vz = 0;
-  if (!BARVY[S.ba]) S.ba = -1;
   uloz();
   hlaska = 'Údaje jsou přenesené. Odkazem se nepřenáší jen fotka.';
 }

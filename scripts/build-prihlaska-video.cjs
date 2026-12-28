@@ -37,7 +37,7 @@ const TEXT = [
   '. Od května 2024 ', [4, 'dělám v\u00a0restauraci v\u00a0Brně'], ', ', [5, 'obsluhuju hosty a\u00a0vařím kávu'], '. Předtím jsem ', [6, 'prodávala v\u00a0obchodě'], '. Německy ', [7, 'se\u00a0domluvím'], ', anglicky ', [8, 'celkem dobře'], '. Mám ', [9, 'výuční\u00a0list'], '.',
 ];
 
-let typy;
+let typy, barvy;
 async function dokumenty() {
   const esbuild = require(require.resolve('esbuild', { paths: [require.resolve('astro/package.json', { paths: [KOREN] })] }));
   const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'prihlaska-')), 'd.mjs');
@@ -51,6 +51,7 @@ async function dokumenty() {
     return import(pathToFileURL(kam).href);
   };
   typy = await nacti('src/scripts/prihlaska/typy.ts', 't.mjs');
+  barvy = await nacti('src/scripts/prihlaska/barvy.ts', 'b.mjs');
   const { PRACE } = await import(pathToFileURL(slovnik).href);
   const pr = new Map(Object.entries(PRACE));
   return JAZYKY.map((_, j) => {
@@ -214,10 +215,10 @@ async function obrazky(browser, docs) {
     await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, ...(sirka ? ['-vf', `scale=${sirka}:-2:flags=lanczos`] : []), '-quality', '82', cil(`${jmeno}.webp`)]);
     fs.unlinkSync(png);
   };
-  // Ukázka na stránce mění barvu v prohlížeči: SVG s písmem v křivkách a se značkami místo pěti barev šablony.
-  const ZNACKY = ['t', 's', 'm', 'p', 'l'];
-  await page.addStyleTag({ content: `.cv.znacky { ${ZNACKY.map((z, i) => `--${z}: rgb(255, 0, ${i + 1})`).join('; ')} } @page { size: 794px 1123px; margin: 0 }` });
-  const vektor = async (html, jmeno) => {
+  // Ukázka na stránce mění barvu v prohlížeči: SVG s písmem v křivkách a se značkami místo barev šablony.
+  const ZNACKY = Object.keys(barvy.odstiny([0, 50]));
+  await page.addStyleTag({ content: `.cv.znacky { ${ZNACKY.map((z, i) => `--${z}: rgb(255, 0, ${(i + 1) * 10})`).join('; ')} } @page { size: 794px 1123px; margin: 0 }` });
+  const vektor = async (html, jmeno, presnost = 2) => {
     await vloz(html.replace('class="cv ', 'class="cv znacky '));
     const pdf = path.join(os.tmpdir(), `p-${jmeno}.pdf`);
     await page.pdf({ path: pdf, preferCSSPageSize: true, printBackground: true, pageRanges: '1' });
@@ -226,17 +227,19 @@ async function obrazky(browser, docs) {
     fs.unlinkSync(pdf);
     const obsah = fs.readFileSync(svg, 'utf8').replace(/rgb\(([\d.]+)%, ([\d.]+)%, ([\d.]+)%\)/g, (_, ...x) => {
       const [r, g, b] = x.slice(0, 3).map((v) => Math.round(Number(v) * 2.55));
-      return r === 255 && g === 0 && ZNACKY[b - 1] ? `{${ZNACKY[b - 1]}}` : `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+      const z = r === 255 && g === 0 && ZNACKY[Math.round(b / 10) - 1];
+      return z ? `{${z}}` : `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
     });
-    fs.writeFileSync(svg, optimize(obsah, { multipass: true, floatPrecision: 2, plugins: ['preset-default'] }).data);
+    fs.writeFileSync(svg, optimize(obsah, { multipass: true, floatPrecision: presnost, plugins: ['preset-default'] }).data);
   };
-  // t-<šablona>-<barva> do výběru, u-<šablona>-<jazyk> a u-dopis-<písmo>-<jazyk> do ukázky, cv-0-de a dopis-de jako první obrázek.
-  for (const [v, html] of docs[1].sablony.entries()) for (const b of typy.BARVY.keys()) { await vloz(typy.obarvi(html, b)); await snimek(`t-${v}-${b}`, 300); }
-  await vloz(docs[1].cv); await snimek('cv-0-de');
-  await vloz(docs[1].do); await snimek('dopis-de');
+  // m-<šablona> do výběru: webp v barvě šablony a hrubší SVG na přebarvení. v-<šablona>-<jazyk> a v-dopis-<písmo>-<jazyk> do ukázky, prvni-* jako první obrázek.
+  const sVychozi = (html, v) => barvy.obarvi(html, barvy.odstiny(barvy.barvaSablony(v, '')));
+  for (const [v, html] of docs[1].sablony.entries()) { await vloz(sVychozi(html, v)); await snimek(`m-${v}`, 300); await vektor(html, `m-${v}`, 1); }
+  await vloz(sVychozi(docs[1].cv, 0)); await snimek('prvni-cv');
+  await vloz(sVychozi(docs[1].do, 0)); await snimek('prvni-dopis');
   for (const [j, d] of docs.entries()) {
-    for (const [v, html] of d.sablony.entries()) await vektor(html, `u-${v}-${JAZYKY[j]}`);
-    for (const [pismo, html] of d.dopisy) await vektor(html, `u-dopis-${pismo}-${JAZYKY[j]}`);
+    for (const [v, html] of d.sablony.entries()) await vektor(html, `v-${v}-${JAZYKY[j]}`);
+    for (const [pismo, html] of d.dopisy) await vektor(html, `v-dopis-${pismo}-${JAZYKY[j]}`);
   }
 }
 

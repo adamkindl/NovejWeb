@@ -19,15 +19,8 @@ export interface Udaje {
 export const JAZYK = ['cs', 'de', 'fr', 'it', 'en'] as const;
 export const JAZYK_NAZEV = ['Česky', 'Německy', 'Francouzsky', 'Italsky', 'Anglicky'] as const;
 export const SABLONY = ['Pás', 'Boční sloupec', 'Hlavička', 'Výrazná', 'Hotelová', 'Tmavý bok', 'Velké jméno', 'Štítky', 'Dva sloupce', 'Jemná', 'Pruhy', 'Patička'] as const;
-/** Barvy šablon: název a odstín do výběru. Pořadí odpovídá třídám .b0 až .b7 v src/styles/zivotopis.css. */
-export const BARVY = [['Tmavě modrá', '#021325'], ['Modrá', '#2b62a6'], ['Petrolejová', '#1d6473'], ['Zelená', '#2c6b56'], ['Vínová', '#8c2c47'], ['Červená', '#c4161c'], ['Hnědá', '#80612b'], ['Černá', '#3c3f44']] as const;
-/** Barva, kterou má šablona, dokud si člověk nevybere jinou. */
-export const BARVA_SABLONY = [0, 1, 3, 5, 6, 0, 1, 2, 4, 7, 2, 3];
 /** Písmo nadpisu v dopise, ať k životopisu ladí. */
 export const PISMO_DOPISU = ['serif', 'inter', 'serif', 'archivo', 'serif', 'serif', 'archivo', 'inter', 'archivo', 'inter', 'serif', 'serif'];
-export const barvaSablony = (vz: number, ba: number): number => (BARVY[ba] ? ba : BARVA_SABLONY[vz]);
-/** Barva se přidává až v prohlížeči, takže její změna nečeká na server. */
-export const obarvi = (html: string, ba: number): string => html.replace('class="cv ', `class="cv b${ba} `);
 export const UROVNE = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
 export const MISTA_CS = { firma: 'Firma', hotel: 'Hotel', rest: 'Restaurace', bar: 'Kavárna nebo bar', jid: 'Jídelna', lyze: 'Lyžařská škola', obchod: 'Obchod', sklad: 'Sklad', stavba: 'Stavba', dilna: 'Dílna', tovarna: 'Továrna', farma: 'Farma', nemocnice: 'Nemocnice', skola: 'Škola', urad: 'Úřad', domacnost: 'Domácnost' } as const;

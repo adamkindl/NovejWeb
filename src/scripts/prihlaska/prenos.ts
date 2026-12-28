@@ -3,7 +3,7 @@ import { ctiJazyky } from './jazyky';
 import { MAX_DUVODU, type Udaje, type Vlastni, type Zkusenost } from './typy';
 
 export const PREFIX = '#d=';
-export interface Prenos { text: string; jz: number; jzRucne: boolean; vz: number; ba: number; c: Udaje }
+export interface Prenos { text: string; jz: number; jzRucne: boolean; vz: number; barva: string; c: Udaje }
 
 type Obj = Record<string, unknown>;
 
@@ -54,7 +54,7 @@ export function rozbal(s: string, prazdny: Prenos): Prenos | null {
     for (const k of ['pom', 'kur', 'poc', 'vol', 'pri', 'duv'] as const) c[k] = slova(zc[k]);
     c.vl = vlastni(zc.vl).slice(0, MAX_DUVODU - c.duv.length);
     const v = jako(prazdny, z, []);
-    return { text: v.text, jz: v.jz >= 0 && v.jz <= 4 ? v.jz : 1, jzRucne: v.jzRucne, vz: v.vz, ba: v.ba, c };
+    return { text: v.text, jz: v.jz >= 0 && v.jz <= 4 ? v.jz : 1, jzRucne: v.jzRucne, vz: v.vz, barva: v.barva, c };
   } catch { return null; }
 }
 

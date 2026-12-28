@@ -12,16 +12,9 @@
 .cv-list { position: absolute; left: -9999px; top: 0; width: 794px; height: 1123px; }
 
 .cv { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 794px; height: 1123px; margin: 0; overflow: hidden; transform-origin: 0 0; background: #fff; color: #262b31; font: 400 13px/1.48 'CV Inter', sans-serif; text-align: left; }
-/* Barvy šablon: --t tmavá (nadpisy, tmavé plochy), --s střední (drobnosti na bílé), --m světlá na tmavé, --p světlá plocha, --l linka.
-   Text na všech plochách musí mít kontrast aspoň 4,5 : 1, ať jde číst i vytištěný. Hlídá to scripts/zkontroluj-barvy.mjs. */
-.cv { --t: #021325; --s: #2f5c93; --m: #a9bdd4; --p: #e5ebf2; --l: #c5cfdb; }
-.cv.b1 { --t: #123a68; --s: #2b62a6; --m: #b7cde8; --p: #e4edf8; --l: #bfd0e5; }
-.cv.b2 { --t: #0e3b45; --s: #1d6473; --m: #a8ccd3; --p: #e1eef0; --l: #bdd4d9; }
-.cv.b3 { --t: #173a30; --s: #2c6b56; --m: #a9c7bb; --p: #e6eeea; --l: #c4d4cd; }
-.cv.b4 { --t: #4b1526; --s: #8c2c47; --m: #e2bcc7; --p: #f6e9ed; --l: #e3cad1; }
-.cv.b5 { --t: #7c0e13; --s: #c4161c; --m: #f3c3c5; --p: #fbeaeb; --l: #ecccce; }
-.cv.b6 { --t: #46310f; --s: #80612b; --m: #dcc79c; --p: #f5efe2; --l: #d9caa8; }
-.cv.b7 { --t: #1d1d1f; --s: #55595f; --m: #c6c9cd; --p: #eeeeef; --l: #cfd1d4; }
+/* Barvy šablon: --a barevná plocha, --n písmo na ní, --m slabší písmo na ní, --p světlá plocha, --l linka, --t nadpisy, --v velké barevné písmo, --s drobnosti.
+   Tady je jen výchozí modrá. Podle vybrané barvy je počítá src/scripts/prihlaska/barvy.ts, aby byl každý text čitelný. */
+.cv { --a: #021325; --n: #fff; --m: #a9bdd4; --p: #e5ebf2; --l: #c5cfdb; --t: #021325; --v: #021325; --s: #2f5c93; }
 .cv * { box-sizing: border-box; margin: 0; padding: 0; border: 0; font: inherit; color: inherit; letter-spacing: inherit; }
 .cv, .cv * { font-kerning: none !important; } /* PDF neumí vyrovnání párů, slova by se posunula k sobě */
 .cv .ro + dl { margin-top: 12px; }
@@ -48,7 +41,7 @@
 .sab-pas h4 { font: 400 40px/1.1 'CV Serif', serif; color: var(--t); letter-spacing: -.5px; }
 .sab-pas .ro { font: 400 19.5px/1.3 'CV Serif', serif; color: var(--s); margin-top: 3px; }
 .sab-pas .pr { margin: 9px 0 11px; }
-.sab-pas .fk { display: flex; justify-content: space-between; gap: 9px; margin: 19px 0 4px; padding: 12px 16px 13px; background: var(--t); color: #fff; }
+.sab-pas .fk { display: flex; justify-content: space-between; gap: 9px; margin: 19px 0 4px; padding: 12px 16px 13px; background: var(--a); color: var(--n); }
 .sab-pas .fk dt { font-size: 10px; line-height: 1.45; color: var(--m); }
 .sab-pas .fk dd { font-size: 12px; font-weight: 650; }
 .sab-pas section { margin-top: 21px; }
@@ -79,12 +72,12 @@
 .sab-sloupec .dva { gap: 24px; }
 
 /* 3. Hlavička */
-.sab-hlavicka header { display: grid; grid-template-columns: 1fr 160px; gap: 30px; padding: 32px 60px 28px; background: var(--t); color: #fff; }
+.sab-hlavicka header { display: grid; grid-template-columns: 1fr 160px; gap: 30px; padding: 32px 60px 28px; background: var(--a); color: var(--n); }
 .sab-hlavicka.bez header { grid-template-columns: 1fr; }
 .sab-hlavicka .ph { width: 160px; height: 206px; }
 .sab-hlavicka .cvn, .sab-hlavicka header dt { color: var(--m); }
 .sab-hlavicka h4 { font: 400 39px/1.1 'CV Serif', serif; letter-spacing: -.4px; }
-.sab-hlavicka .ro { font: 400 19px/1.3 'CV Serif', serif; color: var(--p); margin-top: 2px; }
+.sab-hlavicka .ro { font: 400 19px/1.3 'CV Serif', serif; color: var(--n); margin-top: 2px; }
 .sab-hlavicka .pr { margin: 9px 0 11px; }
 .sab-hlavicka .fk { display: flex; justify-content: space-between; gap: 14px; padding: 13px 60px 14px; background: var(--p); }
 .sab-hlavicka .fk dt { font-size: 10.5px; line-height: 1.45; color: #4c5560; }
@@ -101,9 +94,9 @@
 
 /* 4. Výrazná */
 .sab-vyrazna { font-family: 'CV Archivo', sans-serif; font-size: 13.2px; color: #1d1d1f; }
-.sab-vyrazna .lista { height: 16px; background: var(--s); }
+.sab-vyrazna .lista { height: 16px; background: var(--a); }
 .sab-vyrazna .mr { display: grid; grid-template-columns: 1fr 186px; gap: 42px; padding: 36px 54px 36px; }
-.sab-vyrazna .cvn { color: var(--s); font-weight: 700; }
+.sab-vyrazna .cvn { color: var(--v); font-weight: 700; }
 .sab-vyrazna h4 { font: 700 49px/1 'CV Archivo', sans-serif; letter-spacing: -1.6px; margin: 4px 0 8px; }
 .sab-vyrazna .ro { font-size: 20px; line-height: 1.25; }
 .sab-vyrazna .pr { margin-top: 14px; font-size: 14.5px; line-height: 1.45; }
@@ -114,9 +107,9 @@
 .sab-vyrazna.bez aside section:first-child { margin-top: 0; }
 .sab-vyrazna h5 { font-weight: 700; font-size: 17px; line-height: 1.25; margin-bottom: 9px; }
 .sab-vyrazna aside h5 { font-size: 14.5px; margin-bottom: 7px; }
-.sab-vyrazna .d { color: var(--s); font-weight: 700; font-size: 12px; }
+.sab-vyrazna .d { color: var(--v); font-weight: 700; font-size: 12px; }
 .sab-vyrazna .m, .sab-vyrazna dt { color: #5c5c61; }
-.sab-vyrazna li i { color: var(--s); }
+.sab-vyrazna li i { color: var(--v); }
 .sab-vyrazna .kv > div { line-height: 1.5; }
 .sab-vyrazna .dva { gap: 24px; }
 
@@ -124,28 +117,28 @@
 .sab-hotelova { padding: 40px 66px 34px; color: #262b31; }
 .sab-hotelova header { text-align: center; }
 .sab-hotelova .ph { width: 109px; height: 140px; margin: 0 auto 12px; }
-.sab-hotelova .cvn { font-size: 12px; letter-spacing: 1.6px; color: var(--s); }
+.sab-hotelova .cvn { font-size: 12px; letter-spacing: 1.6px; color: var(--v); }
 .sab-hotelova h4 { font: 400 38px/1.15 'CV Serif', serif; }
-.sab-hotelova .ro { font: 400 18px/1.35 'CV Serif', serif; color: var(--s); }
+.sab-hotelova .ro { font: 400 18px/1.35 'CV Serif', serif; color: var(--v); }
 .sab-hotelova .pr { max-width: 520px; margin: 8px auto 0; }
 .sab-hotelova .stred { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 13px; text-align: center; }
 .sab-hotelova .stred dt { font-size: 10.5px; line-height: 1.4; color: #5f6268; }
 .sab-hotelova .stred dd { font-size: 12.2px; }
 .sab-hotelova .stred + .stred { margin-top: 7px; }
-.sab-hotelova .stred.fk { flex-wrap: nowrap; gap: 8px; margin-top: 13px; justify-content: space-between; padding: 9px 0 10px; border-top: 1px solid var(--s); border-bottom: 1px solid var(--s); }
+.sab-hotelova .stred.fk { flex-wrap: nowrap; gap: 8px; margin-top: 13px; justify-content: space-between; padding: 9px 0 10px; border-top: 1px solid var(--v); border-bottom: 1px solid var(--v); }
 .sab-hotelova .fk dt { font-size: 10px; }
 .sab-hotelova .fk dd { font-weight: 650; font-size: 11.8px; }
 .sab-hotelova section { margin-top: 18px; }
-.sab-hotelova h5 { font: 400 19px/1.25 'CV Serif', serif; color: var(--s); text-align: center; margin-bottom: 8px; }
+.sab-hotelova h5 { font: 400 19px/1.25 'CV Serif', serif; color: var(--v); text-align: center; margin-bottom: 8px; }
 .sab-hotelova .r { display: grid; grid-template-columns: 136px 1fr; }
 .sab-hotelova .d, .sab-hotelova .m, .sab-hotelova .kv dt { color: #5f6268; }
-.sab-hotelova li i { color: var(--s); }
-.sab-hotelova > .dva { margin-top: 18px; padding-top: 0; border-top: 1px solid var(--s); }
+.sab-hotelova li i { color: var(--v); }
+.sab-hotelova > .dva { margin-top: 18px; padding-top: 0; border-top: 1px solid var(--v); }
 .sab-hotelova > .dva section { margin-top: 12px; }
 
 /* 6. Tmavý bok */
 .sab-bok { display: grid; grid-template-columns: 1fr 246px; }
-.sab-bok aside { background: var(--t); color: #fff; }
+.sab-bok aside { background: var(--a); color: var(--n); }
 .sab-bok .ph { width: 246px; height: 316px; }
 .sab-bok .as { padding: 4px 26px 30px 28px; }
 .sab-bok.bez .as { padding-top: 32px; }
@@ -170,7 +163,7 @@
 .sab-jmeno header { display: grid; grid-template-columns: 1fr 136px; gap: 26px; align-items: end; }
 .sab-jmeno.bez header { grid-template-columns: 1fr; }
 .sab-jmeno .cvn { font-size: 13px; }
-.sab-jmeno h4 { font: 700 84px/.9 'CV Archivo', sans-serif; letter-spacing: -.045em; color: var(--s); margin: 8px 0 12px -4px; }
+.sab-jmeno h4 { font: 700 84px/.9 'CV Archivo', sans-serif; letter-spacing: -.045em; color: var(--v); margin: 8px 0 12px -4px; }
 .sab-jmeno .ro { font-size: 23px; line-height: 1.15; font-weight: 700; }
 .sab-jmeno .pr { margin-top: 18px; max-width: 560px; font-size: 14.5px; line-height: 1.45; }
 .sab-jmeno .fk { display: flex; justify-content: space-between; gap: 16px; margin-top: 17px; padding-top: 9px; border-top: 1px solid #1d1d1f; }
@@ -185,9 +178,9 @@
 .sab-jmeno h5 { font-weight: 700; font-size: 16px; line-height: 1.2; }
 .sab-jmeno b { font-weight: 700; font-size: 14.5px; line-height: 1.35; }
 .sab-jmeno .r { display: grid; grid-template-columns: 1fr 124px; }
-.sab-jmeno .d { order: 2; text-align: right; font-weight: 700; font-size: 12.4px; color: var(--s); }
+.sab-jmeno .d { order: 2; text-align: right; font-weight: 700; font-size: 12.4px; color: var(--v); }
 .sab-jmeno .m, .sab-jmeno .kv dt { color: #5c5c61; }
-.sab-jmeno li i { color: var(--s); }
+.sab-jmeno li i { color: var(--v); }
 .sab-jmeno .kv > div { line-height: 1.5; }
 
 /* 8. Štítky */
@@ -200,7 +193,7 @@
 .sab-stitky .pr { margin-top: 9px; }
 .sab-stitky .mr { display: grid; grid-template-columns: 1fr 226px; gap: 14px; }
 .sab-stitky section { margin-top: 26px; background: #fff; }
-.sab-stitky h5 { position: relative; top: -12px; width: max-content; max-width: 90%; margin: 0 0 -4px 18px; padding: 4px 12px 5px; background: var(--t); color: #fff; font-weight: 650; font-size: 13px; line-height: 1.3; }
+.sab-stitky h5 { position: relative; top: -12px; width: max-content; max-width: 90%; margin: 0 0 -4px 18px; padding: 4px 12px 5px; background: var(--a); color: var(--n); font-weight: 650; font-size: 13px; line-height: 1.3; }
 .sab-stitky .ob { padding: 0 20px 16px; }
 .sab-stitky .d { font-size: 12px; color: var(--s); }
 .sab-stitky b { color: var(--t); font-size: 13.5px; }
@@ -210,7 +203,7 @@
 
 /* 9. Dva sloupce */
 .sab-pulky { font-family: 'CV Archivo', sans-serif; font-size: 13.2px; }
-.sab-pulky header { display: grid; grid-template-columns: 218px 1fr; background: var(--t); color: #fff; }
+.sab-pulky header { display: grid; grid-template-columns: 218px 1fr; background: var(--a); color: var(--n); }
 .sab-pulky.bez header { grid-template-columns: 1fr; }
 .sab-pulky .ph { width: 218px; height: 280px; }
 .sab-pulky header > div { align-self: end; padding: 34px 48px 30px 36px; }
@@ -234,23 +227,23 @@
 
 /* 10. Jemná */
 .sab-jemna { display: grid; grid-template-columns: 12px 1fr; }
-.sab-jemna .lista { background: var(--s); }
+.sab-jemna .lista { background: var(--a); }
 .sab-jemna > .hl { padding: 54px 58px 36px 50px; }
 .sab-jemna header { display: grid; grid-template-columns: 104px 1fr; gap: 26px; align-items: center; }
 .sab-jemna.bez header { grid-template-columns: 1fr; }
 .sab-jemna .ph { width: 104px; height: 134px; }
 .sab-jemna .cvn { font-size: 11.5px; color: #565d66; }
 .sab-jemna h4 { font: 400 32px/1.15 'CV Inter', sans-serif; letter-spacing: -1px; color: var(--t); }
-.sab-jemna .ro { font-size: 15.5px; line-height: 1.45; color: var(--s); }
+.sab-jemna .ro { font-size: 15.5px; line-height: 1.45; color: var(--v); }
 .sab-jemna .pr { margin-top: 8px; }
 .sab-jemna .mr { display: grid; grid-template-columns: 1fr 1px 196px; gap: 24px; margin-top: 30px; }
 .sab-jemna .cara { background: var(--l); }
 .sab-jemna section + section { margin-top: 26px; }
-.sab-jemna h5 { font-size: 12.5px; line-height: 1.3; color: var(--s); margin-bottom: 10px; }
+.sab-jemna h5 { font-size: 12.5px; line-height: 1.3; color: var(--v); margin-bottom: 10px; }
 .sab-jemna .d { font-size: 11.5px; color: #565d66; }
 .sab-jemna b { color: var(--t); }
 .sab-jemna .m, .sab-jemna dt { color: #565d66; }
-.sab-jemna li i { color: var(--s); }
+.sab-jemna li i { color: var(--v); }
 .sab-jemna .dva { gap: 20px; }
 
 /* 11. Pruhy */
@@ -261,8 +254,8 @@
 .sab-pruhy .ro { font: 400 20px/1.35 'CV Serif', serif; color: var(--s); }
 .sab-pruhy .pr { margin-top: 9px; }
 .sab-pruhy section { display: grid; grid-template-columns: 172px 1fr; padding: 15px 58px 16px; }
-.sab-pruhy header + section { background: var(--t); color: #fff; }
-.sab-pruhy header + section h5 { color: #fff; }
+.sab-pruhy header + section { background: var(--a); color: var(--n); }
+.sab-pruhy header + section h5 { color: var(--n); }
 .sab-pruhy header + section dt { color: var(--m); }
 .sab-pruhy section + section { background: var(--p); }
 .sab-pruhy section + section + section { background: #fff; }
@@ -294,7 +287,7 @@
 .sab-paticka b { color: var(--t); }
 .sab-paticka .d, .sab-paticka .m, .sab-paticka .kv dt { color: #565d66; }
 .sab-paticka li i { color: var(--s); }
-.sab-paticka footer { padding: 18px 62px 22px; background: var(--t); color: #fff; }
+.sab-paticka footer { padding: 18px 62px 22px; background: var(--a); color: var(--n); }
 .sab-paticka .fk { display: flex; justify-content: space-between; gap: 14px; }
 .sab-paticka .fk + .fk { margin-top: 12px; }
 .sab-paticka .fk dt { font-size: 10.5px; line-height: 1.45; color: var(--m); }

@@ -72,7 +72,8 @@ import { prodejOtevren } from '../data/prodej';
         var reload = nav ? nav.type === "reload" : performance.navigation && performance.navigation.type === 1;
         if (!reload) return;
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        // Ve vyplňování je za # obrazovka, ne odkaz na místo na stránce. Po obnovení se má otevřít ta samá.
+        if (location.hash && location.pathname.indexOf("/zivotopis/vyplnit") !== 0) history.replaceState(null, "", location.pathname + location.search);
         var top = function () { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
         top();
         addEventListener("DOMContentLoaded", top);
@@ -187,7 +188,8 @@ import { prodejOtevren } from '../data/prodej';
         if (!a || location.pathname !== '/' || e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        if (location.hash) history.replaceState(null, '', '/');
+        // Ve vyplňování je za # obrazovka, ne odkaz na místo na stránce. Po obnovení se má otevřít ta samá.
+        if (location.hash && location.pathname.indexOf("/zivotopis/vyplnit") !== 0) history.replaceState(null, '', '/');
       });
     </script>
     {!bezChatu && <ChatWidget />}
