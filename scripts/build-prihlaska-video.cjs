@@ -1,4 +1,4 @@
-// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-dopis*.{mp4,webp} a public/img/prihlaska/*.webp.
+// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-ukazka*.{mp4,webp} a public/img/prihlaska/*.webp.
 // Dokumenty ve videu skládá stejný kód jako zákazníkům (worker/prihlaska/dokumenty.ts), osoba je vymyšlená.
 // Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright a ffmpeg)
 const { spawn } = require('node:child_process');
@@ -10,8 +10,10 @@ const { chromium } = require('playwright');
 
 const KOREN = path.join(__dirname, '..');
 const PUBLIC = path.join(KOREN, 'public');
-const FPS = 25;
-const DELKA = 19;
+const FPS = 30;
+const DELKA = 15.4;
+// Časy ve scéně jsou v původním tempu, video je přehrává takhle krát rychleji.
+const TEMPO = 1.25;
 // Večerní Zermatt, vlastní obrázek z Blenderu nad daty swisstopo (na stránce musí být „© swisstopo“).
 // Oblohu nahoře prodlužuje scripts/zivotopis-zermatt.py, text tak leží přímo na ní.
 const zermatt = (mobil) => `data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, `zivotopis-zermatt${mobil ? '-m' : ''}.jpg`), 'base64')}`;
@@ -68,7 +70,10 @@ function scena(docs, mobil) {
 .let span{position:absolute;left:6px;top:0;line-height:1.24em}
 #slovo{position:absolute;${mobil ? 'left:58px;top:108px;font-size:128px' : 'left:80px;top:100px;font-size:138px'};font-family:Switzer;font-weight:650;letter-spacing:-.045em;line-height:1;color:#021325}
 #slovo span{position:absolute;left:0;top:0;white-space:nowrap}
-#tl{position:absolute;${mobil ? 'left:60px;top:266px;font-size:36px;padding:26px 48px' : 'left:84px;top:262px;font-size:28px;padding:20px 38px'};border-radius:99px;background:#fff;color:#021325;font-weight:700;white-space:nowrap}
+#tl{position:absolute;${mobil ? 'left:60px;top:266px;font-size:36px;height:104px;padding:0 50px 0 42px' : 'left:84px;top:262px;font-size:28px;height:80px;padding:0 40px 0 32px'};border-radius:99px;overflow:hidden;background:#021325;color:#fff;font-weight:650;white-space:nowrap;box-shadow:0 14px 34px -12px rgba(2,19,37,.6)}
+#tl .pruh{position:absolute;inset:0;background:#24384d;transform-origin:0 0}
+#tl svg{position:absolute;top:50%;width:1.15em;height:1.15em;margin-top:-.575em;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#tl span{position:absolute;top:0;line-height:${mobil ? 104 : 80}px;margin-left:1.6em}
 #mys{position:absolute;width:${mobil ? 54 : 40}px}
 .pop{position:absolute;${mobil ? 'left:60px;top:46px;font-size:34px' : 'left:84px;top:50px;font-size:24px'};font-weight:600;color:#021325;opacity:.72;white-space:nowrap}
 #zav{position:absolute;inset:0}
@@ -77,10 +82,10 @@ function scena(docs, mobil) {
 <div class="pap" id="cv">${docs.map((d, j) => `<div data-j="${j}">${d.cv}</div>`).join('')}</div>
 <div id="karta">${pismena}</div><div id="kur"></div>
 <div id="slovo">${['Německy', 'Francouzsky', 'Italsky', 'Anglicky', 'Hotovo'].map((s) => `<span>${s}</span>`).join('')}</div>
-<div id="tl">Stáhnout PDF</div><svg id="mys" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 2.9 6.6 3-1.3-2.9-6.5h6.2z" fill="#021325" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div id="tl"><div class="pruh"></div><svg viewBox="0 0 24 24"><path class="sip" d="M12 3v12M6.8 10.2 12 15.4l5.2-5.2"/><path class="dno" d="M4 20.5h16"/><path class="haj" d="M4.5 12.8l5 5L19.8 7" pathLength="1" stroke-dasharray="1"/></svg><span>Stáhnout PDF</span><span>Staženo</span></div><svg id="mys" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 2.9 6.6 3-1.3-2.9-6.5h6.2z" fill="#021325" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
 ${['Napíšeš o sobě česky', 'Systém to rozdělí do životopisu', 'Vybereš jazyk', 'Stáhneš a pošleš'].map((s) => `<div class="pop">${s}</div>`).join('')}<div id="zav"></div>
 <script>
-const MOBIL=${mobil},W=${W},H=${H},D=${DELKA};
+const MOBIL=${mobil},W=${W},H=${H},D=${DELKA * TEMPO};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const c01=x=>Math.max(0,Math.min(1,x)),p=(t,a,b)=>c01((t-a)/(b-a)),e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,o=x=>1-Math.pow(1-x,3),mix=(a,b,k)=>a+(b-a)*k;
 let znaky,casti,cile,kusy;
@@ -96,7 +101,7 @@ window.priprav=async()=>{
   znaky=$$('#karta i');casti=$$('#karta b').map(b=>b);
   kusy=casti.map((b,i)=>{const d=document.createElement('div');d.className='let';d.innerHTML='<span></span><span></span>';const [x,y]=d.children;x.textContent=b.textContent;y.textContent=nem[i];document.body.insertBefore(d,$('#slovo'));d.zac=x.offsetWidth+12;d.sir=y.offsetWidth+12;return d});
 };
-const PSANI=[.35,5],LET=5.5,KROK=.47,DOBA=.95,JAZ=11.2,KON=15.1;
+const PSANI=[.35,5],LET=5.5,KROK=.47,DOBA=.95,JAZ=11.2,KON=15.2;
 window.snimek=t=>{
   // psaní
   const n=Math.floor(p(t,...PSANI)*znaky.length);znaky.forEach((z,i)=>z.style.opacity=i<n?1:0);
@@ -111,7 +116,7 @@ window.snimek=t=>{
   const dx=MOBIL?mix(330,60,kon):mix(1050,770,kon),dy=MOBIL?mix(470,560,kon):mix(80,150,kon),ds=z.s;
   const dop=$('#dop');dop.style.opacity=kon>0?1:0;dop.style.transform='translate('+dx+'px,'+dy+'px) scale('+ds+')';dop.style.zIndex=kon>.5?2:0;
   // jazyky
-  const zm=[JAZ,JAZ+1.15,JAZ+2.05,JAZ+2.95,KON],poradi=[1,2,3,4,1];let kt=0;zm.forEach((q,i)=>{if(t>=q)kt=i});
+  const zm=[JAZ,JAZ+1.15,JAZ+2.1,JAZ+3.05,KON],poradi=[1,2,3,4,1];let kt=0;zm.forEach((q,i)=>{if(t>=q)kt=i});
   $$('#cv>div').forEach(d=>{const j=+d.dataset.j,ted=poradi[kt],min=kt?poradi[kt-1]:1,k=kt?p(t,zm[kt],zm[kt]+.22):1;d.style.opacity=j===ted?(j===min?1:k):j===min?1:0;d.style.zIndex=j===ted?2:1});
   $$('#slovo span').forEach((w,i)=>{const od=zm[i],po=i<4?zm[i+1]:99,q=o(p(t,od+(i?0:.1),od+.45)),k=i<4?p(t,po-.02,po+.12):0;w.style.opacity=q*(1-k);w.style.transform='translateY('+((1-q)*46-k*30)+'px)'});
   // políčka
@@ -129,8 +134,14 @@ window.snimek=t=>{
   });
   const konecLetu=LET+casti.length*KROK+DOBA-.4;de.querySelectorAll('[data-zb]').forEach(q=>q.style.opacity=p(t,konecLetu-.3,konecLetu));
   // stažení
-  const tl=$('#tl'),q=o(p(t,KON+.45,KON+.95)),kl=t>KON+2&&t<KON+2.16;tl.style.opacity=q;tl.style.transform='translateY('+(1-q)*30+'px) scale('+(kl?.95:1)+')';if(t>KON+2.16){tl.textContent='Staženo'}else tl.textContent='Stáhnout PDF';
-  const mq=e(p(t,KON+1,KON+1.85)),tr=MOBIL?[60,266]:[84,262],m=$('#mys');m.style.opacity=p(t,KON+1,KON+1.2);m.style.left=mix(MOBIL?820:640,tr[0]+(MOBIL?210:150),mq)+'px';m.style.top=mix(MOBIL?620:800,tr[1]+(MOBIL?62:46),mq)+'px';m.style.transform='scale('+(kl?.88:1)+')';m.style.zIndex=6;tl.style.zIndex=5;
+  const tl=$('#tl'),q=o(p(t,KON+.4,KON+.9)),kl=t>KON+1.8&&t<KON+1.96,hot=KON+2.55,zmena=e(p(t,hot,hot+.35)),[t1,t2]=tl.querySelectorAll('span'),mez=MOBIL?92:72;
+  tl.style.opacity=q;tl.style.transform='translateY('+(1-q)*30+'px) scale('+(kl?.95:1)+')';tl.style.width=mix(t1.offsetWidth,t2.offsetWidth,zmena)+1.6*(MOBIL?36:28)+mez+'px';
+  tl.querySelector('.pruh').style.transform='scaleX('+e(p(t,KON+1.9,hot))+')';
+  t1.style.opacity=1-p(t,hot,hot+.15);t2.style.opacity=p(t,hot+.12,hot+.32);
+  const pad=p(t,KON+1.9,hot);tl.querySelector('.sip').style.transform='translateY('+(pad>0&&pad<1?-2.6*Math.abs(Math.sin(pad*Math.PI*2)):0)+'px)';
+  tl.querySelector('.sip').style.opacity=tl.querySelector('.dno').style.opacity=1-p(t,hot,hot+.12);
+  const haj=tl.querySelector('.haj');haj.style.opacity=t>hot+.1?1:0;haj.style.strokeDashoffset=1-o(p(t,hot+.1,hot+.45));
+  const mq=e(p(t,KON+.9,KON+1.7)),tr=MOBIL?[60,266]:[84,262],m=$('#mys');m.style.opacity=p(t,KON+.9,KON+1.1)*(1-p(t,hot,hot+.25));m.style.left=mix(MOBIL?820:640,tr[0]+(MOBIL?300:228),mq)+'px';m.style.top=mix(MOBIL?620:800,tr[1]+(MOBIL?66:50),mq)+'px';m.style.transform='scale('+(kl?.88:1)+')';m.style.zIndex=6;tl.style.zIndex=5;
   const pz=[.2,LET-.2,JAZ,KON+.2,99];$$('.pop').forEach((w,i)=>{w.style.zIndex=6;w.style.opacity=p(t,pz[i],pz[i]+.3)*(1-p(t,pz[i+1]-.3,pz[i+1]))});$('#cv').style.zIndex=1;
   $('#zav').style.zIndex=9;$('#zav').style.opacity=Math.max(1-p(t,0,.35),p(t,D-.45,D-.04));
 };
@@ -154,21 +165,21 @@ async function stranka(browser, html, [w, h], meritko = 1) {
 async function video(browser, docs, mobil) {
   const rozmer = mobil ? [1080, 1350] : [1600, 900];
   const html = scena(docs, mobil);
-  const pocet = DELKA * FPS;
+  const pocet = Math.round(DELKA * FPS);
   const slozka = fs.mkdtempSync(path.join(os.tmpdir(), 'snimky-'));
   await Promise.all([0, 1, 2].map(async (v) => {
     const page = await stranka(browser, html, rozmer, mobil ? 1 : 1.6);
     await page.evaluate(() => window.priprav());
     for (let i = v; i < pocet; i += 3) {
-      await page.evaluate((t) => window.snimek(t), i / FPS);
+      await page.evaluate((t) => window.snimek(t), (i / FPS) * TEMPO);
       await page.screenshot({ path: path.join(slozka, `${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 });
     }
     await page.close();
   }));
-  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-dopis-m' : 'zivotopis-dopis');
+  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-ukazka-m' : 'zivotopis-ukazka');
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(slozka, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${jmeno}.mp4`]);
   // Obrázek před spuštěním: rozdělený text je vidět vlevo i vpravo.
-  await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(slozka, `${String(Math.round(8.6 * FPS)).padStart(4, '0')}.jpg`), '-quality', '80', `${jmeno}-1.webp`]);
+  await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(slozka, `${String(Math.round((8.6 / TEMPO) * FPS)).padStart(4, '0')}.jpg`), '-quality', '80', `${jmeno}-1.webp`]);
   fs.rmSync(slozka, { recursive: true });
 }
 const prikaz = (p, a) => new Promise((ok, ne) => spawn(p, a, { stdio: 'inherit' }).on('exit', (k) => (k ? ne(new Error(`${p}: ${k}`)) : ok())));
