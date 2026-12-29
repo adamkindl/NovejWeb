@@ -1,4 +1,4 @@
-// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-voda*.{mp4,webp} a public/img/prihlaska/*.
+// Video a obrázky pro stránku /zivotopis/: public/video/zivotopis-slova*.{mp4,webp} a public/img/prihlaska/*.
 // Dokumenty ve videu skládá stejný kód jako zákazníkům (worker/prihlaska/dokumenty.ts), osoba je vymyšlená.
 // Použití: node scripts/build-prihlaska-video.cjs [video|mobil|obrazky|snimky <čas> …]   (potřebuje Playwright, ffmpeg a pdftocairo)
 const { spawn } = require('node:child_process');
@@ -112,11 +112,12 @@ ${['Napíšeš o sobě česky', 'Systém to rozdělí do životopisu', 'Vybereš
 const MOBIL=${mobil},W=${W},H=${H},D=${DELKA * TEMPO};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const c01=x=>Math.max(0,Math.min(1,x)),p=(t,a,b)=>c01((t-a)/(b-a)),e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,o=x=>1-Math.pow(1-x,3),mix=(a,b,k)=>a+(b-a)*k;
-let radky,casti,cile,kusy,slova,popisky;
-// Psaní jako na anduril.com: všechny řádky běží skoro najednou, posledních pár písmen je náhodných a postupně se srovnají na správná. Bez kurzoru.
+let pismena,slovoOd,casti,cile,kusy,slova,popisky;
+// Psaní s náhodnými písmeny jako na anduril.com, bez kurzoru. Text jde slovo po slovu: slovo naskočí s náhodnými písmeny, ta se srovnají a mezitím naskočí další.
 const OCAS=5,ABC='bcdfghjklmnpqrstvwxz',nah=(i,t)=>{const x=Math.sin(i*127.1+Math.floor(t*14)*311.7)*43758.5453;return x-Math.floor(x)};
-const znak=(z,i,celo,t)=>{if(i>=celo)return '';if(i<celo-OCAS||/\\s/.test(z))return z;const n=nah(i,t);if(/\\d/.test(z))return String(Math.floor(n*10));if(!/\\p{L}/u.test(z))return z;const q=ABC[Math.floor(n*ABC.length)];return z===z.toLowerCase()?q:q.toUpperCase()};
+const znak=(z,i,celo,t,slovo=i+1e-6,ocas=OCAS)=>{if(slovo>celo)return '';if(i<celo-ocas||/\\s/.test(z))return z;const n=nah(i,t);if(/\\d/.test(z))return String(Math.floor(n*10));if(!/\\p{L}/u.test(z))return z;const q=ABC[Math.floor(n*ABC.length)];return z===z.toLowerCase()?q:q.toUpperCase()};
 const napis=(el,t,od,po,tam,ven)=>{const c=Math.min((t-od)*tam,(po-t)*ven);el.textContent=[...el.dataset.s].map((z,i)=>znak(z,i,c,t)).join('')};
+const zacatky=pismena=>{let w=0;return pismena.map((z,i)=>{if(/\\s/.test(z)){w=i+1;return i}return w})};
 window.priprav=async()=>{
   await document.fonts.ready;await Promise.all(['400 20px "CV Serif"','400 13px "CV Inter"','650 13px "CV Inter"','600 20px Satoshi','650 90px Switzer'].map(f=>document.fonts.load(f,'Žř')));
   // Stejné zvětšení krátké stránky jako v src/scripts/prihlaska/velikost.ts.
@@ -127,18 +128,18 @@ window.priprav=async()=>{
   const nem=['Jana Nováková','14.03.1996','Servicemitarbeiterin','ab 01.06.2027','Servicemitarbeiterin, Restaurant','Bedienung der Gäste','Verkäuferin','A2','B1',r[2].querySelector('b').textContent];
   const zbyle=[q('.pr')[0],dd[2],...fk.slice(1),jz[0],...q('.c-dalsi dd')];zbyle.forEach((x,i)=>{x.dataset.zb=1});
   // Text se zalomí podle šířky a pak už zůstane po řádcích, náhodná písmena by konce řádků posouvala.
-  const kar=$('#karta');kar.style.whiteSpace='normal';radky=[];let y=-99;
+  const kar=$('#karta');kar.style.whiteSpace='normal';const radky=[];let y=-99;
   for(const z of $$('#karta i')){const q=z.getBoundingClientRect().top;if(q>y+10){radky.push([]);y=q}z.dataset.s=z.textContent;radky.at(-1).push(z)}
-  radky.slice(1).forEach(r=>r[0].before(document.createElement('br')));kar.style.whiteSpace='';
+  pismena=radky.flat();slovoOd=zacatky(pismena.map(z=>z.dataset.s));radky.slice(1).forEach(r=>r[0].before(document.createElement('br')));kar.style.whiteSpace='';
   slova=$$('#slovo span');popisky=$$('.pop');[...slova,...popisky].forEach(x=>x.dataset.s=x.textContent);
   casti=$$('#karta b').map(b=>b);
   kusy=casti.map((b,i)=>{const d=document.createElement('div');d.className='let';d.innerHTML='<span></span><span></span>';const [x,y]=d.children;x.textContent=b.textContent;y.textContent=nem[i];$('#vse').insertBefore(d,$('#slovo'));d.zac=x.offsetWidth+12;d.sir=y.offsetWidth+12;return d});
 };
-const PSANI=.35,LET=5.5,KROK=.47,DOBA=.95,JAZ=11.2,KON=15.2;
+const PSANI=[.35,5.3],DOBEH=9,LET=5.5,KROK=.47,DOBA=.95,JAZ=11.2,KON=15.2;
 window.snimek=async(t,v)=>{
   const poz=$('#pozadi'),cil2='/voda/'+String(v+1).padStart(4,'0')+'.jpg';if(!poz.src.endsWith(cil2)){poz.src=cil2;await poz.decode()}
   // psaní
-  radky.forEach((r,l)=>{const c=Math.min((t-PSANI-l*.17)*26,(JAZ-.05+(l-radky.length+1)*.03-t)*130);r.forEach((z,i)=>{const x=znak(z.dataset.s,i,c,t+l);if(z.textContent!==x)z.textContent=x})});
+  {const N=pismena.length+DOBEH,c=Math.min(p(t,...PSANI)*N,(JAZ-.05-t)*N/.5)-1e-3;pismena.forEach((z,i)=>{const x=znak(z.dataset.s,i,c,t,slovoOd[i],DOBEH);if(z.textContent!==x)z.textContent=x})}
   const posuv=MOBIL?e(p(t,LET+3.1*KROK,LET+3.1*KROK+1.1)):0;
   const pryc=p(t,JAZ-.5,JAZ-.3);$('#karta').style.opacity=t<JAZ?1:0;
   // papír
@@ -210,7 +211,7 @@ async function video(browser, docs, mobil) {
     }
     await page.close();
   }));
-  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-voda-m' : 'zivotopis-voda');
+  const jmeno = path.join(PUBLIC, 'video', mobil ? 'zivotopis-slova-m' : 'zivotopis-slova');
   await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(slozka, '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', mobil ? '26' : '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', `${jmeno}.mp4`]);
   // Před spuštěním je vidět první snímek (-0) a video na něj naváže. Komu se samo nespustí, má tam rozdělený text (-1).
   for (const [k, t] of [[0, 0], [1, 8.6]]) await prikaz('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(slozka, `${String(Math.round((t / TEMPO) * FPS)).padStart(4, '0')}.jpg`), '-quality', '80', `${jmeno}-${k}.webp`]);

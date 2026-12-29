@@ -28,7 +28,7 @@ const otazky = [
     </header>
 
     <div class="ram">
-      <video muted loop playsinline preload="none" poster="/video/zivotopis-voda-0.webp" aria-label="Ukázka: český text se rozdělí do políček německého životopisu"></video>
+      <video muted loop playsinline preload="none" poster="/video/zivotopis-slova-0.webp" aria-label="Ukázka: český text se rozdělí do políček německého životopisu"></video>
       <button type="button" aria-label="Zastavit video" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path class="st" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="hr" d="M8 5v14l11-7z" /></svg></button>
     </div>
 
@@ -72,7 +72,7 @@ const otazky = [
   import { barvaSablony, odstiny, ukazPaletu, vymen } from '../../scripts/prihlaska/barvy';
   const video = document.querySelector<HTMLVideoElement>('.ram video')!;
   const btn = document.querySelector<HTMLButtonElement>('.ram button')!;
-  const adresa = `/video/zivotopis-voda${matchMedia('(max-width: 700px)').matches ? '-m' : ''}`;
+  const adresa = `/video/zivotopis-slova${matchMedia('(max-width: 700px)').matches ? '-m' : ''}`;
   let zastavil = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Při přehrávání je na videu tlačítko zastavit, při stání přehrát. Než se video samo spustí, není tam nic, ať to nevypadá, že se musí pustit.
   const stav = () => { btn.hidden = false; btn.classList.toggle('stoji', video.paused); btn.setAttribute('aria-label', video.paused ? 'Přehrát video' : 'Zastavit video'); };
