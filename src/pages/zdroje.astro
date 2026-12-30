@@ -68,12 +68,25 @@ const groups: { title: string; rows: Row[] }[] = [
       ))}
 
       <div class="z-group">
-        <h2>Mapa kantonů</h2>
+        <h2>Obrázky, mapa a&nbsp;profese</h2>
+        <!-- Povinná uvedení podle licencí, nemazat: swisstopo (všechny obrázky hor na webu), swiss-maps a ESCO. -->
         <ul>
           <li>
+            <a href="https://www.swisstopo.admin.ch/en/source-reference-ogd-swisstopo" target="_blank" rel="noopener">
+              <span class="z-what">Obrázky a videa hor</span>
+              <span class="z-src">© swisstopo, vlastní grafika z výškových dat</span>
+            </a>
+          </li>
+          <li>
             <a href="https://github.com/interactivethings/swiss-maps" target="_blank" rel="noopener">
-              <span class="z-what">swiss-maps</span>
-              <span class="z-src">swisstopo, Interactive Things, BSD-3-Clause</span>
+              <span class="z-what">Mapa kantonů</span>
+              <span class="z-src">© swisstopo, Interactive Things, BSD-3-Clause</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://esco.ec.europa.eu/en" target="_blank" rel="noopener">
+              <span class="z-what">Profese v Životopisu</span>
+              <span class="z-src">Tato služba používá klasifikaci ESCO Evropské komise. Názvy jsme místy upravili.</span>
             </a>
           </li>
         </ul>

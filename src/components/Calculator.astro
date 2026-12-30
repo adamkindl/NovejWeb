@@ -5,7 +5,6 @@ import {
   alvCeiling,
   nbu,
   withholdingTax,
-  healthInsurance,
   bvg,
   cantons,
   VERIFIED_ON,
@@ -269,12 +268,12 @@ const months = Array.from({ length: 12 }, (_, i) => i + 1);
   <details class="notes">
     <summary>Orientační odhad pro rok {VALID_FOR_YEAR}, ne poradenství. <u>Co počítáme a co ne</u></summary>
     <ul>
-      <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj kanton a mzdu. Jiná situace: zadej vlastní sazbu. {withholdingTax.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">ESTV</a>)}</li>
+      <li><b>Srážková daň</b> podle tarifu A0 (svobodný, bez dětí) pro tvůj kanton a mzdu. Jiná situace: zadej vlastní sazbu.</li>
       <li id="h-nbu"><b>NBU</b> je povinné od 8 hodin týdně. Sazbu najdeš ve smlouvě nebo na výplatní pásce.</li>
-      <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého kantonu. V upřesnění můžeš zadat vlastní částku, nebo ho nepočítat, když máš rovnocenné soukromé pojištění. {healthInsurance.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">BAG</a>)}</li>
+      <li id="h-health"><b>Zdravotní pojištění</b> je ve Švýcarsku povinné i při práci do 3 měsíců. Počítáme průměrnou prémii tvého kantonu. V upřesnění můžeš zadat vlastní částku, nebo ho nepočítat, když máš rovnocenné soukromé pojištění.</li>
       <li><b>13. plat</b> počítáme poměrně: 1/12 mzdy navíc za každý měsíc. Skutečné vyplácení určuje smlouva.</li>
       <li>Kratší pobyt přepočítáváme poměrně, měsíc = 30 dní. ALV jen z mzdy do {alvCeiling.value!.toLocaleString('cs-CZ')} CHF ročně.</li>
-      <li>Sazby jsou ověřené k {fmtDate(VERIFIED_ON)}. <a href="/zdroje">Odkud čísla bereme</a></li>
+      <li>Sazby jsou ověřené k {fmtDate(VERIFIED_ON)}. <a href="/zdroje">Zdroje</a></li>
     </ul>
   </details>
 </form>

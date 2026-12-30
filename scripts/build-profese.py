@@ -6,7 +6,7 @@ Vstup: složka se staženými daty z API https://ec.europa.eu/esco/api
 Výstup: public/data/profese.json (český rejstřík pro hledání) a public/esco/<00–63>.json (překlady, jen pro server).
 Použití: python3 scripts/build-profese.py <složka>
 
-ESCO smí každý používat zdarma, když uvede zdroj (rozhodnutí Komise 2011/833/EU). Zdroj je napsaný na stránce /zivotopis/.
+ESCO smí každý používat zdarma, když uvede zdroj (rozhodnutí Komise 2011/833/EU). Zdroj je napsaný na stránce /zdroje/.
 """
 import collections, glob, json, os, re, sys, unicodedata
 

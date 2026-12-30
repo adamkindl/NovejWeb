@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import { cantonPages, langNames, type CantonPage } from '../../data/cantonPages';
 import { computeExample, leftByRegion } from '../../lib/examples';
-import { withholdingTax, healthInsurance, ahvIvEo, VERIFIED_ON, VALID_FOR_YEAR } from '../../data/calculator';
+import { withholdingTax, VERIFIED_ON, VALID_FOR_YEAR } from '../../data/calculator';
 
 export function getStaticPaths() {
   return cantonPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
@@ -90,7 +90,7 @@ const rows = [
 
       <p class="k-note">
         Bez ubytování, jídla a cesty. Daň podle tarifu A0 pro svobodného bez dětí{ex.churchOnly ? ', včetně církevní daně' : ''}, pojištění je průměr kantonu pro dospělého.
-        Zdroje: <a href={withholdingTax.sources[0].url} target="_blank" rel="noopener">ESTV</a>, <a href={healthInsurance.sources[1].url} target="_blank" rel="noopener">BAG</a>, <a href={ahvIvEo.sources[0].url} target="_blank" rel="noopener">AHV</a>, ověřeno {date(VERIFIED_ON)}.
+        Ověřeno {date(VERIFIED_ON)}. <a href="/zdroje">Zdroje</a>
       </p>
     </div>
   </section>

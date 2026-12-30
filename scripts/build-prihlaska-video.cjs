@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 const KOREN = path.join(__dirname, '..');
 const PUBLIC = path.join(KOREN, 'public');
 // Na pozadí je skutečný záběr Matterhornu od jezera Stellisee u Zermattu, Videezy č. 44322, autor topntp. Licence Videezy Standard:
-// i pro komerční weby, ale na stránce musí být odkaz „Free Stock footage by Videezy.com“ (je pod videem v src/pages/zivotopis/index.astro).
+// i pro komerční weby, ale na stránce musí být odkaz „Additional Footage Provided By Videezy“ (je dole v src/pages/zivotopis/index.astro).
 // https://www.videezy.com/nature/44322-matterhorn-mountain-view-in-switzerland
 // Stáhnout ho jde jen ručně (tlačítko Free Download, 1,3 GB). Srovnaný záběr bez chvění kamery patří do proměnné ZABER.
 const ZABER = process.env.ZABER ?? '/mnt/project-files/wayvya-plus/video-30-12/matterhorn.mp4';

@@ -31,8 +31,6 @@ const otazky = [
       <video muted loop playsinline preload="none" aria-label="Ukázka: český text se rozdělí do políček německého životopisu, pak se vybere jazyk, šablona a barva"></video>
       <button type="button" aria-label="Zastavit video" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path class="st" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="hr" d="M8 5v14l11-7z" /></svg></button>
     </div>
-    {/* Odkaz vyžaduje licence záběru, musí tu zůstat. */}
-    <p class="zaber">Matterhorn u Zermattu. Free Stock footage by <a href="https://www.videezy.com" target="_blank" rel="noopener">Videezy.com</a></p>
 
     <div class="wrap">
       <dl class="cisla">
@@ -65,7 +63,8 @@ const otazky = [
       <h2>Co se hodí vědět</h2>
       <div>{otazky.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
-    <p class="wrap mut esco">Služba používá klasifikaci ESCO Evropské komise. Názvy jsme místy upravili.</p>
+    {/* Odkaz vyžaduje licence záběru: přesně tahle věta s odkazem a přímo na stránce s videem. ESCO je uvedené na /zdroje/. */}
+    <p class="wrap zaber"><a href="https://www.videezy.com" target="_blank" rel="noopener">Additional Footage Provided By Videezy</a></p>
   </div>
 </Base>
 
@@ -164,8 +163,6 @@ const otazky = [
   .ram button svg { width: 40%; height: 40%; }
   .ram .hr, .ram .stoji .st { display: none; }
   .ram .stoji .hr { display: block; }
-  .zaber { max-width: 1560px; margin: .7rem auto 0; padding: 0 clamp(20px, 3cqw, 44px); color: var(--a-soft); font-size: .85rem; }
-  .zaber a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   .cisla { margin: clamp(3.5rem, 9cqw, 8rem) 0 0; }
   .cisla div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: center; padding: clamp(1.1rem, 2.4cqw, 2rem) 0; border-top: 1px solid var(--a-line); }
@@ -202,7 +199,9 @@ const otazky = [
   .ot summary { padding: 1.1rem 0; color: #fff; font-size: 1.12rem; font-weight: 600; list-style: none; cursor: pointer; }
   .ot summary::-webkit-details-marker { display: none; }
   .ot details p { max-width: 58ch; padding-bottom: 1.3rem; line-height: 1.6; }
-  .pn .esco { margin: 0 auto; padding-top: 3rem; }
+  .pn .zaber { margin: 0 auto; padding-top: 3rem; font-size: .75rem; }
+  .zaber a { color: var(--a-soft); text-decoration: none; }
+  .zaber a:hover { text-decoration: underline; }
 
   @media (max-width: 700px) {
     .uvod, .cena, .ot { grid-template-columns: minmax(0, 1fr); }

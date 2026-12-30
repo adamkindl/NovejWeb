@@ -243,10 +243,7 @@ p { margin: 0 0 1rem; }
 @media (prefers-reduced-motion: reduce) { .hero-fx .hero-bg::after { animation: none; } }
 /* Text v úvodu má obyčejnou plnou barvu (dřív se „vykrajoval“ přechodem, což Safari kreslilo s dvojitým obrysem). */
 .hero-fx .hero-copy .lead { color: #263849; }
-/* Zdroj výškových dat obrázku, podle podmínek swisstopo tu musí zůstat. */
-.hero-credit { display: none; }
-.hero-fx .hero-credit { display: block; position: absolute; left: 16px; bottom: 10px; z-index: 1; margin: 0; font-size: 11px; line-height: 1; color: #4a5b6c; }
-@media print { .hero-fx .hero-bg, .hero-fx .hero-credit { display: none; } }
+@media print { .hero-fx .hero-bg { display: none; } }
 
 .alt { background: var(--bg-alt); }
 
