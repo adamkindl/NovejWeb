@@ -10,8 +10,8 @@ import Partners from '../../components/Partners.astro';
 import Hora from '../../components/Hora.astro';
 
 // Obrázek pod nadpisem jen u článků, ke kterým opravdu patří.
-const hory: Record<string, { name: 'matterhorn-zima'; alt: string }> = {
-  'instruktor-lyzovani-ve-svycarsku': { name: 'matterhorn-zima', alt: 'Matterhorn v zimě nad zasněženými svahy (počítačová grafika)' },
+const hory: Record<string, { name: 'eiger-zima'; alt: string }> = {
+  'instruktor-lyzovani-ve-svycarsku': { name: 'eiger-zima', alt: 'Eiger v zimě nad zasněženými svahy (počítačová grafika)' },
 };
 
 export async function getStaticPaths() {
@@ -132,7 +132,7 @@ const ld = {
   .a-answer b { word-spacing: .1em; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.1rem, 4.8cqw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; color: #fff; }
   .a-answer span { max-width: 34ch; font-size: 1.1rem; line-height: 1.5; color: var(--a-text); }
 
-  .a-hero .a-hora { margin-top: clamp(1.8rem, 4.5cqw, 3.4rem); height: clamp(13rem, 42cqw, 30rem); border-radius: 18px; }
+  .a-hero .a-hora { margin-top: clamp(1.8rem, 4.5cqw, 3.4rem); height: clamp(13rem, 42cqw, 30rem); border-radius: 18px; --poloha: 72% 70%; }
   .a-hero .a-hora + .a-answer { margin-top: 0; border-top: 0; padding-top: clamp(1.8rem, 4cqw, 3rem); }
 
   /* Kapitoly */
