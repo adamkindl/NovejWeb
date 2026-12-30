@@ -61,7 +61,7 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
   <!-- 4. Časté otázky. Články jsou na /clanky. -->
   <Faq />
 
-  <Hora name="matterhorn-jezero" class="hora-pas" alt="Matterhorn nad jezerem Stellisee (počítačová grafika)" />
+  <Hora name="lauterbrunnen-podzim" class="hora-pas" alt="Vesnice Lauterbrunnen na podzim (počítačová grafika)" />
 
   <!-- 5. E-mail výměnou za PDF checklist -->
   <section class="cta panel" id="checklist" aria-labelledby="checklist-title">
@@ -96,8 +96,8 @@ const signupAction = import.meta.env.PUBLIC_SIGNUP_ACTION || '/api/signup';
 <style>
   /* Asistent a otázky mají stejnou barvu, stačí mezi nimi jedna mezera. */
   :global(.assistant + .faq) { padding-top: 0; }
-  /* Pás s horami mezi otázkami a checklistem, přes celou šířku. Je tak vysoký, aby bylo vidět celé jezero. */
-  .hora-pas { height: clamp(15rem, 42vw, 44rem); --poloha: 50% 80%; }
+  /* Pás s horami mezi otázkami a checklistem, přes celou šířku. Je tak vysoký, aby byla vidět celá vesnice. */
+  .hora-pas { height: clamp(15rem, 42vw, 44rem); --poloha: 50% 60%; }
 </style>
 
 <script>
