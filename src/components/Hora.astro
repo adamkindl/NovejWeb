@@ -7,10 +7,11 @@ const { name, alt, sizes = '100vw', eager = false, class: cls, ...rest } = Astro
 };
 const files = {
   'lauterbrunnen-podzim': { widths: [800, 1400, 1920], height: 1080 },
-  'eiger-zima': { widths: [800, 1400, 1920], height: 1080 },
+  // Skutečná fotka z Davosu (Nejc Peternelj, unsplash.com/photos/SCXuSA6-Szg), licence Unsplash: uvedení není potřeba. Bez videa.
+  'lekce-lyzovani': { widths: [800, 1400, 2160], height: 1437, video: false },
   'rigi-vecer': { widths: [800, 1400, 1920], height: 950 },
 };
-const { widths, height } = files[name];
+const { widths, height, video = true }: { widths: number[]; height: number; video?: boolean } = files[name];
 const set = (ext: string) => widths.map((w) => `/img/hory/${name}-${w}.${ext} ${w}w`).join(', ');
 ---
 
@@ -20,7 +21,7 @@ const set = (ext: string) => widths.map((w) => `/img/hory/${name}-${w}.${ext} ${
     <source type="image/avif" srcset={set('avif')} sizes={sizes} />
     <img src={`/img/hory/${name}-1400.webp`} srcset={set('webp')} sizes={sizes} alt={alt} width={widths[2]} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </picture>
-  <video data-pohyb={`/img/hory/${name}-1`} muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+  {video && <video data-pohyb={`/img/hory/${name}-1`} muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>}
 </figure>
 
 <script>
