@@ -88,7 +88,10 @@ const otazky = [
     const [width, height] = telefon ? [1080, 1350] : maly ? [1600, 900] : [2560, 1440];
     const av1 = await navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="av01.0.12M.08"', width, height, bitrate: 1_500_000, framerate: 50 } })
       .then((x) => x.supported && x.smooth && x.powerEfficient, () => false);
-    const res = await fetch(`${adresa}${maly ? '-s' : ''}.${av1 ? 'av1' : 'h264'}.mp4`);
+    const url = `${adresa}${maly ? '-s' : ''}.${av1 ? 'av1' : 'h264'}.mp4`;
+    let res = await fetch(url);
+    // Během nasazování může soubor chvíli chybět, prohlížeč by si tu chybu jinak pamatoval.
+    if (!res.ok) res = await fetch(url, { cache: 'reload' });
     if (!res.ok) throw new Error(String(res.status));
     video.src = URL.createObjectURL(await res.blob());
   };
