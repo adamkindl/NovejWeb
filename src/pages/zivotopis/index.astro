@@ -28,9 +28,11 @@ const otazky = [
     </header>
 
     <div class="ram">
-      <video muted loop playsinline preload="none" poster="/video/zivotopis-slova-0.webp" aria-label="Ukázka: český text se rozdělí do políček německého životopisu"></video>
+      <video muted loop playsinline preload="none" aria-label="Ukázka: český text se rozdělí do políček německého životopisu, pak se vybere jazyk, šablona a barva"></video>
       <button type="button" aria-label="Zastavit video" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path class="st" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="hr" d="M8 5v14l11-7z" /></svg></button>
     </div>
+    {/* Odkaz vyžaduje licence záběru, musí tu zůstat. */}
+    <p class="zaber">Matterhorn u Zermattu. Free Stock footage by <a href="https://www.videezy.com" target="_blank" rel="noopener">Videezy.com</a></p>
 
     <div class="wrap">
       <dl class="cisla">
@@ -72,14 +74,21 @@ const otazky = [
   import { barvaSablony, odstiny, ukazPaletu, vymen } from '../../scripts/prihlaska/barvy';
   const video = document.querySelector<HTMLVideoElement>('.ram video')!;
   const btn = document.querySelector<HTMLButtonElement>('.ram button')!;
-  const adresa = `/video/zivotopis-slova${matchMedia('(max-width: 700px)').matches ? '-m' : ''}`;
+  const telefon = matchMedia('(max-width: 700px)').matches;
+  const adresa = `/video/zivotopis-matterhorn${telefon ? '-m' : ''}`;
   let zastavil = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Při přehrávání je na videu tlačítko zastavit, při stání přehrát. Než se video samo spustí, není tam nic, ať to nevypadá, že se musí pustit.
   const stav = () => { btn.hidden = false; btn.classList.toggle('stoji', video.paused); btn.setAttribute('aria-label', video.paused ? 'Přehrát video' : 'Zastavit video'); };
   // Celý soubor najednou, stejně jako v pohyb.ts: Safari chce video po částech a to hosting neumí.
   let soubor: Promise<void> | undefined;
   const nacti = async () => {
-    const res = await fetch(`${adresa}.mp4`);
+    // Velký rozměr jen pro jemné obrazovky. AV1 má třetinu velikosti, ale jen když ho zařízení přehraje úsporně, jinak H.264.
+    const setri = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const maly = !telefon && (setri || video.clientWidth * devicePixelRatio <= 1700);
+    const [width, height] = telefon ? [1080, 1350] : maly ? [1600, 900] : [2560, 1440];
+    const av1 = await navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="av01.0.12M.08"', width, height, bitrate: 1_500_000, framerate: 50 } })
+      .then((x) => x.supported && x.smooth && x.powerEfficient, () => false);
+    const res = await fetch(`${adresa}${maly ? '-s' : ''}.${av1 ? 'av1' : 'h264'}.mp4`);
     if (!res.ok) throw new Error(String(res.status));
     video.src = URL.createObjectURL(await res.blob());
   };
@@ -94,7 +103,8 @@ const otazky = [
       if ((e as Error).name !== 'AbortError') { if (!video.currentTime) video.poster = `${adresa}-1.webp`; stav(); }
     }
   };
-  video.poster = `${adresa}-${zastavil ? 1 : 0}.webp`;
+  // První snímek je v CSS na pozadí. Kdo má omezený pohyb, vidí rovnou rozdělený text.
+  if (zastavil) video.poster = `${adresa}-1.webp`;
   video.addEventListener('play', stav);
   video.addEventListener('pause', stav);
   const prepni = () => { zastavil = !video.paused; if (zastavil) video.pause(); else void hraj(); };
@@ -145,12 +155,14 @@ const otazky = [
 
 
   .ram { position: relative; max-width: 1560px; margin: 0 auto; padding: 0 clamp(12px, 2cqw, 28px); }
-  .ram video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: var(--navy-2); object-fit: cover; cursor: pointer; }
+  .ram video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: var(--navy-2) url(/video/zivotopis-matterhorn-0.webp) center / cover; object-fit: cover; cursor: pointer; }
   .ram button { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: clamp(44px, 5cqw, 76px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: var(--navy); color: #fff; cursor: pointer; transform: translate(-50%, -50%); }
   .ram button[hidden] { display: none; }
   .ram button svg { width: 40%; height: 40%; }
   .ram .hr, .ram .stoji .st { display: none; }
   .ram .stoji .hr { display: block; }
+  .zaber { max-width: 1560px; margin: .7rem auto 0; padding: 0 clamp(20px, 3cqw, 44px); color: var(--a-soft); font-size: .85rem; }
+  .zaber a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   .cisla { margin: clamp(3.5rem, 9cqw, 8rem) 0 0; }
   .cisla div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: center; padding: clamp(1.1rem, 2.4cqw, 2rem) 0; border-top: 1px solid var(--a-line); }
@@ -192,7 +204,7 @@ const otazky = [
   @media (max-width: 700px) {
     .uvod, .cena, .ot { grid-template-columns: minmax(0, 1fr); }
     .uvod h1 { font-size: clamp(2.4rem, 13.4cqw, 4.6rem); }
-    .ram video { aspect-ratio: 4 / 5; border-radius: 18px; }
+    .ram video { aspect-ratio: 4 / 5; border-radius: 18px; background-image: url(/video/zivotopis-matterhorn-m-0.webp); }
     /* Na telefonu je uprostřed životopis, zastavit jde vlevo dole. Přehrát zůstává uprostřed. */
     .ram button:not(.stoji) { left: 22px; top: auto; bottom: 10px; transform: none; }
     .ram .stoji { width: 64px; }
