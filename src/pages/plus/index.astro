@@ -1,12 +1,42 @@
 ---
-// Členská sekce Wayvya Plus. Stránka je jen prázdný rám: obsah pošle server (/api/plus/…) až přihlášenému členovi.
-// Zatím na ni z webu nic neodkazuje a prodej je zavřený.
+// Členská sekce Wayvya Plus. Nabídka je v HTML, obsah sekce pošle server (/api/plus/…) až přihlášenému členovi.
+// Zatím na zkoušku: z webu na ni nic neodkazuje, vyhledávače ji neindexují a prodej je zavřený.
 import Base from '../../layouts/Base.astro';
 import '../../styles/plus.css';
+
+const uvnitr = [
+  ['Termíny', 'Zadáš, kdy nastupuješ. Hned vidíš, co máš kdy vyřídit.'],
+  ['Životopis a dopis', 'Vyplníš česky. Stáhneš si je německy, francouzsky, italsky, anglicky nebo česky.'],
+  ['Papíry pro úřady', 'Přihláška do pojišťovny, výpověď, žádost o posudek a další. Německy s tvými daty, vedle česky.'],
+  ['Pojišťovny', 'Ceny ve tvé obci od nejlevnější.'],
+  ['Výplata a hodiny', 'Kolik ti má přijít a co na pásce být nemá. K tomu zápis směn a přesčasů.'],
+  ['Slovníček', 'Slova a věty do práce, na úřad a k lékaři.'],
+];
+const otazky = [
+  ['Je to předplatné?', 'Ne. Zaplatíš jednou, máš to rok a nic se samo neprodlouží.'],
+  ['Platí to pro moji práci?', 'Povolení, pojištění, daně, papíry a životopis platí pro všechny obory. Mzdy a volno máme podrobně pro hotely a restaurace.'],
+  ['Seženete mi práci?', 'Ne, nejsme agentura. Ukážeme ti, kde hledat, a píšeš si sám.'],
+  ['Odkud máte čísla?', 'Od švýcarských a českých úřadů. U každé části je zdroj a den, kdy jsme ho ověřili.'],
+];
 ---
 
-<Base title="Wayvya Plus" description="Členská sekce Wayvya Plus." noindex dark bezChatu>
-  <div class="plus wrap" id="plus" aria-live="polite"><noscript><p>Wayvya Plus potřebuje zapnutý JavaScript.</p></noscript></div>
+<Base title="Wayvya Plus" description="Životopis, papíry pro úřady, pojišťovny a termíny pro práci ve Švýcarsku na jednom místě." noindex dark bezChatu>
+  <div class="plus wrap" id="nabidka">
+    <header class="pl-hlava pl-uvod">
+      <h1>Celé Švýcarsko na&nbsp;jednom místě</h1>
+      <div><p>Od životopisu po návrat domů. Česky a s čísly pro rok 2027.</p><a class="btn" href="#prihlaseni">Přihlásit se</a></div>
+    </header>
+    <picture class="pl-ukazka">
+      <source media="(max-width: 700px)" srcset="/img/plus/prehled-m-1.webp" width="780" height="1100" />
+      <img src="/img/plus/prehled-1.webp" width="2240" height="1300" alt="Ukázka přehledu: další krok a termíny podle data nástupu" />
+    </picture>
+    <h2 class="pl-h2">Co je uvnitř</h2>
+    <ul class="pl-radky dva">{uvnitr.map(([h, p]) => <li><h2>{h}</h2><p>{p}</p></li>)}</ul>
+    <h2 class="pl-h2">Co se hodí vědět</h2>
+    <div class="pl-otazky">{otazky.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    <p class="pl-mut">Wayvya Plus zatím zkoušíme a nejde koupit.</p>
+  </div>
+  <div class="plus wrap" id="plus" aria-live="polite" hidden></div>
 </Base>
 
 <script>

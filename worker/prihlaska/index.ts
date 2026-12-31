@@ -2,14 +2,15 @@
 // Dokumenty se skládají tady, ne v prohlížeči. Kdo nezaplatil, dostane náhled bez textu (dokumenty.ts).
 import { prodejOtevren } from '../../src/data/prodej';
 import { MAX_DUVODU, MAX_VLASTNI } from '../../src/scripts/prihlaska/typy';
+import { clenSmi, type PlusEnv } from '../plus';
 import { quota } from '../signup';
 import { dopis, email, jeVzhled, ocisti, zivotopis, type Profese } from './dokumenty';
-import { json, odemknout, odstoupeni, overit, platba, sha256, smi, zprava, type PlatbaEnv } from './platba';
+import { json, odemknout, odstoupeni, overit, platba, sha256, smi, zprava } from './platba';
 import { nactiPraci } from './profese';
 import { odemkni, veta, zamkni, type Veta } from './veta';
 import { MAX_TEXT, klient, vypln } from './vypln';
 
-export interface PrihlaskaEnv extends PlatbaEnv {
+export interface PrihlaskaEnv extends PlusEnv {
   ANTHROPIC_API_KEY?: string;
   ANTHROPIC_BASE_URL?: string;
 }
@@ -43,7 +44,9 @@ async function posliDokument(request: Request, env: PrihlaskaEnv): Promise<Respo
   let cele = false;
   let duvod: string | undefined;
   if (b?.s) {
-    const v = await smi(env, b.s, String((b.c as { nar?: unknown } | undefined)?.nar ?? ''));
+    const nar = String((b.c as { nar?: unknown } | undefined)?.nar ?? '');
+    // Člen Wayvya Plus má životopis v ceně, místo čísla platby se ověří přihlášení.
+    const v = b.s === 'clen' ? await clenSmi(request, env, nar) : await smi(env, b.s, nar);
     cele = v === 'ok';
     if (!cele) duvod = v;
   }

@@ -1,5 +1,6 @@
 // Členská sekce Wayvya Plus: přihlášení odkazem z e-mailu a obsah jen pro členy (/api/plus/…).
 // Kdo nemá zaplaceno, obsah ze serveru nedostane. Nepřidávat adresu, která by ho vracela bez clen().
+// Do 31. 1. 2027 jde dovnitř i zkušebním odkazem /plus/#zkouska=…, v kódu je jen jeho otisk (repozitář je veřejný).
 // PLUS_ZKUSEBNI: e-maily oddělené čárkou, které se dostanou dovnitř bez placení (jen majitelé webu). Nastavuje se v Cloudflaru.
 import { EMAIL_RE, brevo, parseSender, quota } from '../signup';
 import { esc } from '../prihlaska/dokumenty';
@@ -14,6 +15,8 @@ export interface PlusEnv extends PlatbaEnv {
   PLUS_ZKUSEBNI?: string;
 }
 
+const ZKOUSKA = { otisk: 'f30c678e707922389d1b811af0de84766dc3320ff866bdd664b177bc9fe4262a', konec: Date.parse('2027-02-01T00:00:00+01:00') };
+
 const COOKIE = '__Host-plus';
 const nahodne = () => [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const otiskMailu = (email: string) => sha256(`wayvya-plus:${email}`);
@@ -22,6 +25,7 @@ const TAJNE = /^([0-9a-f]{64})\.([0-9a-f]{64})$/;
 
 async function zkusebni(env: PlusEnv, kdo: string): Promise<boolean> {
   const seznam = (env.PLUS_ZKUSEBNI ?? '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  if (Date.now() < ZKOUSKA.konec && kdo === (await otiskMailu('zkouska'))) return true;
   return (await Promise.all(seznam.map(otiskMailu))).includes(kdo);
 }
 
@@ -87,6 +91,31 @@ async function vstup(request: Request, env: PlusEnv): Promise<Response> {
   return r;
 }
 
+/** POST /zkouska {t}: zkušební odkaz pro majitele webu. */
+async function zkouska(request: Request, env: PlusEnv): Promise<Response> {
+  const b = (await request.json().catch(() => null)) as { t?: unknown } | null;
+  if (Date.now() >= ZKOUSKA.konec || typeof b?.t !== 'string' || (await sha256(b.t)) !== ZKOUSKA.otisk) return json({ ok: false, duvod: 'odkaz' });
+  const kdo = await otiskMailu('zkouska');
+  const tajne = nahodne(), h = await sha256(tajne);
+  await stub(env, kdo).novyOdkaz(h, true);
+  await stub(env, kdo).prihlas(h, h);
+  const r = json({ ok: true });
+  r.headers.append('Set-Cookie', nastavCookie(`${kdo}.${tajne}`, PRIHLASENI_PLATI / 1000));
+  return r;
+}
+
+/** Smí člen dostat hotový životopis pro tuhle osobu? */
+export async function clenSmi(request: Request, env: PlusEnv, narozen: string): Promise<'ok' | 'clen_odhlasen' | 'clen_konec' | 'zamceno' | 'jina_osoba'> {
+  if (!env.CLEN) return 'clen_odhlasen';
+  const c = await clen(request, env);
+  if (!c.ok) return c.duvod === 'konec' ? 'clen_konec' : 'clen_odhlasen';
+  const kdo = cookie(request)!.kdo;
+  if (await zkusebni(env, kdo)) return 'ok';
+  const s = stub(env, kdo);
+  if (await s.sediOsoba(await sha256(`${kdo}:${narozen}`))) return 'ok';
+  return (await s.osoba()).ma ? 'jina_osoba' : 'zamceno';
+}
+
 async function odhlasit(request: Request, env: PlusEnv): Promise<Response> {
   const c = cookie(request);
   if (c) await stub(env, c.kdo).odhlas(await sha256(c.tajne));
@@ -100,6 +129,18 @@ async function odhlasit(request: Request, env: PlusEnv): Promise<Response> {
 type ProCleny = (request: Request, env: PlusEnv, konec: number) => Promise<Response>;
 const PRO_CLENY: Record<string, ['GET' | 'POST', ProCleny]> = {
   obsah: ['GET', async (_r, _e, konec) => json({ ok: true, do: konec, ...obsah })],
+  // Životopis v ceně. U zkušebního přístupu se osoba nehlídá, ať jde vyzkoušet víc životopisů.
+  zivotopis: ['GET', async (r, env, konec) => {
+    const kdo = cookie(r)!.kdo;
+    return json({ ok: true, do: Math.floor((konec || Date.now() + PRIHLASENI_PLATI) / 1000), odemceno: (await zkusebni(env, kdo)) || (await stub(env, kdo).osoba()).ma });
+  }],
+  osoba: ['POST', async (r, env, konec) => {
+    const b = (await r.json().catch(() => null)) as { nar?: unknown } | null;
+    if (typeof b?.nar !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(b.nar)) return json({ error: 'udaje' }, 400);
+    const kdo = cookie(r)!.kdo;
+    const o = await stub(env, kdo).osoba(await sha256(`${kdo}:${b.nar}`));
+    return json(o.sedi ? { ok: true, do: Math.floor(konec / 1000) } : { ok: false, duvod: 'jina_osoba' });
+  }],
   papiry: ['POST', async (r) => {
     const u = udaje(await r.json().catch(() => null));
     return u ? json({ ok: true, ...papiry(u) }) : json({ error: 'udaje' }, 400);
@@ -123,9 +164,10 @@ export async function plus(request: Request, env: PlusEnv, ctx: ExecutionContext
       const c = await clen(request, env);
       return c.ok ? await obsluha(request, env, c.do) : json(c, 401);
     }
-    if (!['prihlasit', 'vstup', 'odhlasit'].includes(adresa)) return json({ error: 'not_found' }, 404);
+    if (!['prihlasit', 'vstup', 'zkouska', 'odhlasit'].includes(adresa)) return json({ error: 'not_found' }, 404);
     if (request.method !== 'POST') return json({ error: 'method' }, 405);
     if (adresa === 'prihlasit') return await prihlasit(request, env, ctx);
+    if (adresa === 'zkouska') return await zkouska(request, env);
     return adresa === 'vstup' ? await vstup(request, env) : await odhlasit(request, env);
   } catch (err) {
     console.error('plus', adresa, err instanceof Error ? err.message.slice(0, 120) : '');

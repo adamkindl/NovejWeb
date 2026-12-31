@@ -55,6 +55,16 @@ export class Clen extends DurableObject {
     return zkusebni ? { ok: true, do: 0 } : { ok: false, duvod: 'konec' };
   }
 
+  /** Členství platí pro jednu osobu. Drží se jen otisk data narození a jde nastavit jednou. */
+  async osoba(otisk?: string): Promise<{ ma: boolean; sedi: boolean }> {
+    let o = await this.ctx.storage.get<string>('osoba');
+    if (!o && otisk) await this.ctx.storage.put('osoba', (o = otisk));
+    return { ma: !!o, sedi: !!o && o === otisk };
+  }
+  async sediOsoba(otisk: string): Promise<boolean> {
+    return (await this.ctx.storage.get<string>('osoba')) === otisk;
+  }
+
   async odhlas(prihlaseni: string): Promise<void> {
     await this.ctx.storage.put('prihlaseni', (await this.tajne('prihlaseni')).filter((x) => x.h !== prihlaseni));
   }

@@ -57,6 +57,9 @@ let chyby: Record<string, string> = {};
 let radky: Radek[] = [];
 const ukolyPrace = new Map<string, string[]>();
 const vsechnyUkoly = new Set<string>();
+/** Člen Wayvya Plus má místo čísla platby přihlášení. */
+const CLEN = 'clen';
+const API_PLUS = '/api/plus/';
 const zaplaceno = () => !!klic && klic.do * 1000 > Date.now();
 const odemceno = () => zaplaceno() && klic!.odemceno;
 const uloz = () => pis(ULOZENO, S);
@@ -65,8 +68,8 @@ const $ = <E extends HTMLElement = HTMLElement>(s: string) => root.querySelector
 const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const kc = (n: number) => `${n}${N}Kč`;
 const den = (d: Date) => `${d.getDate()}.${N}${d.getMonth() + 1}.${N}${d.getFullYear()}`;
-const volej = async <X,>(adresa: string, telo?: unknown): Promise<{ status: number; d: X & { error?: string } }> => {
-  const r = await fetch(API + adresa, telo === undefined ? undefined : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) });
+const volej = async <X,>(adresa: string, telo?: unknown, api = API): Promise<{ status: number; d: X & { error?: string } }> => {
+  const r = await fetch(api + adresa, telo === undefined ? undefined : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) });
   return { status: r.status, d: await r.json() };
 };
 
@@ -361,10 +364,10 @@ const OBRAZOVKY: Record<Obrazovka, () => string> = {
     <div class="hot"><div>${sablony()}<div class="papiry"><div><div data-papir="cv"></div>${soubor(maFotku() ? 'Změnit fotku' : 'Přidat fotku', 'maly')}</div><div data-papir="do"></div></div></div>
     <form class="kup" novalidate data-akce="plat"><p>Šedé linky jsou hotový text.${OTEVRENO ? ' Uvidíš ho po zaplacení.' : ''} <a href="/zivotopis/#ukazka" target="_blank">Jak vypadá celý</a></p>
     ${OTEVRENO ? `<b class="c">${kc(CENA)}</b><p>Jednou, bez předplatného. Životopis, dopis a text do e-mailu v pěti jazycích pro jednu osobu. ${DNI}${N}dní na úpravy a další firmy.</p><label class="ck"><input type="checkbox" id="s1"><span>Souhlasím s <a href="/obchodni-podminky/" target="_blank">obchodními podmínkami</a>.</span></label><button type="submit" class="btn">Objednat a zaplatit ${kc(CENA)}</button><p class="chy" role="alert"></p><p class="mut sm">Platí se kartou přes platební bránu.${PRODEJCE ? ` Prodává ${esc(PRODEJCE)}.` : ''}</p>` : '<p class="zav">Zatím se nedá koupit. Prodej otevřeme v roce 2027.</p>'}</form></div>`,
-  odemknout: () => `<form class="nap" novalidate data-akce="odemkni"><h1>Zaplaceno. Zbývá odemknout</h1><p class="ld">Nákup platí pro jednu osobu: <b>${esc(S.c.jm)}, ${S.c.nar ? den(new Date(`${S.c.nar}T12:00`)) : ''}</b>. Datum narození potom už nepůjde změnit, tak ho zkontroluj.</p>
+  odemknout: () => (klic?.s === CLEN ? `<form class="nap" novalidate data-akce="odemkni"><h1>Zkontroluj jméno a datum</h1><p class="ld">Členství platí pro jednu osobu: <b>${esc(S.c.jm)}, ${S.c.nar ? den(new Date(`${S.c.nar}T12:00`)) : ''}</b>. Datum narození potom už nejde změnit.</p><p class="chy" role="alert"></p><button class="btn">Je to správně</button></form>` : `<form class="nap" novalidate data-akce="odemkni"><h1>Zaplaceno. Zbývá odemknout</h1><p class="ld">Nákup platí pro jednu osobu: <b>${esc(S.c.jm)}, ${S.c.nar ? den(new Date(`${S.c.nar}T12:00`)) : ''}</b>. Datum narození potom už nepůjde změnit, tak ho zkontroluj.</p>
     <label class="ck"><input type="checkbox" id="s2"><span>Chci dokumenty hned. Vím, že odemknutím ztrácím právo odstoupit od smlouvy do 14${N}dnů.</span></label>
     <div class="akce"><button type="submit" class="btn">Odemknout dokumenty</button><button type="button" class="lnk" data-go="udaje">Upravit údaje</button></div><p class="chy" role="alert"></p>
-    <p class="mut sm">Rozmyslel sis to? Dokud neodemkneš, můžeš <a href="/odstoupeni/?s=${esc(klic?.s ?? '')}">odstoupit od smlouvy</a> a peníze vrátíme.</p></form>`,
+    <p class="mut sm">Rozmyslel sis to? Dokud neodemkneš, můžeš <a href="/odstoupeni/?s=${esc(klic?.s ?? '')}">odstoupit od smlouvy</a> a peníze vrátíme.</p></form>`),
   hotovo: () => `<div class="vedle"><div><h1 class="mensi">Hotovo, můžeš to poslat</h1><p class="ld">Upravovat a stahovat můžeš do ${den(new Date(klic!.do * 1000))}.</p>${vnitrni()}
     <div class="sou"><p><b>Životopis</b><span>${JAZYK_NAZEV[S.jz]}, ${SABLONY[S.vz].toLowerCase()}</span></p><button type="button" class="btn" data-pdf="cv">Stáhnout PDF</button></div>
     <div class="sou"><p><b>Dopis pro ${esc(S.c.hotel)}</b><span>${JAZYK_NAZEV[S.jz]}</span></p><button type="button" class="btn" data-pdf="do">Stáhnout PDF</button></div>
@@ -611,9 +614,11 @@ const AKCE: Record<string, (form: HTMLFormElement) => void> = {
     });
   },
   odemkni: (form) => {
-    if (!form.querySelector<HTMLInputElement>('#s2')!.checked) { form.querySelector('.chy')!.textContent = 'Bez tohohle souhlasu ti dokumenty hned vydat nemůžeme.'; return; }
+    if (klic?.s !== CLEN && !form.querySelector<HTMLInputElement>('#s2')!.checked) { form.querySelector('.chy')!.textContent = 'Bez tohohle souhlasu ti dokumenty hned vydat nemůžeme.'; return; }
     void akce(form, 'Odemykáme…', async () => {
-      const { d } = await volej<{ ok?: boolean; duvod?: string }>('odemknout', { s: klic!.s, nar: S.c.nar, souhlas: true });
+      const { d } = klic!.s === CLEN
+        ? await volej<{ ok?: boolean; duvod?: string }>('osoba', { nar: S.c.nar }, API_PLUS)
+        : await volej<{ ok?: boolean; duvod?: string }>('odemknout', { s: klic!.s, nar: S.c.nar, souhlas: true });
       if (!d.ok) return DUVODY[d.duvod ?? ''] ?? 'Nepodařilo se to. Zkus to za chvíli znovu.';
       klic!.odemceno = true;
       pis(KLIC, klic);
@@ -891,20 +896,22 @@ const DUVODY: Record<string, string> = {
   konec: `Přístup už skončil. Platí ${DNI} dní od zaplacení.`,
   odstoupeno: 'Od téhle smlouvy se odstoupilo, dokumenty proto už nejsou dostupné.',
   jina_osoba: 'Nákup platí pro jiné datum narození. Když v něm byla chyba, napiš na info@wayvya.cz.',
+  clen_odhlasen: 'Nejsi přihlášený do Wayvya Plus. Přihlas se na wayvya.cz/plus a otevři životopis znovu.',
+  clen_konec: 'Členství ve Wayvya Plus ti skončilo.',
   zamceno: 'Dokumenty ještě nejsou odemčené. Načti stránku znovu a odemkni je.',
 };
 
 async function over(s: string): Promise<void> {
   try {
-    const { status, d } = await volej<{ ok: boolean; do: number; odemceno: boolean; duvod?: string }>(`overit?s=${encodeURIComponent(s)}`);
-    if (status !== 200) throw new Error(String(status));
+    const { status, d } = await volej<{ ok: boolean; do: number; odemceno: boolean; duvod?: string }>(...(s === CLEN ? ['zivotopis', undefined, API_PLUS] as const : [`overit?s=${encodeURIComponent(s)}`] as const));
+    if (status !== 200 && !(s === CLEN && status === 401)) throw new Error(String(status));
     if (d.ok) {
       klic = { s, do: d.do, odemceno: d.odemceno };
       pis(KLIC, klic);
       history.replaceState(null, '', `${location.pathname}#hotovo`);
-      if (!vporadku()) hlaska = 'Máš zaplaceno. V tomhle prohlížeči ale nejsou všechny tvoje údaje, doplň je a dokumenty si stáhneš.';
+      if (!vporadku()) hlaska = s === CLEN ? 'Životopis máš v ceně. Vyplň údaje a hned si ho stáhneš.' : 'Máš zaplaceno. V tomhle prohlížeči ale nejsou všechny tvoje údaje, doplň je a dokumenty si stáhneš.';
     } else {
-      hlaska = DUVODY[d.duvod ?? 'odkaz'] ?? DUVODY.odkaz;
+      hlaska = DUVODY[s === CLEN ? (d.duvod === 'konec' ? 'clen_konec' : 'clen_odhlasen') : d.duvod ?? 'odkaz'] ?? DUVODY.odkaz;
       if (klic?.s === s) { klic = null; pis(KLIC, null); }
     }
   } catch { hlaska = 'Platbu se teď nepodařilo ověřit. Načti stránku za chvíli znovu, odkaz zůstane platný.'; }

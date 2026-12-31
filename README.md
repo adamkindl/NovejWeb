@@ -138,10 +138,13 @@ Stránka je na webu od 27. 12. 2026, vyplnit a prohlédnout náhled jde, koupit 
 
 ## Členská sekce Wayvya Plus (`/plus/`)
 
-Rozdělaná. Z webu na ni nic neodkazuje a nejde koupit.
+Od 31. 12. 2026 na webu na zkoušku. Nic na ni neodkazuje, vyhledávače ji neindexují a nejde koupit.
 
 - Stránka je prázdný rám, obsah pošle server (`worker/plus/`) až přihlášenému členovi. Data v `public/plus-data/` worker zvenku nevydá.
 - **Přihlášení**: člověk zadá e-mail, přijde mu odkaz (platí jednou a 30 minut). Členství a přihlášení drží Durable Object `Clen`, klíčem je otisk e-mailu.
-- **Zkušební přístup bez placení**: v Cloudflaru proměnná `PLUS_ZKUSEBNI`, e-maily oddělené čárkou. Musí fungovat Brevo (`BREVO_API_KEY`, `BREVO_SENDER`).
-- **Obsah**: texty a novinky `worker/plus/obsah.ts`, dopisy a termíny `worker/plus/papiry.ts`, ceny pojišťoven `public/plus-data/pojistovny.json` (BAG). Všechno platí pro rok 2027, na rok 2028 přepočítat.
-- **Chybí**: platba (po ověření zavolat `pridejClenstvi()`), propojení se Životopisem, doplnění přihlašovací cookie a členství do zásad osobních údajů, obchodní podmínky.
+- **Zkušební odkaz** `/plus/#zkouska=…` platí do 31. 1. 2027. V kódu je jen jeho otisk (`ZKOUSKA` ve `worker/plus/index.ts`). Před otevřením prodeje ho smazat.
+- **Zkušební přístup podle e-mailu**: v Cloudflaru proměnná `PLUS_ZKUSEBNI`, e-maily oddělené čárkou. Musí fungovat Brevo (`BREVO_API_KEY`, `BREVO_SENDER`).
+- **Obsah**: texty a novinky `worker/plus/obsah.ts`, slovníček `worker/plus/slovnicek.ts`, dopisy a termíny `worker/plus/papiry.ts`, ceny pojišťoven `public/plus-data/pojistovny.json` (BAG). Všechno platí pro rok 2027, na rok 2028 přepočítat.
+- **Životopis v ceně**: `/zivotopis/vyplnit/?s=clen`. Člen potvrdí datum narození a dál ho nezmění (`clenSmi()`). Zkušební přístup datum nehlídá, takže tenhle krok vyzkoušet s prvním zaplaceným členstvím.
+- **Obrázky v nabídce** `public/img/plus/` jsou snímky přehledu. Po změně vzhledu udělat nové pod novým jménem.
+- **Chybí**: platba (po ověření zavolat `pridejClenstvi()`), novinky připravované AI, doplnění přihlašovací cookie a členství do zásad osobních údajů, obchodní podmínky.
