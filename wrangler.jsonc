@@ -12,15 +12,16 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Worker se spouští jen pro API a zavřenou složku /esco/; všechny ostatní stránky jdou rovnou ze statických souborů.
-    "run_worker_first": ["/api/*", "/esco/*"]
+    // Worker se spouští jen pro API a zavřené složky /esco/ a /plus-data/; všechny ostatní stránky jdou rovnou ze statických souborů.
+    "run_worker_first": ["/api/*", "/esco/*", "/plus-data/*"]
   },
   // Logy Workeru (spotřeba AI asistenta) v Cloudflare → Observability.
   "observability": { "enabled": true },
   // AI asistent: denní limit otázek na člověka (počítadlo v Durable Object, SQLite, funguje i na free plánu).
+  // CLEN: členství a přihlášení do Wayvya Plus.
   // NAKUP: záznam o nákupu Životopisu do Švýcarska (odemknutí, odstoupení).
-  "durable_objects": { "bindings": [{ "name": "ASK_QUOTA", "class_name": "AskQuota" }, { "name": "NAKUP", "class_name": "Nakup" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskQuota"] }, { "tag": "v2", "new_sqlite_classes": ["Nakup"] }],
+  "durable_objects": { "bindings": [{ "name": "ASK_QUOTA", "class_name": "AskQuota" }, { "name": "NAKUP", "class_name": "Nakup" }, { "name": "CLEN", "class_name": "Clen" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskQuota"] }, { "tag": "v2", "new_sqlite_classes": ["Nakup"] }, { "tag": "v3", "new_sqlite_classes": ["Clen"] }],
   // AI asistent: nejvýš 5 dotazů za minutu z jedné IP adresy.
   "ratelimits": [
     { "name": "ASK_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },

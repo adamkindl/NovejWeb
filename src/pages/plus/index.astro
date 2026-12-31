@@ -1,0 +1,14 @@
+---
+// Členská sekce Wayvya Plus. Stránka je jen prázdný rám: obsah pošle server (/api/plus/…) až přihlášenému členovi.
+// Zatím na ni z webu nic neodkazuje a prodej je zavřený.
+import Base from '../../layouts/Base.astro';
+import '../../styles/plus.css';
+---
+
+<Base title="Wayvya Plus" description="Členská sekce Wayvya Plus." noindex dark bezChatu>
+  <div class="plus wrap" id="plus" aria-live="polite"><noscript><p>Wayvya Plus potřebuje zapnutý JavaScript.</p></noscript></div>
+</Base>
+
+<script>
+  import '../../scripts/plus/app';
+</script>

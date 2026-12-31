@@ -5,14 +5,15 @@ import Anthropic from '@anthropic-ai/sdk';
 import { DurableObject } from 'cloudflare:workers';
 import { signup, confirmNews } from './signup';
 import { prihlaska } from './prihlaska';
-import type { PlatbaEnv } from './prihlaska/platba';
+import { plus, type PlusEnv } from './plus';
 
 export { Nakup } from './prihlaska/nakup';
+export { Clen } from './plus/clen';
 import { DEFAULT_SIGNUP_ACTION } from '../src/data/signup';
 import { withholdingTax, type WithholdingTariff } from '../src/data/calculator';
 import { wageDoc } from './vypocet';
 
-interface Env extends PlatbaEnv {
+interface Env extends PlusEnv {
   ASSETS: Fetcher;
   ANTHROPIC_API_KEY?: string;
   /** Jen pro místní testy (mock serveru). V produkci nenastavovat. */
@@ -335,14 +336,15 @@ async function kurz(request: Request): Promise<Response> {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/api/ask') return ask(request, env);
     if (url.pathname === '/api/signup') return signup(request, env, DEFAULT_SIGNUP_ACTION);
     if (url.pathname === '/api/novinky') return confirmNews(request, env);
     if (url.pathname.startsWith('/api/prihlaska/')) return prihlaska(request, env);
-    // Překlady profesí patří k placené přihlášce, z webu se nedají stáhnout.
-    if (url.pathname.startsWith('/esco/')) return new Response('Nenalezeno', { status: 404 });
+    if (url.pathname.startsWith('/api/plus/')) return plus(request, env, ctx);
+    // Překlady profesí a data členské sekce jsou placené, z webu se nedají stáhnout.
+    if (url.pathname.startsWith('/esco/') || url.pathname.startsWith('/plus-data/')) return new Response('Nenalezeno', { status: 404 });
     if (url.pathname === '/api/kurz') return kurz(request);
     return env.ASSETS.fetch(request);
   },
