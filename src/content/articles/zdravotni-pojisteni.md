@@ -2,7 +2,7 @@
 title: Musíš mít švýcarské zdravotní pojištění?
 description: Kdy je švýcarské zdravotní pojištění povinné, odkdy platí, kolik stojí a co když ho uzavřeš pozdě.
 order: 2
-verifiedOn: "2026-12-22"
+verifiedOn: "2027-01-01"
 tldr:
   - "Ano, i když jedeš jen na pár měsíců, a to od prvního dne práce."
   - "V roce 2027 stojí zhruba 434 až 765 CHF měsíčně podle kantonu a na výplatní pásce ho nenajdeš."
@@ -12,7 +12,7 @@ sources:
     url: https://www.bag.admin.ch/de/krankenversicherung-kurzarbeitende-in-der-schweiz
   - label: BAG – povinnost pojištění pro lidi s bydlištěm ve Švýcarsku
     url: https://www.bag.admin.ch/de/krankenversicherung-versicherungspflicht-fuer-in-der-schweiz-wohnhafte-versicherte
-  - label: BAG – časté otázky k povinnosti pojištění 2026
+  - label: BAG – časté otázky k povinnosti pojištění (vydání 2026, na rok 2027 zatím nové nevyšlo)
     url: https://www.bag.admin.ch/dam/de/sd-web/bN8mlQd4BiyU/FAQ%20Versicherungspflicht_2026.pdf
   - label: BAG – průměrné prémie podle kantonů 2027
     url: https://www.bag.admin.ch/de/krankenversicherung-praemienvergleich

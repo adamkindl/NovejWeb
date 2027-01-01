@@ -2,7 +2,7 @@
 title: Kolik stojí život ve Švýcarsku
 description: O kolik je Švýcarsko dražší než Česko podle Eurostatu, kolik stojí pojištění a kolik zaplatíš za pokoj a jídlo od zaměstnavatele.
 order: 7
-verifiedOn: "2026-12-22"
+verifiedOn: "2027-01-01"
 tldr:
   - "Běžné věci jsou ve Švýcarsku zhruba dvakrát dražší než v Česku."
   - "Největší položky jsou zdravotní pojištění, bydlení a jídlo."

@@ -2,7 +2,7 @@
 title: Ubytování a strava od zaměstnavatele
 description: Kolik ti zaměstnavatel smí strhnout za pokoj a jídlo, co platí v restauracích a hotelech podle L-GAV a na co se zeptat předem.
 order: 6
-verifiedOn: "2026-12-22"
+verifiedOn: "2027-01-01"
 tldr:
   - "Bez písemné dohody ti v gastru smí strhnout nejvýš 990 CHF měsíčně za pokoj a celou stravu."
   - "Platíš jen to, co opravdu využiješ."

@@ -2,7 +2,7 @@
 title: Kolik vydělá kuchař ve Švýcarsku
 description: Minimální mzda pro kuchaře a pomocné kuchaře podle kolektivní smlouvy L-GAV pro rok 2027 a co rozhoduje o tom, do které skupiny patříš.
 order: 11
-verifiedOn: "2026-12-22"
+verifiedOn: "2027-01-01"
 tldr:
   - "Vyučený kuchař má nárok aspoň na 4 555 CHF hrubého měsíčně, pomocná síla na 3 735 CHF."
   - "Se sezónní smlouvou to je do konce dubna 2027 ještě 4 528 a 3 713 CHF."

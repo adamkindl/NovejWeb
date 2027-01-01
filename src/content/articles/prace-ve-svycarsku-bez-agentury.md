@@ -2,7 +2,7 @@
 title: Jak najít práci ve Švýcarsku bez agentury
 description: Kde hledat práci ve Švýcarsku napřímo, kdo ti zdarma poradí a co musí udělat zaměstnavatel, když tě bere bez agentury.
 order: 9
-verifiedOn: "2026-12-17"
+verifiedOn: "2027-01-01"
 tldr:
   - "Jako občan EU můžeš ve Švýcarsku pracovat i bez agentury, zaměstnavatel tě jen nahlásí."
   - "Nabídky najdeš na švýcarském Job-Roomu a evropském portálu EURES."

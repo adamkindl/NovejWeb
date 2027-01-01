@@ -2,7 +2,7 @@
 title: Jak pracovat jako instruktor lyžování ve Švýcarsku
 description: Co potřebuješ, abys mohl učit lyžování nebo snowboard ve švýcarské lyžařské škole, kdy musíš mít povolení kantonu a co víme o mzdě.
 order: 13
-verifiedOn: "2026-12-17"
+verifiedOn: "2027-01-01"
 tldr:
   - "Na sjezdovkách učíš bez zvláštního povolení, mimo ně ho potřebuješ od kantonu."
   - "Pevnou minimální mzdu pro instruktory jsme v oficiálních zdrojích nenašli."

@@ -2,15 +2,15 @@
 title: Jak poznat nedůvěryhodnou agenturu
 description: Čtyři varovné signály, které se dají opřít o zákon, a pár kontrol, které zvládneš sám před odjezdem.
 order: 0
-verifiedOn: "2026-12-15"
+verifiedOn: "2027-01-01"
 tldr:
   - "Česká agentura za zprostředkování práce nesmí chtít nic."
   - "Švýcarská nejvýš 45 CHF zápisné a 5 % z první roční mzdy, a to až po podpisu smlouvy."
   - "Agenturu si před odjezdem najdi v seznamu SECO nebo MPSV."
 sources:
-  - label: Zákon č. 435/2004 Sb., o zaměstnanosti – § 14, § 58 a § 60 (znění účinné od 1. 7. 2026)
+  - label: Zákon č. 435/2004 Sb., o zaměstnanosti – § 14, § 58 a § 60 (znění od 1. 1. 2027)
     url: https://www.zakonyprolidi.cz/cs/2004-435
-  - label: Švýcarský zákon o zprostředkování práce (AVG, SR 823.11) – čl. 2, 9 a 12 (stav k 1. 1. 2026)
+  - label: Švýcarský zákon o zprostředkování práce (AVG, SR 823.11) – čl. 2, 9 a 12 (platné znění)
     url: https://www.fedlex.admin.ch/eli/cc/1991/392_392_392/de
   - label: Švýcarská vyhláška o poplatcích (GebV-AVG, SR 823.113) – čl. 2 a 3
     url: https://www.fedlex.admin.ch/eli/cc/1991/425_425_425/de

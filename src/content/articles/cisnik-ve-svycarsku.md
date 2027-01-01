@@ -2,7 +2,7 @@
 title: Kolik vydělá číšník ve Švýcarsku
 description: Minimální mzda pro číšníky a servírky podle kolektivní smlouvy L-GAV pro rok 2027, pracovní doba, 13. plat a dovolená.
 order: 10
-verifiedOn: "2026-12-22"
+verifiedOn: "2027-01-01"
 tldr:
   - "Bez vyučení máš nárok aspoň na 3 735 CHF hrubého měsíčně, s vyučením víc."
   - "Se sezónní smlouvou to je do konce dubna 2027 ještě 3 713 CHF."

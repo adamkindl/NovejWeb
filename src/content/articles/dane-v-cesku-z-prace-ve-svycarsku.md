@@ -2,7 +2,7 @@
 title: Musíš v Česku přiznat příjem ze Švýcarska?
 description: Kdy musíš v Česku podat daňové přiznání ze švýcarské mzdy, proč nezaplatíš daň dvakrát a co si schovat.
 order: 14
-verifiedOn: "2026-12-25"
+verifiedOn: "2027-01-01"
 tldr:
   - "Mzda od švýcarského zaměstnavatele, zdaněná ve Švýcarsku, se v Česku už nedaní."
   - "Když jsi za celý rok neměl jiný příjem, přiznání podávat nemusíš."

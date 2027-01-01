@@ -137,7 +137,7 @@ export function withholdingRate(tariff: WithholdingTariff, gross: number): numbe
 }
 
 /** Datum, kdy jsme pravidla a prémie zdravotního pojištění ověřili na webu BAG. */
-export const HEALTH_VERIFIED_ON = '2026-12-15';
+export const HEALTH_VERIFIED_ON = '2027-01-01';
 
 export const healthInsurance: ConfigItem = {
   id: 'kvg',
@@ -220,7 +220,7 @@ export const facts: Fact[] = [
     id: 'meldeverfahren',
     title: 'Práce do 3 měsíců v roce',
     text: 'Jako občan EU nepotřebuješ povolení. Zaměstnavatel tě ale musí nahlásit (Meldeverfahren), nejpozději den před nástupem.',
-    verifiedOn: '2026-12-22',
+    verifiedOn: VERIFIED_ON,
     sources: [
       { label: 'ch.ch', url: 'https://www.ch.ch/de/arbeit/als-auslander-in-der-schweiz-arbeiten/' },
       {
@@ -233,7 +233,7 @@ export const facts: Fact[] = [
     id: 'permit-l',
     title: 'Práce na 3 až 12 měsíců',
     text: 'Potřebuješ povolení L (Kurzaufenthaltsbewilligung).',
-    verifiedOn: '2026-12-22',
+    verifiedOn: VERIFIED_ON,
     sources: [
       {
         label: 'WEKA – povolení L',
@@ -245,7 +245,7 @@ export const facts: Fact[] = [
     id: 'bu',
     title: 'Úraz v práci',
     text: 'Pojištění pracovních úrazů (BU) platí zaměstnavatel. Ze mzdy se ti neodečítá.',
-    verifiedOn: '2026-12-22',
+    verifiedOn: VERIFIED_ON,
     sources: [
       {
         label: 'Beobachter – UVG',

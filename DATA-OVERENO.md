@@ -1,5 +1,7 @@
 # Ověřená data pro kalkulačku (stav k 1. 1. 2027, čísla pro rok 2027)
 
+1. 1. 2027 večer: znovu otevřené zdroje všech článků (SECO, SEM, BAG, BSV, ch.ch, WEKA, Beobachter, BASPO, L-GAV, GAV-Service, fedlex, zákony 435/2004 ve znění od 1. 1. 2027 a 586/1992, MPSV, Úřad práce). Všechno sedí. L-GAV je závazný do 31. 12. 2027, vstupní hranice BVG je 23 040 CHF. Novější vydání zatím nemají: BAG časté otázky, MPSV poučení o podpoře, AVG (1. 1. 2026), GebV-AVG (1. 1. 2014).
+
 1. 1. 2027: znovu zkontrolováno, všechna čísla sedí. Tarify ESTV 2027 beze změny (stejný soubor). Merkblatt 2.01 a 2.08 už vyšly ve vydání k 1. 1. 2027: 5,3 %, 1,1 %, strop 148 200 CHF, strava a ubytování 33 CHF denně / 990 CHF měsíčně. Časté otázky BAG o povinném pojištění jsou dál vydání 2026. U novely podpory v nezaměstnanosti jsme schválení v Senátu nenašli.
 
 27. 12. 2026: znovu zkontrolováno. Soubor tarifů ESTV 2027 je beze změny, Merkblatt 2.01 je dál vydání k 1. 1. 2026 (5,3 % a 990 CHF platí), zprávu o schválení novely podpory v nezaměstnanosti v Senátu jsme nenašli. Kurz měn v kalkulačce je opravdu z ECB (předtím služba míchala kurzy víc bank).

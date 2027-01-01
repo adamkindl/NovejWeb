@@ -3,7 +3,7 @@ import { slova, vety } from './slovnicek';
 
 const N = '\u00a0';
 const kc = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, N)}${N}CHF`;
-const OVERENO = `Ověřeno 23.${N}12.${N}2026.`;
+const OVERENO = `Platí pro rok${N}2027. Ověřeno 23.${N}12.${N}2026.`;
 
 /** Kousek stránky. radky: název, text a případně odkaz. seznam: k odškrtnutí. tabulka: první řádek je hlavička. */
 export type Blok =
@@ -163,7 +163,7 @@ export const obsah = {
       ['Než pošleš peníze', 'Neplať za byt, který jsi neviděl a na který nemáš smlouvu. Kauce na soukromý účet je špatné znamení.'],
       ['Když přebíráš pokoj', 'Nafoť ho a každé poškození sepište. Bez toho můžou chtít peníze po tobě.'],
     ],
-    zdroj: `Zdroje: L-GAV, sazby daňové správy ESTV a zákon OR. Ověřeno 23.${N}12.${N}2026.`,
+    zdroj: `Zdroje: L-GAV, sazby daňové správy ESTV a zákon OR. Platí pro rok${N}2027, ověřeno 23.${N}12.${N}2026.`,
   },
   prace: {
     jazyky: [

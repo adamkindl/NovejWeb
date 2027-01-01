@@ -2,7 +2,7 @@
 title: Kolik vydělá pokojská ve Švýcarsku
 description: Minimální mzda pro pokojské a úklid v hotelu podle kolektivní smlouvy L-GAV pro rok 2027, ubytování, strava a hodinová mzda.
 order: 12
-verifiedOn: "2026-12-22"
+verifiedOn: "2027-01-01"
 tldr:
   - "V hotelu máš nárok aspoň na 3 735 CHF hrubého měsíčně, i bez vyučení."
   - "Se sezónní smlouvou to je do konce dubna 2027 ještě 3 713 CHF."
