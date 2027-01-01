@@ -1,4 +1,6 @@
-# Ověřená data pro kalkulačku (stav k 22. 12. 2026, čísla pro rok 2027)
+# Ověřená data pro kalkulačku (stav k 1. 1. 2027, čísla pro rok 2027)
+
+1. 1. 2027: znovu zkontrolováno, všechna čísla sedí. Tarify ESTV 2027 beze změny (stejný soubor). Merkblatt 2.01 a 2.08 už vyšly ve vydání k 1. 1. 2027: 5,3 %, 1,1 %, strop 148 200 CHF, strava a ubytování 33 CHF denně / 990 CHF měsíčně. Časté otázky BAG o povinném pojištění jsou dál vydání 2026. U novely podpory v nezaměstnanosti jsme schválení v Senátu nenašli.
 
 27. 12. 2026: znovu zkontrolováno. Soubor tarifů ESTV 2027 je beze změny, Merkblatt 2.01 je dál vydání k 1. 1. 2026 (5,3 % a 990 CHF platí), zprávu o schválení novely podpory v nezaměstnanosti v Senátu jsme nenašli. Kurz měn v kalkulačce je opravdu z ECB (předtím služba míchala kurzy víc bank).
 
@@ -40,7 +42,7 @@ Pro Claude Code: do `src/data/calculator.ts` dávej jen hodnoty z části „Ov�
 
 | Položka | Hodnota | Zdroj |
 |---|---|---|
-| AHV/IV/EO, podíl zaměstnance | 5,3 % z hrubé mzdy (AHV 4,35 + IV 0,7 + EO 0,25) | ahv-iv.ch, Merkblatt 2.01 (stav k 1. 1. 2026): https://www.ahv-iv.ch/p/2.01.d |
+| AHV/IV/EO, podíl zaměstnance | 5,3 % z hrubé mzdy (AHV 4,35 + IV 0,7 + EO 0,25) | ahv-iv.ch, Merkblatt 2.01 (stav k 1. 1. 2027): https://www.ahv-iv.ch/p/2.01.d |
 | ALV (nezaměstnanost), podíl zaměstnance | 1,1 % z části mzdy do 148 200 CHF/rok | tentýž zdroj; potvrzeno ahv-iv.ch (Merkblatt 2.08): https://www.ahv-iv.ch/p/2.08.d |
 | Úrazové pojištění v práci (BU) | platí zaměstnavatel, ze mzdy se neodečítá | Beobachter / UVG: https://www.beobachter.ch/geld/versicherungen/unfallversicherung-knie-kaputt-unfall-oder-nicht |
 | Úrazové pojištění mimo práci (NBU) | povinné od průměrně 8 hodin týdně u jednoho zaměstnavatele; prémie se odečítá zaměstnanci ze mzdy, výše závisí na odvětví a pojišťovně | https://www.beobachter.ch/geld/versicherungen/so-sind-sie-bei-unfallen-richtig-abgesichert-606468 |
@@ -113,7 +115,7 @@ Použito v článcích o číšníkovi, kuchaři, pokojské, instruktorovi lyžo
 | Minimální mzdy L-GAV od 1. 1. 2026 (sezónní podniky od letní sezóny 2026): Ia 3 713, Ib 3 943, II 4 070, IIIa 4 528, IIIb 4 635, IV 5 293 CHF měsíčně; zaučení až −8 % (Ia/Ib až 12 měsíců, jinak 3); rovnocennost vzdělání posuzuje dozorčí komise | l-gav.ch: https://l-gav.ch/fileadmin/user_upload/Einlageblatt_Art-10_Art-11_2026_DE.pdf |
 | Hodinové minimum při 43,5 h týdně: Ia 19,65, IIIa 23,96 CHF, bez příplatků za dovolenou (10,65 %), svátky (2,27 %) a 13. plat (8,33 %) | HotellerieSuisse 2026: https://my.hotelleriesuisse.ch/de/recht-und-l-gav/arbeitsrecht-l-gav/download-30CFBC4B-BBF4-415A-970D-6CB74AAF4FCD.secure |
 | L-GAV: 42 h týdně (sezónní podniky 43,5), 2 dny volna, celý 13. plat, 5 týdnů dovolené (čl. 17), zkušební doba 14 dní (čl. 5), ubytování a strava bez písemné dohody podle sazeb ESTV jen za skutečně využité (čl. 29) | GAV-Service (odkaz výše); Hotel & Gastro Union, text L-GAV: https://www.hotelgastrounion.ch/fileadmin/files/PDF_Dateien/L-GAV_Broschuere_DE.pdf |
-| Sazby ESTV pro stravu a ubytování: snídaně 3,50, oběd 10, večeře 8, pokoj 11,50 CHF denně; vše 33 CHF denně / 990 CHF měsíčně; stejné v AHV Merkblatt 2.01 (stav 1. 1. 2026) | ESTV N2/2007: https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf ; https://www.ahv-iv.ch/p/2.01.d |
+| Sazby ESTV pro stravu a ubytování: snídaně 3,50, oběd 10, večeře 8, pokoj 11,50 CHF denně; vše 33 CHF denně / 990 CHF měsíčně; stejné v AHV Merkblatt 2.01 (stav 1. 1. 2027) | ESTV N2/2007: https://www.estv.admin.ch/dam/de/sd-web/ZVmW0a6DHqu8/dbst-mb-n2-2007-de.pdf ; https://www.ahv-iv.ch/p/2.01.d |
 | Instruktor lyžování: povolení kantonu jen mimo oblast, za kterou odpovídá provozovatel lanovek; k tomu diplom uznaný SBFI a pojištění odpovědnosti aspoň 5 mil. CHF; povolení na 4 roky | Kanton Fribourg: https://www.fr.ch/de/sjsd/gepoa/verschiedene-geschaeftstaetigkeiten-taxis-gewerbe-der-reisenden-schausteller-konsumkredite-versteigerungen-pfandleihe-bergfuehrertaetigkeit/bergfuehrerwesen-und-anbieten-weiterer-risikoaktivitaeten ; BASPO (12. 4. 2019): https://www.baspo.admin.ch/dam/de/sd-web/bHe9FwcspWGd/Merkblatt-Schneesportlehrer-EU-EFTA-BASPO-SBFI-SEM_DE.pdf |
 | Cenové hladiny 2025, EU27 = 100 (CH / CZ): spotřeba domácností 174,8 / 89,8; potraviny 157,7 / 89,5; restaurace a ubytování 160,1 / 70,0; bydlení a energie 212,0 / 107,6; osobní doprava 151,3 / 74,0. Staženo 17. 12. 2026 | Eurostat prc_ppp_ind_1: https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table |
 | Podpora v nezaměstnanosti ČR od 1. 1. 2026: 12 měsíců pojištění za 2 roky; do 52 let 5 měsíců (80, 80, 50, 50, 40 %); práce v EU/EHP/CH se dokládá U1 | MPSV, základní poučení 1. 1. 2026: https://mpsv.gov.cz/cms/documents/11ceb570-8d64-69cb-f053-86e1405c014b/Z%C3%A1kladn%C3%AD%20pou%C4%8Den%C3%AD%20uchaze%C4%8De%20o%20zam%C4%9Bstn%C3%A1n%C3%AD-podpora%20v%20nezam%C4%9Bstnanosti%201.1.2026.pdf |

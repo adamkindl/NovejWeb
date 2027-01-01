@@ -28,7 +28,7 @@ export interface ConfigItem {
 }
 
 /** Datum, ke kterému jsou hodnoty naposledy ověřené. */
-export const VERIFIED_ON = '2026-12-22';
+export const VERIFIED_ON = '2027-01-01';
 /** Rok, pro který sazby platí. Tarify srážkové daně se mění každý rok – znovu zkontrolovat. */
 export const VALID_FOR_YEAR = 2027;
 
@@ -105,7 +105,7 @@ export const withholdingTax = {
   label: 'Srážková daň (Quellensteuer)',
   year: withholdingTaxMeta.year,
   /** Datum, kdy jsme soubory stáhli z webu ESTV. */
-  downloadedOn: '2026-12-22',
+  downloadedOn: '2027-01-01',
   dataPath: `/data/qst/${withholdingTaxMeta.year}`,
   cantons: withholdingTaxMeta.cantons as Record<string, { fileDate: string; validFrom: string; tariffs: string[] }>,
   sources: [
@@ -220,7 +220,7 @@ export const facts: Fact[] = [
     id: 'meldeverfahren',
     title: 'Práce do 3 měsíců v roce',
     text: 'Jako občan EU nepotřebuješ povolení. Zaměstnavatel tě ale musí nahlásit (Meldeverfahren), nejpozději den před nástupem.',
-    verifiedOn: VERIFIED_ON,
+    verifiedOn: '2026-12-22',
     sources: [
       { label: 'ch.ch', url: 'https://www.ch.ch/de/arbeit/als-auslander-in-der-schweiz-arbeiten/' },
       {
@@ -233,7 +233,7 @@ export const facts: Fact[] = [
     id: 'permit-l',
     title: 'Práce na 3 až 12 měsíců',
     text: 'Potřebuješ povolení L (Kurzaufenthaltsbewilligung).',
-    verifiedOn: VERIFIED_ON,
+    verifiedOn: '2026-12-22',
     sources: [
       {
         label: 'WEKA – povolení L',
@@ -245,7 +245,7 @@ export const facts: Fact[] = [
     id: 'bu',
     title: 'Úraz v práci',
     text: 'Pojištění pracovních úrazů (BU) platí zaměstnavatel. Ze mzdy se ti neodečítá.',
-    verifiedOn: VERIFIED_ON,
+    verifiedOn: '2026-12-22',
     sources: [
       {
         label: 'Beobachter – UVG',
