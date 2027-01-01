@@ -3,7 +3,7 @@ import { slova, vety } from './slovnicek';
 
 const N = '\u00a0';
 const kc = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, N)}${N}CHF`;
-const OVERENO = `Platí pro rok${N}2027. Ověřeno 23.${N}12.${N}2026.`;
+const OVERENO = `Platí pro rok${N}2027. Ověřeno 1.${N}1.${N}2027.`;
 
 /** Kousek stránky. radky: název, text a případně odkaz. seznam: k odškrtnutí. tabulka: první řádek je hlavička. */
 export type Blok =
@@ -99,12 +99,13 @@ const stranky: Record<string, Stranka> = {
       { t: 'tabulka', h: 'Písmeno na výplatní pásce', r: [['Tarif', 'Pro koho'], ['A', 'svobodný, bez dětí v domácnosti'], ['B', 'v manželství, vydělává jen jeden'], ['C', 'v manželství, vydělávají oba'], ['H', 'sám s dětmi v domácnosti']] },
       { t: 'text', p: 'Číslo za písmenem je počet dětí. Y znamená s církevní daní, N bez ní. Když do žádné církve ve Švýcarsku nepatříš a máš na pásce Y, ozvi se zaměstnavateli. Jen Jura má pro svobodné bez dětí vždycky Y.' },
       { t: 'radky', r: [
-        ['Vrácení daně', `O nové vyměření si můžeš říct do 31.${N}března dalšího roku. Úřad pak počítá skutečné výdaje. Rozmysli si to, může vyjít i vyšší daň.`],
+        ['Vrácení daně', `O nové vyměření si řekni, než se odhlásíš na obci. Když zůstáváš, máš čas do 31.${N}března dalšího roku. Úřad pak počítá skutečné výdaje. Rozmysli si to, může vyjít i vyšší daň.`],
+        ['Chyba v dani', `Když ti strhli daň podle špatného tarifu, požádej úřad o opravu do 31.${N}března dalšího roku.`],
         ['Přiznání v Česku', 'Kdo měl za rok jen mzdu od švýcarského zaměstnavatele zdaněnou ve Švýcarsku, přiznání podávat nemusí. S jiným příjmem s ním počítej.', '/clanky/dane-v-cesku-z-prace-ve-svycarsku/', 'Celý článek'],
         ['Co si schovat', 'Lohnausweis, výplatní pásky, smlouvu a potvrzení o zaplacené dani.', '#papiry/pos', 'Napsat si o Lohnausweis'],
       ] },
     ],
-    z: `Zdroje: ch.ch, tarify ESTV 2027 a zákon o daních z příjmů. ${OVERENO} Není to daňové poradenství.`,
+    z: `Zdroje: ch.ch, tarify ESTV 2027, zákon o přímé dani DBG a český zákon o daních z příjmů. ${OVERENO} Není to daňové poradenství.`,
   },
   potize: {
     h: 'Když je něco špatně', p: 'Nejdřív piš, potom volej. Co nemáš písemně, to se špatně dokazuje.',
@@ -151,7 +152,7 @@ export const obsah = {
       { n: 'Wise', c: `0${N}Kč`, t: 'Směňuje za středový kurz a poplatek ukáže předem.', p: 'Hodí se na posílání výplaty domů.', url: 'https://wise.com/cz/pricing/' },
       { n: 'Revolut', c: `0${N}Kč`, t: `Tarif Standard. Ve všední dny bez poplatku do 25${N}000${N}Kč měsíčně, pak a o víkendu 1${N}%.`, p: 'Hodí se na placení kartou.', url: 'https://www.revolut.com/en-CZ/legal/standard-fees/' },
     ],
-    zdroj: `Podle ceníků z 25.${N}12.${N}2026, Wise a Revolut z 17.${N}12.${N}2026.`,
+    zdroj: `Podle ceníků z 1.${N}1.${N}2027.`,
   },
   bydleni: {
     pokoj: `345${N}CHF`, strava: `645${N}CHF`,
@@ -163,7 +164,7 @@ export const obsah = {
       ['Než pošleš peníze', 'Neplať za byt, který jsi neviděl a na který nemáš smlouvu. Kauce na soukromý účet je špatné znamení.'],
       ['Když přebíráš pokoj', 'Nafoť ho a každé poškození sepište. Bez toho můžou chtít peníze po tobě.'],
     ],
-    zdroj: `Zdroje: L-GAV, sazby daňové správy ESTV a zákon OR. Platí pro rok${N}2027, ověřeno 23.${N}12.${N}2026.`,
+    zdroj: `Zdroje: L-GAV, sazby daňové správy ESTV a zákon OR. Platí pro rok${N}2027, ověřeno 1.${N}1.${N}2027.`,
   },
   prace: {
     jazyky: [

@@ -128,3 +128,14 @@ Použito v článcích o číšníkovi, kuchaři, pokojské, instruktorovi lyžo
 | EURES na Úřadu práce ČR radí zdarma s prací v EU, EHP a Švýcarsku; Job-Room je podle SECO největší pracovní portál ve Švýcarsku | https://up.gov.cz/eures ; https://www.seco.admin.ch/de/oeffentliche-arbeitsvermittlung |
 
 Neověřeno: jak ÚP počítá výši podpory, když poslední práce byla ve Švýcarsku; minimální mzda instruktorů lyžování; vztah kantonálních minimálních mezd a L-GAV; bankovní účet.
+
+## Wayvya Plus (/plus/), ověřeno 1. 1. 2027
+
+Všechny texty ve `worker/plus/obsah.ts` a ceny v `public/plus-data/pojistovny.json` porovnané se zdroji:
+
+- Hotely a restaurace: L-GAV, 3. vydání 2024, a mzdy 2027 na l-gav.ch a GAV-Service.
+- Zákony na fedlex.admin.ch: OR (čl. 257e, 264, 266c, 266e, 321c, 335b, 335c), ArG (čl. 9, 15a), ZPO (čl. 113 a 114), KVV ve znění od 1. 1. 2027 (čl. 91a, 93, 103, 104), DBG (čl. 89a, 99a, 137), FZG (čl. 5 a 25f), AHVG (čl. 29).
+- Nové vyměření daně: kdo ze Švýcarska odchází, musí o něj požádat do dne odhlášení, ne až do 31. března (DBG čl. 89a odst. 3). Oprava špatně stržené daně je do 31. března (čl. 137).
+- Ceny pojišťoven: přehled BAG „Prämienübersicht 2027“ (priminfo.admin.ch, gesamtbericht_ch-2027.pdf). Volný výběr lékaře sedí u všech 2 038 řádků, u modelů je každá cena v přehledu.
+- Nejnižší spoluúčast je v roce 2027 dál 300 CHF. Zvýšení na 400 CHF je zatím jen návrh.
+- Banky: ceníky neon, Yuh, PostFinance, Wise a Revolut z 1. 1. 2027.
